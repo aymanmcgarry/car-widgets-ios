@@ -107,7 +107,7 @@ final class TourTests: XCTestCase {
         let app = start("-demo")
         tap(app.buttons["row-countdown"], timeout: 20)
         tap(app.buttons["Add it with Plus"])
-        let buy = app.buttons["buy-yearly"]
+        let buy = app.buttons["buy"]
         let isReady = buy.waitForExistence(timeout: 15)
         snap("13-plus")
         XCTAssertTrue(isReady)
@@ -115,7 +115,8 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.buttons["Add Countdown to my screen"].waitForExistence(timeout: 20))
         snap("15-plus-is-on")
         app.buttons["Settings"].tap()
-        XCTAssertTrue(app.buttons["Change or cancel plan"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Restore purchase"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Get Plus"].exists)
         snap("17-settings-plus")
     }
 }

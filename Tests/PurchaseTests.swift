@@ -20,42 +20,23 @@ final class PurchaseTests: XCTestCase {
 
     override func tearDown() async throws { session.clearTransactions() }
 
-    /// Apple's test store takes a moment to pass on that a purchase ended.
-    private func waitUntilPlusIsOff() async {
-        for _ in 0..<20 {
-            await purchases.refresh()
-            if !model.setup.hasPlus { return }
-            try? await Task.sleep(for: .milliseconds(500))
-        }
+    func testPrice() async {
+        await purchases.load()
+        XCTAssertEqual(purchases.plus?.displayPrice, "$19.99")
     }
 
-    func testPrices() async {
+    func testBuyingTurnsOnAndARefundTurnsOff() async throws {
         await purchases.load()
-        XCTAssertEqual(purchases.yearly?.displayPrice, "$9.99")
-        XCTAssertEqual(purchases.forever?.displayPrice, "$19.99")
-    }
-
-    func testYearlyTurnsOnAndEnds() async throws {
-        await purchases.load()
-        let bought = await purchases.buy(try XCTUnwrap(purchases.yearly))
-        XCTAssertTrue(bought)
-        XCTAssertEqual(purchases.plan, .yearly)
+        await purchases.buy()
         XCTAssertTrue(Store.load().hasPlus)
-
-        try session.expireSubscription(productIdentifier: Purchases.yearlyID)
-        await waitUntilPlusIsOff()
-        XCTAssertFalse(Store.load().hasPlus)
-    }
-
-    func testOnePaymentTurnsOnAndARefundTurnsOff() async throws {
-        await purchases.load()
-        let bought = await purchases.buy(try XCTUnwrap(purchases.forever))
-        XCTAssertTrue(bought)
-        XCTAssertEqual(purchases.plan, .forever)
 
         let transaction = try XCTUnwrap(session.allTransactions().first)
         try session.refundTransaction(identifier: transaction.identifier)
-        await waitUntilPlusIsOff()
+        // Apple's test store takes a moment to pass on a refund.
+        for _ in 0..<40 where model.setup.hasPlus {
+            try await Task.sleep(for: .milliseconds(500))
+            await purchases.refresh()
+        }
         XCTAssertFalse(Store.load().hasPlus)
     }
 

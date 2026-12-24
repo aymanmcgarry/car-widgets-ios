@@ -1,4 +1,3 @@
-import StoreKit
 import SwiftUI
 
 struct SettingsView: View {
@@ -6,12 +5,7 @@ struct SettingsView: View {
     @Environment(Purchases.self) private var purchases
     @Environment(\.openURL) private var openURL
     @State private var asksToDelete = false
-    @State private var managesPlan = false
 
-    private var plan: String {
-        guard model.setup.hasPlus else { return "Free" }
-        return purchases.plan == .yearly ? "Plus, yearly" : "Plus"
-    }
     private var photoCount: Int { model.setup.photos.count }
 
     var body: some View {
@@ -21,13 +15,12 @@ struct SettingsView: View {
                 Heading(text: "Settings").padding(.bottom, 6)
                 group {
                     HStack {
-                        Text("Your plan")
+                        Text("Your version")
                         Spacer()
-                        Text(plan).foregroundStyle(Color.soft)
+                        Text(model.setup.hasPlus ? "Plus" : "Free").foregroundStyle(Color.soft)
                     }
                     .frame(minHeight: 54).accessibilityElement(children: .combine)
                     if !model.setup.hasPlus { divider; row("Get Plus") { model.openPlus() } }
-                    if purchases.plan == .yearly { divider; row("Change or cancel plan") { managesPlan = true } }
                     divider
                     row("Restore purchase") { Task { await purchases.restore() } }
                 }
@@ -54,7 +47,6 @@ struct SettingsView: View {
         } footer: { EmptyView() }
         .disabled(purchases.busy)
         .overlay { if purchases.busy { ProgressView().controlSize(.large).tint(Color.ink) } }
-        .manageSubscriptionsSheet(isPresented: $managesPlan)
         .confirmationDialog(photoCount == 1 ? "Delete your photo from this app?" : "Delete all \(photoCount) photos from this app?",
                             isPresented: $asksToDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) { model.removeAllPhotos() }

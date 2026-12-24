@@ -1,4 +1,3 @@
-import StoreKit
 import SwiftUI
 
 struct PlusView: View {
@@ -50,17 +49,15 @@ struct PlusView: View {
 
     private var buttons: some View {
         VStack(spacing: 4) {
-            if let yearly = purchases.yearly, let forever = purchases.forever {
-                Button("Get Plus for \(yearly.displayPrice) a year") { buy(yearly) }.buttonStyle(MainButton())
-                    .accessibilityIdentifier("buy-yearly")
-                Button("Or pay \(forever.displayPrice) once, yours for good") { buy(forever) }.buttonStyle(QuietButton())
-                    .accessibilityIdentifier("buy-forever")
-                Text("The yearly plan renews until you cancel.").font(.sora(14)).foregroundStyle(Color.soft)
+            if let plus = purchases.plus {
+                Button("Get Plus for \(plus.displayPrice)") { Task { await purchases.buy() } }.buttonStyle(MainButton())
+                    .accessibilityIdentifier("buy")
+                Text("One payment, yours for good. No subscription.").font(.sora(16, .semibold)).padding(.vertical, 8)
             } else if purchases.couldNotLoad {
                 Text("The App Store could not be reached.").font(.sora(16)).foregroundStyle(Color.soft).padding(.bottom, 6)
                 Button("Try again") { Task { await purchases.load() } }.buttonStyle(MainButton())
             } else {
-                ProgressView().tint(Color.ink).frame(height: 104)
+                ProgressView().tint(Color.ink).frame(height: 100)
             }
             HStack {
                 Button("Restore") { Task { await purchases.restore() } }
@@ -74,8 +71,6 @@ struct PlusView: View {
         .multilineTextAlignment(.center)
         .padding(.horizontal, 24).padding(.top, 12).background(Color.night)
     }
-
-    private func buy(_ product: Product) { Task { _ = await purchases.buy(product) } }
 }
 
 private struct NightGlow: View {

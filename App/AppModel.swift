@@ -62,7 +62,7 @@ final class AppModel {
             if setup.hasPlus {
                 setup.photos = Array(([name] + setup.photos).prefix(Setup.maxPhotos))
             } else {
-                // Extra photos from an ended plan stay on the phone in case the person comes back.
+                // Extra photos from before a refund stay on the phone.
                 setup.photos = [name] + setup.photos.dropFirst()
             }
             setup.glow = look.glow

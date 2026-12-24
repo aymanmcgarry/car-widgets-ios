@@ -1,17 +1,12 @@
 import Observation
 import StoreKit
 
-/// Plus: one yearly plan and one single payment. Apple handles the money, the app only asks if it was paid.
+/// Plus: one payment, kept for good. Apple handles the money, the app only asks if it was paid.
 @MainActor @Observable
 final class Purchases {
-    static let yearlyID = "com.dashpane.app.plus.yearly"
-    static let foreverID = "com.dashpane.app.plus.forever"
+    static let plusID = "com.dashpane.app.plus.forever"
 
-    enum Plan { case yearly, forever }
-
-    private(set) var yearly: Product?
-    private(set) var forever: Product?
-    private(set) var plan: Plan?
+    private(set) var plus: Product?
     private(set) var couldNotLoad = false
     private(set) var busy = false
     var message: String?
@@ -31,24 +26,21 @@ final class Purchases {
     }
 
     func load() async {
-        guard yearly == nil || forever == nil else { return }
+        guard plus == nil else { return }
         couldNotLoad = false
-        let products = (try? await Product.products(for: [Self.yearlyID, Self.foreverID])) ?? []
-        yearly = products.first { $0.id == Self.yearlyID }
-        forever = products.first { $0.id == Self.foreverID }
-        couldNotLoad = yearly == nil || forever == nil
+        plus = try? await Product.products(for: [Self.plusID]).first
+        couldNotLoad = plus == nil
     }
 
-    /// Returns true once Plus is on.
-    func buy(_ product: Product) async -> Bool {
+    func buy() async {
+        guard let plus else { return }
         busy = true
         defer { busy = false }
         do {
-            switch try await product.purchase() {
+            switch try await plus.purchase() {
             case .success(.verified(let transaction)):
                 await transaction.finish()
                 await refresh()
-                return model.setup.hasPlus
             case .success(.unverified):
                 message = "Apple could not confirm this purchase. You can try Restore in a minute."
             case .pending:
@@ -61,7 +53,6 @@ final class Purchases {
         } catch {
             message = "The purchase did not go through. Please try again."
         }
-        return false
     }
 
     func restore() async {
@@ -77,28 +68,9 @@ final class Purchases {
         }
     }
 
+    /// Plus only turns off when Apple's own record says it was refunded, never because the phone is offline.
     func refresh() async {
-        var found: Plan?
-        for await entitlement in Transaction.currentEntitlements {
-            guard case .verified(let transaction) = entitlement else { continue }
-            if transaction.productID == Self.foreverID { found = .forever }
-            if transaction.productID == Self.yearlyID, found == nil { found = .yearly }
-        }
-        plan = found
-        if found != nil {
-            model.update { $0.hasPlus = true }
-        } else if model.setup.hasPlus, await hasEnded() {
-            model.update { $0.hasPlus = false }
-        }
-    }
-
-    /// Plus only turns off when Apple's own record says it ended, never because the phone is offline.
-    private func hasEnded() async -> Bool {
-        for id in [Self.yearlyID, Self.foreverID] {
-            guard case .verified(let transaction)? = await Transaction.latest(for: id) else { continue }
-            if transaction.revocationDate != nil { return true }
-            if let end = transaction.expirationDate, end < .now { return true }
-        }
-        return false
+        guard case .verified(let transaction)? = await Transaction.latest(for: Self.plusID) else { return }
+        model.update { $0.hasPlus = transaction.revocationDate == nil }
     }
 }

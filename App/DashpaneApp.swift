@@ -25,7 +25,7 @@ struct DashpaneApp: App {
                 .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .task { await purchases.watch() }
                 .onChange(of: phase) { _, now in
-                    // A plan can end while the app is in the background.
+                    // A refund can come through while the app is in the background.
                     if now == .active { Task { await purchases.refresh() } }
                 }
         }
