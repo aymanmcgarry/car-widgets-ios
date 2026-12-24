@@ -163,6 +163,12 @@ final class PurchaseTests: XCTestCase {
         // Apple's test store sometimes refuses the first purchase after a failure, so a person's second tap counts too.
         for attempt in 1...3 where !model.setup.hasPlus {
             print("PLAN attempt \(attempt)")
+            // The first tries go straight through, the last one after the test store has started over.
+            if attempt == 3 {
+                session.resetToDefaultState()
+                session.disableDialogs = true
+            }
+            try await Task.sleep(for: .seconds(1))
             await purchases.buy()
         }
         XCTAssertTrue(model.setup.hasPlus)

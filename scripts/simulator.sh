@@ -11,7 +11,8 @@ run() {
   local name=$1 device=$2 runtime=$3 limit=$4 id code; shift 4
   id=$(xcrun simctl create "$name" "$device" "com.apple.CoreSimulator.SimRuntime.$runtime") || { echo "RESULT $name: no such device"; return 1; }
   xcrun simctl bootstatus "$id" -b > /dev/null
-  xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100
+  # The clock widget shows the real time, so the bar above it does too.
+  xcrun simctl status_bar "$id" override --batteryState charged --batteryLevel 100
   perl -e 'alarm shift; exec @ARGV' "$limit" xcodebuild test-without-building "${FLAGS[@]}" -destination "id=$id" \
     -parallel-testing-enabled NO -resultBundlePath "$RESULTS/$name.xcresult" "$@" > "$OUT/$name.log" 2>&1
   code=$?

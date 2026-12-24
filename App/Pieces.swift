@@ -75,7 +75,9 @@ struct Page<Content: View, Footer: View>: View {
             }
             .padding(.horizontal, 20).padding(.vertical, 8)
             .background {
-                LinearGradient(colors: [.night, .night.opacity(0)], startPoint: .center, endPoint: .bottom).ignoresSafeArea()
+                // Solid behind the title, so what scrolls below never mixes with it.
+                LinearGradient(stops: [.init(color: .night, location: 0.85), .init(color: .night.opacity(0), location: 1)],
+                               startPoint: .top, endPoint: .bottom).ignoresSafeArea()
             }
         }
         .background(Color.night.ignoresSafeArea())

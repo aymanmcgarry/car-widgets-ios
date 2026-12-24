@@ -49,6 +49,9 @@ extension XCTestCase {
     /// Goes to every screen a person can reach with a photo added, and hands each one over.
     func visitEveryScreen(_ app: XCUIApplication, look: (String) throws -> Void) throws {
         func open(_ button: XCUIElement, _ screen: String, shows element: XCUIElement) throws {
+            // With large letters the lower rows start under the button that stays at the bottom.
+            let footer = app.buttons["Add to my car or phone"]
+            if button.waitForExistence(timeout: 20), button.identifier.hasPrefix("row-"), footer.exists { reveal(button, above: footer, from: app) }
             XCTAssertTrue(tap(button, timeout: 20), "No way to \(screen)")
             XCTAssertTrue(element.waitForExistence(timeout: 10), screen)
             try look(screen)

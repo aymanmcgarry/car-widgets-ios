@@ -6,6 +6,7 @@ struct PlusView: View {
     @Environment(Purchases.self) private var purchases
     @Environment(\.dismiss) private var dismiss
     @State private var showsPrivacy = false
+    @State private var isScrolled = false
 
     private var preview: Setup {
         var setup = model.setup
@@ -37,7 +38,16 @@ struct PlusView: View {
             }
         }
         .scrollBounceBehavior(.basedOnSize)
+        .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 20 } action: { _, now in isScrolled = now }
         .safeAreaInset(edge: .bottom, spacing: 0) { buttons }
+        .overlay(alignment: .top) {
+            // Once the page moves, its words pass behind the clock and the close button.
+            LinearGradient(stops: [.init(color: .night, location: 0.85), .init(color: .night.opacity(0), location: 1)],
+                           startPoint: .top, endPoint: .bottom)
+                .frame(height: 64).background(alignment: .top) { Color.night.frame(height: 40).ignoresSafeArea() }
+                .opacity(isScrolled ? 1 : 0).animation(.easeOut(duration: 0.2), value: isScrolled)
+                .allowsHitTesting(false).accessibilityHidden(true)
+        }
         .overlay(alignment: .topLeading) {
             Button { dismiss() } label: { RoundIcon(name: "xmark", fill: .ink, tint: .night) }
                 .accessibilityLabel("Close").besideWindowButtons().padding(.leading, 20).padding(.top, 8)
