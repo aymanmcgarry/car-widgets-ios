@@ -22,11 +22,12 @@ extension XCTestCase {
         return true
     }
 
-    /// Scrolls a row of buttons sideways until this one is on the screen.
+    /// Scrolls a row of buttons sideways until this one is on the screen. On an iPad the app is a window in the middle of the screen.
     func bringIn(_ element: XCUIElement, _ app: XCUIApplication) {
-        for _ in 0..<6 where element.exists && (element.frame.maxX > app.frame.maxX || element.frame.minX < app.frame.minX) {
-            let height = element.frame.midY - app.frame.minY, isRight = element.frame.maxX > app.frame.maxX
-            let finger = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: app.frame.width / 2, dy: height))
+        let window = app.windows.firstMatch
+        for _ in 0..<6 where element.exists && (element.frame.maxX > window.frame.maxX || element.frame.minX < window.frame.minX) {
+            let height = element.frame.midY - window.frame.minY, isRight = element.frame.maxX > window.frame.maxX
+            let finger = window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: window.frame.width / 2, dy: height))
             finger.press(forDuration: 0.05, thenDragTo: finger.withOffset(CGVector(dx: isRight ? -130 : 130, dy: 0)))
         }
     }

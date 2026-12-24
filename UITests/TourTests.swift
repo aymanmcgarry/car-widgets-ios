@@ -78,7 +78,11 @@ final class TourTests: XCTestCase {
         let field = app.textFields["Your car’s name"]
         XCTAssertTrue(tap(field))
         field.typeText(" Two")
+        XCTAssertEqual(field.value as? String, "Midnight Two")
         XCUIDevice.shared.press(.home)
+        // The system only closes apps that are in the background, and an iPad takes longer to put them there.
+        let isAway = app.wait(for: .runningBackground, timeout: 10) || app.state == .runningBackgroundSuspended
+        XCTAssertTrue(isAway, "State \(app.state.rawValue)")
         sleep(2)
         app.terminate()
         app.launchArguments = []
