@@ -56,7 +56,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | Works offline, except buying | `check_promises.py`, `TourTests.testNoStore`. Phone: P9 |
 | No prices or selling in widgets | `check_promises.py`, `check_release.sh` |
 | Nothing made for testing is in the version customers get | `check_release.sh` |
-| Every link opens | `check_release.sh` |
+| “Contact us”, “Read the full policy” and the terms open the right page | `check_release.sh` |
 
 ## Works every time
 | Promise | Proof |
@@ -86,5 +86,4 @@ Everything the app, its plan and its store page may claim, with the test that pr
 A photo that is picked but not yet confirmed with “Looks good” is not kept if iPhone closes the app. Picking it again takes two taps.
 
 ## Not ready for the App Store
-- `App/Links.swift` has no contact address and no privacy page yet.
 - Everything marked Phone.

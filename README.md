@@ -11,7 +11,7 @@ Working name: Dashpane. Needs iOS 26.
 - To test on Macs at GitHub, change `ci/mac-run.txt` and push. iOS 26.2 runs everything with test purchases, iOS 27 runs the rest.
 
 ## Before the App Store
-- Fill in the contact address and privacy page in `App/Links.swift`. Both wait on the owner's company name and website.
+- The privacy, terms and contact pages in `App/Links.swift` must stay true to what the app does.
 - Try it on a real iPhone, on an iPad and in a car.
 - Widgets never mention prices or Plus. Apple does not allow it.
 
