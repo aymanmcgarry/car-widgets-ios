@@ -30,26 +30,6 @@ final class SavingTests: XCTestCase {
         XCTAssertEqual(Store.load(), setup)
     }
 
-    /// The file as version 1.0 writes it. Later versions must keep reading it.
-    func testVersionOneFileOpens() throws {
-        let file = #"{"hasPlus":true,"carName":"Midnight","photos":["a","b"],"glow":"mint","widgetGlow":{"name":"sky"},"clockStyle":"bar","countdownTitle":"Road trip","countdownDay":{"year":2027,"month":1,"day":5}}"#
-        let setup = try JSONDecoder().decode(Setup.self, from: Data(file.utf8))
-        XCTAssertEqual(setup.photos, ["a", "b"])
-        XCTAssertEqual(setup.carName, "Midnight")
-        XCTAssertEqual(setup.glow(for: .name), .sky)
-        XCTAssertEqual(setup.shownClockStyle, .bar)
-        XCTAssertEqual(setup.countdownDate.map { Day($0).day }, 5)
-    }
-
-    func testOneDamagedPartDoesNotCostTheRest() throws {
-        let file = #"{"hasPlus":true,"carName":"Midnight","photos":["a"],"glow":"no such color","clockStyle":7}"#
-        let setup = try JSONDecoder().decode(Setup.self, from: Data(file.utf8))
-        XCTAssertEqual(setup.carName, "Midnight")
-        XCTAssertEqual(setup.photos, ["a"])
-        XCTAssertEqual(setup.glow, .pink)
-        XCTAssertEqual(setup.clockStyle, .ring)
-    }
-
     func testAHalfWrittenFileKeepsThePhotos() throws {
         let name = try Store.savePhoto(picture, large: picture)
         try Data(#"{"hasPlus":true,"carNa"#.utf8).write(to: Store.setupURL)

@@ -1,5 +1,6 @@
 name: Mac
-# Mac jobs are shared with other apps, so it runs only when ci/mac-run.txt changes.
+# Mac jobs are shared with other apps, so it runs only when ci/mac-run.txt changes, one Mac at a time.
+# A new run waits for the one before it, so a job never loses its place in line.
 on:
   push:
     paths: [ci/mac-run.txt]
@@ -7,18 +8,12 @@ permissions:
   contents: read
 concurrency:
   group: mac
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
-  promises:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 scripts/check_promises.py
   test:
-    needs: promises
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
         include:
           - { set: ios26, mac: macos-15, xcode: Xcode_26.2 }

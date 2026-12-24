@@ -153,3 +153,68 @@ func dayProgress(_ date: Date, calendar: Calendar = .current) -> Double {
     let parts = calendar.dateComponents([.hour, .minute], from: date)
     return Double((parts.hour ?? 0) * 60 + (parts.minute ?? 0)) / 1440
 }
+
+/// The six colors a person can pick.
+enum Glow: String, Codable, CaseIterable, Identifiable {
+    case pink, orange, violet, sky, mint, white
+
+    var id: String { rawValue }
+    var name: String { rawValue.capitalized }
+
+    var hex: UInt32 {
+        switch self {
+        case .pink: 0xFF4FA0
+        case .orange: 0xFF9A4A
+        case .violet: 0x7A5CFF
+        case .sky: 0x38D6FF
+        case .mint: 0x33D6A6
+        case .white: 0xEEF1FF
+        }
+    }
+    /// The second color of the gradient.
+    var partner: UInt32 {
+        switch self {
+        case .pink: 0xFF9A4A
+        case .orange: 0xFF4F7B
+        case .violet: 0xF02C8C
+        case .sky: 0x7A5CFF
+        case .mint: 0x38D6FF
+        case .white: 0xA9B2D8
+        }
+    }
+    /// The two colors behind the name, dark enough for white letters.
+    var nameColors: (UInt32, UInt32) {
+        switch self {
+        case .pink: (0xF02C8C, 0xE0452B)
+        case .orange: (0xE8622A, 0xB83280)
+        case .violet: (0x6A2CF5, 0xF02C8C)
+        case .sky: (0x2F5BF0, 0x0E86C4)
+        case .mint: (0x0B7F6B, 0x1D5FBF)
+        case .white: (0x5A639C, 0x2C2766)
+        }
+    }
+}
+
+extension WidgetKindID {
+    /// When the widget has to redraw, and when iPhone should ask again. Nil means only when something changes.
+    func updates(from now: Date, setup: Setup, calendar: Calendar = .current) -> (dates: [Date], next: Date?) {
+        switch self {
+        case .clock:
+            let minute = calendar.dateInterval(of: .minute, for: now)?.start ?? now
+            let dates = [now] + (1...120).map { minute.addingTimeInterval(Double($0) * 60) }
+            return (dates, dates.last)
+        case .photo:
+            guard setup.shownPhotos.count > 1 else { return ([now], nil) }
+            // Same hour steps as Setup.photo(at:).
+            let hour = (now.timeIntervalSinceReferenceDate / 3600).rounded(.down)
+            let dates = [now] + (1...6).map { Date(timeIntervalSinceReferenceDate: (hour + Double($0)) * 3600) }
+            return (dates, dates.last)
+        case .countdown:
+            guard !setup.isLocked(self) else { return ([now], nil) }
+            let midnight = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now))
+            return ([now], midnight)
+        case .name:
+            return ([now], nil)
+        }
+    }
+}

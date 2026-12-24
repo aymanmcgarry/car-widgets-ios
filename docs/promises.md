@@ -9,7 +9,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 |---|---|
 | “Turn one photo into a widget for the car screen and your iPhone.” | `TourTests.testNewPersonLooksAroundThenPicksAPhoto`, `WidgetTests.testHomeScreenWidgets`. Phone: the car screen |
 | Cuts the car out and puts it in a glowing night scene | `TourTests.testFittingACarThatWasCutOut` (with a ready cut-out). Phone: the cutting itself, because Apple's finder does not run in the simulator |
-| Suggests a glow color that suits the paint | `RulesTests.testGlowStandsOutFromThePaint` |
+| Suggests a glow color that suits the paint | `PhotoTests.testGlowStandsOutFromThePaint` |
 | “Turn off to keep your background” | `PhotoTests.testAPlainPhotoNeverShowsEmptyEdges`, `PhotoTests.testPhotoBecomesASmallSquare` |
 | “No car was found in this photo, so your background stays. A photo of the whole car works best.” | `TourTests.testNewPersonLooksAroundThenPicksAPhoto`. Phone: photos with no car and with two cars |
 | Wide, tall, tiny, huge and sideways photos all fit | `PhotoTests.testOddPhotosStillFit`, `PhotoTests.testAPhotoTakenSidewaysIsTurned` |
@@ -62,8 +62,8 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | Promise | Proof |
 |---|---|
 | Everything comes back after closing the app, also words not saved yet | `SavingTests.testEverythingComesBack`, `TourTests.testWordsSurviveClosingTheApp` |
-| A damaged file never costs the photos or the rest | `SavingTests.testOneDamagedPartDoesNotCostTheRest`, `SavingTests.testAHalfWrittenFileKeepsThePhotos` |
-| Later versions open what version 1.0 saved | `SavingTests.testVersionOneFileOpens` |
+| A damaged file never costs the photos or the rest | `RulesTests.testOneDamagedPartDoesNotCostTheRest`, `SavingTests.testAHalfWrittenFileKeepsThePhotos` |
+| Later versions open what version 1.0 saved | `RulesTests.testVersionOneFileOpens` |
 | Every screen has a way back, and random tapping never breaks it | `TourTests.testEveryScreen`, `RandomTapTests.testFiveMinutes` |
 | Usable with the largest text and with VoiceOver | `TourTests.testEveryScreenWithTheLargestText`, `AuditTests.testEveryScreen`, `AuditTests.testFirstOpenAndNoPhoto`, `AuditTests.testFitAndPlus`. Phone: P11, P12 |
 

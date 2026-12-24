@@ -26,45 +26,7 @@ extension Font {
     }
 }
 
-/// The six colors a person can pick.
-enum Glow: String, Codable, CaseIterable, Identifiable {
-    case pink, orange, violet, sky, mint, white
-
-    var id: String { rawValue }
-    var name: String { rawValue.capitalized }
-
-    var hex: UInt32 {
-        switch self {
-        case .pink: 0xFF4FA0
-        case .orange: 0xFF9A4A
-        case .violet: 0x7A5CFF
-        case .sky: 0x38D6FF
-        case .mint: 0x33D6A6
-        case .white: 0xEEF1FF
-        }
-    }
-    /// The second color of the gradient.
-    var partner: UInt32 {
-        switch self {
-        case .pink: 0xFF9A4A
-        case .orange: 0xFF4F7B
-        case .violet: 0xF02C8C
-        case .sky: 0x7A5CFF
-        case .mint: 0x38D6FF
-        case .white: 0xA9B2D8
-        }
-    }
-    /// The two colors behind the name, dark enough for white letters.
-    var nameColors: (UInt32, UInt32) {
-        switch self {
-        case .pink: (0xF02C8C, 0xE0452B)
-        case .orange: (0xE8622A, 0xB83280)
-        case .violet: (0x6A2CF5, 0xF02C8C)
-        case .sky: (0x2F5BF0, 0x0E86C4)
-        case .mint: (0x0B7F6B, 0x1D5FBF)
-        case .white: (0x5A639C, 0x2C2766)
-        }
-    }
+extension Glow {
     var color: Color { Color(hex: hex) }
     var gradient: LinearGradient {
         LinearGradient(colors: [Color(hex: partner), color], startPoint: .topLeading, endPoint: .bottomTrailing)
