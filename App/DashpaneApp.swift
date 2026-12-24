@@ -4,6 +4,7 @@ import SwiftUI
 struct DashpaneApp: App {
     @State private var model: AppModel
     @State private var purchases: Purchases
+    @Environment(\.scenePhase) private var phase
 
     init() {
         #if DEBUG
@@ -21,6 +22,10 @@ struct DashpaneApp: App {
                 .preferredColorScheme(.dark)
                 .tint(Glow.pink.color)
                 .task { await purchases.watch() }
+                .onChange(of: phase) { _, now in
+                    // A plan can end while the app is in the background.
+                    if now == .active { Task { await purchases.refresh() } }
+                }
         }
     }
 }

@@ -20,6 +20,15 @@ final class PurchaseTests: XCTestCase {
 
     override func tearDown() async throws { session.clearTransactions() }
 
+    /// Apple's test store takes a moment to pass on that a purchase ended.
+    private func waitUntilPlusIsOff() async {
+        for _ in 0..<20 {
+            await purchases.refresh()
+            if !model.setup.hasPlus { return }
+            try? await Task.sleep(for: .milliseconds(500))
+        }
+    }
+
     func testPrices() async {
         await purchases.load()
         XCTAssertEqual(purchases.yearly?.displayPrice, "$9.99")
@@ -34,7 +43,7 @@ final class PurchaseTests: XCTestCase {
         XCTAssertTrue(Store.load().hasPlus)
 
         try session.expireSubscription(productIdentifier: Purchases.yearlyID)
-        await purchases.refresh()
+        await waitUntilPlusIsOff()
         XCTAssertFalse(Store.load().hasPlus)
     }
 
@@ -46,7 +55,7 @@ final class PurchaseTests: XCTestCase {
 
         let transaction = try XCTUnwrap(session.allTransactions().first)
         try session.refundTransaction(identifier: transaction.identifier)
-        await purchases.refresh()
+        await waitUntilPlusIsOff()
         XCTAssertFalse(Store.load().hasPlus)
     }
 

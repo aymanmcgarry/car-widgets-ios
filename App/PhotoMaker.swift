@@ -78,7 +78,7 @@ struct PhotoLook: Equatable {
     func kept(inside draft: DraftPhoto) -> PhotoLook {
         var look = self
         look.zoom = min(4, max(night && draft.cutout != nil ? 0.5 : 1, zoom))
-        var limit = CGSize(width: 0.4, height: 0.4)
+        var limit = CGSize(width: 0.3, height: 0.3)
         if !night || draft.cutout == nil {
             let size = draft.photo.size, short = min(size.width, size.height)
             limit = CGSize(width: (size.width / short * look.zoom - 1) / 2, height: (size.height / short * look.zoom - 1) / 2)

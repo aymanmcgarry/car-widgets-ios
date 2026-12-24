@@ -3,7 +3,7 @@
 - The owner approved look 4, logo 5, the price ($9.99 a year or $19.99 once) and the plan on Dec 24, 2026. Any price change needs their approval.
 - Native SwiftUI, StoreKit 2 and Apple frameworks only. No server, account, ads, tracking, paid service or third-party package.
 - Free Mac build minutes only. They are shared by five apps, so batch changes before building. Never turn on paid overage.
-- First job: prove the Photo widget shows properly in Apple's CarPlay simulator. CarPlay removes widget backgrounds, so draw the photo and color as content.
+- CarPlay removes widget backgrounds, so draw the photo and color as content. The simulator cannot add widgets to its car screen: check that with a real iPhone.
 - No car makers' logos. "CarPlay" stays out of the app name, icon and keywords.
 - Never put the owner's name or email in the app, its listing or its files.
 - Submitting to the App Store needs the owner's go-ahead.

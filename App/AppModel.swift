@@ -60,7 +60,7 @@ final class AppModel {
         let old = setup.photos
         update { setup in
             if setup.hasPlus {
-                setup.photos = Array((setup.photos + [name]).suffix(Setup.maxPhotos))
+                setup.photos = Array(([name] + setup.photos).prefix(Setup.maxPhotos))
             } else {
                 // Extra photos from an ended plan stay on the phone in case the person comes back.
                 setup.photos = [name] + setup.photos.dropFirst()

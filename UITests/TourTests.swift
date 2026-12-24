@@ -103,6 +103,7 @@ final class TourTests: XCTestCase {
         session.resetToDefaultState()
         session.clearTransactions()
         session.disableDialogs = true
+        defer { session.clearTransactions() }
         let app = start("-demo")
         tap(app.buttons["row-countdown"], timeout: 20)
         tap(app.buttons["Add it with Plus"])
