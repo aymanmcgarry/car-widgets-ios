@@ -37,7 +37,7 @@ enum Demo {
     /// With `-nostore`, the App Store cannot be reached.
     static func purchases(_ model: AppModel) -> Purchases {
         guard ProcessInfo.processInfo.arguments.contains("-nostore") else { return Purchases(model: model) }
-        return Purchases(model: model, find: { nil }, sync: { throw URLError(.notConnectedToInternet) })
+        return Purchases(model: model, find: { [] }, sync: { throw URLError(.notConnectedToInternet) })
     }
 
     /// A photo with its car already cut out, because the simulator cannot do that part.

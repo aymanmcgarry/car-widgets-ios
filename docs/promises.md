@@ -38,8 +38,9 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | “Try it as long as you like. Plus lets you add it to your car or phone.” | `TourTests.testEveryScreen` |
 | “Plus gets a new scene for your car and a new clock style every month, in an app update.” | `FaceTests.testEveryScene`. The next ones are drawn in `Later/`; `check_promises.py` warns when fewer than two are ready |
 | “New in this version” and “Already here” show exactly what is in the app. Nothing is announced or locked by date | `RulesTests.testTheListOfNewThingsIsWhatIsInTheApp`, `TourTests.testEveryScreen` |
-| The price comes from Apple: $4.99 a month, with no trial | `PurchaseTests.testPrice`, `TourTests.testBuyingPlusFromTheName` |
-| “Renews every month until you cancel.” | `PurchaseTests.testRenewingKeepsPlusOn`, `PurchaseTests.testCanceledPlusStaysUntilThePaidMonthEnds` |
+| The prices come from Apple: $4.99 a month or $19.99 a year, with no trial | `PurchaseTests.testPrices`, `TourTests.testBuyingPlusFromTheName` |
+| The yearly plan gives the same Plus for a year. Going from the month to the year keeps Plus on | `PurchaseTests.testTheYearlyPlanTurnsPlusOnForAYear`, `PurchaseTests.testSwitchingFromTheMonthToTheYearKeepsPlusOn` |
+| “Renews every month until you cancel.”, “Renews every year until you cancel.” | `PurchaseTests.testRenewingKeepsPlusOn`, `PurchaseTests.testCanceledPlusStaysUntilThePaidMonthEnds` |
 | “Manage plan” opens Apple's own page to cancel | `TourTests.testBuyingPlusFromTheName` shows it. Phone: cancel there |
 | After canceling, Plus stays until the paid month ends | `PurchaseTests.testCanceledPlusStaysUntilThePaidMonthEnds`, `RulesTests.testPlusFollowsWhatAppleSays` |
 | “Apple could not charge your card. Update it in your Apple Account to keep Plus.” | `PurchaseTests.testAFailedCardGetsTheExtraDaysAndThenEnds`, `PurchaseTests.testAFailedCardWithoutExtraDaysEndsPlus` |

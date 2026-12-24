@@ -40,7 +40,7 @@ PLUS
 • A color for each widget
 You can try Plus scenes, styles and widgets inside the app before you pay.
 
-Plus renews every month until you cancel. Cancel any time in your Apple Account settings. When it ends, your photos stay and the free widgets keep working.
+Plus is one plan, paid by the month or by the year. It renews until you cancel. Cancel any time in your Apple Account settings. When it ends, your photos stay and the free widgets keep working.
 
 Needs an iPhone with iOS 26. Works with CarPlay: the car screen shows widgets in cars that have it.
 
@@ -48,7 +48,14 @@ Terms: https://jobcatcherapp.com/terms
 Privacy: https://jobcatcherapp.com/privacy/carglance
 
 ## Plan in App Store Connect
-One auto-renewable subscription, `com.carglance.app.plus.monthly`, $4.99 a month. Shown as “Plus, monthly”: All 4 widgets and something new every month. No trial. Extra days for failed cards: on, 16 days.
+One group, “Plus”, with two auto-renewable subscriptions that give the same thing. No trial.
+
+| Plan | Price | Shown as | Level |
+|---|---|---|---|
+| `com.carglance.app.plus.yearly` | $19.99 a year | Plus, yearly | 1 |
+| `com.carglance.app.plus.monthly` | $4.99 a month | Plus, monthly | 2 |
+
+Both say: All 4 widgets and something new every month. Extra days for failed cards: on, 16 days.
 
 ## Note to the reviewer
 - No account is needed. Choose any photo with a car, then tap Looks good.

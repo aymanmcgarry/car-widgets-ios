@@ -81,7 +81,7 @@ struct RootView: View {
         await purchases.load()
         // First a moment to see their own widgets again.
         try? await Task.sleep(for: .seconds(1.5))
-        guard model.mayShowPlusOnce, !preparing, !photoFailed, purchases.plus != nil,
+        guard model.mayShowPlusOnce, !preparing, !photoFailed, !purchases.plans.isEmpty,
               UIApplication.shared.applicationState == .active else { return }
         model.openPlus()
     }

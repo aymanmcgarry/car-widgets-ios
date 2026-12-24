@@ -18,6 +18,8 @@ final class PurchaseTests: XCTestCase {
         model = AppModel()
         purchases = Purchases(model: model)
         await purchases.load()
+        // The rules are the same for both plans. The yearly one has its own tests.
+        purchases.chosenID = Purchases.monthlyID
     }
 
     override func tearDown() async throws {
@@ -35,12 +37,30 @@ final class PurchaseTests: XCTestCase {
     /// Listens for Apple's news, as the open app does.
     private func watch() { watching = Task { [purchases] in await purchases?.watch() } }
 
-    func testPrice() {
-        XCTAssertEqual(purchases.plus?.displayPrice, "$4.99")
-        XCTAssertEqual(purchases.plus?.type, .autoRenewable)
-        XCTAssertEqual(purchases.plus?.subscription?.subscriptionPeriod.unit, .month)
-        XCTAssertEqual(purchases.plus?.subscription?.subscriptionPeriod.value, 1)
-        XCTAssertNil(purchases.plus?.subscription?.introductoryOffer, "No trial that turns into a charge")
+    func testPrices() {
+        XCTAssertEqual(purchases.plans.map(\.displayPrice), ["$4.99", "$19.99"])
+        XCTAssertEqual(purchases.plans.map { $0.subscription?.subscriptionPeriod.unit }, [.month, .year])
+        XCTAssertEqual(purchases.plans.map { $0.subscription?.subscriptionPeriod.value }, [1, 1])
+        XCTAssertTrue(purchases.plans.allSatisfy { $0.type == .autoRenewable && $0.subscription?.introductoryOffer == nil }, "No trial that turns into a charge")
+    }
+
+    func testTheYearlyPlanTurnsPlusOnForAYear() async throws {
+        purchases.chosenID = Purchases.yearlyID
+        await purchases.buy()
+        XCTAssertTrue(Store.load().hasPlus)
+        XCTAssertGreaterThan(try XCTUnwrap(purchases.news?.paidUntil), .now.addingTimeInterval(360 * 86400))
+        try session.refundTransaction(identifier: XCTUnwrap(session.allTransactions().first).identifier)
+        let isOff = try await refreshed(false, "yearly refund")
+        XCTAssertTrue(isOff)
+    }
+
+    func testSwitchingFromTheMonthToTheYearKeepsPlusOn() async throws {
+        await purchases.buy()
+        purchases.chosenID = Purchases.yearlyID
+        await purchases.buy()
+        await purchases.refresh()
+        XCTAssertTrue(model.setup.hasPlus)
+        XCTAssertGreaterThan(try XCTUnwrap(purchases.news?.paidUntil), .now.addingTimeInterval(360 * 86400))
     }
 
     /// Keeps asking until Plus is on or off. Prints what Apple's test store said, to learn from.
@@ -69,7 +89,7 @@ final class PurchaseTests: XCTestCase {
     func testRenewingKeepsPlusOn() async throws {
         await purchases.buy()
         let first = try XCTUnwrap(purchases.news?.paidUntil)
-        try session.forceRenewalOfSubscription(productIdentifier: Purchases.plusID)
+        try session.forceRenewalOfSubscription(productIdentifier: Purchases.monthlyID)
         for _ in 0..<20 where purchases.news.map({ $0.paidUntil <= first }) ?? true {
             try await Task.sleep(for: .milliseconds(500))
             await purchases.refresh()
@@ -90,7 +110,7 @@ final class PurchaseTests: XCTestCase {
         XCTAssertEqual(model.setup.plusEnds, purchases.news?.paidUntil)
         XCTAssertTrue(purchases.news?.line?.hasPrefix("Plus stays on until") == true)
 
-        try session.expireSubscription(productIdentifier: Purchases.plusID)
+        try session.expireSubscription(productIdentifier: Purchases.monthlyID)
         let isOff = try await refreshed(false, "ended")
         XCTAssertTrue(isOff)
     }
@@ -99,7 +119,7 @@ final class PurchaseTests: XCTestCase {
         session.billingGracePeriodIsEnabled = true
         session.shouldEnterBillingRetryOnRenewal = true
         await purchases.buy()
-        try session.forceRenewalOfSubscription(productIdentifier: Purchases.plusID)
+        try session.forceRenewalOfSubscription(productIdentifier: Purchases.monthlyID)
         for _ in 0..<20 where purchases.news?.cardFailed != true {
             try await Task.sleep(for: .milliseconds(500))
             await purchases.refresh()
@@ -113,7 +133,7 @@ final class PurchaseTests: XCTestCase {
     func testAFailedCardWithoutExtraDaysEndsPlus() async throws {
         session.shouldEnterBillingRetryOnRenewal = true
         await purchases.buy()
-        try session.forceRenewalOfSubscription(productIdentifier: Purchases.plusID)
+        try session.forceRenewalOfSubscription(productIdentifier: Purchases.monthlyID)
         let isOff = try await refreshed(false, "card failed")
         XCTAssertTrue(isOff)
     }
@@ -207,7 +227,7 @@ final class PurchaseTests: XCTestCase {
         let offline = Purchases(model: model, find: { throw URLError(.notConnectedToInternet) }, sync: { throw URLError(.notConnectedToInternet) })
         await offline.load()
         XCTAssertTrue(offline.couldNotLoad)
-        XCTAssertNil(offline.plus)
+        XCTAssertNil(offline.chosen)
         await offline.restore()
         XCTAssertEqual(offline.message, "Could not reach the App Store. Please try again.")
     }

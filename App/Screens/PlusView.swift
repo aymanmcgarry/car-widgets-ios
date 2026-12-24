@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 struct PlusView: View {
@@ -47,7 +48,7 @@ struct PlusView: View {
         .overlay { if purchases.busy { ProgressView().controlSize(.large).tint(Color.ink) } }
         .task { await purchases.load() }
         .onAppear { model.openedPlus = true }
-        .onChange(of: purchases.plus != nil, initial: true) { _, hasPrice in if hasPrice { model.sawPlus = true } }
+        .onChange(of: !purchases.plans.isEmpty, initial: true) { _, hasPrice in if hasPrice { model.sawPlus = true } }
         .onChange(of: model.setup.hasPlus) { _, isOn in if isOn { model.plusBought() } }
         .alert(purchases.message ?? "", isPresented: Binding(get: { purchases.message != nil }, set: { if !$0 { purchases.message = nil } })) {
             Button("OK") {}
@@ -58,12 +59,14 @@ struct PlusView: View {
 
     private var buttons: some View {
         VStack(spacing: 4) {
-            if let plus = purchases.plus {
-                (Text(plus.displayPrice).font(.sora(30, .bold, relativeTo: .title)) + Text(" a month").font(.sora(18, .semibold)))
-                    .accessibilityIdentifier("price")
-                Button("Subscribe for \(plus.displayPrice) a month") { Task { await purchases.buy() } }.buttonStyle(MainButton())
-                    .accessibilityIdentifier("buy").padding(.top, 4)
-                Text("Renews every month until you cancel.").font(.sora(15)).foregroundStyle(Color.soft).padding(.top, 8)
+            if let chosen = purchases.chosen {
+                HStack(spacing: 10) { ForEach(purchases.plans) { plan($0, isChosen: $0.id == chosen.id) } }
+                Button { Task { await purchases.buy() } } label: {
+                    chosen.isYearly ? Text("Subscribe for \(chosen.displayPrice) a year") : Text("Subscribe for \(chosen.displayPrice) a month")
+                }
+                .buttonStyle(MainButton()).accessibilityIdentifier("buy").padding(.top, 10)
+                (chosen.isYearly ? Text("Renews every year until you cancel.") : Text("Renews every month until you cancel."))
+                    .font(.sora(15)).foregroundStyle(Color.soft).padding(.top, 8)
             } else if purchases.couldNotLoad {
                 Text("The App Store could not be reached.").font(.sora(16)).foregroundStyle(Color.soft).padding(.bottom, 6)
                 Button("Try again") { Task { await purchases.load() } }.buttonStyle(MainButton())
@@ -83,11 +86,34 @@ struct PlusView: View {
         .padding(.horizontal, 24).padding(.top, 12).background(Color.night)
     }
 
+    /// The full price that Apple charges, in large type.
+    private func plan(_ plan: Product, isChosen: Bool) -> some View {
+        Button { purchases.chosenID = plan.id } label: {
+            VStack(spacing: 0) {
+                Text(plan.displayPrice).font(.sora(26, .bold, relativeTo: .title))
+                (plan.isYearly ? Text("a year") : Text("a month")).font(.sora(16, .semibold))
+            }
+            .lineLimit(1).minimumScaleFactor(0.6)
+            .padding(.horizontal, 8).frame(maxWidth: .infinity, minHeight: 72)
+            .background(Color.card, in: .rect(cornerRadius: 18))
+            .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(isChosen ? Glow.pink.color : Color.line, lineWidth: isChosen ? 3 : 1) }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isChosen ? [.isButton, .isSelected] : .isButton)
+        .accessibilityIdentifier(plan.isYearly ? "yearly" : "monthly")
+    }
+
     /// Small words, but a full-size place to tap.
     private func small(_ title: LocalizedStringResource) -> some View {
         Text(title).font(.sora(15)).foregroundStyle(Color.soft).lineLimit(1).minimumScaleFactor(0.7)
             .frame(minWidth: 60, minHeight: 44).contentShape(.rect)
     }
+}
+
+private extension Product {
+    var isYearly: Bool { subscription?.subscriptionPeriod.unit == .year }
 }
 
 private struct NightGlow: View {

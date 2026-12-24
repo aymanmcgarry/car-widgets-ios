@@ -1,23 +1,29 @@
 import Observation
 import StoreKit
 
-/// Plus: one plan, paid by the month. Apple handles the money, the app only asks how the plan stands.
+/// Plus, paid by the month or by the year. Apple handles the money, the app only asks how the plan stands.
 @MainActor @Observable
 final class Purchases {
-    nonisolated static let plusID = "com.carglance.app.plus.monthly"
+    nonisolated static let monthlyID = "com.carglance.app.plus.monthly"
+    nonisolated static let yearlyID = "com.carglance.app.plus.yearly"
 
-    private(set) var plus: Product?
+    /// The month first, then the year.
+    private(set) var plans: [Product] = []
+    /// The plan the button buys.
+    var chosenID = Purchases.yearlyID
+    var chosen: Product? { plans.first { $0.id == chosenID } ?? plans.first }
+
     private(set) var news: PlanNews?
     private(set) var couldNotLoad = false
     private(set) var busy = false
     var message: String?
 
     private let model: AppModel
-    private let find: () async throws -> Product?
+    private let find: () async throws -> [Product]
     private let sync: () async throws -> Void
 
     /// Tests can stand in for the App Store, to see what happens when it cannot be reached.
-    init(model: AppModel, find: @escaping () async throws -> Product? = { try await Product.products(for: [Purchases.plusID]).first },
+    init(model: AppModel, find: @escaping () async throws -> [Product] = { try await Product.products(for: [Purchases.monthlyID, Purchases.yearlyID]) },
          sync: @escaping () async throws -> Void = { try await AppStore.sync() }) {
         self.model = model
         self.find = find
@@ -35,19 +41,19 @@ final class Purchases {
     }
 
     func load() async {
-        guard plus == nil else { return }
+        guard plans.isEmpty else { return }
         couldNotLoad = false
-        plus = try? await find()
-        couldNotLoad = plus == nil
+        plans = ((try? await find()) ?? []).sorted { $0.price < $1.price }
+        couldNotLoad = plans.isEmpty
     }
 
     func buy() async {
         // Two quick taps must not pay twice.
-        guard let plus, !busy else { return }
+        guard let chosen, !busy else { return }
         busy = true
         defer { busy = false }
         do {
-            switch try await plus.purchase() {
+            switch try await chosen.purchase() {
             case .success(.verified(let transaction)):
                 await transaction.finish()
                 await refresh()
@@ -82,10 +88,20 @@ final class Purchases {
     /// Asks how the plan stands. Without an answer nothing changes, so Plus never turns off because the phone is offline.
     func refresh() async {
         model.stopPlusIfOver()
-        guard case .verified(let transaction)? = await Transaction.latest(for: Self.plusID) else { return }
+        guard let transaction = await latest() else { return }
         let news = await Self.news(from: transaction)
         self.news = news
         model.update { news.apply(to: &$0) }
+    }
+
+    /// Someone may have had both plans. The one that counts is paid the longest, and a refunded one only counts if there is no other.
+    private func latest() async -> Transaction? {
+        var found: [Transaction] = []
+        for id in [Self.monthlyID, Self.yearlyID] {
+            if case .verified(let transaction)? = await Transaction.latest(for: id) { found.append(transaction) }
+        }
+        let kept = found.filter { $0.revocationDate == nil && !$0.isUpgraded }
+        return (kept.isEmpty ? found : kept).max { ($0.expirationDate ?? .distantPast) < ($1.expirationDate ?? .distantPast) }
     }
 
     private static func news(from transaction: Transaction) async -> PlanNews {

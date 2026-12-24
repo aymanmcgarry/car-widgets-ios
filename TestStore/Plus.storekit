@@ -1,33 +1,64 @@
 {
-  "identifier" : "6F0A1D52",
-  "nonRenewingSubscriptions" : [],
-  "products" : [],
-  "settings" : { "_locale" : "en_US", "_storefront" : "USA" },
-  "subscriptionGroups" : [
+  "identifier": "6F0A1D52",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [
     {
-      "id" : "21800001",
-      "localizations" : [],
-      "name" : "Plus",
-      "subscriptions" : [
+      "id": "21800001",
+      "localizations": [],
+      "name": "Plus",
+      "subscriptions": [
         {
-          "adHocOffers" : [],
-          "codeOffers" : [],
-          "displayPrice" : "4.99",
-          "familyShareable" : false,
-          "groupNumber" : 1,
-          "internalID" : "6F0A1D54",
-          "introductoryOffer" : null,
-          "localizations" : [
-            { "description" : "All 4 widgets and something new every month", "displayName" : "Plus, monthly", "locale" : "en_US" }
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "4.99",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "6F0A1D54",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "All 4 widgets and something new every month",
+              "displayName": "Plus, monthly",
+              "locale": "en_US"
+            }
           ],
-          "productID" : "com.carglance.app.plus.monthly",
-          "recurringSubscriptionPeriod" : "P1M",
-          "referenceName" : "Plus monthly",
-          "subscriptionGroupID" : "21800001",
-          "type" : "RecurringSubscription"
+          "productID": "com.carglance.app.plus.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Plus monthly",
+          "subscriptionGroupID": "21800001",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "19.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6F0A1D55",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "All 4 widgets and something new every month",
+              "displayName": "Plus, yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.carglance.app.plus.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Plus yearly",
+          "subscriptionGroupID": "21800001",
+          "type": "RecurringSubscription"
         }
       ]
     }
   ],
-  "version" : { "major" : 3, "minor" : 0 }
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
 }
