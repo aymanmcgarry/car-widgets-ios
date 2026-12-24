@@ -20,8 +20,9 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | Widgets stay readable in the Clear and Tinted looks | `FaceTests.testClearAndTintedLooksStayReadable`, `WidgetTests.testHomeScreenWidgets` |
 | Tapping a widget opens the app | `WidgetTests.testHomeScreenWidgets` |
 | The clock is right, in the phone's 12 or 24 hour style | `RulesTests.testClockFollowsTheTimeStyle`, `RulesTests.testClockUpdatesOnTheMinute`. Phone: over a day |
-| The countdown counts whole days, says Today, then counts the days since | `RulesTests.testCountdownCountsWholeDays`, `RulesTests.testCountdownUpdatesAtMidnight`, `RulesTests.testTheRingFillsOverTheLastThirtyDays` |
+| Dates counts whole days, says Today, then counts how late something is, or the days since a trip | `RulesTests.testCountdownCountsWholeDays`, `RulesTests.testCountdownUpdatesAtMidnight`, `RulesTests.testTheRingFillsOverTheLastThirtyDays` |
 | The date stays the same when traveling, and on phones with another calendar | `RulesTests.testTheDayStaysTheSameWhenTraveling`, `TourTests.testOtherPlaces` |
+| Dates shows what is due next. Something that comes back stays until “Done”, then moves to its next time. A trip makes way once it is over | `RulesTests.testTheWidgetShowsWhatIsDueNext`, `RulesTests.testDoneMovesADateToItsNextTime`, `TourTests.testDates` |
 | Any name or title fits in its widget | `FaceTests.testOddWordsStayInside` |
 | The four car steps and four phone steps are right | `TourTests.testEveryScreen` shows them. Phone: follow them |
 
@@ -30,19 +31,20 @@ Everything the app, its plan and its store page may claim, with the test that pr
 |---|---|
 | Free: 1 photo, changed as often as they like | `SavingTests.testFreeReplacesThePhotoAndPlusKeepsTwenty` |
 | Free: the Ring clock and 6 colors, one for all widgets | `RulesTests.testFreeKeepsOnePhotoRingAndOneColor` |
+| Free: 1 date. Plus: “All 20 dates added” | `RulesTests.testOneDateIsFreeAndPlusKeepsTwenty` |
 | Plus: “Add more and they take turns, one an hour.” | `RulesTests.testPhotosTakeTurnsAndMatchTheWidgetUpdates` |
 | Plus: 20 photos, then “All 20 photos added” | `SavingTests.testFreeReplacesThePhotoAndPlusKeepsTwenty`, `TourTests.testPlusWithTwentyPhotos` |
 | Plus: 7 more clock styles, all 4 widgets, a color for each | `RulesTests.testFreeKeepsOnePhotoRingAndOneColor`, `TourTests.testPlusWithTwentyPhotos` |
 | “Try it as long as you like. Plus lets you add it to your car or phone.” | `TourTests.testEveryScreen` |
 | “Plus gets a new scene for your car and a new clock style every month, in an app update.” | `FaceTests.testEveryScene`. The next ones are drawn in `Later/`; `check_promises.py` warns when fewer than two are ready |
 | “New in this version” and “Already here” show exactly what is in the app. Nothing is announced or locked by date | `RulesTests.testTheListOfNewThingsIsWhatIsInTheApp`, `TourTests.testEveryScreen` |
-| The price comes from Apple: $4.99 a month, with no trial | `PurchaseTests.testPrice`, `TourTests.testBuyingPlusFromTheCountdown` |
+| The price comes from Apple: $4.99 a month, with no trial | `PurchaseTests.testPrice`, `TourTests.testBuyingPlusFromTheName` |
 | “Renews every month until you cancel.” | `PurchaseTests.testRenewingKeepsPlusOn`, `PurchaseTests.testCanceledPlusStaysUntilThePaidMonthEnds` |
-| “Manage plan” opens Apple's own page to cancel | `TourTests.testBuyingPlusFromTheCountdown` shows it. Phone: cancel there |
+| “Manage plan” opens Apple's own page to cancel | `TourTests.testBuyingPlusFromTheName` shows it. Phone: cancel there |
 | After canceling, Plus stays until the paid month ends | `PurchaseTests.testCanceledPlusStaysUntilThePaidMonthEnds`, `RulesTests.testPlusFollowsWhatAppleSays` |
 | “Apple could not charge your card. Update it in your Apple Account to keep Plus.” | `PurchaseTests.testAFailedCardGetsTheExtraDaysAndThenEnds`, `PurchaseTests.testAFailedCardWithoutExtraDaysEndsPlus` |
 | When Plus ends, widgets go back to the free look by themselves and nothing is deleted | `RulesTests.testWidgetsGoBackToFreeWhenPlusEnds`. Phone: with the app closed |
-| Paying unlocks at once and leads back to the widget they wanted | `TourTests.testBuyingPlusFromTheCountdown` |
+| Paying unlocks at once and leads back to the widget they wanted | `TourTests.testBuyingPlusFromTheName` |
 | Two quick taps pay once | `PurchaseTests.testTwoQuickTapsPayOnce` |
 | Canceling changes nothing and says nothing | `PurchaseTests.testCancelingChangesNothing` |
 | “The purchase did not go through. Please try again.” | `PurchaseTests.testAFailedPaymentCanBeTriedAgain` |
@@ -92,8 +94,10 @@ Everything the app, its plan and its store page may claim, with the test that pr
 |---|---|---|
 | Night glow and My own (free) | Both work | Other scenes can be tried on the photo. “Use it with Plus” opens Plus |
 | 1 photo (free) | It shows on the widget | “Change photo” takes its place. “Add up to” 20 opens Plus |
+| 1 date (free) | It shows on the widget and can be changed | “Add more with Plus” opens Plus |
+| 20 dates (Plus) | “All 20 dates added”, the button is off | Not possible until one is removed |
 | 20 photos (Plus) | “All 20 photos added”, the button is off | Not possible until one is removed |
-| 18 letters in a name, 20 in a countdown title | Shown in full, smaller if needed | Typing stops |
+| 18 letters in a name, 20 in the title of a date | Shown in full, smaller if needed | Typing stops |
 
 ## First open to first widget
 | Step | Why it is there |

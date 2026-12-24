@@ -31,7 +31,7 @@ CODE=$?; grep -E "error:|warning: |BUILD" "$OUT/build.log"; [ $CODE = 0 ] || exi
 MEMORY=$!
 
 TOUR=-only-testing:CarglanceUITests/TourTests
-BUY="-skip-testing:CarglanceUITests/TourTests/testBuyingPlusFromTheCountdown -skip-testing:CarglanceUITests/TourTests/testPlusOpensByItselfOnlyOnce"
+BUY="-skip-testing:CarglanceUITests/TourTests/testBuyingPlusFromTheName -skip-testing:CarglanceUITests/TourTests/testPlusOpensByItselfOnlyOnce"
 if [ "$SET" = ios26 ]; then
   run iphone17 "iPhone 17" iOS-26-2 1500 || FAILED=1
   run iphone-se "iPhone SE (3rd generation)" iOS-26-2 900 $TOUR || FAILED=1

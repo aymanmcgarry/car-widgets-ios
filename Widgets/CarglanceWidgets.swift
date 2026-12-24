@@ -6,7 +6,7 @@ struct CarglanceWidgets: WidgetBundle {
     var body: some Widget {
         PhotoWidget()
         ClockWidget()
-        CountdownWidget()
+        DatesWidget()
         NameWidget()
     }
 }
@@ -71,8 +71,8 @@ struct PhotoWidget: Widget {
 struct ClockWidget: Widget {
     var body: some WidgetConfiguration { faceConfiguration(.clock, "A clock in your glow color.") }
 }
-struct CountdownWidget: Widget {
-    var body: some WidgetConfiguration { faceConfiguration(.countdown, "Days to your next trip.") }
+struct DatesWidget: Widget {
+    var body: some WidgetConfiguration { faceConfiguration(.dates, "What is due next for your car.") }
 }
 struct NameWidget: Widget {
     var body: some WidgetConfiguration { faceConfiguration(.name, "Your car’s name.") }

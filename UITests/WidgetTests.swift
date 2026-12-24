@@ -21,7 +21,7 @@ final class WidgetTests: XCTestCase {
         if let hit = ours.allElementsBoundByIndex.last(where: \.isHittable) { hit.tap() }
         sleep(3)
         snap("w2-gallery-photo")
-        for name in ["w2-gallery-clock", "w2-gallery-countdown", "w2-gallery-name"] {
+        for name in ["w2-gallery-clock", "w2-gallery-dates", "w2-gallery-name"] {
             home.swipeLeft()
             sleep(1)
             snap(name)

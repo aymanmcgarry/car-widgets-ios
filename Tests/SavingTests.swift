@@ -24,8 +24,7 @@ final class SavingTests: XCTestCase {
 
     func testEverythingComesBack() {
         var setup = Setup(hasPlus: true, carName: "Midnight", photos: ["a"], glow: .mint, widgetGlow: ["name": .sky], clockStyle: .bar)
-        setup.countdownTitle = "Road trip"
-        setup.countdownDate = .now
+        setup.dates = [CarDate(title: "Registration", day: Day(.now), repeats: .year)]
         Store.save(setup)
         XCTAssertEqual(Store.load(), setup)
     }
@@ -155,7 +154,7 @@ final class SavingTests: XCTestCase {
     func testDeletingEverythingRemovesTheFilesAndKeepsPlus() async throws {
         let model = AppModel()
         await add(model)
-        model.update { $0.hasPlus = true; $0.carName = "Midnight"; $0.countdownTitle = "Road trip"; $0.countdownDate = .now }
+        model.update { $0.hasPlus = true; $0.carName = "Midnight"; $0.dates = [CarDate(title: "Registration", day: Day(.now))] }
         XCTAssertTrue(model.hasMadeSomething)
         model.deleteEverything()
         XCTAssertFalse(model.hasMadeSomething)

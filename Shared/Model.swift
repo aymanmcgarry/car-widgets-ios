@@ -4,18 +4,18 @@ import Foundation
 func localized(_ english: String) -> String { Bundle.main.localizedString(forKey: english, value: nil, table: nil) }
 
 enum WidgetKindID: String, Codable, CaseIterable, Identifiable {
-    case photo, clock, countdown, name
+    case photo, clock, dates, name
 
     var id: String { rawValue }
     var title: String {
         switch self {
         case .photo: localized("Photo")
         case .clock: localized("Clock")
-        case .countdown: localized("Countdown")
+        case .dates: localized("Dates")
         case .name: localized("Name")
         }
     }
-    var needsPlus: Bool { self == .countdown || self == .name }
+    var needsPlus: Bool { self == .name }
 }
 
 enum ClockStyle: String, Codable, CaseIterable, Identifiable {
@@ -97,6 +97,7 @@ struct PlanNews: Equatable {
 /// Everything a person has set up. Saved as one small file on the phone.
 struct Setup: Codable, Equatable {
     static let maxPhotos = 20
+    static let maxDates = 20
     /// Goes up when the saved file changes shape. Then `init(from:)` brings older files up to date.
     static let currentVersion = 1
 
@@ -110,13 +111,7 @@ struct Setup: Codable, Equatable {
     var glow = Glow.pink
     var widgetGlow: [String: Glow] = [:]
     var clockStyle = ClockStyle.ring
-    var countdownTitle = ""
-    var countdownDay: Day?
-
-    var countdownDate: Date? {
-        get { countdownDay?.date() }
-        set { countdownDay = newValue.map { Day($0) } }
-    }
+    var dates: [CarDate] = []
 
     /// The setup as it counts at a moment. Plus with an end date stops by itself, also in a widget while the app is closed.
     func counted(at date: Date) -> Setup {
@@ -128,13 +123,15 @@ struct Setup: Codable, Equatable {
     // The rules for free and Plus live here, so the app and the widgets always agree.
 
     var shownPhotos: [String] { hasPlus ? photos : Array(photos.prefix(1)) }
+    var shownDates: [CarDate] { hasPlus ? dates : Array(dates.prefix(1)) }
+    var canAddDate: Bool { dates.count < (hasPlus ? Self.maxDates : 1) }
     var shownClockStyle: ClockStyle { hasPlus ? clockStyle : .ring }
 
     func glow(for kind: WidgetKindID) -> Glow {
         guard hasPlus else { return glow }
         if let own = widgetGlow[kind.rawValue] { return own }
         switch kind {
-        case .countdown: return .sky
+        case .dates: return .sky
         case .name: return .violet
         case .photo, .clock: return glow
         }
@@ -148,10 +145,28 @@ struct Setup: Codable, Equatable {
     /// Widgets with nothing to show until the person fills them in.
     func isUnset(_ kind: WidgetKindID) -> Bool {
         switch kind {
-        case .countdown: countdownDate == nil
+        case .dates: shownDates.isEmpty
         case .name: carName.isEmpty
         case .photo, .clock: false
         }
+    }
+
+    /// The date the widget shows. Something that comes back stays first until it is done. A trip makes way once it is over.
+    func nextDate(at now: Date, calendar: Calendar = .here) -> CarDate? {
+        let today = calendar.startOfDay(for: now)
+        func start(_ date: CarDate) -> Date { date.day.date(calendar: calendar) }
+        let open = shownDates.filter { $0.repeats != .never || start($0) >= today }
+        return open.min { start($0) < start($1) } ?? shownDates.max { start($0) < start($1) }
+    }
+
+    /// Adds a date, or saves a changed one in its place.
+    mutating func keep(_ date: CarDate) {
+        if let place = dates.firstIndex(where: { $0.id == date.id }) { dates[place] = date } else if canAddDate { dates.append(date) }
+    }
+    /// Moves a date to its next time, or takes it off the list when it does not come back.
+    mutating func finish(_ id: UUID, at now: Date = .now, calendar: Calendar = .here) {
+        guard let place = dates.firstIndex(where: { $0.id == id }) else { return }
+        if let next = dates[place].next(after: now, calendar: calendar) { dates[place] = next } else { dates.remove(at: place) }
     }
 
     /// The photo to show at a given time. Photos take turns, one an hour.
@@ -165,7 +180,7 @@ struct Setup: Codable, Equatable {
 
 extension Setup {
     private enum CodingKeys: String, CodingKey {
-        case version, hasPlus, plusEnds, carName, photos, glow, widgetGlow, clockStyle, countdownTitle, countdownDay
+        case version, hasPlus, plusEnds, carName, photos, glow, widgetGlow, clockStyle, dates
     }
 
     /// Reads each part by itself, so one damaged or missing part never costs the person the rest.
@@ -181,8 +196,57 @@ extension Setup {
         glow = read(.glow) ?? glow
         widgetGlow = read(.widgetGlow) ?? widgetGlow
         clockStyle = read(.clockStyle) ?? clockStyle
-        countdownTitle = read(.countdownTitle) ?? countdownTitle
-        countdownDay = read(.countdownDay)
+        dates = (read(.dates) as [Readable<CarDate>]?)?.compactMap(\.value) ?? dates
+    }
+}
+
+/// One item of a list. A damaged one is left out instead of taking the whole list with it.
+private struct Readable<Value: Decodable>: Decodable {
+    let value: Value?
+    init(from decoder: Decoder) throws { value = try? Value(from: decoder) }
+}
+
+/// A day to remember for the car, such as the next registration.
+struct CarDate: Codable, Equatable, Identifiable {
+    enum Repeats: String, Codable, CaseIterable, Identifiable {
+        case never, halfYear, year
+
+        var id: String { rawValue }
+        var title: String {
+            switch self {
+            case .never: localized("Never")
+            case .halfYear: localized("Every 6 months")
+            case .year: localized("Every year")
+            }
+        }
+        var months: Int? {
+            switch self {
+            case .never: nil
+            case .halfYear: 6
+            case .year: 12
+            }
+        }
+    }
+
+    var id = UUID()
+    var title: String
+    var day: Day
+    var repeats = Repeats.never
+
+    /// The next time after this one that is still ahead. Nil when it does not come back.
+    func next(after now: Date, calendar: Calendar = .here) -> CarDate? {
+        guard let months = repeats.months else { return nil }
+        let first = day.date(calendar: calendar)
+        // Always counted from the first day, so January 31 does not slowly move to the 28th.
+        for times in 1...1200 {
+            guard let date = calendar.date(byAdding: .month, value: months * times, to: first) else { return nil }
+            if date > now {
+                var next = self
+                next.day = Day(date, calendar: calendar)
+                return next
+            }
+        }
+        return nil
     }
 }
 
@@ -209,21 +273,26 @@ extension Calendar {
     }
 }
 
-/// What the countdown says on a given day.
+/// What the Dates widget says on a given day.
 struct CountdownText: Equatable {
     let big: String
     let small: String
     let progress: Double
 
-    init(to target: Date, now: Date, calendar: Calendar = .here) {
-        let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: now),
-                                           to: calendar.startOfDay(for: target)).day ?? 0
+    /// Whole days from one to the other, whatever the time of day. Below zero when the day has passed.
+    static func days(to target: Date, now: Date, calendar: Calendar = .here) -> Int {
+        calendar.dateComponents([.day], from: calendar.startOfDay(for: now), to: calendar.startOfDay(for: target)).day ?? 0
+    }
+
+    /// Something that has to be done is late once its day has passed. A trip is simply over.
+    init(to target: Date, now: Date, mustBeDone: Bool = false, calendar: Calendar = .here) {
+        let days = Self.days(to: target, now: now, calendar: calendar)
         switch days {
         case 0: (big, small) = (localized("Today"), "")
         case 1: (big, small) = ("1", localized("day to"))
         case 2...: (big, small) = ("\(days)", localized("days to"))
-        case -1: (big, small) = ("1", localized("day since"))
-        default: (big, small) = ("\(-days)", localized("days since"))
+        case -1: (big, small) = ("1", mustBeDone ? localized("day late") : localized("day since"))
+        default: (big, small) = ("\(-days)", mustBeDone ? localized("days late") : localized("days since"))
         }
         // The ring fills over the last 30 days.
         progress = days <= 0 ? 1 : max(0.04, 1 - Double(min(days, 30)) / 30)
@@ -322,8 +391,8 @@ extension WidgetKindID {
             let hour = (now.timeIntervalSinceReferenceDate / 3600).rounded(.down)
             let dates = [now] + (1...6).map { Date(timeIntervalSinceReferenceDate: (hour + Double($0)) * 3600) }
             return (dates, dates.last)
-        case .countdown:
-            guard !setup.isLocked(self) else { return ([now], nil) }
+        case .dates:
+            guard !setup.shownDates.isEmpty else { return ([now], nil) }
             let midnight = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now))
             return ([now], midnight)
         case .name:

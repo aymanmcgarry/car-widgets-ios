@@ -6,7 +6,7 @@ def read(*patterns): return {p: open(p, encoding="utf-8").read() for g in patter
 problems = []
 app, widgets, shared = read("App/**/*.swift"), read("Widgets/*.swift"), read("Shared/*.swift")
 shipped = {**app, **widgets, **shared}
-code = re.sub(r"\\\((?:Setup\.maxPhotos)\)", "20", "\n".join(shipped.values()))
+code = re.sub(r"\\\((?:Setup\.max(?:Photos|Dates))\)", "20", "\n".join(shipped.values()))
 tests = {f"{name}.{test}" for text in read("Tests/*.swift", "UITests/*.swift").values()
          for name, body in re.findall(r"final class (\w+): XCTestCase \{(.*?)\n\}", text, re.S)
          for test in re.findall(r"func (test\w+)", body)}

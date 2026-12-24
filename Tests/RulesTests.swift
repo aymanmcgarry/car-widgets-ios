@@ -31,6 +31,54 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(countdown(date(2027, 1, 1), date(2026, 12, 31, 23, 59)), "1 day to")
     }
 
+    func testTheWidgetShowsWhatIsDueNext() {
+        func on(_ month: Int, _ day: Int) -> Day { Day(year: 2027, month: month, day: day) }
+        var setup = Setup(hasPlus: true)
+        XCTAssertNil(setup.nextDate(at: date(2027, 1, 1), calendar: calendar))
+        setup.dates = [CarDate(title: "Trip", day: on(2, 1)), CarDate(title: "Oil", day: on(3, 1), repeats: .halfYear), CarDate(title: "Insurance", day: on(6, 1), repeats: .year)]
+        func shown(_ month: Int, _ day: Int) -> String? { setup.nextDate(at: date(2027, month, day, 15), calendar: calendar)?.title }
+        XCTAssertEqual(shown(1, 10), "Trip")
+        XCTAssertEqual(shown(2, 1), "Trip", "All day long")
+        XCTAssertEqual(shown(2, 2), "Oil", "A trip makes way once it is over")
+        XCTAssertEqual(shown(4, 20), "Oil", "An oil change stays until it is done")
+        let oil = setup.dates[1]
+        XCTAssertEqual(CountdownText(to: oil.day.date(calendar: calendar), now: date(2027, 3, 4), mustBeDone: true, calendar: calendar).small, "days late")
+        setup.finish(oil.id, at: date(2027, 4, 20), calendar: calendar)
+        XCTAssertEqual(setup.dates[1].day, on(9, 1))
+        XCTAssertEqual(shown(4, 20), "Insurance")
+        setup.dates = [CarDate(title: "Trip", day: on(2, 1))]
+        XCTAssertEqual(shown(2, 9), "Trip", "With nothing else it counts the days since")
+    }
+
+    func testDoneMovesADateToItsNextTime() {
+        func next(_ day: Day, _ repeats: CarDate.Repeats, _ now: Date) -> Day? { CarDate(title: "x", day: day, repeats: repeats).next(after: now, calendar: calendar)?.day }
+        let start = Day(year: 2027, month: 1, day: 31)
+        XCTAssertEqual(next(start, .halfYear, date(2027, 1, 20)), Day(year: 2027, month: 7, day: 31), "Done early")
+        XCTAssertEqual(next(start, .year, date(2027, 1, 31, 12)), Day(year: 2028, month: 1, day: 31))
+        XCTAssertEqual(next(start, .halfYear, date(2028, 3, 1)), Day(year: 2028, month: 7, day: 31), "Skips the times that have passed")
+        XCTAssertNil(next(start, .never, date(2027, 2, 1)))
+        XCTAssertEqual(next(Day(year: 2028, month: 2, day: 29), .year, date(2028, 3, 1)), Day(year: 2029, month: 2, day: 28))
+        var setup = Setup(dates: [CarDate(title: "Trip", day: start)])
+        setup.finish(setup.dates[0].id, at: date(2027, 2, 1), calendar: calendar)
+        XCTAssertTrue(setup.dates.isEmpty)
+    }
+
+    func testOneDateIsFreeAndPlusKeepsTwenty() {
+        var setup = Setup()
+        func add(_ title: String) { setup.keep(CarDate(title: title, day: Day(year: 2027, month: 5, day: 1))) }
+        add("a"); add("b")
+        XCTAssertEqual(setup.dates.map(\.title), ["a"])
+        setup.dates[0].title = "changed"
+        setup.keep(setup.dates[0])
+        XCTAssertEqual(setup.dates.map(\.title), ["changed"], "Changing it stays free")
+        setup.hasPlus = true
+        for number in 0..<30 { add("\(number)") }
+        XCTAssertEqual(setup.shownDates.count, 20)
+        setup.hasPlus = false
+        XCTAssertEqual(setup.shownDates.map(\.title), ["changed"])
+        XCTAssertFalse(setup.canAddDate)
+    }
+
     func testTheRingFillsOverTheLastThirtyDays() {
         func progress(_ days: Int) -> Double {
             CountdownText(to: date(2027, 1, 31), now: date(2027, 1, 31 - days), calendar: calendar).progress
@@ -61,14 +109,14 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(setup.shownPhotos, ["a"])
         XCTAssertEqual(setup.shownClockStyle, .ring)
         XCTAssertEqual(setup.glow(for: .clock), .orange)
-        XCTAssertTrue(setup.isLocked(.countdown) && setup.isLocked(.name))
-        XCTAssertFalse(setup.isLocked(.photo) || setup.isLocked(.clock))
+        XCTAssertTrue(setup.isLocked(.name))
+        XCTAssertFalse(setup.isLocked(.photo) || setup.isLocked(.clock) || setup.isLocked(.dates))
 
         setup.hasPlus = true
         XCTAssertEqual(setup.shownPhotos, ["a", "b"])
         XCTAssertEqual(setup.shownClockStyle, .dial)
         XCTAssertEqual(setup.glow(for: .clock), .mint)
-        XCTAssertFalse(setup.isLocked(.countdown))
+        XCTAssertFalse(setup.isLocked(.name))
     }
 
     func testPhotosTakeTurnsAndMatchTheWidgetUpdates() {
@@ -109,13 +157,16 @@ final class RulesTests: XCTestCase {
 
     func testWidgetsGoBackToFreeWhenPlusEnds() {
         var setup = Setup(hasPlus: true, plusEnds: date(2027, 2, 1), photos: ["a", "b"], clockStyle: .flip)
-        setup.countdownDate = date(2027, 5, 1)
+        setup.dates = [CarDate(title: "Trip", day: Day(year: 2027, month: 5, day: 1)), CarDate(title: "Insurance", day: Day(year: 2027, month: 4, day: 1), repeats: .year)]
         let before = date(2027, 1, 31, 23, 30), after = date(2027, 2, 1)
         XCTAssertEqual(setup.counted(at: before).shownPhotos, ["a", "b"])
         let free = setup.counted(at: after)
         XCTAssertEqual(free.shownPhotos, ["a"])
         XCTAssertEqual(free.shownClockStyle, .ring)
-        XCTAssertTrue(free.isLocked(.countdown) && free.isLocked(.name))
+        XCTAssertTrue(free.isLocked(.name))
+        XCTAssertEqual(setup.counted(at: before).nextDate(at: before, calendar: calendar)?.title, "Insurance")
+        XCTAssertEqual(free.nextDate(at: after, calendar: calendar)?.title, "Trip")
+        XCTAssertEqual(free.dates.count, 2, "Nothing is deleted")
         XCTAssertEqual(free.photos, ["a", "b"], "Nothing is deleted")
         XCTAssertEqual(free.clockStyle, .flip)
         // Every widget redraws at that moment, also with the app closed.
@@ -157,19 +208,20 @@ final class RulesTests: XCTestCase {
 
     func testCountdownUpdatesAtMidnight() {
         var setup = Setup(hasPlus: true)
-        setup.countdownDate = date(2027, 1, 5)
-        XCTAssertEqual(WidgetKindID.countdown.updates(from: date(2026, 12, 24, 9), setup: setup, calendar: calendar).next, date(2026, 12, 25))
+        setup.dates = [CarDate(title: "Trip", day: Day(year: 2027, month: 1, day: 5))]
+        XCTAssertEqual(WidgetKindID.dates.updates(from: date(2026, 12, 24, 9), setup: setup, calendar: calendar).next, date(2026, 12, 25))
     }
 
     /// The file as version 1.0 writes it. Later versions must keep reading it.
     func testVersionOneFileOpens() throws {
-        let file = #"{"version":1,"hasPlus":true,"carName":"Midnight","photos":["a","b"],"glow":"mint","widgetGlow":{"name":"sky"},"clockStyle":"bar","countdownTitle":"Road trip","countdownDay":{"year":2027,"month":1,"day":5},"plusEnds":820000000}"#
+        let file = #"{"version":1,"hasPlus":true,"carName":"Midnight","photos":["a","b"],"glow":"mint","widgetGlow":{"name":"sky"},"clockStyle":"bar","dates":[{"id":"6F1B2C3D-0000-4000-8000-000000000001","title":"Registration","day":{"year":2027,"month":1,"day":5},"repeats":"year"},{"title":7}],"plusEnds":820000000}"#
         let setup = try JSONDecoder().decode(Setup.self, from: Data(file.utf8))
         XCTAssertEqual(setup.photos, ["a", "b"])
         XCTAssertEqual(setup.carName, "Midnight")
         XCTAssertEqual(setup.glow(for: .name), .sky)
         XCTAssertEqual(setup.shownClockStyle, .bar)
-        XCTAssertEqual(setup.countdownDate.map { Day($0).day }, 5)
+        XCTAssertEqual(setup.dates.map(\.title), ["Registration"], "A damaged date does not take the others with it")
+        XCTAssertEqual(setup.dates.first?.day, Day(year: 2027, month: 1, day: 5))
         let again = try JSONSerialization.jsonObject(with: JSONEncoder().encode(setup)) as? [String: Any]
         XCTAssertEqual(again?["version"] as? Int, Setup.currentVersion, "Later versions have to know what they are reading")
     }

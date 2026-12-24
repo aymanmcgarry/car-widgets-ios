@@ -110,11 +110,33 @@ final class TourTests: XCTestCase {
         snap("plus-home")
     }
 
+    func testDates() {
+        let app = start("-demo", "-plus", "-many")
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '3 days late'")).firstMatch.waitForExistence(timeout: 30))
+        tap(app.buttons["row-dates"])
+        XCTAssertTrue(app.buttons["Oil change, done"].waitForExistence(timeout: 5))
+        snap("dates-late")
+        app.buttons["Oil change, done"].tap()
+        XCTAssertTrue(app.buttons["Oil change, done"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["12 days to Registration"].firstMatch.exists, "The next one takes its place")
+        snap("dates-after-done")
+        app.buttons["Add a date"].tap()
+        XCTAssertTrue(tap(app.buttons["Insurance"]))
+        XCTAssertEqual(app.textFields["What is it?"].value as? String, "Insurance")
+        snap("dates-new")
+        app.buttons["Save"].tap()
+        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Insurance'")).firstMatch
+        XCTAssertTrue(tap(row))
+        XCTAssertTrue(tap(app.buttons["Delete this date"]))
+        XCTAssertTrue(tap(app.buttons["Delete"]))
+        XCTAssertTrue(row.waitForNonExistence(timeout: 5))
+    }
+
     /// Thailand counts years differently, and Germany uses 24 hours.
     func testOtherPlaces() {
         var app = start("-demo", "-plus", "-AppleLocale", "th_TH@calendar=buddhist")
-        tap(app.buttons["row-countdown"], timeout: 20)
-        XCTAssertTrue(app.descendants(matching: .any)["12 days to Road trip"].firstMatch.waitForExistence(timeout: 10))
+        tap(app.buttons["row-dates"], timeout: 20)
+        XCTAssertTrue(app.descendants(matching: .any)["12 days to Registration"].firstMatch.waitForExistence(timeout: 10))
         snap("place-thailand")
         app.terminate()
         app = start("-demo", "-plus", "-AppleLocale", "de_DE")
@@ -125,7 +147,7 @@ final class TourTests: XCTestCase {
 
     func testNoStore() {
         let app = start("-demo", "-nostore")
-        tap(app.buttons["row-countdown"], timeout: 20)
+        tap(app.buttons["row-name"], timeout: 20)
         tap(app.buttons["Add it with Plus"])
         XCTAssertTrue(app.buttons["Try again"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["buy"].exists)
@@ -167,14 +189,14 @@ final class TourTests: XCTestCase {
         XCTAssertFalse(app.buttons["Restore"].waitForExistence(timeout: 6))
     }
 
-    func testBuyingPlusFromTheCountdown() throws {
+    func testBuyingPlusFromTheName() throws {
         let session = try SKTestSession(configurationFileNamed: "Plus")
         session.resetToDefaultState()
         session.clearTransactions()
         session.disableDialogs = true
         defer { session.clearTransactions() }
         let app = start("-demo")
-        tap(app.buttons["row-countdown"], timeout: 20)
+        tap(app.buttons["row-name"], timeout: 20)
         tap(app.buttons["Add it with Plus"])
         let buy = app.buttons["buy"]
         let isReady = buy.waitForExistence(timeout: 15)
@@ -185,7 +207,7 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.links["Terms"].exists || app.buttons["Terms"].exists)
         XCTAssertTrue(app.buttons["Restore"].exists && app.buttons["Privacy"].exists && app.buttons["Close"].exists)
         buy.tap()
-        XCTAssertTrue(app.buttons["Add Countdown to my screen"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["Add Name to my screen"].waitForExistence(timeout: 20))
         snap("15-plus-is-on")
         app.buttons["Settings"].tap()
         XCTAssertTrue(app.buttons["Restore purchase"].waitForExistence(timeout: 5))

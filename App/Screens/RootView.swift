@@ -20,6 +20,8 @@ struct RootView: View {
                 switch screen {
                 case .photos: PhotosView()
                 case .edit(let kind, let style): EditView(kind: kind, setup: model.setup, style: style)
+                case .dates: DatesView()
+                case .date(let id): DateView(date: model.setup.dates.first { $0.id == id })
                 case .news: NewsView()
                 case .place: PlaceView()
                 case .carGuide: CarGuideView()
@@ -65,7 +67,7 @@ struct RootView: View {
         #endif
         .onOpenURL { url in
             guard let kind = WidgetKindID(rawValue: url.host() ?? ""), model.started else { return }
-            model.path = [kind == .photo ? .photos : .edit(kind)]
+            model.open(kind)
         }
     }
 

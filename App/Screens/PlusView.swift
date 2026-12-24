@@ -18,7 +18,7 @@ struct PlusView: View {
             VStack(alignment: .leading, spacing: 0) {
                 Color.clear.frame(height: 216)
                     .overlay(alignment: .leading) {
-                        CarScreen(setup: preview, kinds: [.photo, .clock, .countdown, .name], height: 190).padding(.leading, 20)
+                        CarScreen(setup: preview, kinds: [.photo, .clock, .dates, .name], height: 190).padding(.leading, 20)
                     }
                     .clipped()
                     .background { NightGlow().padding(.top, -140) }
@@ -102,7 +102,8 @@ private struct NightGlow: View {
 }
 
 private struct CompareTable: View {
-    private let rows = [(String(localized: "Widgets"), "2", String(localized: "All 4")), (String(localized: "Your photos"), "1", "\(Setup.maxPhotos)"), (String(localized: "Scenes"), "1", "\(Backdrop.allCases.count)"),
+    private let rows = [(String(localized: "Widgets"), "3", String(localized: "All 4")), (String(localized: "Your photos"), "1", "\(Setup.maxPhotos)"), (String(localized: "Dates to remember"), "1", "\(Setup.maxDates)"),
+                        (String(localized: "Scenes"), "1", "\(Backdrop.allCases.count)"),
                         (String(localized: "Clock styles"), "1", "\(ClockStyle.allCases.count)"), (String(localized: "Colors at once"), "1", String(localized: "One each")),
                         (String(localized: "New scene and clock"), String(localized: "None"), String(localized: "Monthly"))]
     var body: some View {

@@ -23,8 +23,11 @@ enum Demo {
             let parts = PhotoParts(photo: large, cutout: Hero.sample.cutout?.pngData(), look: try? JSONEncoder().encode(PhotoLook()))
             setup.photos = (0..<count).compactMap { _ in try? Store.savePhoto(small, large: large, parts: parts) }
             setup.carName = "Midnight"
-            setup.countdownTitle = "Road trip"
-            setup.countdownDate = Calendar.current.date(byAdding: .day, value: 12, to: .now)
+            func day(_ days: Int) -> Day { Day(Calendar.here.date(byAdding: .day, value: days, to: .now) ?? .now) }
+            setup.dates = [CarDate(title: "Registration", day: day(12), repeats: .year)]
+            if arguments.contains("-many") {
+                setup.dates += [CarDate(title: "Oil change", day: day(-3), repeats: .halfYear), CarDate(title: "Road trip", day: day(40))]
+            }
             Store.save(setup)
         }
     }

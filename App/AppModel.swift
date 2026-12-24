@@ -72,6 +72,15 @@ final class AppModel {
         }
     }
 
+    /// Where the person changes a widget.
+    func open(_ kind: WidgetKindID) {
+        switch kind {
+        case .photo: if setup.shownPhotos.isEmpty { picksPhoto = true } else { path = [.photos] }
+        case .dates: path = setup.dates.isEmpty ? [.date(nil)] : [.dates]
+        case .clock, .name: path = [.edit(kind)]
+        }
+    }
+
     func openPlus(for kind: WidgetKindID? = nil) {
         wanted = kind
         showsPlus = true
@@ -143,7 +152,7 @@ final class AppModel {
         update { $0.photos.removeAll { $0 == name } }
     }
 
-    var hasMadeSomething: Bool { !setup.photos.isEmpty || !setup.carName.isEmpty || !setup.countdownTitle.isEmpty }
+    var hasMadeSomething: Bool { !setup.photos.isEmpty || !setup.carName.isEmpty || !setup.dates.isEmpty }
 
     /// Everything the person made. Plus stays on for people who pay.
     func deleteEverything() {
@@ -153,5 +162,5 @@ final class AppModel {
 }
 
 enum Screen: Hashable {
-    case photos, edit(WidgetKindID, ClockStyle? = nil), news, place, carGuide, phoneGuide, notShowing, settings, privacy
+    case photos, edit(WidgetKindID, ClockStyle? = nil), dates, date(UUID?), news, place, carGuide, phoneGuide, notShowing, settings, privacy
 }

@@ -109,6 +109,32 @@ struct Heading: View {
     }
 }
 
+/// A box to type a few words in.
+struct WordField: View {
+    let label: LocalizedStringResource
+    @Binding var text: String
+    let limit: Int
+    let prompt: LocalizedStringResource
+    @FocusState private var typing: Bool
+
+    init(_ label: LocalizedStringResource, text: Binding<String>, limit: Int, prompt: LocalizedStringResource) {
+        (self.label, _text, self.limit, self.prompt) = (label, text, limit, prompt)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(label).font(.sora(15)).foregroundStyle(Color.soft)
+            TextField(String(localized: label), text: $text, prompt: Text(prompt).foregroundStyle(Color.soft.opacity(0.6)))
+                .font(.sora(20, .semibold)).submitLabel(.done).focused($typing).accessibilityLabel(Text(label))
+                .onChange(of: text) { _, new in
+                    if new.count > limit { text = String(new.prefix(limit)) }
+                }
+        }
+        .padding(.horizontal, 18).padding(.vertical, 12).background(Color.card, in: .rect(cornerRadius: 20))
+        .contentShape(.rect).onTapGesture { typing = true }
+    }
+}
+
 /// A widget at its real shape.
 struct WidgetTile: View {
     let kind: WidgetKindID

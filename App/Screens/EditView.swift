@@ -1,14 +1,12 @@
 import SwiftUI
 
-/// Changes one widget. The big preview is exactly what the widget will show.
+/// Changes the clock or the name. The big preview is exactly what the widget will show.
 struct EditView: View {
     let kind: WidgetKindID
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var phase
     @State private var draft: Setup
-    @State private var date: Date
-    @FocusState private var typing: Bool
 
     init(kind: WidgetKindID, setup: Setup, style: ClockStyle? = nil) {
         self.kind = kind
@@ -17,19 +15,13 @@ struct EditView: View {
         if kind.needsPlus { draft.hasPlus = true }
         if !setup.hasPlus { draft.clockStyle = .ring }
         if let style { draft.clockStyle = style }
-        if kind == .countdown, draft.countdownTitle.isEmpty { draft.countdownTitle = String(localized: "Road trip") }
-        let start = draft.countdownDate ?? Calendar.current.date(byAdding: .day, value: 12, to: .now) ?? .now
-        draft.countdownDate = start
         _draft = State(initialValue: draft)
-        _date = State(initialValue: start)
     }
 
     private var needsPlus: Bool {
         !model.setup.hasPlus && (kind.needsPlus || (kind == .clock && draft.clockStyle.needsPlus))
     }
-    private var isIncomplete: Bool {
-        (kind == .name && trimmed(draft.carName).isEmpty) || (kind == .countdown && trimmed(draft.countdownTitle).isEmpty)
-    }
+    private var isIncomplete: Bool { kind == .name && trimmed(draft.carName).isEmpty }
     private var glow: Binding<Glow> {
         Binding { draft.glow(for: kind) } set: { draft.setGlow($0, for: kind) }
     }
@@ -40,9 +32,8 @@ struct EditView: View {
                 preview.frame(maxWidth: .infinity).padding(.vertical, 26)
                 switch kind {
                 case .clock: styles
-                case .countdown: countdownFields
-                case .name: field("Your car’s name", text: $draft.carName, limit: 18, prompt: "Midnight")
-                case .photo: EmptyView()
+                case .name: WordField("Your car’s name", text: $draft.carName, limit: 18, prompt: "Midnight")
+                case .photo, .dates: EmptyView()
                 }
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Color").font(.sora(20, .semibold)).accessibilityAddTraits(.isHeader)
@@ -66,7 +57,6 @@ struct EditView: View {
             }
             .disabled(isIncomplete)
         }
-        .onChange(of: date) { draft.countdownDate = date }
         // iPhone may close the app at any time after this, so nothing typed gets lost.
         .onChange(of: phase) { _, now in if now == .background, !isIncomplete { save() } }
         .scrollDismissesKeyboard(.interactively)
@@ -114,29 +104,6 @@ struct EditView: View {
         }
     }
 
-    private var countdownFields: some View {
-        VStack(spacing: 12) {
-            field("Counting down to", text: $draft.countdownTitle, limit: 20, prompt: "Road trip")
-            DatePicker(selection: $date, displayedComponents: .date) {
-                Text("Date").font(.sora(17, .semibold))
-            }
-            .padding(.horizontal, 18).frame(minHeight: 64).background(Color.card, in: .rect(cornerRadius: 20))
-        }
-    }
-
-    private func field(_ label: LocalizedStringResource, text: Binding<String>, limit: Int, prompt: LocalizedStringResource) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(label).font(.sora(15)).foregroundStyle(Color.soft)
-            TextField(String(localized: label), text: text, prompt: Text(prompt).foregroundStyle(Color.soft.opacity(0.6)))
-                .font(.sora(20, .semibold)).submitLabel(.done).focused($typing).accessibilityLabel(Text(label))
-                .onChange(of: text.wrappedValue) { _, new in
-                    if new.count > limit { text.wrappedValue = String(new.prefix(limit)) }
-                }
-        }
-        .padding(.horizontal, 18).padding(.vertical, 12).background(Color.card, in: .rect(cornerRadius: 20))
-        .contentShape(.rect).onTapGesture { typing = true }
-    }
-
     private func trimmed(_ text: String) -> String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     private func save() {
@@ -145,14 +112,10 @@ struct EditView: View {
             case .clock:
                 setup.clockStyle = draft.clockStyle
                 if setup.hasPlus { setup.widgetGlow["clock"] = draft.glow(for: .clock) } else { setup.glow = draft.glow }
-            case .countdown:
-                setup.countdownTitle = trimmed(draft.countdownTitle)
-                setup.countdownDate = draft.countdownDate
-                setup.widgetGlow["countdown"] = draft.glow(for: .countdown)
             case .name:
                 setup.carName = trimmed(draft.carName)
                 setup.widgetGlow["name"] = draft.glow(for: .name)
-            case .photo: break
+            case .photo, .dates: break
             }
         }
     }

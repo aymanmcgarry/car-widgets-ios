@@ -45,11 +45,7 @@ struct HomeView: View {
 
     private func row(_ kind: WidgetKindID) -> some View {
         Button {
-            if kind == .photo {
-                if hasPhoto { model.path = [.photos] } else { model.picksPhoto = true }
-            } else {
-                model.path = [.edit(kind)]
-            }
+            model.open(kind)
         } label: {
             HStack(spacing: 16) {
                 tile(kind)
@@ -98,7 +94,7 @@ struct HomeView: View {
             if !hasPhoto { return String(localized: "Add your car") }
             return setup.shownPhotos.count > 1 ? String(localized: "\(setup.shownPhotos.count) photos taking turns") : String(localized: "Your car, full widget")
         case .clock: return setup.shownClockStyle == .ring ? String(localized: "Fills through the day") : String(localized: "\(setup.shownClockStyle.title) style")
-        case .countdown: return setup.countdownDate == nil ? String(localized: "Days to go") : setup.countdownTitle
+        case .dates: return setup.nextDate(at: .now)?.title ?? String(localized: "What is due next")
         case .name: return setup.carName.isEmpty ? String(localized: "Name your car") : setup.carName
         }
     }

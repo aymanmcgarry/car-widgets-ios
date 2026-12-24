@@ -6,7 +6,7 @@ final class AuditTests: XCTestCase {
 
     /// Pictures of widgets. Their words are drawn to the widget's size, as on the Home Screen, so they do not grow
     /// with the text size. VoiceOver reads each one as a single sentence.
-    private let pictures = ["Clock, ", "Picture of ", "Photo of your car", "Your photo in the widget", "My car, ", "Add your car", "12 days to "]
+    private let pictures = ["Clock, ", "Picture of ", "Photo of your car", "Your photo in the widget", "My car, ", "Add your car", "12 days to ", "30 days to "]
 
     private func audit(_ app: XCUIApplication, _ screen: String) throws {
         try app.performAccessibilityAudit { issue in

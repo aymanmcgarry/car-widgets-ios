@@ -12,10 +12,11 @@ struct WidgetFace: View {
             PhotoFace(image: setup.photo(at: date).flatMap { UIImage(contentsOfFile: Store.photoURL($0).path) })
         case .clock:
             ClockFace(date: date, style: setup.shownClockStyle, glow: setup.glow(for: .clock))
-        case .countdown:
-            CountdownFace(title: setup.countdownTitle.isEmpty ? String(localized: "Road trip") : setup.countdownTitle,
-                          text: CountdownText(to: setup.countdownDate ?? date.addingTimeInterval(12 * 86400), now: date),
-                          glow: setup.glow(for: .countdown))
+        case .dates:
+            let next = setup.nextDate(at: date)
+            CountdownFace(title: next?.title ?? String(localized: "Registration"),
+                          text: CountdownText(to: next?.day.date() ?? date.addingTimeInterval(12 * 86400), now: date, mustBeDone: next?.repeats != .never),
+                          glow: setup.glow(for: .dates))
         case .name:
             NameFace(name: setup.carName.isEmpty ? String(localized: "My ride") : setup.carName, glow: setup.glow(for: .name))
         }

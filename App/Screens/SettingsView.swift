@@ -63,7 +63,7 @@ struct SettingsView: View {
         .onChange(of: managesPlan) { _, isOpen in if !isOpen { Task { await purchases.refresh() } } }
         .disabled(purchases.busy)
         .overlay { if purchases.busy { ProgressView().controlSize(.large).tint(Color.ink) } }
-        .confirmationDialog("Delete your photos, car name and countdown?", isPresented: $asksToDelete, titleVisibility: .visible) {
+        .confirmationDialog("Delete your photos, car name and dates?", isPresented: $asksToDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) { model.deleteEverything() }
         } message: {
             Text("This cannot be undone. Photos in your photo library stay.")

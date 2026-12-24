@@ -2,10 +2,10 @@
 
 Nothing here is submitted. The owner approves it first. Every claim is in `promises.md`.
 
-**Name:** Carglance: Dashboard Widgets (28 of 30 letters)
-**Subtitle:** Your car photo, clock and name (30 of 30)
-**Keywords:** auto,vehicle,screen,drive,theme,garage,countdown,display,dash,night,style,glow,neon,scene,picture (97 of 100)
-**Searches to aim for:** car dashboard widget, car photo widget, car widget. Small apps fill most of their top 10 (US App Store, December 24, 2026).
+**Name:** Car Widgets: Carglance (22 of 30 letters). Chosen by the owner on December 24, 2026. The name under the icon stays Carglance
+**Subtitle:** Dashboard photo, clock & dates (30 of 30)
+**Keywords:** auto,vehicle,screen,drive,theme,garage,registration,reminder,oil,display,dash,night,glow,neon (93 of 100)
+**Searches to aim for:** car widgets, car dashboard widgets, car dashboard. Small apps fill most of their top 10 (US App Store, December 24, 2026).
 
 Search them again 4 weeks before launch. The US, UK, Australia and Canada each get their own page, with words from that country's own store.
 
@@ -19,11 +19,13 @@ Carglance cuts your car out of the photo and puts it in a glowing scene. It happ
 FREE
 • A widget with your own car
 • A clock that fills through the day
+• 1 date to remember, such as your registration. The widget counts the days and says when it is late
 • 6 glow colors
 • No ads, no account, no time limit
 
 PLUS
-• All 4 widgets: photo, clock, countdown and your car's name
+• All 4 widgets: photo, clock, dates and your car's name
+• 20 dates: registration, insurance, oil change, inspection, trips. The widget always shows the next one
 • 20 photos that take turns, one an hour
 • More scenes and clock styles, with 1 new scene and 1 new clock style every month
 • A color for each widget
@@ -42,7 +44,7 @@ One auto-renewable subscription, `com.carglance.app.plus.monthly`, $4.99 a month
 ## Note to the reviewer
 - No account is needed. Choose any photo with a car, then tap Looks good.
 - To add a widget: hold an empty spot on the Home Screen, Edit, Add Widget, Carglance.
-- To see Plus: open Countdown, then Add it with Plus. It also opens by itself once ever, the first time someone is back on the main screen with a widget in place. The close button shows at once.
+- To see Plus: open Name, then Add it with Plus. It also opens by itself once ever, the first time someone is back on the main screen with a widget in place. The close button shows at once.
 - Plus gets one scene and one clock style every month, each time in an app update. Settings, New every month shows what this version has. Nothing is locked by date or switched on from outside.
 - Settings also has Save my picture and Delete everything I made. Saving to the photo library is the only permission the app can ask for.
 - The app has no server. Photos are cut out on the phone with Apple's Vision framework.
