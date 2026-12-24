@@ -21,6 +21,8 @@ struct DashpaneApp: App {
                 .environment(model).environment(purchases)
                 .preferredColorScheme(.dark)
                 .tint(Glow.pink.color)
+                // Larger than this, long words no longer fit beside the widgets.
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .task { await purchases.watch() }
                 .onChange(of: phase) { _, now in
                     // A plan can end while the app is in the background.

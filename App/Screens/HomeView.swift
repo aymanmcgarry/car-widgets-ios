@@ -51,7 +51,7 @@ struct HomeView: View {
             HStack(spacing: 16) {
                 tile(kind)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(kind.title).font(.sora(19, .semibold))
+                    Text(kind.title).font(.sora(19, .semibold)).lineLimit(1).minimumScaleFactor(0.7)
                     Text(detail(kind)).font(.sora(15)).foregroundStyle(Color.soft)
                 }
                 Spacer(minLength: 4)
