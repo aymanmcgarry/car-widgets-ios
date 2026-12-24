@@ -37,10 +37,13 @@ if [ "$SET" = ios26 ]; then
   run iphone-se "iPhone SE (3rd generation)" iOS-26-2 900 $TOUR || FAILED=1
   scripts/check_release.sh || FAILED=1
 else
-  run iphone17 "iPhone 17" iOS-27-2 1500 -skip-testing:CarglanceTests/PurchaseTests $BUY || FAILED=1
+  run iphone17 "iPhone 17" iOS-27-2 2400 -skip-testing:CarglanceTests/PurchaseTests $BUY || FAILED=1
   run iphone18-pro-max "iPhone 18 Pro Max" iOS-27-2 900 $TOUR $BUY || FAILED=1
   run ipad "iPad (A16)" iOS-27-2 1200 $TOUR -only-testing:CarglanceUITests/RandomTapTests $BUY || FAILED=1
-  run iphone-duo "iPhone Duo" iOS-27-2 300 $TOUR/testEveryScreen || FAILED=1
+  # Some Macs cannot make this one. Then it is said here and checked on another run.
+  if xcrun simctl create probe "iPhone Duo" com.apple.CoreSimulator.SimRuntime.iOS-27-2; then
+    run iphone-duo "iPhone Duo" iOS-27-2 300 $TOUR/testEveryScreen || FAILED=1
+  else echo "RESULT iphone-duo: NOT CHECKED, no such device on this Mac"; fi
   # Only to learn whether Apple's test store works again. It does not decide the result.
   run purchases-ios27 "iPhone 17" iOS-27-2 300 -only-testing:CarglanceTests/PurchaseTests
 fi

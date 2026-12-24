@@ -19,7 +19,7 @@ final class AuditTests: XCTestCase {
             let label = issue.element?.label ?? "", frame = issue.element?.frame ?? .zero
             let isPicture = self.pictures.contains { label.hasPrefix($0) }
             let isCovered = issue.auditType == .contrast && (frame.maxY > bottom || frame.maxX > edge)
-            let isDigits = !label.isEmpty && label.allSatisfy(\.isNumber)  // the numbers on a clock face
+            let isDigits = !label.isEmpty && label.allSatisfy { $0.isNumber || $0 == ":" }  // the numbers on a clock face
             let isScene = issue.auditType == .contrast && self.scenes.contains { label.hasPrefix($0) }
             let known = isPicture || isDigits || isScene || isCovered || self.isIntended(issue)
             print("AUDIT", isPicture ? "picture" : known ? "intended" : "ISSUE", "| \(screen) | \(issue.compactDescription) | \(label) | \(frame) | \(issue.detailedDescription)")

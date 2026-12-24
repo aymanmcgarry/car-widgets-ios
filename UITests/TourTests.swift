@@ -19,6 +19,10 @@ final class TourTests: XCTestCase {
         sleep(2)
         snap("02-picker")
         photo.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        // In an iPad window the first tap can land while the photos still move.
+        if !app.buttons["Looks good"].waitForExistence(timeout: 15), photo.exists {
+            photo.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        }
         XCTAssertTrue(app.buttons["Looks good"].waitForExistence(timeout: 30))
         sleep(1)
         snap("03-fit")
@@ -102,6 +106,7 @@ final class TourTests: XCTestCase {
         tap(app.buttons["row-clock"])
         XCTAssertTrue(app.buttons["Dial"].waitForExistence(timeout: 5))
         for style in ["Dial", "Digits", "Bar", "Gauge", "Flip", "Orbit", "Date"] {
+            bringIn(app.buttons[style], app)
             app.buttons[style].tap()
             snap("plus-clock-\(style)")
         }

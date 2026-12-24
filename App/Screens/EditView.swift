@@ -58,7 +58,7 @@ struct EditView: View {
             .disabled(isIncomplete)
         }
         // iPhone may close the app at any time after this, so nothing typed gets lost.
-        .onChange(of: phase) { _, now in if now == .background, !isIncomplete { save() } }
+        .onChange(of: phase) { _, now in if now != .active, !isIncomplete { save() } }
         .scrollDismissesKeyboard(.interactively)
     }
 

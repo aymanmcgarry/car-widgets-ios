@@ -2,6 +2,8 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(AppModel.self) private var model
+    /// How far an iPad window's own buttons push the title aside. A scrolling page does not hear about them, so a spot behind it does.
+    @State private var aside: CGFloat = 0
 
     private var setup: Setup { model.setup }
     private var hasPhoto: Bool { !setup.shownPhotos.isEmpty }
@@ -18,7 +20,7 @@ struct HomeView: View {
                         HStack {
                             Text(title).font(.sora(30, .semibold, relativeTo: .largeTitle)).tracking(-1)
                                 .lineLimit(1).minimumScaleFactor(0.6).accessibilityAddTraits(.isHeader)
-                                .besideWindowButtons()
+                                .padding(.leading, aside)
                             Spacer()
                             Button { model.path = [.settings] } label: { RoundIcon(name: "slider.horizontal.3") }
                                 .accessibilityLabel("Settings")
@@ -38,6 +40,11 @@ struct HomeView: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             buttons.padding(.horizontal, 24).padding(.top, 10).padding(.bottom, 8).background(Color.night)
+        }
+        .background(alignment: .topLeading) {
+            Color.clear.frame(width: 44, height: 44)
+                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minX } action: { aside = max(0, $0 - 26) }
+                .besideWindowButtons().padding(.leading, 26).padding(.top, 8).accessibilityHidden(true)
         }
         .background(Color.night.ignoresSafeArea())
         .foregroundStyle(Color.ink)

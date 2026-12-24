@@ -22,6 +22,15 @@ extension XCTestCase {
         return true
     }
 
+    /// Scrolls a row of buttons sideways until this one is on the screen.
+    func bringIn(_ element: XCUIElement, _ app: XCUIApplication) {
+        for _ in 0..<6 where element.exists && (element.frame.maxX > app.frame.maxX || element.frame.minX < app.frame.minX) {
+            let height = element.frame.midY - app.frame.minY, isRight = element.frame.maxX > app.frame.maxX
+            let finger = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: app.frame.width / 2, dy: height))
+            finger.press(forDuration: 0.05, thenDragTo: finger.withOffset(CGVector(dx: isRight ? -130 : 130, dy: 0)))
+        }
+    }
+
     /// Scrolls until the element is clear of the buttons that stay at the bottom, as a person would. The finger starts on `from`.
     func reveal(_ element: XCUIElement, above footer: XCUIElement, from: XCUIElement) {
         for _ in 0..<5 where element.exists && element.frame.maxY > footer.frame.minY - 10 {
@@ -57,6 +66,7 @@ extension XCTestCase {
         try open(app.buttons["row-name"], "12-name", shows: app.buttons["Add it with Plus"])
         try open(app.buttons["Add it with Plus"], "13-plus", shows: app.buttons["Restore"])
         app.swipeUp()
+        sleep(1)
         try look("13-plus-more")
         try open(app.buttons["Privacy"], "13-plus-privacy", shows: app.staticTexts["We collect nothing"])
         goBack(app)
