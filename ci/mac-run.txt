@@ -1,1 +1,1 @@
-run 4: purchases ending, all pages
+run 5: largest text size
