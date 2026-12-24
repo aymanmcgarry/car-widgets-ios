@@ -34,9 +34,17 @@ final class Purchases {
     func watch() async {
         await refresh()
         await load()
-        for await update in Transaction.updates {
-            if case .verified(let transaction) = update { await transaction.finish() }
-            await refresh()
+        // A purchase that is approved or finished later is sometimes only heard of as a change of the plan, so both are followed.
+        await withTaskGroup(of: Void.self) { group in
+            group.addTask {
+                for await update in Transaction.updates {
+                    if case .verified(let transaction) = update { await transaction.finish() }
+                    await self.refresh()
+                }
+            }
+            group.addTask {
+                for await _ in Product.SubscriptionInfo.Status.updates { await self.refresh() }
+            }
         }
     }
 
