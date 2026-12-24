@@ -7,7 +7,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 ## What the app does
 | Promise | Proof |
 |---|---|
-| “Turn one photo into a widget for the car screen and your iPhone.” | `TourTests.testNewPersonLooksAroundThenPicksAPhoto`, `WidgetTests.testHomeScreenWidgets`, `WidgetTests.testHomeScreenForTheStore`. Phone: the car screen |
+| “Turn one photo into a widget for the car screen and your iPhone.” | `TourTests.testNewPersonLooksAroundThenPicksAPhoto`, `WidgetTests.testHomeScreenWidgets`, `StoreTests.testHomeScreenForTheStore`, `StoreTests.testScreensForEachCountry`. Phone: the car screen |
 | Cuts the car out and puts it in a glowing scene | `TourTests.testFittingACarThatWasCutOut` (with a ready cut-out). Phone: the cutting itself, because Apple's finder does not run in the simulator |
 | “Change the scene or fit” works later, without picking the photo again | `SavingTests.testTheSceneCanBeChangedLater`, `TourTests.testFittingACarThatWasCutOut` |
 | “Live sky”: “The sky over your car follows the time of day.” It changes at 5, 8, 17, 19 and 21 o'clock, also with the app closed | `RulesTests.testTheSkyFollowsTheTimeOfDay`, `FaceTests.testEverySky`, `SavingTests.testASkyThatFollowsTheClockKeepsAPictureForEachTime`. Phone: over a day |

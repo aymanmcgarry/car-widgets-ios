@@ -34,11 +34,13 @@ MEMORY=$!
 TOUR=-only-testing:CarglanceUITests/TourTests
 BUY="-skip-testing:CarglanceUITests/TourTests/testBuyingPlusFromTheName -skip-testing:CarglanceUITests/TourTests/testPlusOpensByItselfOnlyOnce"
 if [ "$SET" = ios26 ]; then
-  run iphone17 "iPhone 17" iOS-26-2 2400 || FAILED=1
+  run iphone17 "iPhone 17" iOS-26-2 2400 -skip-testing:CarglanceUITests/StoreTests || FAILED=1
   run iphone-se "iPhone SE (3rd generation)" iOS-26-2 900 $TOUR || FAILED=1
+  # Pictures for the store page and the website, with the car from design/store-car.
+  TEST_RUNNER_STORE_CAR="$PWD/design/store-car" run store "iPhone 17" iOS-26-2 600 -only-testing:CarglanceUITests/StoreTests || FAILED=1
   scripts/check_release.sh || FAILED=1
 else
-  run iphone17 "iPhone 17" iOS-27-2 2400 -skip-testing:CarglanceTests/PurchaseTests $BUY || FAILED=1
+  run iphone17 "iPhone 17" iOS-27-2 2400 -skip-testing:CarglanceUITests/StoreTests -skip-testing:CarglanceTests/PurchaseTests $BUY || FAILED=1
   run iphone18-pro-max "iPhone 18 Pro Max" iOS-27-2 900 $TOUR $BUY || FAILED=1
   run ipad "iPad (A16)" iOS-27-2 1200 $TOUR -only-testing:CarglanceUITests/RandomTapTests $BUY || FAILED=1
   # Some Macs cannot make this one. Then it is said here and checked on another run.
