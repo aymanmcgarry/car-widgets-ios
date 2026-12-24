@@ -16,9 +16,9 @@ struct PlusView: View {
         @Bindable var purchases = purchases
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                Color.clear.frame(height: 250)
+                Color.clear.frame(height: 216)
                     .overlay(alignment: .leading) {
-                        CarScreen(setup: preview, kinds: [.photo, .clock, .countdown, .name], height: 220).padding(.leading, 20)
+                        CarScreen(setup: preview, kinds: [.photo, .clock, .countdown, .name], height: 190).padding(.leading, 20)
                     }
                     .clipped()
                     .background { NightGlow().padding(.top, -140) }
@@ -31,7 +31,7 @@ struct PlusView: View {
                     Text("And something new every month").font(.sora(20, .semibold)).accessibilityAddTraits(.isHeader)
                     Text("1 scene for your car and 1 clock style").font(.sora(16)).foregroundStyle(Color.soft)
                 }
-                .padding(.horizontal, 24).padding(.top, 26)
+                .padding(.horizontal, 24).padding(.top, 34)
                 NextMonths().padding(.top, 14).padding(.bottom, 20)
             }
         }
@@ -95,7 +95,8 @@ private struct NightGlow: View {
 
 private struct CompareTable: View {
     private let rows = [("Widgets", "2", "All 4"), ("Your photos", "1", "\(Setup.maxPhotos)"), ("Scenes", "1", "\(Backdrop.available.count)"),
-                        ("Clock styles", "1", "\(ClockStyle.available.count)"), ("Colors at once", "1", "One each")]
+                        ("Clock styles", "1", "\(ClockStyle.available.count)"), ("Colors at once", "1", "One each"),
+                        ("New scene and clock", "None", "Monthly")]
     var body: some View {
         VStack(spacing: 0) {
             line("", "Free", "Plus", isHead: true)
@@ -116,7 +117,7 @@ private struct CompareTable: View {
             Text(free).font(.sora(15, isHead ? .semibold : .regular)).foregroundStyle(Color.soft).frame(width: 64)
             Text(plus).font(.sora(15, .bold)).foregroundStyle(.white).frame(width: 96)
         }
-        .lineLimit(1).minimumScaleFactor(0.7).frame(minHeight: 40)
+        .lineLimit(1).minimumScaleFactor(0.7).frame(minHeight: 38)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(isHead ? "Free and Plus compared" : "\(name): free \(free), Plus \(plus)")
     }
