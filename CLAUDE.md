@@ -3,6 +3,7 @@
 - The app is called Carglance. The owner chose the name on Dec 24, 2026. The old working name must not come back: a Mac app sells under it.
 
 - The owner approved look 4, logo 5 and the plan on Dec 24, 2026. Price since Dec 24, 2026: $4.99 a month or $19.99 a year, no trial, no one-time price. Any price change needs their approval.
+- Live sky is the unique feature and stays free (owner, Dec 24, 2026). Sound on connecting and weather stay out of version 1.
 - Plus opens by itself once ever, on the main screen after the first widget is in place (`AppModel.mayShowPlusOnce`). The owner approved this on Dec 24, 2026.
 - Plus gets one scene and one clock style every month, each as a real app update (owner, Dec 24, 2026). Nothing in the app is locked by date and nothing is announced as coming. The next ones wait in `Later/`, outside the app. Always keep two ready.
 - Everything a person made can be saved and deleted in the app, free, also after Plus ends.

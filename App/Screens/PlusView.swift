@@ -130,7 +130,7 @@ private struct NightGlow: View {
 
 private struct CompareTable: View {
     private let rows = [(String(localized: "Widgets"), "3", String(localized: "All 4")), (String(localized: "Your photos"), "1", "\(Setup.maxPhotos)"), (String(localized: "Dates to remember"), "1", "\(Setup.maxDates)"),
-                        (String(localized: "Scenes"), "1", "\(Backdrop.allCases.count)"),
+                        (String(localized: "Scenes"), "\(Backdrop.allCases.filter { !$0.needsPlus }.count)", "\(Backdrop.allCases.count)"),
                         (String(localized: "Clock styles"), "1", "\(ClockStyle.allCases.count)"), (String(localized: "Colors at once"), "1", String(localized: "One each")),
                         (String(localized: "New scene and clock"), String(localized: "None"), String(localized: "Monthly"))]
     var body: some View {

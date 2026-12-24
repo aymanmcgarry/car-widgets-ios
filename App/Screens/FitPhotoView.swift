@@ -43,7 +43,7 @@ struct FitPhotoView: View {
         } footer: {
             VStack(spacing: 12) {
                 if needsPlus {
-                    Text("This scene is part of Plus. Night glow is free.").font(.sora(15)).foregroundStyle(Color.soft).multilineTextAlignment(.center)
+                    Text("This scene is part of Plus. Night glow and Live sky are free.").font(.sora(15)).foregroundStyle(Color.soft).multilineTextAlignment(.center)
                     Button("Use it with Plus") { model.wanted = .photo; showsPlus = true }.buttonStyle(MainButton(fill: Glow.pink.color))
                 } else {
                     Button(saving ? "Saving" : "Looks good") { save() }.buttonStyle(MainButton()).disabled(saving)

@@ -31,6 +31,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | Promise | Proof |
 |---|---|
 | Free: 1 photo, changed as often as they like | `SavingTests.testFreeReplacesThePhotoAndPlusKeepsTwenty` |
+| Free: Night glow and Live sky. The other scenes need Plus | `RulesTests.testTheListOfNewThingsIsWhatIsInTheApp` |
 | Free: the Ring clock and 6 colors, one for all widgets | `RulesTests.testFreeKeepsOnePhotoRingAndOneColor` |
 | Free: 1 date. Plus: “All 20 dates added” | `RulesTests.testOneDateIsFreeAndPlusKeepsTwenty` |
 | Plus: “Add more and they take turns, one an hour.” | `RulesTests.testPhotosTakeTurnsAndMatchTheWidgetUpdates` |
@@ -95,7 +96,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 ## Limits
 | Limit | At the limit | One past it |
 |---|---|---|
-| Night glow and My own (free) | Both work | Other scenes can be tried on the photo. “Use it with Plus” opens Plus |
+| Night glow, Live sky and My own (free) | All three work | Other scenes can be tried on the photo. “Use it with Plus” opens Plus |
 | 1 photo (free) | It shows on the widget | “Change photo” takes its place. “Add up to” 20 opens Plus |
 | 1 date (free) | It shows on the widget and can be changed | “Add more with Plus” opens Plus |
 | 20 dates (Plus) | “All 20 dates added”, the button is off | Not possible until one is removed |

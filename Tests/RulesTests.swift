@@ -202,6 +202,7 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(Set(Drop.all.map(\.scene)).union([.night, .sky]), Set(Backdrop.allCases))
         XCTAssertEqual(Set(Drop.all.map(\.clock)).union([.ring, .dial, .digits, .bar, .date]), Set(ClockStyle.allCases))
         XCTAssertEqual(Set(Drop.all.map(\.id)).count, Drop.all.count)
+        XCTAssertEqual(Backdrop.allCases.filter { !$0.needsPlus }, [.night, .sky], "Live sky is free")
         XCTAssertTrue(Drop.all.allSatisfy { $0.scene.needsPlus && $0.clock.needsPlus })
     }
 

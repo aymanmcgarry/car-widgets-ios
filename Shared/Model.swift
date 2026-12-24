@@ -44,7 +44,8 @@ enum Backdrop: String, Codable, CaseIterable, Identifiable {
     case night, sky, aurora, rain, grid
 
     var id: String { rawValue }
-    var needsPlus: Bool { self != .night }
+    /// Free scenes: the first one, and the sky that follows the clock (owner, December 24, 2026).
+    var needsPlus: Bool { self != .night && self != .sky }
     var title: String {
         switch self {
         case .night: localized("Night glow")

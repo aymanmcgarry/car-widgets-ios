@@ -9,7 +9,7 @@ Nothing here is submitted. The owner approves it first. Every claim is in `promi
 
 Search them again when the fresh-eyes check passes, before the name is frozen.
 
-**First screenshot:** the car screen with the owner's own car on it. Caption: “Your car on your car screen.”
+**First screenshot:** the car screen with the owner's own car on it. Caption: “Your car on your car screen”, with Live sky below it. None of the 10 apps we compared on December 24, 2026 shows such a sky.
 
 ## United Kingdom, Australia and Canada
 Same name. Every one of these searches leads with small apps there too (December 24, 2026). “Color” becomes “colour” in all three descriptions.
@@ -21,29 +21,30 @@ Same name. Every one of these searches leads with small apps there too (December
 | Canada | Dashboard photo, clock & dates | auto,vehicle,screen,drive,theme,garage,registration,reminder,oil,tires,display,dash,night,glow (94) | registration, insurance, oil change, winter tires |
 
 ## Description
-Turn one photo of your car into a widget for the car screen and your iPhone.
+Put your own car on your car screen.
 
-Carglance cuts your car out of the photo and puts it in a glowing scene. It happens on your iPhone. Nothing is uploaded.
+Choose one photo. Carglance cuts out your car on your iPhone and turns it into a widget for the car screen and the Home Screen. Nothing is uploaded.
+
+LIVE SKY, FREE
+Your car stands under a sky that follows the time of day: dawn, day, sunset, dusk and night. It changes by itself, also with the app closed.
 
 FREE
-• A widget with your own car
+• A widget with your own car, in 2 scenes and 6 glow colors
 • A clock that fills through the day
-• 1 date to remember, such as your registration. The widget counts the days and says when it is late
-• 6 glow colors
+• 1 date to remember, such as your registration. It counts the days and says when it is late
 • No ads, no account, no time limit
 
 PLUS
-• All 4 widgets: photo, clock, dates and your car's name
-• 20 dates: registration, insurance, oil change, inspection, trips. The widget always shows the next one
+• 3 more scenes and 7 more clock styles
+• 20 dates: registration, insurance, oil change, inspection, trips
 • 20 photos that take turns, one an hour
-• Live sky: the sky over your car follows the time of day
-• 3 more scenes and 7 more clock styles, then 1 new scene and 1 new clock style every month
-• A color for each widget
-You can try Plus scenes, styles and widgets inside the app before you pay.
+• A widget with your car's name, and a color for each widget
+• 1 new scene and 1 new clock style every month
+Try the scenes, clocks and name in the app before you pay.
 
-Plus is one plan, paid by the month or by the year. It renews until you cancel. Cancel any time in your Apple Account settings. When it ends, your photos stay and the free widgets keep working.
+Plus is paid by the month or by the year. It renews until you cancel in your Apple Account settings. When it ends, your photos stay and the free widgets keep working.
 
-Needs an iPhone with iOS 26. Works with CarPlay: the car screen shows widgets in cars that have it.
+Needs iOS 26. Works with CarPlay, in cars that have it.
 
 Terms: https://jobcatcherapp.com/terms
 Privacy: https://jobcatcherapp.com/privacy/carglance
@@ -60,6 +61,7 @@ Both say: All 4 widgets and something new every month. Extra days for failed car
 
 ## Note to the reviewer
 - No account is needed. Choose any photo with a car, then tap Looks good.
+- What sets the app apart is Live sky, free: under Scene, tap Live sky, then Dawn, Day, Sunset, Dusk or Night.
 - To add a widget: hold an empty spot on the Home Screen, Edit, Add Widget, Carglance.
 - To see Plus: open Name, then Add it with Plus. It also opens by itself once ever, the first time someone is back on the main screen with a widget in place. The close button shows at once.
 - Plus gets one scene and one clock style every month, each time in an app update. Settings, New every month shows what this version has. Nothing is locked by date or switched on from outside.
