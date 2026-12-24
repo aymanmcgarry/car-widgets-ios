@@ -10,7 +10,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | “Turn one photo into a widget for the car screen and your iPhone.” | `TourTests.testNewPersonLooksAroundThenPicksAPhoto`, `WidgetTests.testHomeScreenWidgets`. Phone: the car screen |
 | Cuts the car out and puts it in a glowing scene | `TourTests.testFittingACarThatWasCutOut` (with a ready cut-out). Phone: the cutting itself, because Apple's finder does not run in the simulator |
 | “Change the scene or fit” works later, without picking the photo again | `SavingTests.testTheSceneCanBeChangedLater`, `TourTests.testFittingACarThatWasCutOut` |
-| “Dawn to night”: “The sky over your car follows the time of day.” It changes at 5, 8, 17, 19 and 21 o'clock, also with the app closed | `RulesTests.testTheSkyFollowsTheTimeOfDay`, `FaceTests.testEverySky`, `SavingTests.testASkyThatFollowsTheClockKeepsAPictureForEachTime`. Phone: over a day |
+| “Live sky”: “The sky over your car follows the time of day.” It changes at 5, 8, 17, 19 and 21 o'clock, also with the app closed | `RulesTests.testTheSkyFollowsTheTimeOfDay`, `FaceTests.testEverySky`, `SavingTests.testASkyThatFollowsTheClockKeepsAPictureForEachTime`. Phone: over a day |
 | Suggests a glow color that suits the paint | `PhotoTests.testGlowStandsOutFromThePaint` |
 | “My own” keeps the photo's background | `TourTests.testFittingACarThatWasCutOut`, `PhotoTests.testAPlainPhotoNeverShowsEmptyEdges`, `PhotoTests.testPhotoBecomesASmallSquare` |
 | “No car was found in this photo, so your background stays. A photo of the whole car works best.” | `TourTests.testNewPersonLooksAroundThenPicksAPhoto`. Phone: photos with no car and with two cars |

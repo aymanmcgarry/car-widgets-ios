@@ -48,7 +48,7 @@ enum Backdrop: String, Codable, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .night: localized("Night glow")
-        case .sky: localized("Dawn to night")
+        case .sky: localized("Live sky")
         case .aurora: localized("Northern lights")
         case .rain: localized("City rain")
         case .grid: localized("Neon grid")

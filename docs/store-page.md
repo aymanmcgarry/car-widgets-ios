@@ -36,7 +36,7 @@ PLUS
 • All 4 widgets: photo, clock, dates and your car's name
 • 20 dates: registration, insurance, oil change, inspection, trips. The widget always shows the next one
 • 20 photos that take turns, one an hour
-• Dawn to night: the sky over your car follows the time of day
+• Live sky: the sky over your car follows the time of day
 • 3 more scenes and 7 more clock styles, then 1 new scene and 1 new clock style every month
 • A color for each widget
 You can try Plus scenes, styles and widgets inside the app before you pay.
