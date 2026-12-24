@@ -68,7 +68,7 @@ struct FitPhotoView: View {
                 scene(nil, String(localized: "My own")) {
                     Image(uiImage: draft.photo).resizable().scaledToFill()
                 }
-                ForEach(Backdrop.available) { backdrop in
+                ForEach(Backdrop.allCases) { backdrop in
                     scene(backdrop, backdrop.title) { SceneTile(scene: backdrop, car: draft, glow: look.glow) }
                 }
             }

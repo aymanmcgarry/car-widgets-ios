@@ -53,6 +53,11 @@ struct RootView: View {
         } message: {
             Text("Please pick a different one.")
         }
+        .alert("Your iPhone is full", isPresented: $model.couldNotSave) {
+            Button("OK") {}
+        } message: {
+            Text("Your last change could not be saved. Free up some space and try again.")
+        }
         .onChange(of: phase, initial: true) { _, now in if now == .active { Task { await showPlusOnce() } } }
         .onChange(of: model.path.isEmpty) { _, isHome in if isHome { Task { await showPlusOnce() } } }
         #if DEBUG

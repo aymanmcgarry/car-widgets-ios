@@ -126,34 +126,12 @@ final class RulesTests: XCTestCase {
 
     // MARK: Something new every month
 
-    func testEveryMonthBringsASceneAndAClock() {
-        XCTAssertGreaterThanOrEqual(Drop.all.count, 6)
-        for (earlier, later) in zip(Drop.all, Drop.all.dropFirst()) {
-            let next = calendar.date(byAdding: .month, value: 1, to: earlier.month.date(calendar: calendar))!
-            XCTAssertEqual(Day(next, calendar: calendar), later.month)
-        }
+    /// Plus promises a scene and a clock style in every update. Nothing in the app is left out of the list, and nothing is announced that is not in it.
+    func testTheListOfNewThingsIsWhatIsInTheApp() {
         XCTAssertEqual(Set(Drop.all.map(\.scene)).union([.night]), Set(Backdrop.allCases))
         XCTAssertEqual(Set(Drop.all.map(\.clock)).union([.ring, .dial, .digits, .bar, .date]), Set(ClockStyle.allCases))
+        XCTAssertEqual(Set(Drop.all.map(\.id)).count, Drop.all.count)
         XCTAssertTrue(Drop.all.allSatisfy { $0.scene.needsPlus && $0.clock.needsPlus })
-    }
-
-    func testNewThingsArriveOnTheFirst() {
-        XCTAssertNil(Drop.newest(at: date(2026, 12, 31, 23, 59), calendar: calendar))
-        XCTAssertEqual(Drop.newest(at: date(2027, 1, 1), calendar: calendar)?.scene, .aurora)
-        XCTAssertEqual(Drop.newest(at: date(2027, 2, 28, 23, 59), calendar: calendar)?.clock, .flip)
-        XCTAssertEqual(Drop.coming(at: date(2027, 3, 2), calendar: calendar).map(\.scene), [.dusk, .coast, .tunnel])
-        // Later on, everything stays available.
-        XCTAssertEqual(Drop.newest(at: date(2030, 1, 1), calendar: calendar), Drop.all.last)
-        XCTAssertTrue(Drop.coming(at: date(2030, 1, 1), calendar: calendar).isEmpty)
-    }
-
-    func testTheTimeInWords() {
-        func words(_ hour: Int, _ minute: Int) -> String { clockWords(date(2027, 4, 2, hour, minute), calendar: calendar).joined(separator: " ") }
-        XCTAssertEqual(words(9, 41), "nine forty one")
-        XCTAssertEqual(words(0, 0), "twelve o’clock")
-        XCTAssertEqual(words(13, 5), "one oh five")
-        XCTAssertEqual(words(23, 13), "eleven thirteen")
-        XCTAssertEqual(words(12, 30), "twelve thirty")
     }
 
     func testClockUpdatesOnTheMinute() {
@@ -185,13 +163,15 @@ final class RulesTests: XCTestCase {
 
     /// The file as version 1.0 writes it. Later versions must keep reading it.
     func testVersionOneFileOpens() throws {
-        let file = #"{"hasPlus":true,"carName":"Midnight","photos":["a","b"],"glow":"mint","widgetGlow":{"name":"sky"},"clockStyle":"bar","countdownTitle":"Road trip","countdownDay":{"year":2027,"month":1,"day":5},"plusEnds":820000000}"#
+        let file = #"{"version":1,"hasPlus":true,"carName":"Midnight","photos":["a","b"],"glow":"mint","widgetGlow":{"name":"sky"},"clockStyle":"bar","countdownTitle":"Road trip","countdownDay":{"year":2027,"month":1,"day":5},"plusEnds":820000000}"#
         let setup = try JSONDecoder().decode(Setup.self, from: Data(file.utf8))
         XCTAssertEqual(setup.photos, ["a", "b"])
         XCTAssertEqual(setup.carName, "Midnight")
         XCTAssertEqual(setup.glow(for: .name), .sky)
         XCTAssertEqual(setup.shownClockStyle, .bar)
         XCTAssertEqual(setup.countdownDate.map { Day($0).day }, 5)
+        let again = try JSONSerialization.jsonObject(with: JSONEncoder().encode(setup)) as? [String: Any]
+        XCTAssertEqual(again?["version"] as? Int, Setup.currentVersion, "Later versions have to know what they are reading")
     }
 
     func testOneDamagedPartDoesNotCostTheRest() throws {

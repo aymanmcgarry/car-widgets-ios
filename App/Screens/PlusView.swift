@@ -32,7 +32,7 @@ struct PlusView: View {
                     Text("1 scene for your car and 1 clock style").font(.sora(16)).foregroundStyle(Color.soft)
                 }
                 .padding(.horizontal, 24).padding(.top, 34)
-                NextMonths().padding(.top, 14).padding(.bottom, 20)
+                NewestThings().padding(.top, 14).padding(.bottom, 20)
             }
         }
         .scrollBounceBehavior(.basedOnSize)
@@ -60,7 +60,7 @@ struct PlusView: View {
             if let plus = purchases.plus {
                 (Text(plus.displayPrice).font(.sora(30, .bold, relativeTo: .title)) + Text(" a month").font(.sora(18, .semibold)))
                     .accessibilityIdentifier("price")
-                Button("Start Plus") { Task { await purchases.buy() } }.buttonStyle(MainButton())
+                Button("Subscribe for \(plus.displayPrice) a month") { Task { await purchases.buy() } }.buttonStyle(MainButton())
                     .accessibilityIdentifier("buy").padding(.top, 4)
                 Text("Renews every month until you cancel.").font(.sora(15)).foregroundStyle(Color.soft).padding(.top, 8)
             } else if purchases.couldNotLoad {
@@ -102,8 +102,8 @@ private struct NightGlow: View {
 }
 
 private struct CompareTable: View {
-    private let rows = [(String(localized: "Widgets"), "2", String(localized: "All 4")), (String(localized: "Your photos"), "1", "\(Setup.maxPhotos)"), (String(localized: "Scenes"), "1", "\(Backdrop.available.count)"),
-                        (String(localized: "Clock styles"), "1", "\(ClockStyle.available.count)"), (String(localized: "Colors at once"), "1", String(localized: "One each")),
+    private let rows = [(String(localized: "Widgets"), "2", String(localized: "All 4")), (String(localized: "Your photos"), "1", "\(Setup.maxPhotos)"), (String(localized: "Scenes"), "1", "\(Backdrop.allCases.count)"),
+                        (String(localized: "Clock styles"), "1", "\(ClockStyle.allCases.count)"), (String(localized: "Colors at once"), "1", String(localized: "One each")),
                         (String(localized: "New scene and clock"), String(localized: "None"), String(localized: "Monthly"))]
     var body: some View {
         VStack(spacing: 0) {
@@ -131,25 +131,24 @@ private struct CompareTable: View {
     }
 }
 
-/// The newest month and the next ones, exactly as they are already in the app.
-private struct NextMonths: View {
+/// What the monthly updates brought so far.
+private struct NewestThings: View {
     @Environment(AppModel.self) private var model
     @State private var car: DraftPhoto?
 
     var body: some View {
-        let drops = [Drop.newest()].compactMap { $0 } + Drop.coming()
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 12) {
-                ForEach(drops) { drop in
+                ForEach(Drop.all) { drop in
                     VStack(alignment: .leading, spacing: 8) {
                         HStack(spacing: 6) {
                             SceneTile(scene: drop.scene, car: car, glow: model.setup.glow).frame(width: 92, height: 92).clipShape(.rect(cornerRadius: 20, style: .continuous))
                             ClockFace(date: .now, style: drop.clock, glow: model.setup.glow).frame(width: 92, height: 92).clipShape(.rect(cornerRadius: 20, style: .continuous))
                         }
-                        Text(drop.isOut() ? "This month" : drop.monthName).font(.sora(15, .semibold))
+                        Text(drop.scene.title).font(.sora(15, .semibold))
                     }
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("\(drop.isOut() ? "This month" : drop.monthName): \(drop.scene.title) and the \(drop.clock.title) clock")
+                    .accessibilityLabel("\(drop.scene.title) and the \(drop.clock.title) clock")
                 }
             }
             .padding(.horizontal, 24)

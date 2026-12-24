@@ -30,10 +30,8 @@ struct HomeView: View {
                         if kind != .photo { Color.line.frame(height: 1) }
                         row(kind)
                     }
-                    if let drop = Drop.newest() ?? Drop.coming().first {
-                        Color.line.frame(height: 1)
-                        news(drop)
-                    }
+                    Color.line.frame(height: 1)
+                    news(Drop.newest)
                 }
                 .padding(.horizontal, 24).padding(.top, -14)
             }
@@ -75,7 +73,7 @@ struct HomeView: View {
             HStack(spacing: 16) {
                 SceneTile(scene: drop.scene, car: nil, glow: setup.glow).frame(width: 78, height: 78).clipShape(.rect(cornerRadius: 17.5, style: .continuous))
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(drop.isOut() ? "New this month" : "Coming in \(drop.monthName)").font(.sora(19, .semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                    Text("New in this version").font(.sora(19, .semibold)).lineLimit(1).minimumScaleFactor(0.7)
                     Text("\(drop.scene.title) and the \(drop.clock.title) clock").font(.sora(15)).foregroundStyle(Color.soft)
                 }
                 Spacer(minLength: 4)

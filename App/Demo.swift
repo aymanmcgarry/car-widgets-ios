@@ -7,10 +7,6 @@ import SwiftUI
 enum Demo {
     static func prepare() {
         let arguments = ProcessInfo.processInfo.arguments
-        // The month in which nothing new is out yet, or a later one.
-        if let place = arguments.firstIndex(of: "-month"), let month = arguments.dropFirst(place + 1).first.flatMap(Int.init) {
-            Drop.pretendToday = Day(year: 2027, month: month, day: 15).date()
-        }
         if arguments.contains("-fresh") {
             UserDefaults.standard.removeObject(forKey: "started")
             UserDefaults.standard.removeObject(forKey: "sawPlus")

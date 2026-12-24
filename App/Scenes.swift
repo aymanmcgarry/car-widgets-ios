@@ -75,9 +75,6 @@ extension Backdrop {
         case .aurora: 0x2BF0A0
         case .rain: 0xFF9A4A
         case .grid: 0xFF4FD0
-        case .dusk: 0xFFC26B
-        case .coast: 0xBFE4FF
-        case .tunnel: 0x7FE6FF
         }
     }
 
@@ -90,9 +87,6 @@ extension Backdrop {
         case .aurora: drawAurora(pen)
         case .rain: drawRain(pen)
         case .grid: drawGrid(pen)
-        case .dusk: drawDusk(pen)
-        case .coast: drawCoast(pen)
-        case .tunnel: drawTunnel(pen)
         }
         context.restoreGState()
     }
@@ -179,61 +173,5 @@ extension Backdrop {
             let y = Self.floor + 0.36 * pow(CGFloat(index) / 8, 2)
             pen.line(0, y, to: 1, y, 0x38D6FF, 0.55, width: 0.003)
         }
-    }
-
-    private func drawDusk(_ pen: Pen) {
-        pen.fade([0x2A1470, 0x9C2E8C, 0xFF6A4A, 0xFFC26B], from: 0, to: Self.floor)
-        pen.light(0xFFE9A8, 0.95, 0.72, 0.43, 0.34)
-        pen.dot(0.72, 0.43, 0.085, 0xFFF3CF)
-        pen.shape([(0, 0.64), (0, 0.5), (0.1, 0.5), (0.13, 0.43), (0.27, 0.43), (0.3, 0.5), (0.44, 0.53), (0.52, 0.6), (1, 0.6), (1, 0.64)], 0x7A2468)
-        pen.shape([(0, 0.64), (0, 0.585), (0.2, 0.56), (0.42, 0.6), (0.66, 0.565), (0.84, 0.6), (1, 0.57), (1, 0.64)], 0x4A1650)
-        pen.fade([0x5E1D4E, 0x1E0C32], from: Self.floor, to: 1)
-        pen.light(0xFFB05A, 0.5, 0.72, 0.66, 0.45, tall: 0.22)
-    }
-
-    private func drawCoast(_ pen: Pen) {
-        pen.fade([0x040B2C, 0x0C2C6E, 0x2C6FB8], from: 0, to: 0.5)
-        let random = dice(11)
-        pen.stars(50, to: 0.4, random)
-        pen.light(0xBFE4FF, 0.7, 0.27, 0.21, 0.4)
-        pen.dot(0.27, 0.21, 0.075, 0xF4FAFF)
-        pen.dot(0.25, 0.195, 0.014, 0xC9DDF2, 0.8)
-        pen.dot(0.295, 0.23, 0.019, 0xC9DDF2, 0.8)
-        pen.dot(0.28, 0.175, 0.009, 0xC9DDF2, 0.8)
-        pen.fade([0x1D5AA6, 0x0A2458], from: 0.5, to: Self.floor)
-        for index in 0..<34 {
-            let step = CGFloat(index), y = 0.503 + step * 0.004, width = 0.012 + random() * 0.05 + step * 0.0016
-            let x = 0.27 + (random() - 0.5) * (0.05 + step * 0.006)
-            pen.line(x - width / 2, y, to: x + width / 2, y, 0xE6F5FF, 0.75 - step * 0.012, width: 0.0026)
-        }
-        pen.shape([(0.62, 0.5), (0.7, 0.45), (0.8, 0.462), (0.9, 0.41), (1, 0.43), (1, 0.52), (0.62, 0.52)], 0x061738)
-        pen.box(0.905, 0.345, 0.014, 0.075, 0x0B1C40)
-        pen.light(0xFFE28A, 0.95, 0.912, 0.345, 0.13)
-        pen.dot(0.912, 0.345, 0.012, 0xFFF6D0)
-        pen.fade([0x0C1C44, 0x050A20], from: Self.floor, to: 1)
-        pen.light(0x8CC8FF, 0.35, 0.3, 0.68, 0.5, tall: 0.25)
-    }
-
-    private func drawTunnel(_ pen: Pen) {
-        pen.fill(0x070A20)
-        pen.light(0x38D6FF, 0.9, 0.5, 0.5, 0.42)
-        for index in 0..<8 {
-            let part = pow(CGFloat(index) / 7, 1.9), half = 0.1 + part * 0.62, top = 0.47 - part * 0.62, bottom = Self.floor + part * 0.42
-            let isPink = index % 2 == 1
-            pen.context.saveGState()
-            pen.context.move(to: pen.point(0.5 - half, bottom))
-            pen.context.addLine(to: pen.point(0.5 - half, top + half * 0.75))
-            pen.context.addCurve(to: pen.point(0.5 + half, top + half * 0.75), control1: pen.point(0.5 - half, top), control2: pen.point(0.5 + half, top))
-            pen.context.addLine(to: pen.point(0.5 + half, bottom))
-            pen.context.setShadow(offset: .zero, blur: 0.04 * pen.side, color: pen.color(isPink ? 0xFF4FA0 : 0x38D6FF))
-            pen.context.setStrokeColor(pen.color(isPink ? 0xFF8CC4 : 0xA8EEFF, 0.35 + part * 0.65))
-            pen.context.setLineWidth((0.004 + part * 0.016) * pen.side)
-            pen.context.strokePath()
-            pen.context.restoreGState()
-        }
-        pen.fade([0x15365E, 0x080A22], from: Self.floor, to: 1)
-        pen.light(0x38D6FF, 0.5, 0.5, 0.66, 0.4, tall: 0.3)
-        pen.light(0xFF4FA0, 0.35, 0.12, 0.85, 0.3, tall: 0.6)
-        pen.light(0xFF4FA0, 0.35, 0.88, 0.85, 0.3, tall: 0.6)
     }
 }

@@ -32,11 +32,10 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | Free: the Ring clock and 6 colors, one for all widgets | `RulesTests.testFreeKeepsOnePhotoRingAndOneColor` |
 | Plus: “Add more and they take turns, one an hour.” | `RulesTests.testPhotosTakeTurnsAndMatchTheWidgetUpdates` |
 | Plus: 20 photos, then “All 20 photos added” | `SavingTests.testFreeReplacesThePhotoAndPlusKeepsTwenty`, `TourTests.testPlusWithTwentyPhotos` |
-| Plus: 4 more clock styles, all 4 widgets, a color for each | `RulesTests.testFreeKeepsOnePhotoRingAndOneColor`, `TourTests.testPlusWithTwentyPhotos` |
+| Plus: 7 more clock styles, all 4 widgets, a color for each | `RulesTests.testFreeKeepsOnePhotoRingAndOneColor`, `TourTests.testPlusWithTwentyPhotos` |
 | “Try it as long as you like. Plus lets you add it to your car or phone.” | `TourTests.testEveryScreen` |
-| “Plus gets a new scene for your car and a new clock style on the first of each month.” | `RulesTests.testEveryMonthBringsASceneAndAClock`, `RulesTests.testNewThingsArriveOnTheFirst`, `FaceTests.testEveryScene` |
-| “New this month” and “Coming” show exactly what is in the app | `TourTests.testEveryScreen`, `TourTests.testPlusWithTwentyPhotos` |
-| The Words clock says the time right | `RulesTests.testTheTimeInWords` |
+| “Plus gets a new scene for your car and a new clock style every month, in an app update.” | `FaceTests.testEveryScene`. The next ones are drawn in `Later/`; `check_promises.py` warns when fewer than two are ready |
+| “New in this version” and “Already here” show exactly what is in the app. Nothing is announced or locked by date | `RulesTests.testTheListOfNewThingsIsWhatIsInTheApp`, `TourTests.testEveryScreen` |
 | The price comes from Apple: $4.99 a month, with no trial | `PurchaseTests.testPrice`, `TourTests.testBuyingPlusFromTheCountdown` |
 | “Renews every month until you cancel.” | `PurchaseTests.testRenewingKeepsPlusOn`, `PurchaseTests.testCanceledPlusStaysUntilThePaidMonthEnds` |
 | “Manage plan” opens Apple's own page to cancel | `TourTests.testBuyingPlusFromTheCountdown` shows it. Phone: cancel there |
@@ -60,21 +59,33 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | Promise | Proof |
 |---|---|
 | “No account, no ads, no tracking. Everything is saved on this phone.” | `check_promises.py`: no internet code, no outside packages, privacy file matches |
-| “The app only sees the photos you pick. Cutting out your car happens on your iPhone, and nothing is uploaded.” | `SavingTests.testTheAppAsksForNoPermission`, `check_promises.py` |
-| “Use Delete my photo in Settings, or delete the app, and everything is gone.” | `SavingTests.testDeletingPhotosRemovesTheFiles`. Phone: P21 |
+| “The app only sees the photos you pick. Cutting out your car happens on your iPhone, and nothing is uploaded.” | `SavingTests.testTheOnlyPermissionIsSavingAPicture`, `check_promises.py` |
+| “Use Delete everything I made in Settings, or delete the app, and it is all gone.” | `SavingTests.testDeletingEverythingRemovesTheFilesAndKeepsPlus`. Phone: P21 |
+| “Save my pictures” is free, also after Plus ends | `SavingTests.testEveryPictureCanBeSavedWithoutPlus`, `TourTests.testEveryScreen`. Phone: save one to Photos |
 | Works offline, except buying | `check_promises.py`, `TourTests.testNoStore`. Phone: P9 |
 | No prices or selling in widgets | `check_promises.py`, `check_release.sh` |
 | Nothing made for testing is in the version customers get | `check_release.sh` |
-| “Contact us”, “Read the full policy” and the terms open the right page | `check_release.sh` |
+| “Send feedback”, “Read the full policy” and the terms open the right page | `check_release.sh` |
 
 ## Works every time
 | Promise | Proof |
 |---|---|
 | Everything comes back after closing the app, also words not saved yet | `SavingTests.testEverythingComesBack`, `TourTests.testWordsSurviveClosingTheApp` |
 | A damaged file never costs the photos or the rest | `RulesTests.testOneDamagedPartDoesNotCostTheRest`, `SavingTests.testAHalfWrittenFileKeepsThePhotos` |
-| Later versions open what version 1.0 saved | `RulesTests.testVersionOneFileOpens` |
+| Later versions open what version 1.0 saved. The file says which version it is | `RulesTests.testVersionOneFileOpens`, `SavingTests.testLooksFromVersionOneOpen` |
 | Every screen has a way back, and random tapping never breaks it | `TourTests.testEveryScreen`, `RandomTapTests.testFiveMinutes` |
 | Usable with the largest text and with VoiceOver | `TourTests.testEveryScreenWithTheLargestText`, `AuditTests.testEveryScreen`, `AuditTests.testFirstOpenAndNoPhoto`, `AuditTests.testFitAndPlus`. Phone: P11, P12 |
+
+## When something gets in the way
+| What happens | Proof | What the person sees |
+|---|---|---|
+| No internet | `TourTests.testNoStore` | Everything works except buying. “The App Store could not be reached.” |
+| A phone call or another app | `TourTests.testFittingACarThatWasCutOut` | The same screen, with their changes |
+| iPhone closes the app halfway | `TourTests.testWordsSurviveClosingTheApp` | Typed words are kept. A photo not yet confirmed has to be picked again |
+| Photo saving is refused | `SavingTests.testTheOnlyPermissionIsSavingAPicture`. Phone: refuse it | iPhone says so. The picture stays in the app. Nothing else needs a permission |
+| The phone is full | `SavingTests.testAFullPhoneSaysSoAndKeepsWhatWasThere` | “Your last change could not be saved. Free up some space and try again.” What was there stays |
+| Plus ends | `RulesTests.testWidgetsGoBackToFreeWhenPlusEnds`, `SavingTests.testEveryPictureCanBeSavedWithoutPlus` | The free look, nothing deleted, everything can be saved |
+| Low Power Mode | `RulesTests.testClockUpdatesOnTheMinute`. Phone: an hour with it on | iPhone may refresh widgets less often. The clock has two hours of times ready |
 
 ## Limits
 | Limit | At the limit | One past it |
@@ -94,8 +105,10 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | 5. Pick car or phone, follow four steps | The two places work differently |
 | 6. Back in the app, Plus opens by itself, once ever | They have seen their widget. The close button shows at once and leads back to the main screen |
 
+The first three steps take less than two minutes: `TourTests.testNewPersonLooksAroundThenPicksAPhoto` measures it.
+
 A photo that is picked but not yet confirmed with “Looks good” is not kept if iPhone closes the app. Picking it again takes two taps.
 
 ## Not ready for the App Store
 - Everything marked Phone.
-- In App Store Connect: turn on Apple's extra days for failed cards (16 days), and move the months in `Drop.all` if the launch is after January 2027.
+- In App Store Connect: turn on Apple's extra days for failed cards (16 days).

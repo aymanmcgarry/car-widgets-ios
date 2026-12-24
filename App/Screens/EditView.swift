@@ -91,7 +91,7 @@ struct EditView: View {
             Text("Style").font(.sora(20, .semibold)).accessibilityAddTraits(.isHeader)
             ScrollViewReader { row in ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
-                    ForEach(ClockStyle.available) { style in
+                    ForEach(ClockStyle.allCases) { style in
                         let chosen = style == draft.clockStyle, locked = style.needsPlus && !model.setup.hasPlus
                         Button { draft.clockStyle = style } label: {
                             HStack(spacing: 7) {

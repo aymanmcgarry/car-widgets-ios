@@ -1,12 +1,12 @@
 """Checks docs/promises.md against the code, and the promises that can be proven by reading the code. Runs anywhere."""
-import datetime, glob, plistlib, re, sys
+import glob, plistlib, re, sys
 
 def read(*patterns): return {p: open(p, encoding="utf-8").read() for g in patterns for p in sorted(glob.glob(g, recursive=True))}
 
 problems = []
 app, widgets, shared = read("App/**/*.swift"), read("Widgets/*.swift"), read("Shared/*.swift")
 shipped = {**app, **widgets, **shared}
-code = re.sub(r"\\\((?:photoCount|Setup\.maxPhotos)\)", "20", "\n".join(shipped.values()))
+code = re.sub(r"\\\((?:Setup\.maxPhotos)\)", "20", "\n".join(shipped.values()))
 tests = {f"{name}.{test}" for text in read("Tests/*.swift", "UITests/*.swift").values()
          for name, body in re.findall(r"final class (\w+): XCTestCase \{(.*?)\n\}", text, re.S)
          for test in re.findall(r"func (test\w+)", body)}
@@ -47,10 +47,8 @@ for path, text in shipped.items():
 for path, text in app.items():
     if "soraFixed" in text or "fixedSize:" in text: problems.append(f"{path}: these words do not grow with the text size")
 
-months = re.findall(r"Drop\(month: Day\(year: (\d+), month: (\d+)", shared["Shared/Model.swift"])
-last, today = max(int(y) * 12 + int(m) for y, m in months), datetime.date.today()
-left = last - (today.year * 12 + today.month)
-if left < 2: print(f"::warning::New scenes and clocks run out in {left} months. Add the next six and send an update.")
+left = len(glob.glob("Later/*.swift"))
+if left < 2: print(f"::warning::Only {left} monthly updates are ready. Draw the next ones.")
 
 print(*problems or [f"{len(tests)} tests, every promise has one."], sep="\n")
 sys.exit(bool(problems))

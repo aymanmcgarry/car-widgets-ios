@@ -119,19 +119,6 @@ struct ClockFace: View {
                 }
             case .orbit:
                 Orbit(date: date, time: time, glow: glow, side: side)
-            case .words:
-                let words = clockWords(date)
-                VStack(alignment: .leading, spacing: -side * 0.02) {
-                    ForEach(words.indices, id: \.self) { line in
-                        Text(words[line]).foregroundStyle(line == 0 ? AnyShapeStyle(Color.ink) : AnyShapeStyle(glow.gradient))
-                    }
-                }
-                .font(.soraFixed(side * 0.2, .bold)).lineLimit(1).minimumScaleFactor(0.5)
-                .frame(maxWidth: .infinity, alignment: .leading).padding(side * 0.09)
-            case .dots:
-                Dots(hour: parts.hour, minute: Int(parts.minute) ?? 0, day: day, glow: glow, side: side)
-            case .horizon:
-                Horizon(progress: dayProgress(date), time: time, glow: glow, side: side)
             }
         }
         .accessibilityElement().accessibilityLabel("Clock, \(time)")
@@ -200,78 +187,6 @@ private struct Orbit: View {
             Circle().fill(Color.ink).frame(width: side * 0.13).offset(y: -side * 0.27).rotationEffect(.degrees(hour * 360))
             Text(time).font(.soraFixed(side * 0.12)).lineLimit(1)
         }
-    }
-}
-
-/// One dot for every minute of the hour.
-private struct Dots: View {
-    let hour: String
-    let minute: Int
-    let day: String
-    let glow: Glow
-    let side: CGFloat
-    var body: some View {
-        VStack(spacing: side * 0.05) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(hour).font(.soraFixed(side * 0.24, .bold))
-                Spacer(minLength: 0)
-                Text(day).font(.soraFixed(side * 0.09)).foregroundStyle(Color.soft)
-            }
-            .lineLimit(1).minimumScaleFactor(0.6)
-            VStack(spacing: side * 0.037) {
-                ForEach(0..<6, id: \.self) { row in
-                    HStack(spacing: 0) {
-                        ForEach(0..<10, id: \.self) { column in
-                            Group {
-                                if row * 10 + column < minute { Circle().fill(glow.color) } else { Track(shape: Circle()) }
-                            }
-                            .frame(width: side * 0.054, height: side * 0.054)
-                            if column < 9 { Spacer(minLength: 0) }
-                        }
-                    }
-                }
-            }
-        }
-        .padding(.horizontal, side * 0.11).padding(.vertical, side * 0.08)
-    }
-}
-
-/// The day as a path: it crosses the line at 6 and 18, and is highest at noon.
-private struct Horizon: View {
-    let progress: Double
-    let time: String
-    let glow: Glow
-    let side: CGFloat
-
-    private struct Wave: Shape {
-        func path(in box: CGRect) -> Path {
-            Path { path in
-                for step in 0...60 {
-                    let point = Horizon.point(Double(step) / 60, in: box)
-                    if step == 0 { path.move(to: point) } else { path.addLine(to: point) }
-                }
-            }
-        }
-    }
-    private static func point(_ part: Double, in box: CGRect) -> CGPoint {
-        CGPoint(x: box.minX + box.width * part, y: box.midY - sin(.pi * 2 * (part - 0.25)) * box.height / 2)
-    }
-
-    var body: some View {
-        let line = StrokeStyle(lineWidth: side * 0.022, lineCap: .round, lineJoin: .round)
-        VStack(alignment: .leading, spacing: side * 0.1) {
-            Text(time).font(.soraFixed(side * 0.2)).lineLimit(1).minimumScaleFactor(0.6)
-            GeometryReader { box in
-                let now = Horizon.point(progress, in: CGRect(origin: .zero, size: box.size))
-                Capsule().fill(Color.soft.opacity(0.35)).frame(height: side * 0.008).position(x: box.size.width / 2, y: box.size.height / 2)
-                Track(shape: Wave().stroke(style: line))
-                Wave().stroke(glow.gradient, style: line)
-                    .mask(alignment: .leading) { Rectangle().frame(width: max(0, now.x) + side * 0.02).padding(.vertical, -side * 0.05) .offset(x: -side * 0.02) }
-                Circle().fill(Color.ink).frame(width: side * 0.11).position(now)
-            }
-            .frame(height: side * 0.4)
-        }
-        .padding(.horizontal, side * 0.1).padding(.vertical, side * 0.08)
     }
 }
 

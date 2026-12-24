@@ -2,6 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>UIAppFonts</key><array><string>Sora-Regular.ttf</string><string>Sora-SemiBold.ttf</string><string>Sora-Bold.ttf</string></array>
+<key>NSPhotoLibraryAddUsageDescription</key><string>Adds your finished car picture to your photo library when you choose Save Image.</string>
 <key>UIBackgroundModes</key><array><string>fetch</string></array>
 <key>BGTaskSchedulerPermittedIdentifiers</key><array><string>com.carglance.app.plus-check</string></array>
 </dict></plist>

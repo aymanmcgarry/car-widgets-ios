@@ -20,8 +20,8 @@ enum WidgetKindID: String, Codable, CaseIterable, Identifiable {
 
 enum ClockStyle: String, Codable, CaseIterable, Identifiable {
     case ring, dial, digits, bar, date
-    // One more every month, see Drop.
-    case gauge, flip, orbit, words, dots, horizon
+    // One more in every monthly update, see Drop.
+    case gauge, flip, orbit
 
     var id: String { rawValue }
     var title: String {
@@ -34,9 +34,6 @@ enum ClockStyle: String, Codable, CaseIterable, Identifiable {
         case .gauge: localized("Gauge")
         case .flip: localized("Flip")
         case .orbit: localized("Orbit")
-        case .words: localized("Words")
-        case .dots: localized("Dots")
-        case .horizon: localized("Horizon")
         }
     }
     var needsPlus: Bool { self != .ring }
@@ -44,7 +41,7 @@ enum ClockStyle: String, Codable, CaseIterable, Identifiable {
 
 /// What is behind the car in a photo widget.
 enum Backdrop: String, Codable, CaseIterable, Identifiable {
-    case night, aurora, rain, grid, dusk, coast, tunnel
+    case night, aurora, rain, grid
 
     var id: String { rawValue }
     var needsPlus: Bool { self != .night }
@@ -54,57 +51,25 @@ enum Backdrop: String, Codable, CaseIterable, Identifiable {
         case .aurora: localized("Northern lights")
         case .rain: localized("City rain")
         case .grid: localized("Neon grid")
-        case .dusk: localized("Desert dusk")
-        case .coast: localized("Moonlit coast")
-        case .tunnel: localized("Light tunnel")
         }
     }
 }
 
-/// What Plus adds in one month: a scene and a clock style. Everything listed here is already in the app and shows up on
-/// the first day of its month. Add the next months in an update before these run out.
+/// What one monthly update adds to Plus: a scene and a clock style. Only what is in this version is listed here.
+/// The next ones wait in the Later folder, which is not part of the app.
 struct Drop: Identifiable, Equatable {
-    let month: Day
     let scene: Backdrop
     let clock: ClockStyle
 
     var id: String { scene.rawValue }
 
+    /// Newest first.
     static let all = [
-        Drop(month: Day(year: 2027, month: 1, day: 1), scene: .aurora, clock: .gauge),
-        Drop(month: Day(year: 2027, month: 2, day: 1), scene: .rain, clock: .flip),
-        Drop(month: Day(year: 2027, month: 3, day: 1), scene: .grid, clock: .orbit),
-        Drop(month: Day(year: 2027, month: 4, day: 1), scene: .dusk, clock: .words),
-        Drop(month: Day(year: 2027, month: 5, day: 1), scene: .coast, clock: .dots),
-        Drop(month: Day(year: 2027, month: 6, day: 1), scene: .tunnel, clock: .horizon),
+        Drop(scene: .aurora, clock: .gauge),
+        Drop(scene: .rain, clock: .flip),
+        Drop(scene: .grid, clock: .orbit),
     ]
-
-    func isOut(at date: Date = today, calendar: Calendar = .here) -> Bool { month.date(calendar: calendar) <= date }
-
-    static func newest(at date: Date = today, calendar: Calendar = .here) -> Drop? {
-        all.last { $0.isOut(at: date, calendar: calendar) }
-    }
-    static func coming(at date: Date = today, calendar: Calendar = .here) -> [Drop] {
-        all.filter { !$0.isOut(at: date, calendar: calendar) }
-    }
-
-    #if DEBUG
-    /// Tests can pretend it is another day.
-    static var pretendToday: Date?
-    static var today: Date { pretendToday ?? .now }
-    #else
-    static var today: Date { .now }
-    #endif
-}
-
-extension ClockStyle {
-    /// False until its month comes.
-    func isOut(at date: Date = Drop.today) -> Bool { Drop.all.first { $0.clock == self }?.isOut(at: date) ?? true }
-    static var available: [ClockStyle] { allCases.filter { $0.isOut() } }
-}
-extension Backdrop {
-    func isOut(at date: Date = Drop.today) -> Bool { Drop.all.first { $0.scene == self }?.isOut(at: date) ?? true }
-    static var available: [Backdrop] { allCases.filter { $0.isOut() } }
+    static let newest = all[0]
 }
 
 /// What Apple last said about someone's plan.
@@ -132,6 +97,10 @@ struct PlanNews: Equatable {
 /// Everything a person has set up. Saved as one small file on the phone.
 struct Setup: Codable, Equatable {
     static let maxPhotos = 20
+    /// Goes up when the saved file changes shape. Then `init(from:)` brings older files up to date.
+    static let currentVersion = 1
+
+    var version = currentVersion
 
     var hasPlus = false
     /// Set once Plus is known to stop, for example after canceling.
@@ -196,7 +165,7 @@ struct Setup: Codable, Equatable {
 
 extension Setup {
     private enum CodingKeys: String, CodingKey {
-        case hasPlus, plusEnds, carName, photos, glow, widgetGlow, clockStyle, countdownTitle, countdownDay
+        case version, hasPlus, plusEnds, carName, photos, glow, widgetGlow, clockStyle, countdownTitle, countdownDay
     }
 
     /// Reads each part by itself, so one damaged or missing part never costs the person the rest.
@@ -204,6 +173,7 @@ extension Setup {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         func read<Value: Decodable>(_ key: CodingKeys) -> Value? { try? values.decodeIfPresent(Value.self, forKey: key) }
         self.init()
+        // There is only version 1 so far, so nothing has to be changed yet.
         hasPlus = read(.hasPlus) ?? hasPlus
         plusEnds = read(.plusEnds)
         carName = read(.carName) ?? carName
@@ -265,22 +235,6 @@ func clockParts(_ date: Date, uses24Hours: Bool, calendar: Calendar = .current) 
     let parts = calendar.dateComponents([.hour, .minute], from: date)
     let hour = parts.hour ?? 0
     return (uses24Hours ? String(format: "%02d", hour) : "\(hour % 12 == 0 ? 12 : hour % 12)", String(format: "%02d", parts.minute ?? 0))
-}
-
-/// The time in words, one line each: nine, forty, one.
-func clockWords(_ date: Date, calendar: Calendar = .here) -> [String] {
-    let small = ["twelve", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
-                 "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
-    let parts = calendar.dateComponents([.hour, .minute], from: date)
-    let hour = small[(parts.hour ?? 0) % 12], minute = parts.minute ?? 0
-    switch minute {
-    case 0: return [hour, "o’clock"]
-    case 1...9: return [hour, "oh", small[minute]]
-    case 10...19: return [hour, small[minute]]
-    default:
-        let tens = ["twenty", "thirty", "forty", "fifty"][minute / 10 - 2]
-        return minute % 10 == 0 ? [hour, tens] : [hour, tens, small[minute % 10]]
-    }
 }
 
 /// True when the phone is set to 24-hour time.

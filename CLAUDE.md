@@ -4,7 +4,9 @@
 
 - The owner approved look 4, logo 5 and the plan on Dec 24, 2026. Price since Dec 24, 2026: $4.99 a month, no trial, no yearly plan, no one-time price. Any price change needs their approval.
 - Plus opens by itself once ever, on the main screen after the first widget is in place (`AppModel.mayShowPlusOnce`). The owner approved this on Dec 24, 2026.
-- Plus adds one scene and one clock style every month (`Drop.all` in `Shared/Model.swift`). Everything promised is already in the app and listed openly. Add six more months in each update, before they run out.
+- Plus gets one scene and one clock style every month, each as a real app update (owner, Dec 24, 2026). Nothing in the app is locked by date and nothing is announced as coming. The next ones wait in `Later/`, outside the app. Always keep two ready.
+- Everything a person made can be saved and deleted in the app, free, also after Plus ends.
+- When the saved file changes shape, raise `Setup.currentVersion`, bring older files up to date in `init(from:)`, and keep a test that opens the old file.
 - When Plus ends, nothing a person made is deleted.
 - Native SwiftUI, StoreKit 2 and Apple frameworks only. No server, account, ads, tracking, paid service or third-party package.
 - This repo is public: no secrets, private notes or personal details in code, logs or commit messages.

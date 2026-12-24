@@ -27,7 +27,7 @@ final class AuditTests: XCTestCase {
     }
 
     func testEveryScreen() throws {
-        let app = start("-demo", "-month", "2", "-nostore")
+        let app = start("-demo", "-nostore")
         try visitEveryScreen(app) { try audit(app, $0) }
     }
 

@@ -23,10 +23,14 @@ enum Store {
         return setup
     }
 
-    static func save(_ setup: Setup) {
-        guard let data = try? JSONEncoder().encode(setup) else { return }
-        // Widgets also update while the phone is locked in a pocket, so the file must stay readable then.
-        try? data.write(to: setupURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+    /// False when the phone is full. What was saved before is still there then.
+    @discardableResult
+    static func save(_ setup: Setup) -> Bool {
+        do {
+            // Widgets also update while the phone is locked in a pocket, so the file must stay readable then.
+            try JSONEncoder().encode(setup).write(to: setupURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+            return true
+        } catch { return false }
     }
 
     /// Saves the finished pictures, and the parts they were made from, so the scene can be changed later.
@@ -35,11 +39,17 @@ enum Store {
         func write(_ data: Data?, to url: URL) throws {
             try data?.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
         }
-        try write(data, to: photoURL(name))
-        try write(large, to: largePhotoURL(name))
-        try write(parts?.photo, to: file("source", name, "jpg"))
-        try write(parts?.cutout, to: file("cutout", name, "png"))
-        try write(parts?.look, to: file("look", name, "json"))
+        do {
+            try write(data, to: photoURL(name))
+            try write(large, to: largePhotoURL(name))
+            try write(parts?.photo, to: file("source", name, "jpg"))
+            try write(parts?.cutout, to: file("cutout", name, "png"))
+            try write(parts?.look, to: file("look", name, "json"))
+        } catch {
+            // Half a photo is no use and takes up space the phone does not have.
+            deletePhoto(name)
+            throw error
+        }
         return name
     }
 

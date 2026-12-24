@@ -4,7 +4,7 @@ import XCTest
 final class RandomTapTests: XCTestCase {
     func testFiveMinutes() {
         continueAfterFailure = false
-        let app = start("-demo", "-month", "2", "-nostore")
+        let app = start("-demo", "-nostore")
         XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 20))
         var seed = UInt64(Date.now.timeIntervalSince1970)
         print("RANDOM seed \(seed)")

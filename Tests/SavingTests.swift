@@ -111,18 +111,63 @@ final class SavingTests: XCTestCase {
         XCTAssertEqual(model.setup.shownClockStyle, .dial)
     }
 
-    func testDeletingPhotosRemovesTheFiles() async throws {
+    /// The setup file cannot be written, like on a phone without any space left.
+    func testAFullPhoneSaysSoAndKeepsWhatWasThere() async throws {
         let model = AppModel()
         await add(model)
-        model.removeAllPhotos()
-        let left = try FileManager.default.contentsOfDirectory(atPath: Store.folder.path).filter { file in ["photo-", "large-", "source-", "cutout-", "look-"].contains { file.hasPrefix($0) } }
-        XCTAssertEqual(left, [])
-        XCTAssertTrue(Store.load().photos.isEmpty)
+        let before = model.setup, files = FileManager.default
+        try files.removeItem(at: Store.setupURL)
+        try files.createDirectory(at: Store.setupURL.appendingPathComponent("in the way"), withIntermediateDirectories: true)
+        defer { try? files.removeItem(at: Store.setupURL) }
+
+        let saved = await model.addPhoto(draft, look: PhotoLook(scene: nil, glow: .mint))
+        XCTAssertFalse(saved)
+        XCTAssertEqual(model.setup, before)
+        XCTAssertTrue(files.fileExists(atPath: Store.photoURL(before.photos[0]).path), "The old photo is still there")
+        XCTAssertEqual(try files.contentsOfDirectory(atPath: Store.folder.path).filter { $0.hasPrefix("photo-") }.count, 1)
+
+        XCTAssertFalse(model.couldNotSave)
+        model.update { $0.carName = "Midnight" }
+        XCTAssertTrue(model.couldNotSave)
     }
 
-    func testTheAppAsksForNoPermission() throws {
+    func testLooksFromVersionOneOpen() throws {
+        func open(_ file: String) throws -> PhotoLook { try JSONDecoder().decode(PhotoLook.self, from: Data(file.utf8)) }
+        XCTAssertEqual(try open(#"{"scene":"rain","glow":"mint","zoom":1.4,"offset":[0.1,-0.2]}"#),
+                       PhotoLook(scene: .rain, glow: .mint, zoom: 1.4, offset: CGSize(width: 0.1, height: -0.2)))
+        XCTAssertNil(try open(#"{"glow":"mint","zoom":1,"offset":[0,0]}"#).scene, "Their own background")
+        XCTAssertEqual(try open(#"{"scene":"no such scene"}"#), PhotoLook())
+        let own = PhotoLook(scene: nil, glow: .sky, zoom: 2)
+        XCTAssertEqual(try JSONDecoder().decode(PhotoLook.self, from: JSONEncoder().encode(own)), own)
+    }
+
+    /// Also the photos that only show with Plus.
+    func testEveryPictureCanBeSavedWithoutPlus() async throws {
+        let model = AppModel()
+        model.update { $0.hasPlus = true }
+        await add(model)
+        await add(model)
+        model.update { $0.hasPlus = false }
+        XCTAssertEqual(model.setup.photos.count, 2)
+        for name in model.setup.photos { XCTAssertNotNil(UIImage(contentsOfFile: Store.largePhotoURL(name).path)) }
+    }
+
+    func testDeletingEverythingRemovesTheFilesAndKeepsPlus() async throws {
+        let model = AppModel()
+        await add(model)
+        model.update { $0.hasPlus = true; $0.carName = "Midnight"; $0.countdownTitle = "Road trip"; $0.countdownDate = .now }
+        XCTAssertTrue(model.hasMadeSomething)
+        model.deleteEverything()
+        XCTAssertFalse(model.hasMadeSomething)
+        XCTAssertEqual(Store.load(), Setup(hasPlus: true))
+        let left = try FileManager.default.contentsOfDirectory(atPath: Store.folder.path).filter { file in ["photo-", "large-", "source-", "cutout-", "look-"].contains { file.hasPrefix($0) } }
+        XCTAssertEqual(left, [])
+    }
+
+    /// Only for putting a finished picture in the photo library, when the person chooses that.
+    func testTheOnlyPermissionIsSavingAPicture() throws {
         let info = try XCTUnwrap(Bundle.main.infoDictionary)
-        XCTAssertEqual(info.keys.filter { $0.hasSuffix("UsageDescription") }, [])
+        XCTAssertEqual(info.keys.filter { $0.hasSuffix("UsageDescription") }, ["NSPhotoLibraryAddUsageDescription"])
         XCTAssertEqual(Bundle.main.bundleIdentifier, "com.carglance.app")
     }
 }

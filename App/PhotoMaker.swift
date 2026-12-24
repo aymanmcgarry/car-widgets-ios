@@ -91,6 +91,17 @@ struct PhotoLook: Codable, Equatable {
     /// How far the photo is moved, as a part of the widget's width.
     var offset = CGSize.zero
 
+    init(scene: Backdrop? = .night, glow: Glow = .pink, zoom: CGFloat = 1, offset: CGSize = .zero) {
+        (self.scene, self.glow, self.zoom, self.offset) = (scene, glow, zoom, offset)
+    }
+    /// Reads each part by itself, so looks saved by an older version always open.
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        func read<Value: Decodable>(_ key: CodingKeys) -> Value? { try? values.decodeIfPresent(Value.self, forKey: key) }
+        self.init(scene: values.contains(.scene) ? read(.scene) ?? .night : nil, glow: read(.glow) ?? .pink, zoom: read(.zoom) ?? 1, offset: read(.offset) ?? .zero)
+    }
+    private enum CodingKeys: String, CodingKey { case scene, glow, zoom, offset }
+
     /// Keeps the car in the picture, and a plain photo without empty edges.
     func kept(inside draft: DraftPhoto) -> PhotoLook {
         var look = self

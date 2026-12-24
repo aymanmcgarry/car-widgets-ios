@@ -69,6 +69,7 @@ extension XCTestCase {
         try open(app.buttons["On my phone. Shows on your Home Screen"], "10-phone-guide", shows: app.staticTexts["Put it on your phone"])
         tap(app.buttons["Done"])
         try open(app.buttons["Settings"], "17-settings", shows: app.buttons["Restore purchase"])
+        XCTAssertTrue(app.buttons["Send feedback"].exists && app.buttons["Save my picture"].exists && app.buttons["Delete everything I made"].exists)
         try open(app.buttons["Privacy"], "17-privacy", shows: app.staticTexts["We collect nothing"])
         goBack(app)
         goBack(app)

@@ -16,6 +16,9 @@ final class AppModel {
     /// The photo being fitted. Setting it opens the fitting screen.
     var draft: DraftPhoto?
 
+    /// The phone was full, so the last change is only kept until the app closes.
+    var couldNotSave = false
+
     private let photoMaker = PhotoMaker()
 
     var started: Bool {
@@ -47,15 +50,18 @@ final class AppModel {
 
     init() { loadHero() }
 
-    func update(_ change: (inout Setup) -> Void) {
+    @discardableResult
+    func update(_ change: (inout Setup) -> Void) -> Bool {
         var next = setup
         change(&next)
-        guard next != setup else { return }
+        guard next != setup else { return true }
         let photosChanged = next.shownPhotos != setup.shownPhotos
         setup = next
-        Store.save(next)
+        let isSaved = Store.save(next)
+        if !isSaved { couldNotSave = true }
         if photosChanged { loadHero() }
         WidgetCenter.shared.reloadAllTimelines()
+        return isSaved
     }
 
     /// Plus with an end date stops on that date, also without a connection.
@@ -107,8 +113,8 @@ final class AppModel {
               let large = await photoMaker.render(draft, look: look, side: PhotoMaker.appSide),
               let parts = await photoMaker.parts(of: draft, look: look),
               let name = try? Store.savePhoto(small, large: large, parts: parts) else { return false }
-        let old = setup.photos
-        update { setup in
+        let old = setup
+        let isSaved = update { setup in
             if let saved = draft.saved, let place = setup.photos.firstIndex(of: saved) {
                 setup.photos[place] = name
             } else if setup.hasPlus {
@@ -119,19 +125,30 @@ final class AppModel {
             }
             setup.glow = look.glow
         }
-        for gone in old where !setup.photos.contains(gone) { Store.deletePhoto(gone) }
+        guard isSaved else {
+            // The fitting screen says so. The photos they had stay as they were.
+            setup = old
+            couldNotSave = false
+            loadHero()
+            Store.deletePhoto(name)
+            return false
+        }
+        for gone in old.photos where !setup.photos.contains(gone) { Store.deletePhoto(gone) }
         return true
     }
 
     func removePhoto(_ name: String) {
-        update { $0.photos.removeAll { $0 == name } }
+        // First the files, because that makes room on a full phone.
         Store.deletePhoto(name)
+        update { $0.photos.removeAll { $0 == name } }
     }
 
-    func removeAllPhotos() {
-        let old = setup.photos
-        update { $0.photos = [] }
-        old.forEach(Store.deletePhoto)
+    var hasMadeSomething: Bool { !setup.photos.isEmpty || !setup.carName.isEmpty || !setup.countdownTitle.isEmpty }
+
+    /// Everything the person made. Plus stays on for people who pay.
+    func deleteEverything() {
+        setup.photos.forEach(Store.deletePhoto)
+        update { $0 = Setup(hasPlus: $0.hasPlus, plusEnds: $0.plusEnds) }
     }
 }
 

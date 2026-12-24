@@ -6,6 +6,7 @@ final class TourTests: XCTestCase {
     override func setUp() { continueAfterFailure = false }
 
     func testNewPersonLooksAroundThenPicksAPhoto() {
+        let opened = Date.now
         let app = start("-fresh")
         XCTAssertTrue(app.buttons["Choose a photo"].waitForExistence(timeout: 20))
         snap("01-first-open")
@@ -24,25 +25,32 @@ final class TourTests: XCTestCase {
         app.buttons["Looks good"].doubleTap()
         XCTAssertTrue(app.buttons["Add to my car or phone"].waitForExistence(timeout: 15))
         snap("04-home-own-photo")
+        XCTAssertLessThan(Date.now.timeIntervalSince(opened), 120, "A new person sees their own widget within two minutes")
     }
 
     func testEveryScreen() throws {
-        let app = start("-demo", "-month", "2", "-nostore")
+        let app = start("-demo", "-nostore")
         try visitEveryScreen(app) { snap($0) }
     }
 
     func testEveryScreenWithTheLargestText() throws {
-        let app = start("-demo", "-month", "2", "-nostore", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL")
+        let app = start("-demo", "-nostore", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL")
         try visitEveryScreen(app) { snap("large-\($0)") }
     }
 
     func testFittingACarThatWasCutOut() {
-        let app = start("-demo", "-fit", "-month", "2")
+        let app = start("-demo", "-fit")
         XCTAssertTrue(app.buttons["Night glow"].waitForExistence(timeout: 20))
         snap("03-fit-night")
         app.descendants(matching: .any)["Your photo in the widget"].firstMatch.swipeLeft()
         app.buttons["Violet"].tap()
         snap("03-fit-moved")
+        // A phone call or another app in between changes nothing.
+        XCUIDevice.shared.press(.home)
+        sleep(1)
+        app.activate()
+        XCTAssertTrue(app.buttons["Violet"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Violet"].isSelected)
         app.buttons["Northern lights, part of Plus"].tap()
         XCTAssertTrue(app.buttons["Use it with Plus"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["Looks good"].exists)
@@ -75,7 +83,7 @@ final class TourTests: XCTestCase {
     }
 
     func testPlusWithTwentyPhotos() {
-        let app = start("-demo", "-plus", "-many", "-month", "6")
+        let app = start("-demo", "-plus", "-many")
         tap(app.buttons["row-photo"], timeout: 30)
         let full = app.buttons["All 20 photos added"]
         XCTAssertTrue(full.waitForExistence(timeout: 10))
@@ -92,7 +100,7 @@ final class TourTests: XCTestCase {
         goBack(app)
         tap(app.buttons["row-clock"])
         XCTAssertTrue(app.buttons["Dial"].waitForExistence(timeout: 5))
-        for style in ["Dial", "Digits", "Bar", "Gauge", "Flip", "Orbit", "Words", "Dots", "Horizon", "Date"] {
+        for style in ["Dial", "Digits", "Bar", "Gauge", "Flip", "Orbit", "Date"] {
             app.buttons[style].tap()
             snap("plus-clock-\(style)")
         }
@@ -116,7 +124,7 @@ final class TourTests: XCTestCase {
     }
 
     func testNoStore() {
-        let app = start("-demo", "-month", "2", "-nostore")
+        let app = start("-demo", "-nostore")
         tap(app.buttons["row-countdown"], timeout: 20)
         tap(app.buttons["Add it with Plus"])
         XCTAssertTrue(app.buttons["Try again"].waitForExistence(timeout: 10))
@@ -137,7 +145,7 @@ final class TourTests: XCTestCase {
         let session = try SKTestSession(configurationFileNamed: "Plus")
         session.resetToDefaultState()
         session.clearTransactions()
-        let app = start("-demo", "-once", "-month", "2")
+        let app = start("-demo", "-once")
         XCTAssertFalse(app.buttons["buy"].waitForExistence(timeout: 6), "Not before a widget is in place")
         sayItWorkedInTheCar(app)
         XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 20))
@@ -154,7 +162,7 @@ final class TourTests: XCTestCase {
     }
 
     func testPlusDoesNotOpenByItselfWithoutAPrice() {
-        let app = start("-demo", "-once", "-month", "2", "-nostore")
+        let app = start("-demo", "-once", "-nostore")
         sayItWorkedInTheCar(app)
         XCTAssertFalse(app.buttons["Restore"].waitForExistence(timeout: 6))
     }
@@ -165,7 +173,7 @@ final class TourTests: XCTestCase {
         session.clearTransactions()
         session.disableDialogs = true
         defer { session.clearTransactions() }
-        let app = start("-demo", "-month", "2")
+        let app = start("-demo")
         tap(app.buttons["row-countdown"], timeout: 20)
         tap(app.buttons["Add it with Plus"])
         let buy = app.buttons["buy"]

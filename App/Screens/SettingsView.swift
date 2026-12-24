@@ -8,7 +8,7 @@ struct SettingsView: View {
     @State private var asksToDelete = false
     @State private var managesPlan = false
 
-    private var photoCount: Int { model.setup.photos.count }
+    private var photos: [String] { model.setup.photos }
 
     var body: some View {
         @Bindable var purchases = purchases
@@ -35,17 +35,22 @@ struct SettingsView: View {
                 group {
                     row("Help with car setup") { model.path.append(.carGuide) }
                     divider
-                    row("Contact us") { openURL(Links.support) }
+                    row("Send feedback") { openURL(Links.support) }
                 }
                 group {
                     row("Privacy") { model.path.append(.privacy) }
                     divider
                     row("Terms") { openURL(Links.terms) }
                 }
-                if photoCount > 0 {
+                if model.hasMadeSomething {
                     group {
+                        // Free for everyone, also for photos that only show with Plus.
+                        if !photos.isEmpty {
+                            ShareLink(items: photos.map(Store.largePhotoURL)) { label(photos.count == 1 ? "Save my picture" : "Save my pictures") }
+                            divider
+                        }
                         Button { asksToDelete = true } label: {
-                            Text(photoCount == 1 ? "Delete my photo" : "Delete my photos").foregroundStyle(Glow.pink.color)
+                            Text("Delete everything I made").foregroundStyle(Glow.pink.color)
                                 .frame(maxWidth: .infinity, minHeight: 54, alignment: .leading).contentShape(.rect)
                         }
                     }
@@ -58,11 +63,10 @@ struct SettingsView: View {
         .onChange(of: managesPlan) { _, isOpen in if !isOpen { Task { await purchases.refresh() } } }
         .disabled(purchases.busy)
         .overlay { if purchases.busy { ProgressView().controlSize(.large).tint(Color.ink) } }
-        .confirmationDialog(photoCount == 1 ? "Delete your photo from this app?" : "Delete all \(photoCount) photos from this app?",
-                            isPresented: $asksToDelete, titleVisibility: .visible) {
-            Button("Delete", role: .destructive) { model.removeAllPhotos() }
+        .confirmationDialog("Delete your photos, car name and countdown?", isPresented: $asksToDelete, titleVisibility: .visible) {
+            Button("Delete", role: .destructive) { model.deleteEverything() }
         } message: {
-            Text("The ones in your photo library stay.")
+            Text("This cannot be undone. Photos in your photo library stay.")
         }
         .alert(purchases.message ?? "", isPresented: Binding(get: { purchases.message != nil && !model.showsPlus }, set: { if !$0 { purchases.message = nil } })) {
             Button("OK") {}
@@ -77,14 +81,16 @@ struct SettingsView: View {
     }
 
     private func row(_ title: LocalizedStringResource, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack {
-                Text(title)
-                Spacer()
-                Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.soft)
-            }
-            .frame(minHeight: 54).contentShape(.rect)
+        Button(action: action) { label(title) }
+    }
+
+    private func label(_ title: LocalizedStringResource) -> some View {
+        HStack {
+            Text(title)
+            Spacer()
+            Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.soft)
         }
+        .frame(minHeight: 54).contentShape(.rect)
     }
 }
 
@@ -96,7 +102,7 @@ struct PrivacyView: View {
                 part("Your photos stay on your phone", "The app only sees the photos you pick. Cutting out your car happens on your iPhone, and nothing is uploaded.")
                 part("We collect nothing", "There is no account, no ads and no tracking. We do not know who you are or how you use the app.")
                 part("Apple handles payments", "If you buy Plus, Apple takes the payment. We never see your card or your name.")
-                part("Deleting", "Use Delete my photo in Settings, or delete the app, and everything is gone.")
+                part("Deleting", "Use Delete everything I made in Settings, or delete the app, and it is all gone.")
                 Link("Read the full policy", destination: Links.privacy).font(.sora(16, .semibold)).foregroundStyle(Glow.pink.color)
                     .frame(minHeight: 44)
             }
