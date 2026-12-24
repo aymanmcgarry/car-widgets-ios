@@ -18,7 +18,7 @@ struct FitPhotoView: View {
     private var needsPlus: Bool { !model.setup.hasPlus && look.scene?.needsPlus == true }
 
     var body: some View {
-        Page(title: "Fit your photo") {
+        Page(title: String(localized: "Fit your photo")) {
             VStack(spacing: 20) {
                 picture
                 Text("Drag or pinch to fit").font(.sora(17)).foregroundStyle(Color.soft)
@@ -64,7 +64,7 @@ struct FitPhotoView: View {
     private var scenes: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(alignment: .top, spacing: 12) {
-                scene(nil, "My own") {
+                scene(nil, String(localized: "My own")) {
                     Image(uiImage: draft.photo).resizable().scaledToFill()
                 }
                 ForEach(Backdrop.available) { backdrop in
@@ -91,7 +91,7 @@ struct FitPhotoView: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(locked ? "\(name), part of Plus" : name)
+        .accessibilityLabel(locked ? String(localized: "\(name), part of Plus") : name)
         .accessibilityAddTraits(chosen ? [.isButton, .isSelected] : .isButton)
     }
 

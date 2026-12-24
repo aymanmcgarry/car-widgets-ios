@@ -6,8 +6,8 @@ struct HomeView: View {
     private var setup: Setup { model.setup }
     private var hasPhoto: Bool { !setup.shownPhotos.isEmpty }
     private var title: String {
-        if model.justGotPlus { return "Plus is on" }
-        return setup.carName.isEmpty ? "Your widgets" : setup.carName
+        if model.justGotPlus { return String(localized: "Plus is on") }
+        return setup.carName.isEmpty ? String(localized: "Your widgets") : setup.carName
     }
 
     var body: some View {
@@ -96,17 +96,17 @@ struct HomeView: View {
     private func detail(_ kind: WidgetKindID) -> String {
         switch kind {
         case .photo:
-            if !hasPhoto { return "Add your car" }
-            return setup.shownPhotos.count > 1 ? "\(setup.shownPhotos.count) photos taking turns" : "Your car, full widget"
-        case .clock: return setup.shownClockStyle == .ring ? "Fills through the day" : "\(setup.shownClockStyle.title) style"
-        case .countdown: return setup.countdownDate == nil ? "Days to go" : setup.countdownTitle
-        case .name: return setup.carName.isEmpty ? "Name your car" : setup.carName
+            if !hasPhoto { return String(localized: "Add your car") }
+            return setup.shownPhotos.count > 1 ? String(localized: "\(setup.shownPhotos.count) photos taking turns") : String(localized: "Your car, full widget")
+        case .clock: return setup.shownClockStyle == .ring ? String(localized: "Fills through the day") : String(localized: "\(setup.shownClockStyle.title) style")
+        case .countdown: return setup.countdownDate == nil ? String(localized: "Days to go") : setup.countdownTitle
+        case .name: return setup.carName.isEmpty ? String(localized: "Name your car") : setup.carName
         }
     }
 
     @ViewBuilder private var buttons: some View {
         if model.justGotPlus {
-            Button("Add \(model.wanted?.title ?? "them") to my screen") { model.path = [.place] }.buttonStyle(MainButton())
+            Button("Add \(model.wanted?.title ?? String(localized: "them")) to my screen") { model.path = [.place] }.buttonStyle(MainButton())
         } else if hasPhoto {
             Button("Add to my car or phone") { model.path = [.place] }.buttonStyle(MainButton())
         } else {

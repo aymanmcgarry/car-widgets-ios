@@ -14,3 +14,5 @@
 - Submitting to the App Store needs the owner's go-ahead.
 - No prices, ads or upgrade messages in widgets.
 - `App/PrivacyInfo.xcprivacy` must match what the code uses.
+- The app must stay ready for translation. Plain text in `Text`, `Button` and the page helpers translates by itself. Anything kept as a `String` goes through `String(localized:)`, or `localized()` in `Shared/Model.swift`, which also runs on Linux.
+- The first real update adds Spanish (Mexico), Portuguese (Brazil) and Japanese: app, paid screen, store page and screenshots together. The Words clock is written for English, so each language needs its own version of `clockWords`.

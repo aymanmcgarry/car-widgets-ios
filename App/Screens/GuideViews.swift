@@ -17,7 +17,7 @@ struct PlaceView: View {
         .onDisappear { model.justGotPlus = false }
     }
 
-    private func choice(_ title: String, _ detail: String, back: UInt32, to screen: Screen,
+    private func choice(_ title: LocalizedStringResource, _ detail: LocalizedStringResource, back: UInt32, to screen: Screen,
                         @ViewBuilder picture: () -> some View) -> some View {
         Button { model.path.append(screen) } label: {
             VStack(spacing: 0) {
@@ -37,7 +37,7 @@ struct PlaceView: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityElement(children: .ignore).accessibilityLabel("\(title). \(detail)").accessibilityAddTraits(.isButton)
+        .accessibilityElement(children: .ignore).accessibilityLabel(Text(title) + Text(verbatim: ". ") + Text(detail)).accessibilityAddTraits(.isButton)
     }
 }
 
@@ -99,7 +99,7 @@ struct NotShowingView: View {
         }
     }
 
-    private func tip(_ icon: String, _ title: String, _ detail: String) -> some View {
+    private func tip(_ icon: String, _ title: LocalizedStringResource, _ detail: LocalizedStringResource) -> some View {
         HStack(alignment: .top, spacing: 15) {
             Image(systemName: icon).font(.system(size: 20, weight: .semibold)).foregroundStyle(Glow.pink.color)
                 .frame(width: 44, height: 44).background(Color.line, in: .rect(cornerRadius: 14))

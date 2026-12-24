@@ -57,10 +57,10 @@ struct FaceView: View {
     }
 }
 
-private func faceConfiguration(_ kind: WidgetKindID, _ about: String) -> some WidgetConfiguration {
+private func faceConfiguration(_ kind: WidgetKindID, _ about: LocalizedStringResource) -> some WidgetConfiguration {
     StaticConfiguration(kind: kind.rawValue, provider: FaceProvider(kind: kind)) { FaceView(kind: kind, entry: $0) }
         .configurationDisplayName(kind.title)
-        .description(about)
+        .description(Text(about))
         .supportedFamilies([.systemSmall])
         .contentMarginsDisabled()
 }

@@ -2,8 +2,14 @@
 
 Nothing here is submitted. The owner approves it first. Every claim is in `promises.md`.
 
-**Name:** Carglance: Car Widgets · **Subtitle:** Your car, glowing on the screen
-**Keywords:** car,widget,photo,dashboard,clock,countdown,garage,vehicle,ride,home screen,auto,night
+**Name:** Carglance: Car Photo Widgets (28 of 30 letters)
+**Subtitle:** Clock, countdown & dashboard (28 of 30)
+**Keywords:** vehicle,garage,auto,ride,drive,driver,road trip,glow,night,neon,scene,picture,home screen,name plate (100 of 100)
+
+These words are a first draft. Before the first submission, search each one in the App Store of the US, UK, Australia and Canada, and give each country its own page (rules 35 to 38).
+
+**First screenshot:** the car screen with the owner's own car on it. Caption: “Your car on your car screen.”
+
 
 ## Description
 Turn one photo of your car into a widget for the car screen and your iPhone.

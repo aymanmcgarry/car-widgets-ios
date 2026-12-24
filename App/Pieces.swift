@@ -92,7 +92,7 @@ private struct SwipeBack: UIViewControllerRepresentable {
 }
 
 struct Heading: View {
-    let text: String
+    let text: LocalizedStringResource
     var body: some View {
         Text(text).font(.sora(32, .semibold, relativeTo: .largeTitle)).tracking(-1.2)
             .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
@@ -130,7 +130,7 @@ struct GlowPicker: View {
 }
 
 struct StepList: View {
-    let steps: [(title: String, detail: String)]
+    let steps: [(title: LocalizedStringResource, detail: LocalizedStringResource)]
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(steps.indices, id: \.self) { index in

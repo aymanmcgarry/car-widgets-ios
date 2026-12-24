@@ -52,16 +52,16 @@ final class Purchases {
                 await transaction.finish()
                 await refresh()
             case .success(.unverified):
-                message = "Apple could not confirm this purchase. You can try Restore in a minute."
+                message = String(localized: "Apple could not confirm this purchase. You can try Restore in a minute.")
             case .pending:
-                message = "This purchase is waiting for approval. Plus turns on by itself once it is approved."
+                message = String(localized: "This purchase is waiting for approval. Plus turns on by itself once it is approved.")
             case .userCancelled:
                 break
             @unknown default:
                 break
             }
         } catch {
-            message = "The purchase did not go through. Please try again."
+            message = String(localized: "The purchase did not go through. Please try again.")
         }
     }
 
@@ -72,10 +72,10 @@ final class Purchases {
         do {
             try await sync()
             await refresh()
-            message = model.setup.hasPlus ? "Plus is on." : "No active plan was found for this Apple Account."
+            message = model.setup.hasPlus ? String(localized: "Plus is on.") : String(localized: "No active plan was found for this Apple Account.")
         } catch StoreKitError.userCancelled {
         } catch {
-            message = "Could not reach the App Store. Please try again."
+            message = String(localized: "Could not reach the App Store. Please try again.")
         }
     }
 

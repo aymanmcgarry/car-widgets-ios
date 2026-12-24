@@ -76,7 +76,7 @@ struct SettingsView: View {
             .padding(.horizontal, 18).background(Color.card, in: .rect(cornerRadius: 24))
     }
 
-    private func row(_ title: String, action: @escaping () -> Void) -> some View {
+    private func row(_ title: LocalizedStringResource, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack {
                 Text(title)
@@ -102,7 +102,7 @@ struct PrivacyView: View {
             }
         } footer: { EmptyView() }
     }
-    private func part(_ title: String, _ text: String) -> some View {
+    private func part(_ title: LocalizedStringResource, _ text: LocalizedStringResource) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             Text(title).font(.sora(18, .semibold))
             Text(text).font(.sora(16)).lineSpacing(4).foregroundStyle(Color.soft)
@@ -115,8 +115,8 @@ extension PlanNews {
     var line: String? {
         let day = Date.FormatStyle.dateTime.month(.wide).day()
         if isRefunded { return nil }
-        if cardFailed { return "Apple could not charge your card. Update it in your Apple Account to keep Plus." }
-        if let end { return end > .now ? "Plus stays on until \(end.formatted(day))" : nil }
-        return paidUntil > .now ? "Renews \(paidUntil.formatted(day))" : nil
+        if cardFailed { return String(localized: "Apple could not charge your card. Update it in your Apple Account to keep Plus.") }
+        if let end { return end > .now ? String(localized: "Plus stays on until \(end.formatted(day))") : nil }
+        return paidUntil > .now ? String(localized: "Renews \(paidUntil.formatted(day))") : nil
     }
 }

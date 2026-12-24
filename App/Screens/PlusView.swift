@@ -94,12 +94,12 @@ private struct NightGlow: View {
 }
 
 private struct CompareTable: View {
-    private let rows = [("Widgets", "2", "All 4"), ("Your photos", "1", "\(Setup.maxPhotos)"), ("Scenes", "1", "\(Backdrop.available.count)"),
-                        ("Clock styles", "1", "\(ClockStyle.available.count)"), ("Colors at once", "1", "One each"),
-                        ("New scene and clock", "None", "Monthly")]
+    private let rows = [(String(localized: "Widgets"), "2", String(localized: "All 4")), (String(localized: "Your photos"), "1", "\(Setup.maxPhotos)"), (String(localized: "Scenes"), "1", "\(Backdrop.available.count)"),
+                        (String(localized: "Clock styles"), "1", "\(ClockStyle.available.count)"), (String(localized: "Colors at once"), "1", String(localized: "One each")),
+                        (String(localized: "New scene and clock"), String(localized: "None"), String(localized: "Monthly"))]
     var body: some View {
         VStack(spacing: 0) {
-            line("", "Free", "Plus", isHead: true)
+            line("", String(localized: "Free"), String(localized: "Plus"), isHead: true)
             ForEach(rows, id: \.0) { row in
                 Color.line.frame(height: 1)
                 line(row.0, row.1, row.2)

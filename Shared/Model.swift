@@ -1,10 +1,20 @@
 import Foundation
 
+/// Words people see, in their own language once the app has it. Without a translation they stay as written.
+func localized(_ english: String) -> String { Bundle.main.localizedString(forKey: english, value: nil, table: nil) }
+
 enum WidgetKindID: String, Codable, CaseIterable, Identifiable {
     case photo, clock, countdown, name
 
     var id: String { rawValue }
-    var title: String { rawValue.capitalized }
+    var title: String {
+        switch self {
+        case .photo: localized("Photo")
+        case .clock: localized("Clock")
+        case .countdown: localized("Countdown")
+        case .name: localized("Name")
+        }
+    }
     var needsPlus: Bool { self == .countdown || self == .name }
 }
 
@@ -14,7 +24,21 @@ enum ClockStyle: String, Codable, CaseIterable, Identifiable {
     case gauge, flip, orbit, words, dots, horizon
 
     var id: String { rawValue }
-    var title: String { rawValue.capitalized }
+    var title: String {
+        switch self {
+        case .ring: localized("Ring")
+        case .dial: localized("Dial")
+        case .digits: localized("Digits")
+        case .bar: localized("Bar")
+        case .date: localized("Date")
+        case .gauge: localized("Gauge")
+        case .flip: localized("Flip")
+        case .orbit: localized("Orbit")
+        case .words: localized("Words")
+        case .dots: localized("Dots")
+        case .horizon: localized("Horizon")
+        }
+    }
     var needsPlus: Bool { self != .ring }
 }
 
@@ -26,13 +50,13 @@ enum Backdrop: String, Codable, CaseIterable, Identifiable {
     var needsPlus: Bool { self != .night }
     var title: String {
         switch self {
-        case .night: "Night glow"
-        case .aurora: "Northern lights"
-        case .rain: "City rain"
-        case .grid: "Neon grid"
-        case .dusk: "Desert dusk"
-        case .coast: "Moonlit coast"
-        case .tunnel: "Light tunnel"
+        case .night: localized("Night glow")
+        case .aurora: localized("Northern lights")
+        case .rain: localized("City rain")
+        case .grid: localized("Neon grid")
+        case .dusk: localized("Desert dusk")
+        case .coast: localized("Moonlit coast")
+        case .tunnel: localized("Light tunnel")
         }
     }
 }
@@ -225,11 +249,11 @@ struct CountdownText: Equatable {
         let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: now),
                                            to: calendar.startOfDay(for: target)).day ?? 0
         switch days {
-        case 0: (big, small) = ("Today", "")
-        case 1: (big, small) = ("1", "day to")
-        case 2...: (big, small) = ("\(days)", "days to")
-        case -1: (big, small) = ("1", "day since")
-        default: (big, small) = ("\(-days)", "days since")
+        case 0: (big, small) = (localized("Today"), "")
+        case 1: (big, small) = ("1", localized("day to"))
+        case 2...: (big, small) = ("\(days)", localized("days to"))
+        case -1: (big, small) = ("1", localized("day since"))
+        default: (big, small) = ("\(-days)", localized("days since"))
         }
         // The ring fills over the last 30 days.
         progress = days <= 0 ? 1 : max(0.04, 1 - Double(min(days, 30)) / 30)
@@ -275,7 +299,16 @@ enum Glow: String, Codable, CaseIterable, Identifiable {
     case pink, orange, violet, sky, mint, white
 
     var id: String { rawValue }
-    var name: String { rawValue.capitalized }
+    var name: String {
+        switch self {
+        case .pink: localized("Pink")
+        case .orange: localized("Orange")
+        case .violet: localized("Violet")
+        case .sky: localized("Sky")
+        case .mint: localized("Mint")
+        case .white: localized("White")
+        }
+    }
 
     var hex: UInt32 {
         switch self {

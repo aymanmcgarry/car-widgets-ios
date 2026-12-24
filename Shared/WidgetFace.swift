@@ -13,11 +13,11 @@ struct WidgetFace: View {
         case .clock:
             ClockFace(date: date, style: setup.shownClockStyle, glow: setup.glow(for: .clock))
         case .countdown:
-            CountdownFace(title: setup.countdownTitle.isEmpty ? "Road trip" : setup.countdownTitle,
+            CountdownFace(title: setup.countdownTitle.isEmpty ? String(localized: "Road trip") : setup.countdownTitle,
                           text: CountdownText(to: setup.countdownDate ?? date.addingTimeInterval(12 * 86400), now: date),
                           glow: setup.glow(for: .countdown))
         case .name:
-            NameFace(name: setup.carName.isEmpty ? "My ride" : setup.carName, glow: setup.glow(for: .name))
+            NameFace(name: setup.carName.isEmpty ? String(localized: "My ride") : setup.carName, glow: setup.glow(for: .name))
         }
     }
 }

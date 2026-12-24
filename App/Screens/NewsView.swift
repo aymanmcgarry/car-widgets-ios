@@ -24,7 +24,7 @@ struct NewsView: View {
         .task { car = await model.cutout() }
     }
 
-    @ViewBuilder private func part(_ title: String, _ drops: [Drop]) -> some View {
+    @ViewBuilder private func part(_ title: LocalizedStringResource, _ drops: [Drop]) -> some View {
         if !drops.isEmpty {
             VStack(alignment: .leading, spacing: 14) {
                 Text(title).font(.sora(20, .semibold)).accessibilityAddTraits(.isHeader)
@@ -38,7 +38,7 @@ struct NewsView: View {
             if drop != newest { Text(drop.monthName).font(.sora(16, .semibold)).foregroundStyle(Color.soft) }
             HStack(alignment: .top, spacing: 14) {
                 item(drop.scene.title, drop) { wear(drop.scene) } picture: { SceneTile(scene: drop.scene, car: car, glow: model.setup.glow) }
-                item("\(drop.clock.title) clock", drop) { model.path.append(.edit(.clock, drop.clock)) } picture: {
+                item(String(localized: "\(drop.clock.title) clock"), drop) { model.path.append(.edit(.clock, drop.clock)) } picture: {
                     ClockFace(date: .now, style: drop.clock, glow: model.setup.glow(for: .clock))
                 }
             }

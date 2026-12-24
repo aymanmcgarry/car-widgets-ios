@@ -17,7 +17,7 @@ struct EditView: View {
         if kind.needsPlus { draft.hasPlus = true }
         if !setup.hasPlus { draft.clockStyle = .ring }
         if let style { draft.clockStyle = style }
-        if kind == .countdown, draft.countdownTitle.isEmpty { draft.countdownTitle = "Road trip" }
+        if kind == .countdown, draft.countdownTitle.isEmpty { draft.countdownTitle = String(localized: "Road trip") }
         let start = draft.countdownDate ?? Calendar.current.date(byAdding: .day, value: 12, to: .now) ?? .now
         draft.countdownDate = start
         _draft = State(initialValue: draft)
@@ -103,7 +103,7 @@ struct EditView: View {
                             .background(chosen ? Color.ink : Color.chip, in: .rect(cornerRadius: 14))
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel(locked ? "\(style.title), part of Plus" : style.title)
+                        .accessibilityLabel(locked ? String(localized: "\(style.title), part of Plus") : style.title)
                         .accessibilityAddTraits(chosen ? .isSelected : [])
                     }
                 }
@@ -124,10 +124,10 @@ struct EditView: View {
         }
     }
 
-    private func field(_ label: String, text: Binding<String>, limit: Int, prompt: String) -> some View {
+    private func field(_ label: LocalizedStringResource, text: Binding<String>, limit: Int, prompt: LocalizedStringResource) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label).font(.sora(15)).foregroundStyle(Color.soft)
-            TextField(label, text: text, prompt: Text(prompt).foregroundStyle(Color.soft.opacity(0.6)))
+            TextField(String(localized: label), text: text, prompt: Text(prompt).foregroundStyle(Color.soft.opacity(0.6)))
                 .font(.sora(20, .semibold)).submitLabel(.done).focused($typing)
                 .onChange(of: text.wrappedValue) { _, new in
                     if new.count > limit { text.wrappedValue = String(new.prefix(limit)) }

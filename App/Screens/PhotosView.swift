@@ -8,7 +8,7 @@ struct PhotosView: View {
     private var isFull: Bool { setup.photos.count >= Setup.maxPhotos }
 
     var body: some View {
-        Page(title: "Photo") {
+        Page(title: String(localized: "Photo")) {
             if setup.hasPlus {
                 VStack(alignment: .leading, spacing: 18) {
                     Text(setup.photos.count > 1 ? "Your photos take turns, one an hour." : "Add more and they take turns, one an hour.")
