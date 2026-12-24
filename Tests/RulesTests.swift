@@ -1,3 +1,4 @@
+import ImageIO
 import XCTest
 @testable import Dashpane
 
@@ -24,6 +25,31 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(countdown(date(2027, 1, 5), date(2027, 1, 15)), "10 days since")
         // The clocks change on March 14, 2027, so that day has 23 hours.
         XCTAssertEqual(countdown(date(2027, 3, 15), date(2027, 3, 13, 12)), "2 days to")
+        // November 7 has 25 hours.
+        XCTAssertEqual(countdown(date(2027, 11, 8), date(2027, 11, 6, 23)), "2 days to")
+        XCTAssertEqual(countdown(date(2028, 3, 1), date(2028, 2, 28)), "2 days to")
+        XCTAssertEqual(countdown(date(2027, 1, 1), date(2026, 12, 31, 23, 59)), "1 day to")
+    }
+
+    func testTheRingFillsOverTheLastThirtyDays() {
+        func progress(_ days: Int) -> Double {
+            CountdownText(to: date(2027, 1, 31), now: date(2027, 1, 31 - days), calendar: calendar).progress
+        }
+        XCTAssertEqual(progress(0), 1)
+        XCTAssertEqual(progress(15), 0.5, accuracy: 0.001)
+        XCTAssertEqual(CountdownText(to: date(2028, 1, 1), now: date(2027, 1, 1), calendar: calendar).progress, 0.04)
+    }
+
+    func testTheDayStaysTheSameWhenTraveling() {
+        let picked = Day(date(2027, 1, 5, 20), calendar: calendar)
+        for zone in ["Asia/Tokyo", "Pacific/Honolulu", "Pacific/Kiritimati", "Europe/London"] {
+            var there = calendar
+            there.timeZone = TimeZone(identifier: zone)!
+            XCTAssertEqual(Day(picked.date(calendar: there), calendar: there), picked, zone)
+            let now = there.date(from: DateComponents(year: 2027, month: 1, day: 4, hour: 23))!
+            XCTAssertEqual(CountdownText(to: picked.date(calendar: there), now: now, calendar: there).big, "1", zone)
+        }
+        XCTAssertEqual(Calendar.here.identifier, .gregorian)
     }
 
     func testFreeKeepsOnePhotoRingAndOneColor() {
@@ -73,6 +99,9 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(time(21, 41, false), "9:41")
         XCTAssertEqual(time(21, 41, true), "21:41")
         XCTAssertEqual(time(9, 5, true), "09:05")
+        for (place, expected) in ["en_US": false, "en_GB": true, "de_DE": true, "fr_FR": true, "zh_TW": false, "ko_KR": false] {
+            XCTAssertEqual(uses24Hours(Locale(identifier: place)), expected, place)
+        }
     }
 
     func testCountdownUpdatesAtMidnight() {
@@ -103,6 +132,33 @@ final class PhotoTests: XCTestCase {
         let data = await maker.render(draft, look: PhotoLook(night: false), side: PhotoMaker.widgetSide)
         let image = try XCTUnwrap(data.flatMap(UIImage.init(data:)))
         XCTAssertEqual(image.size, CGSize(width: 720, height: 720))
+    }
+
+    func testOddPhotosStillFit() async throws {
+        let maker = PhotoMaker()
+        // Wide, tall, tiny and 48 megapixels.
+        for size in [CGSize(width: 6000, height: 300), CGSize(width: 300, height: 6000), CGSize(width: 12, height: 9), CGSize(width: 8000, height: 6000)] {
+            let format = UIGraphicsImageRendererFormat()
+            format.scale = 1
+            let file = UIGraphicsImageRenderer(size: size, format: format).jpegData(withCompressionQuality: 0.5) {
+                UIColor.gray.setFill(); $0.fill(CGRect(origin: .zero, size: size))
+            }
+            let prepared = await maker.prepare(file)
+            let draft = try XCTUnwrap(prepared, "\(size)")
+            let data = await maker.render(draft, look: PhotoLook(night: false), side: PhotoMaker.widgetSide)
+            XCTAssertEqual(data.flatMap(UIImage.init(data:))?.size.width, 720, "\(size)")
+        }
+    }
+
+    func testAPhotoTakenSidewaysIsTurned() async throws {
+        let plain = try XCTUnwrap(UIImage(data: jpeg(CGSize(width: 400, height: 200)))?.cgImage)
+        let file = NSMutableData()
+        let writer = try XCTUnwrap(CGImageDestinationCreateWithData(file, "public.jpeg" as CFString, 1, nil))
+        CGImageDestinationAddImage(writer, plain, [kCGImagePropertyOrientation: 6] as CFDictionary)
+        XCTAssertTrue(CGImageDestinationFinalize(writer))
+        let draft = await PhotoMaker().prepare(file as Data)
+        let size = try XCTUnwrap(draft?.photo.size)
+        XCTAssertGreaterThan(size.height, size.width)
     }
 
     func testAFileThatIsNotAPhotoIsRefused() async {

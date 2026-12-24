@@ -21,55 +21,19 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.buttons["Looks good"].waitForExistence(timeout: 30))
         sleep(1)
         snap("03-fit")
-        app.buttons["Looks good"].tap()
+        app.buttons["Looks good"].doubleTap()
         XCTAssertTrue(app.buttons["Add to my car or phone"].waitForExistence(timeout: 15))
         snap("04-home-own-photo")
     }
 
-    func testScreensWithAPhoto() {
-        let app = start("-demo")
-        XCTAssertTrue(app.buttons["Add to my car or phone"].waitForExistence(timeout: 20))
-        snap("04-home")
-        app.buttons["row-clock"].tap()
-        XCTAssertTrue(app.buttons["Save"].waitForExistence(timeout: 5))
-        snap("06-clock")
-        app.buttons["Dial, part of Plus"].tap()
-        XCTAssertTrue(app.buttons["Use it with Plus"].waitForExistence(timeout: 5))
-        snap("06-clock-dial")
-        app.buttons["Digits, part of Plus"].tap()
-        snap("06-clock-digits")
-        app.buttons["Back"].tap()
-        tap(app.buttons["row-countdown"])
-        XCTAssertTrue(app.buttons["Add it with Plus"].waitForExistence(timeout: 5))
-        snap("12-countdown")
-        app.buttons["Back"].tap()
-        tap(app.buttons["row-name"])
-        XCTAssertTrue(app.buttons["Add it with Plus"].waitForExistence(timeout: 5))
-        snap("12-name")
-        app.buttons["Back"].tap()
-        tap(app.buttons["row-photo"])
-        XCTAssertTrue(app.buttons["Change photo"].waitForExistence(timeout: 5))
-        snap("03-photo")
-        app.buttons["Back"].tap()
-        tap(app.buttons["Add to my car or phone"])
-        let car = app.buttons["In my car. Needs CarPlay and iOS 26 or later"]
-        XCTAssertTrue(car.waitForExistence(timeout: 5))
-        snap("07-place")
-        car.tap()
-        XCTAssertTrue(app.buttons["I don’t see it"].waitForExistence(timeout: 5))
-        snap("08-car-guide")
-        app.buttons["I don’t see it"].tap()
-        XCTAssertTrue(app.staticTexts["Not showing up?"].waitForExistence(timeout: 5))
-        snap("16-not-showing")
-        app.buttons["Back"].tap()
-        app.buttons["Back"].tap()
-        tap(app.buttons["On my phone. Shows on your Home Screen"])
-        XCTAssertTrue(app.staticTexts["Put it on your phone"].waitForExistence(timeout: 5))
-        snap("10-phone-guide")
-        app.buttons["Done"].tap()
-        tap(app.buttons["Settings"])
-        XCTAssertTrue(app.buttons["Restore purchase"].waitForExistence(timeout: 5))
-        snap("17-settings")
+    func testEveryScreen() throws {
+        let app = start("-demo", "-nostore")
+        try visitEveryScreen(app) { snap($0) }
+    }
+
+    func testEveryScreenWithTheLargestText() throws {
+        let app = start("-demo", "-nostore", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL")
+        try visitEveryScreen(app) { snap("large-\($0)") }
     }
 
     func testFittingACarThatWasCutOut() {
@@ -86,16 +50,71 @@ final class TourTests: XCTestCase {
         snap("03-fit-saved")
     }
 
-    func testVeryLargeText() {
-        let app = start("-demo", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL")
-        XCTAssertTrue(app.buttons["Add to my car or phone"].waitForExistence(timeout: 20))
-        snap("z-large-home")
-        app.buttons["row-countdown"].tap()
-        XCTAssertTrue(app.buttons["Add it with Plus"].waitForExistence(timeout: 5))
-        snap("z-large-countdown")
-        app.buttons["Add it with Plus"].tap()
-        sleep(3)
-        snap("z-large-plus")
+    func testWordsSurviveClosingTheApp() {
+        let app = start("-demo", "-plus")
+        tap(app.buttons["row-name"], timeout: 20)
+        let field = app.textFields["Your car’s name"]
+        XCTAssertTrue(tap(field))
+        field.typeText(" Two")
+        XCUIDevice.shared.press(.home)
+        sleep(2)
+        app.terminate()
+        app.launchArguments = []
+        app.launch()
+        XCTAssertTrue(app.staticTexts["Midnight Two"].firstMatch.waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["Add to my car or phone"].exists, "The photo is still there")
+    }
+
+    func testPlusWithTwentyPhotos() {
+        let app = start("-demo", "-plus", "-many")
+        tap(app.buttons["row-photo"], timeout: 30)
+        let full = app.buttons["All 20 photos added"]
+        XCTAssertTrue(full.waitForExistence(timeout: 10))
+        XCTAssertFalse(full.isEnabled)
+        snap("plus-20-photos")
+        app.swipeUp(velocity: .fast)
+        app.swipeDown(velocity: .fast)
+        app.buttons["Remove photo"].firstMatch.tap()
+        sleep(1)
+        snap("plus-remove-photo")
+        // The last one is the button in the question, the others are on the photos.
+        app.buttons.matching(identifier: "Remove photo").allElementsBoundByIndex.last?.tap()
+        XCTAssertTrue(app.buttons["Add a photo"].waitForExistence(timeout: 5))
+        tap(app.buttons["Back"])
+        tap(app.buttons["row-clock"])
+        XCTAssertTrue(app.buttons["Dial"].waitForExistence(timeout: 5))
+        for style in ["Dial", "Digits", "Bar", "Date"] {
+            app.buttons[style].tap()
+            snap("plus-clock-\(style)")
+        }
+        app.buttons["Mint"].tap()
+        app.buttons["Save"].tap()
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Date style'")).firstMatch.waitForExistence(timeout: 5))
+        snap("plus-home")
+    }
+
+    /// Thailand counts years differently, and Germany uses 24 hours.
+    func testOtherPlaces() {
+        var app = start("-demo", "-plus", "-AppleLocale", "th_TH@calendar=buddhist")
+        tap(app.buttons["row-countdown"], timeout: 20)
+        XCTAssertTrue(app.descendants(matching: .any)["12 days to Road trip"].firstMatch.waitForExistence(timeout: 10))
+        snap("place-thailand")
+        app.terminate()
+        app = start("-demo", "-plus", "-AppleLocale", "de_DE")
+        tap(app.buttons["row-clock"], timeout: 20)
+        XCTAssertTrue(app.buttons["Save"].waitForExistence(timeout: 10))
+        snap("place-germany")
+    }
+
+    func testNoStore() {
+        let app = start("-demo", "-nostore")
+        tap(app.buttons["row-countdown"], timeout: 20)
+        tap(app.buttons["Add it with Plus"])
+        XCTAssertTrue(app.buttons["Try again"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["buy"].exists)
+        app.buttons["Restore"].tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 5))
+        app.alerts.buttons["OK"].tap()
     }
 
     func testBuyingPlusFromTheCountdown() throws {
@@ -109,8 +128,12 @@ final class TourTests: XCTestCase {
         tap(app.buttons["Add it with Plus"])
         let buy = app.buttons["buy"]
         let isReady = buy.waitForExistence(timeout: 15)
-        snap("13-plus")
+        snap("13-plus-price")
         XCTAssertTrue(isReady)
+        XCTAssertTrue(buy.label.contains("$19.99"))
+        XCTAssertTrue(app.staticTexts["One payment, yours for good. No subscription."].exists)
+        XCTAssertTrue(app.links["Terms"].exists || app.buttons["Terms"].exists)
+        XCTAssertTrue(app.buttons["Restore"].exists && app.buttons["Privacy"].exists && app.buttons["Close"].exists)
         buy.tap()
         XCTAssertTrue(app.buttons["Add Countdown to my screen"].waitForExistence(timeout: 20))
         snap("15-plus-is-on")

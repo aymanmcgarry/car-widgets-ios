@@ -27,7 +27,12 @@ struct Setup: Codable, Equatable {
     var widgetGlow: [String: Glow] = [:]
     var clockStyle = ClockStyle.ring
     var countdownTitle = ""
-    var countdownDate: Date?
+    var countdownDay: Day?
+
+    var countdownDate: Date? {
+        get { countdownDay?.date() }
+        set { countdownDay = newValue.map { Day($0) } }
+    }
 
     // The rules for free and Plus live here, so the app and the widgets always agree.
 
@@ -67,13 +72,56 @@ struct Setup: Codable, Equatable {
     }
 }
 
+extension Setup {
+    private enum CodingKeys: String, CodingKey {
+        case hasPlus, carName, photos, glow, widgetGlow, clockStyle, countdownTitle, countdownDay
+    }
+
+    /// Reads each part by itself, so one damaged or missing part never costs the person the rest.
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        func read<Value: Decodable>(_ key: CodingKeys) -> Value? { try? values.decodeIfPresent(Value.self, forKey: key) }
+        self.init()
+        hasPlus = read(.hasPlus) ?? hasPlus
+        carName = read(.carName) ?? carName
+        photos = read(.photos) ?? photos
+        glow = read(.glow) ?? glow
+        widgetGlow = read(.widgetGlow) ?? widgetGlow
+        clockStyle = read(.clockStyle) ?? clockStyle
+        countdownTitle = read(.countdownTitle) ?? countdownTitle
+        countdownDay = read(.countdownDay)
+    }
+}
+
+/// A day on the calendar, such as January 5, 2027. It stays that day when the person travels to another time zone.
+struct Day: Codable, Equatable {
+    let year: Int, month: Int, day: Int
+
+    init(_ date: Date, calendar: Calendar = .here) {
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        (year, month, day) = (parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+    }
+    func date(calendar: Calendar = .here) -> Date {
+        calendar.date(from: DateComponents(year: year, month: month, day: day)) ?? .now
+    }
+}
+
+extension Calendar {
+    /// Counts days the same way for everyone, also on phones set to another calendar.
+    static var here: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .current
+        return calendar
+    }
+}
+
 /// What the countdown says on a given day.
 struct CountdownText: Equatable {
     let big: String
     let small: String
     let progress: Double
 
-    init(to target: Date, now: Date, calendar: Calendar = .current) {
+    init(to target: Date, now: Date, calendar: Calendar = .here) {
         let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: now),
                                            to: calendar.startOfDay(for: target)).day ?? 0
         switch days {
@@ -96,8 +144,8 @@ func clockParts(_ date: Date, uses24Hours: Bool, calendar: Calendar = .current) 
 }
 
 /// True when the phone is set to 24-hour time.
-var phoneUses24Hours: Bool {
-    DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: .current)?.contains("a") == false
+func uses24Hours(_ locale: Locale = .current) -> Bool {
+    DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: locale)?.contains("H") == true
 }
 
 /// How much of the day has passed, from 0 to 1.

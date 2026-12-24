@@ -7,7 +7,8 @@ Working name: Dashpane. Needs iOS 26.
 - `Tests/` the rules, photos and purchases. `UITests/` a walk through the app and the real widgets.
 - `design/` the approved look and all 17 screens.
 - `scripts/make_project.py` writes the Xcode project. New Swift files need no change to it.
-- To test on a Mac at GitHub, change `ci/mac-run.txt` and push.
+- `docs/promises.md` lists every promise the app makes and the test that proves it. `scripts/check_promises.py` checks the list.
+- To test on Macs at GitHub, change `ci/mac-run.txt` and push. iOS 26.2 runs everything with test purchases, iOS 27 runs the rest.
 
 ## Before the App Store
 - Fill in the contact address and privacy page in `App/Links.swift`. Both wait on the owner's company name and website.

@@ -9,10 +9,12 @@ struct DashpaneApp: App {
     init() {
         #if DEBUG
         Demo.prepare()
+        let model = AppModel(), purchases = Demo.purchases(model)
+        #else
+        let model = AppModel(), purchases = Purchases(model: model)
         #endif
-        let model = AppModel()
         _model = State(initialValue: model)
-        _purchases = State(initialValue: Purchases(model: model))
+        _purchases = State(initialValue: purchases)
     }
 
     var body: some Scene {

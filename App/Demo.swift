@@ -1,4 +1,5 @@
 #if DEBUG
+import StoreKit
 import SwiftUI
 
 /// Starting points for tests. Not part of the App Store version.
@@ -15,12 +16,19 @@ enum Demo {
             var setup = Setup()
             setup.hasPlus = arguments.contains("-plus")
             let small = picture(side: 720), large = picture(side: 1200)
-            setup.photos = (try? Store.savePhoto(small, large: large)).map { [$0] } ?? []
+            let count = arguments.contains("-many") ? Setup.maxPhotos : 1
+            setup.photos = (0..<count).compactMap { _ in try? Store.savePhoto(small, large: large) }
             setup.carName = "Midnight"
             setup.countdownTitle = "Road trip"
             setup.countdownDate = Calendar.current.date(byAdding: .day, value: 12, to: .now)
             Store.save(setup)
         }
+    }
+
+    /// With `-nostore`, the App Store cannot be reached.
+    static func purchases(_ model: AppModel) -> Purchases {
+        guard ProcessInfo.processInfo.arguments.contains("-nostore") else { return Purchases(model: model) }
+        return Purchases(model: model, find: { nil }, sync: { throw URLError(.notConnectedToInternet) })
     }
 
     /// A photo with its car already cut out, because the simulator cannot do that part.

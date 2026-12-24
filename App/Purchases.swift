@@ -4,7 +4,7 @@ import StoreKit
 /// Plus: one payment, kept for good. Apple handles the money, the app only asks if it was paid.
 @MainActor @Observable
 final class Purchases {
-    static let plusID = "com.dashpane.app.plus.forever"
+    nonisolated static let plusID = "com.dashpane.app.plus.forever"
 
     private(set) var plus: Product?
     private(set) var couldNotLoad = false
@@ -12,8 +12,16 @@ final class Purchases {
     var message: String?
 
     private let model: AppModel
+    private let find: () async throws -> Product?
+    private let sync: () async throws -> Void
 
-    init(model: AppModel) { self.model = model }
+    /// Tests can stand in for the App Store, to see what happens when it cannot be reached.
+    init(model: AppModel, find: @escaping () async throws -> Product? = { try await Product.products(for: [Purchases.plusID]).first },
+         sync: @escaping () async throws -> Void = { try await AppStore.sync() }) {
+        self.model = model
+        self.find = find
+        self.sync = sync
+    }
 
     /// Runs for as long as the app is open.
     func watch() async {
@@ -28,12 +36,13 @@ final class Purchases {
     func load() async {
         guard plus == nil else { return }
         couldNotLoad = false
-        plus = try? await Product.products(for: [Self.plusID]).first
+        plus = try? await find()
         couldNotLoad = plus == nil
     }
 
     func buy() async {
-        guard let plus else { return }
+        // Two quick taps must not pay twice.
+        guard let plus, !busy else { return }
         busy = true
         defer { busy = false }
         do {
@@ -56,10 +65,11 @@ final class Purchases {
     }
 
     func restore() async {
+        guard !busy else { return }
         busy = true
         defer { busy = false }
         do {
-            try await AppStore.sync()
+            try await sync()
             await refresh()
             message = model.setup.hasPlus ? "Plus is on." : "No earlier purchase was found for this Apple Account."
         } catch StoreKitError.userCancelled {

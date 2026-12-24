@@ -33,5 +33,25 @@ final class WidgetTests: XCTestCase {
         XCUIDevice.shared.press(.home)
         sleep(4)
         snap("w3-home-screen")
+
+        let widget = home.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Photo of your car'")).firstMatch
+        if widget.exists { widget.tap() } else { home.coordinate(withNormalizedOffset: CGVector(dx: 0.27, dy: 0.2)).tap() }
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10), "Tapping the widget opens the app")
+        sleep(2)
+        snap("w4-opened-from-widget")
+        XCUIDevice.shared.press(.home)
+        sleep(2)
+
+        // The Clear and Tinted looks people can choose for their whole Home Screen.
+        for look in ["Clear", "Tinted"] {
+            home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)).press(forDuration: 2.5)
+            guard tap(home.buttons["Edit"]), tap(home.buttons["Customize"]), tap(home.buttons[look]) else { return snap("w5-no-\(look)") }
+            sleep(2)
+            home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)).tap()
+            sleep(1)
+            XCUIDevice.shared.press(.home)
+            sleep(3)
+            snap("w5-\(look)")
+        }
     }
 }

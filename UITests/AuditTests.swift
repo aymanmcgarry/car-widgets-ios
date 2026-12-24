@@ -1,0 +1,44 @@
+import XCTest
+
+/// Apple's automatic accessibility check, on every screen.
+final class AuditTests: XCTestCase {
+    override func setUp() { continueAfterFailure = true }
+
+    /// Pictures of widgets. Their words are drawn to the widget's size, as on the Home Screen, so they do not grow
+    /// with the text size. VoiceOver reads each one as a single sentence.
+    private let pictures = ["Clock, ", "Picture of ", "Photo of your car", "Your photo in the widget", "My car, ", "Add your car", "12 days to "]
+
+    private func audit(_ app: XCUIApplication, _ screen: String) throws {
+        try app.performAccessibilityAudit { issue in
+            let label = issue.element?.label ?? "", frame = issue.element?.frame ?? .zero
+            let isPicture = self.pictures.contains { label.hasPrefix($0) }
+            print("AUDIT", isPicture ? "picture" : "ISSUE", "| \(screen) | \(issue.compactDescription) | \(label) | \(frame) | \(issue.detailedDescription)")
+            return isPicture
+        }
+    }
+
+    func testEveryScreen() throws {
+        let app = start("-demo", "-nostore")
+        try visitEveryScreen(app) { try audit(app, $0) }
+    }
+
+    func testFirstOpenAndNoPhoto() throws {
+        let app = start("-fresh")
+        XCTAssertTrue(app.buttons["Look around first"].waitForExistence(timeout: 20))
+        try audit(app, "01-first-open")
+        app.buttons["Look around first"].tap()
+        XCTAssertTrue(app.buttons["Use the clock"].waitForExistence(timeout: 5))
+        try audit(app, "05-no-photo")
+    }
+
+    func testFitAndPlus() throws {
+        var app = start("-demo", "-fit")
+        XCTAssertTrue(app.buttons["Looks good"].waitForExistence(timeout: 20))
+        try audit(app, "03-fit")
+        app.terminate()
+        app = start("-demo", "-plus", "-many")
+        tap(app.buttons["row-photo"], timeout: 30)
+        XCTAssertTrue(app.buttons["All 20 photos added"].waitForExistence(timeout: 10))
+        try audit(app, "plus-photos")
+    }
+}

@@ -21,4 +21,42 @@ extension XCTestCase {
         element.tap()
         return true
     }
+
+    /// Goes to every screen a person can reach with a photo added, and hands each one over.
+    func visitEveryScreen(_ app: XCUIApplication, look: (String) throws -> Void) throws {
+        func open(_ button: XCUIElement, _ screen: String, shows element: XCUIElement) throws {
+            XCTAssertTrue(tap(button, timeout: 20), "No way to \(screen)")
+            XCTAssertTrue(element.waitForExistence(timeout: 10), screen)
+            try look(screen)
+        }
+        let back = app.buttons["Back"], car = app.buttons["In my car. Needs CarPlay and iOS 26 or later"]
+        XCTAssertTrue(app.buttons["Add to my car or phone"].waitForExistence(timeout: 30))
+        try look("04-home")
+        try open(app.buttons["row-clock"], "06-clock", shows: app.buttons["Save"])
+        try open(app.buttons["Dial, part of Plus"], "06-clock-dial", shows: app.buttons["Use it with Plus"])
+        tap(back)
+        try open(app.buttons["row-countdown"], "12-countdown", shows: app.buttons["Add it with Plus"])
+        try open(app.buttons["Add it with Plus"], "13-plus", shows: app.buttons["Restore"])
+        try open(app.buttons["Privacy"], "13-plus-privacy", shows: app.staticTexts["We collect nothing"])
+        tap(back)
+        tap(app.buttons["Close"])
+        XCTAssertTrue(app.buttons["Add it with Plus"].waitForExistence(timeout: 5), "Closing Plus returns to the countdown")
+        tap(back)
+        try open(app.buttons["row-name"], "12-name", shows: app.buttons["Add it with Plus"])
+        tap(back)
+        try open(app.buttons["row-photo"], "03-photo", shows: app.buttons["Change photo"])
+        tap(back)
+        try open(app.buttons["Add to my car or phone"], "07-place", shows: car)
+        try open(car, "08-car-guide", shows: app.buttons["It worked"])
+        try open(app.buttons["I don’t see it"], "16-not-showing", shows: app.staticTexts["Not showing up?"])
+        tap(back)
+        tap(back)
+        try open(app.buttons["On my phone. Shows on your Home Screen"], "10-phone-guide", shows: app.staticTexts["Put it on your phone"])
+        tap(app.buttons["Done"])
+        try open(app.buttons["Settings"], "17-settings", shows: app.buttons["Restore purchase"])
+        try open(app.buttons["Privacy"], "17-privacy", shows: app.staticTexts["We collect nothing"])
+        tap(back)
+        tap(back)
+        XCTAssertTrue(app.buttons["Add to my car or phone"].waitForExistence(timeout: 5), "Back leads home")
+    }
 }

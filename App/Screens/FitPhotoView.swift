@@ -84,6 +84,7 @@ struct FitPhotoView: View {
     }
 
     private func save() {
+        guard !saving else { return }
         saving = true
         Task {
             if await model.addPhoto(draft, look: look) {

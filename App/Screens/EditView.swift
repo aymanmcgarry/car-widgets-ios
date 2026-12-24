@@ -5,6 +5,7 @@ struct EditView: View {
     let kind: WidgetKindID
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var phase
     @State private var draft: Setup
     @State private var date: Date
     @FocusState private var typing: Bool
@@ -65,6 +66,8 @@ struct EditView: View {
             .disabled(isIncomplete)
         }
         .onChange(of: date) { draft.countdownDate = date }
+        // iPhone may close the app at any time after this, so nothing typed gets lost.
+        .onChange(of: phase) { _, now in if now == .background, !isIncomplete { save() } }
         .scrollDismissesKeyboard(.interactively)
     }
 

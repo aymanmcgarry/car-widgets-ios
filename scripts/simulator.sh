@@ -1,27 +1,48 @@
 #!/bin/bash
-# Builds the app, runs every test and takes pictures. The simulated car screen offers no widgets,
-# so the car itself has to be checked with a real iPhone.
-# iOS 26.2, because test purchases are broken in the 26.3 to 26.5 simulators.
+# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios27
+# Test purchases run on iOS 26.2, because Apple's test store is broken in the 26.3 to 26.5 simulators.
+# The simulated car screen offers no widgets, so the car itself has to be checked with a real iPhone.
 set -x
-OUT="$PWD/out"; mkdir -p "$OUT"
-UDID=$(xcrun simctl create car "iPhone 17" com.apple.CoreSimulator.SimRuntime.iOS-26-2)
-xcrun simctl boot "$UDID"
-xcodebuild build-for-testing -project Dashpane.xcodeproj -scheme Dashpane -destination "id=$UDID" \
-  -derivedDataPath dd CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > "$OUT/build.log" 2>&1
-CODE=$?; grep -E "error:|BUILD" "$OUT/build.log"; [ $CODE = 0 ] || exit 1
-xcrun simctl bootstatus "$UDID"
-xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100
-perl -e 'alarm 600; exec @ARGV' xcodebuild test-without-building -project Dashpane.xcodeproj -scheme Dashpane \
-  -destination "id=$UDID" -derivedDataPath dd -parallel-testing-enabled NO -resultBundlePath "$OUT/r.xcresult" > "$OUT/test.log" 2>&1
-RESULT=$?; grep -E "error:|passed|failed" "$OUT/test.log"
-xcrun xcresulttool export attachments --path "$OUT/r.xcresult" --output-path "$OUT/shots"
-# The app is made for iPhone, but Apple also reviews it on an iPad, where it runs in a smaller window.
-xcrun simctl shutdown "$UDID"
-PAD=$(xcrun simctl create pad "iPad (A16)" com.apple.CoreSimulator.SimRuntime.iOS-26-2)
-xcrun simctl bootstatus "$PAD" -b
-perl -e 'alarm 420; exec @ARGV' xcodebuild test-without-building -project Dashpane.xcodeproj -scheme Dashpane \
-  -destination "id=$PAD" -derivedDataPath dd -parallel-testing-enabled NO -only-testing:DashpaneUITests/TourTests \
-  -resultBundlePath "$OUT/pad.xcresult" > "$OUT/test-pad.log" 2>&1
-PADRESULT=$?; grep -E "error:|passed|failed" "$OUT/test-pad.log"
-xcrun xcresulttool export attachments --path "$OUT/pad.xcresult" --output-path "$OUT/shots-pad"
-rm -rf "$OUT"/*.xcresult; [ $RESULT = 0 ] && [ $PADRESULT = 0 ]
+SET=$1; OUT="$PWD/out"; RESULTS="$PWD/results"; mkdir -p "$OUT" "$RESULTS"; FAILED=0
+FLAGS=(-project Dashpane.xcodeproj -scheme Dashpane -derivedDataPath dd)
+
+# run NAME DEVICE RUNTIME LIMIT-IN-SECONDS TEST-OPTIONS...
+run() {
+  local name=$1 device=$2 runtime=$3 limit=$4 id code; shift 4
+  id=$(xcrun simctl create "$name" "$device" "com.apple.CoreSimulator.SimRuntime.$runtime") || { echo "RESULT $name: no such device"; return 1; }
+  xcrun simctl bootstatus "$id" -b > /dev/null
+  xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100
+  perl -e 'alarm shift; exec @ARGV' "$limit" xcodebuild test-without-building "${FLAGS[@]}" -destination "id=$id" \
+    -parallel-testing-enabled NO -resultBundlePath "$RESULTS/$name.xcresult" "$@" > "$OUT/$name.log" 2>&1
+  code=$?
+  grep -E "error:|' (passed|failed)|^AUDIT ISSUE|RANDOM|INTERRUPTED" "$OUT/$name.log"
+  echo "RESULT $name: $code"
+  xcrun xcresulttool export attachments --path "$RESULTS/$name.xcresult" --output-path "$OUT/shots-$name" > /dev/null
+  xcrun simctl shutdown "$id"
+  return $code
+}
+
+xcodebuild build-for-testing "${FLAGS[@]}" -destination "generic/platform=iOS Simulator" ARCHS=arm64 \
+  CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > "$OUT/build.log" 2>&1
+CODE=$?; grep -E "error:|warning: |BUILD" "$OUT/build.log"; [ $CODE = 0 ] || exit 1
+
+# How much memory the app uses, every 15 seconds.
+( while sleep 15; do ps axo rss,command | awk -v t="$(date +%T)" '/Dashpane.app\/Dashpane/ && !/awk/ {print t, int($1/1024) " MB"}'; done > "$OUT/memory.txt" ) &
+MEMORY=$!
+
+TOUR=-only-testing:DashpaneUITests/TourTests
+BUY=-skip-testing:DashpaneUITests/TourTests/testBuyingPlusFromTheCountdown
+if [ "$SET" = ios26 ]; then
+  run iphone17 "iPhone 17" iOS-26-2 1500 || FAILED=1
+  run iphone-se "iPhone SE (3rd generation)" iOS-26-2 700 $TOUR || FAILED=1
+  scripts/check_release.sh || FAILED=1
+else
+  run iphone17 "iPhone 17" iOS-27-2 1500 -skip-testing:DashpaneTests/PurchaseTests $BUY || FAILED=1
+  run iphone18-pro-max "iPhone 18 Pro Max" iOS-27-2 700 $TOUR $BUY || FAILED=1
+  run ipad "iPad (A16)" iOS-27-2 1000 $TOUR -only-testing:DashpaneUITests/RandomTapTests $BUY || FAILED=1
+  run iphone-duo "iPhone Duo" iOS-27-2 300 $TOUR/testEveryScreen || FAILED=1
+  # Only to learn whether Apple's test store works again. It does not decide the result.
+  run purchases-ios27 "iPhone 17" iOS-27-2 300 -only-testing:DashpaneTests/PurchaseTests
+fi
+kill $MEMORY
+exit $FAILED

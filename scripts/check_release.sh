@@ -1,0 +1,19 @@
+#!/bin/bash
+# Builds the version customers get and proves that nothing made for testing is inside.
+OUT="$PWD/out"; mkdir -p "$OUT"; FAILED=0
+xcodebuild build -project Dashpane.xcodeproj -scheme Dashpane -configuration Release -derivedDataPath dd-release \
+  -destination "generic/platform=iOS Simulator" CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > "$OUT/release.log" 2>&1 \
+  || { grep error: "$OUT/release.log"; exit 1; }
+APP=dd-release/Build/Products/Release-iphonesimulator/Dashpane.app
+WIDGETS="$APP/PlugIns/DashpaneWidgets.appex/DashpaneWidgets"
+find "$APP" -type f | sort > "$OUT/release-files.txt"
+grep -E "storekit|xctest" "$OUT/release-files.txt" && { echo "RELEASE: test files inside"; FAILED=1; }
+[ -f "$APP/PrivacyInfo.xcprivacy" ] || { echo "RELEASE: no privacy file"; FAILED=1; }
+for binary in "$APP/Dashpane" "$WIDGETS"; do
+  strings -a "$binary" | grep -E -- "^-(demo|fresh|plus|fit|frame|many|nostore)$" && { echo "RELEASE: test shortcuts in $binary"; FAILED=1; }
+done
+strings -a "$WIDGETS" | grep -E 'Upgrade|Get Plus|Subscribe|\$[0-9]' && { echo "RELEASE: selling in the widgets"; FAILED=1; }
+for link in $(strings -a "$APP/Dashpane" | grep -oE "https?://[^ \"]+" | sort -u); do
+  code=$(curl -sL -o /dev/null -m 20 -w "%{http_code}" "$link"); echo "LINK $code $link"; [ "$code" = 200 ] || FAILED=1
+done
+echo "RESULT release: $FAILED"; exit $FAILED

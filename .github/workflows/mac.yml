@@ -9,13 +9,26 @@ concurrency:
   group: mac
   cancel-in-progress: true
 jobs:
-  test:
-    runs-on: macos-15
-    timeout-minutes: 22
+  promises:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: sudo xcode-select -s /Applications/Xcode_26.2.app
-      - run: scripts/simulator.sh
+      - run: python3 scripts/check_promises.py
+  test:
+    needs: promises
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { set: ios26, mac: macos-15, xcode: Xcode_26.2 }
+          - { set: ios27, mac: xcode-27, xcode: Xcode_27.2 }
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo xcode-select -s /Applications/${{ matrix.xcode }}.app
+      - run: scripts/simulator.sh ${{ matrix.set }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: out, path: out, retention-days: 5 }
+        with: { name: "out-${{ matrix.set }}", path: out, retention-days: 7 }

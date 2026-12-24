@@ -1,14 +1,16 @@
 import SwiftUI
+import WidgetKit
 
 /// The pictures inside the widgets. The app shows the same views, so a preview is always what the widget will show.
 /// Every face paints its own background, because the car screen removes the one the system draws.
+/// The Clear and Tinted looks of the Home Screen are the exception: there everything painted turns white, so the background stays out.
 
 struct PhotoFace: View {
     let image: UIImage?
     var body: some View {
         GeometryReader { box in
             if let image {
-                Image(uiImage: image).resizable().scaledToFill()
+                Image(uiImage: image).resizable().widgetAccentedRenderingMode(.fullColor).scaledToFill()
                     .frame(width: box.size.width, height: box.size.height).clipped()
             } else {
                 Face { side in
@@ -27,13 +29,25 @@ struct PhotoFace: View {
 struct Face<Content: View>: View {
     var background = AnyShapeStyle(Color.widgetBack)
     @ViewBuilder let content: (CGFloat) -> Content
+    @Environment(\.widgetRenderingMode) private var mode
     var body: some View {
         GeometryReader { box in
             content(min(box.size.width, box.size.height))
                 .frame(width: box.size.width, height: box.size.height)
-                .background(background)
+                .background { if mode != .accented { Rectangle().fill(background) } }
                 .foregroundStyle(Color.ink)
         }
+    }
+}
+
+/// The part of a ring or bar that is not filled yet.
+private struct Track<Outline: Shape>: View {
+    let shape: Outline
+    var width: CGFloat?
+    @Environment(\.widgetRenderingMode) private var mode
+    var body: some View {
+        let color = mode == .accented ? Color.white.opacity(0.25) : Color(hex: 0x2C2766)
+        if let width { shape.stroke(color, lineWidth: width) } else { shape.fill(color) }
     }
 }
 
@@ -43,7 +57,7 @@ struct GlowRing: View {
     let side: CGFloat
     var body: some View {
         ZStack {
-            Circle().stroke(Color(hex: 0x2C2766), lineWidth: side * 0.065)
+            Track(shape: Circle(), width: side * 0.065)
             Circle().trim(from: 0, to: max(0.005, min(1, progress)))
                 .stroke(glow.gradient, style: StrokeStyle(lineWidth: side * 0.065, lineCap: .round))
                 .rotationEffect(.degrees(-90))
@@ -57,7 +71,7 @@ struct ClockFace: View {
     let style: ClockStyle
     let glow: Glow
 
-    private var parts: (hour: String, minute: String) { clockParts(date, uses24Hours: phoneUses24Hours) }
+    private var parts: (hour: String, minute: String) { clockParts(date, uses24Hours: uses24Hours()) }
     private var time: String { "\(parts.hour):\(parts.minute)" }
     private var day: String { date.formatted(.dateTime.weekday(.abbreviated).day()) }
 
@@ -82,7 +96,7 @@ struct ClockFace: View {
                     Text(day).font(.soraFixed(side * 0.11)).foregroundStyle(Color.soft)
                     Text(time).font(.soraFixed(side * 0.29)).minimumScaleFactor(0.6).lineLimit(1)
                     GeometryReader { bar in
-                        Capsule().fill(Color(hex: 0x2C2766))
+                        Track(shape: Capsule())
                         Capsule().fill(glow.gradient)
                             .frame(width: max(bar.size.height, bar.size.width * dayProgress(date)))
                     }

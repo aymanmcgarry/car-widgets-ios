@@ -7,15 +7,19 @@ enum Store {
     static let folder: URL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)
         ?? FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
 
-    private static let setupURL = folder.appendingPathComponent("setup.json")
+    static let setupURL = folder.appendingPathComponent("setup.json")
 
     static func photoURL(_ name: String) -> URL { folder.appendingPathComponent("photo-\(name).jpg") }
 
     static func largePhotoURL(_ name: String) -> URL { folder.appendingPathComponent("large-\(name).jpg") }
 
     static func load() -> Setup {
-        guard let data = try? Data(contentsOf: setupURL),
-              let setup = try? JSONDecoder().decode(Setup.self, from: data) else { return Setup() }
+        guard let data = try? Data(contentsOf: setupURL) else { return Setup() }
+        if let setup = try? JSONDecoder().decode(Setup.self, from: data) { return setup }
+        // The file is damaged. The photos are separate files, so they can be found again.
+        var setup = Setup()
+        let files = (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []
+        setup.photos = files.filter { $0.hasPrefix("photo-") && $0.hasSuffix(".jpg") }.map { String($0.dropFirst(6).dropLast(4)) }
         return setup
     }
 
