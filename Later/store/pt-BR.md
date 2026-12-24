@@ -11,7 +11,7 @@ Draft, not live. A fluent reader checks the payment lines first.
 ## Picture captions
 1. Seu carro na tela do seu carro
 2. Uma foto. Recortada para você.
-3. Do amanhecer à noite, sozinho
+3. Do amanhecer à noite, sem tocar em nada
 4. Saiba o que vence a seguir
 5. Um relógio que combina com o carro
 6. Sua foto fica no seu celular
@@ -27,7 +27,7 @@ O seu carro fica sob um céu que acompanha a hora do dia: amanhecer, dia, pôr d
 GRÁTIS
 • Um widget com o seu próprio carro, em 2 cenas e 6 cores de brilho
 • Um relógio que enche ao longo do dia
-• 1 data para lembrar, como o licenciamento. Conta os dias e avisa quando está atrasada
+• 1 data para lembrar, como o licenciamento. Conta os dias e mostra quando está atrasada
 • Sem anúncios, sem conta, sem limite de tempo
 
 PLUS
@@ -40,7 +40,7 @@ Teste as cenas, os relógios e o nome no app antes de pagar.
 
 O Plus é pago por mês ou por ano. Renova até você cancelar nos ajustes da sua conta Apple. Quando termina, suas fotos ficam e os widgets grátis continuam funcionando.
 
-Precisa do iOS 26. Funciona com o CarPlay, em carros que o têm.
+Precisa do iOS 26 ou posterior. Funciona com o CarPlay, em carros que o têm.
 
 Termos: https://jobcatcherapp.com/terms
 Privacidade: https://jobcatcherapp.com/privacy/carglance

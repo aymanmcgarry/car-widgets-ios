@@ -40,7 +40,7 @@ Prova scene, orologi e nome nell’app prima di pagare.
 
 Plus si paga ogni mese o ogni anno. Si rinnova finché non annulli nelle impostazioni del tuo account Apple. Quando finisce, le tue foto restano e i widget gratuiti continuano a funzionare.
 
-Richiede iOS 26. Funziona con CarPlay, nelle auto che ce l’hanno.
+Richiede iOS 26 o versioni successive. Funziona con CarPlay, nelle auto compatibili.
 
 Termini: https://jobcatcherapp.com/terms
 Privacy: https://jobcatcherapp.com/privacy/carglance

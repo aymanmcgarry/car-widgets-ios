@@ -40,7 +40,7 @@ Probier Szenen, Uhren und Namen in der App aus, bevor du zahlst.
 
 Plus wird monatlich oder jährlich bezahlt. Es verlängert sich, bis du in den Einstellungen deines Apple Accounts kündigst. Wenn es endet, bleiben deine Fotos, und die kostenlosen Widgets funktionieren weiter.
 
-Benötigt iOS 26. Funktioniert mit CarPlay, in Autos, die es haben.
+Benötigt iOS 26 oder neuer. Funktioniert mit CarPlay, in Autos, die es haben.
 
 Bedingungen: https://jobcatcherapp.com/terms
 Datenschutz: https://jobcatcherapp.com/privacy/carglance

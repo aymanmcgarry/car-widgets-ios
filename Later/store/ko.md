@@ -6,7 +6,7 @@ Draft, not live. A fluent reader checks the payment lines first.
 **Subtitle:** 내 차 사진, 시계, 정기검사 날짜
 **Keywords:** 카,차량,화면,대시보드,테마,배경,꾸미기,차고,보험,엔진오일,자동차세,알림,디데이,하늘,네온,야간,드라이브
 **Plans:** Plus 연간 · Plus 월간
-**Plan text:** 위젯 4개 모두와 매달 새로운 기능
+**Plan text:** 위젯 4개 모두와 매달 새 장면과 시계
 
 ## Picture captions
 1. 내 차를 차량 화면에
@@ -27,7 +27,7 @@ Draft, not live. A fluent reader checks the payment lines first.
 무료
 • 장면 2개와 빛 색상 6가지로 꾸미는 내 차 위젯
 • 하루 동안 채워지는 시계
-• 정기검사처럼 기억할 날짜 1개. 남은 날을 세고 지나면 알려 줍니다
+• 정기검사처럼 기억할 날짜 1개. 남은 날을 세고 지나면 표시해 줍니다
 • 광고 없음, 계정 없음, 기간 제한 없음
 
 PLUS
@@ -40,7 +40,7 @@ PLUS
 
 Plus는 월간 또는 연간으로 결제합니다. Apple 계정 설정에서 취소할 때까지 갱신됩니다. 끝나도 사진은 남고 무료 위젯은 계속 작동합니다.
 
-iOS 26이 필요합니다. CarPlay가 있는 차에서 작동합니다.
+iOS 26 이상이 필요합니다. CarPlay가 있는 차에서 작동합니다.
 
 이용 약관: https://jobcatcherapp.com/terms
 개인정보 보호: https://jobcatcherapp.com/privacy/carglance

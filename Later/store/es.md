@@ -4,14 +4,14 @@ Draft, not live. A fluent reader checks the payment lines first.
 
 **Name:** Widgets Coche: Carglance
 **Subtitle:** Foto, reloj y fechas del coche
-**Keywords:** auto,vehiculo,pantalla,tablero,fondo,tema,garaje,itv,seguro,mantenimiento,aceite,noche,neon,brillo
+**Keywords:** auto,vehiculo,pantalla,salpicadero,fondo,tema,garaje,itv,seguro,mantenimiento,aceite,noche,brillo
 **Plans:** Plus, anual · Plus, mensual
 **Plan text:** Los 4 widgets y algo nuevo cada mes
 
 ## Picture captions
 1. Tu coche en la pantalla de tu coche
 2. Una foto. Recortada para ti.
-3. Del amanecer a la noche, solo
+3. Del amanecer a la noche, sin tocar nada
 4. Sabe qué vence pronto
 5. Un reloj que va con tu coche
 6. Tu foto se queda en tu móvil
@@ -27,7 +27,7 @@ Tu coche está bajo un cielo que sigue la hora del día: amanecer, día, atardec
 GRATIS
 • Un widget con tu propio coche, en 2 escenas y 6 colores de brillo
 • Un reloj que se llena durante el día
-• 1 fecha para recordar, como la ITV. Cuenta los días y avisa si ya ha vencido
+• 1 fecha para recordar, como la ITV. Cuenta los días y muestra si ya ha vencido
 • Sin publicidad, sin cuenta, sin límite de tiempo
 
 PLUS
@@ -40,7 +40,7 @@ Prueba las escenas, los relojes y el nombre en la app antes de pagar.
 
 Plus se paga por mes o por año. Se renueva hasta que canceles en los ajustes de tu cuenta de Apple. Cuando termina, tus fotos se quedan y los widgets gratis siguen funcionando.
 
-Necesita iOS 26. Funciona con CarPlay, en coches que lo tienen.
+Necesita iOS 26 o posterior. Funciona con CarPlay, en coches que lo tienen.
 
 Términos: https://jobcatcherapp.com/terms
 Privacidad: https://jobcatcherapp.com/privacy/carglance

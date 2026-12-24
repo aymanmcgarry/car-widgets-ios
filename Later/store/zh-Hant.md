@@ -40,7 +40,7 @@ PLUS
 
 Plus 可按月或按年付費，會自動續訂，直到你在 Apple 帳號設定中取消。結束後，你的照片會保留，免費小工具也能繼續使用。
 
-需要 iOS 26。適用於配備 CarPlay 的車。
+需要 iOS 26 或以上版本。適用於配備 CarPlay 的車。
 
 條款：https://jobcatcherapp.com/terms
 隱私權：https://jobcatcherapp.com/privacy/carglance

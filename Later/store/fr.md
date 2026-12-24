@@ -27,7 +27,7 @@ Votre voiture se tient sous un ciel qui suit l’heure du jour : aube, jour, cou
 GRATUIT
 • Un widget avec votre propre voiture, dans 2 décors et 6 couleurs de lueur
 • Une horloge qui se remplit au fil de la journée
-• 1 date à retenir, comme le contrôle technique. Elle compte les jours et signale un retard
+• 1 date à retenir, comme le contrôle technique. L’app compte les jours et montre tout retard
 • Pas de pub, pas de compte, pas de limite de temps
 
 PLUS
@@ -40,7 +40,7 @@ Essayez les décors, les horloges et le nom dans l’app avant de payer.
 
 Plus se paie au mois ou à l’année. Il se renouvelle jusqu’à ce que vous annuliez dans les réglages de votre compte Apple. Quand il prend fin, vos photos restent et les widgets gratuits continuent de fonctionner.
 
-Nécessite iOS 26. Fonctionne avec CarPlay, dans les voitures qui en sont équipées.
+Nécessite iOS 26 ou une version ultérieure. Fonctionne avec CarPlay, dans les voitures qui en sont équipées.
 
 Conditions : https://jobcatcherapp.com/terms
 Confidentialité : https://jobcatcherapp.com/privacy/carglance

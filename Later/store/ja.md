@@ -6,7 +6,7 @@ Draft, not live. A fluent reader checks the payment lines first.
 **Subtitle:** 愛車の写真・時計・車検の日をひと目で
 **Keywords:** カー,自動車,マイカー,ドライブ,画面,壁紙,テーマ,ガレージ,保険,オイル交換,自動車税,リマインダー,空,ネオン,夜景,カスタム
 **Plans:** Plus 年額プラン · Plus 月額プラン
-**Plan text:** 4つのウィジェットすべてと毎月の新着
+**Plan text:** 4つのウィジェットすべてと毎月の新しいシーンと時計
 
 ## Picture captions
 1. 愛車を、車の画面に
@@ -27,7 +27,7 @@ Draft, not live. A fluent reader checks the payment lines first.
 無料
 • 愛車のウィジェット。シーン2種類、光の色6色
 • 一日をかけて満ちていく時計
-• 車検など、覚えておきたい日を1件。残り日数を数え、過ぎたら知らせます
+• 車検など、覚えておきたい日を1件。残り日数を数え、過ぎたら表示します
 • 広告なし、アカウント不要、期間の制限なし
 
 PLUS
