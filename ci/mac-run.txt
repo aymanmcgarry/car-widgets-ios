@@ -1,1 +1,2 @@
 run 10: Carglance, monthly plan, fixes from run 8, iOS 26.2 then 27.2
+run 11: car dates, additions by update, save and delete, Plus opens once
