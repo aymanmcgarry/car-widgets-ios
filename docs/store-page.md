@@ -7,9 +7,18 @@ Nothing here is submitted. The owner approves it first. Every claim is in `promi
 **Keywords:** auto,vehicle,screen,drive,theme,garage,registration,reminder,oil,display,dash,night,glow,neon (93 of 100)
 **Searches to aim for:** car widgets, car dashboard widgets, car dashboard. Small apps fill most of their top 10 (US App Store, December 24, 2026).
 
-Search them again 4 weeks before launch. The US, UK, Australia and Canada each get their own page, with words from that country's own store.
+Search them again when the fresh-eyes check passes, before the name is frozen.
 
 **First screenshot:** the car screen with the owner's own car on it. Caption: “Your car on your car screen.”
+
+## United Kingdom, Australia and Canada
+Same name. Every one of these searches leads with small apps there too (December 24, 2026). “Color” becomes “colour” in all three descriptions.
+
+| Country | Subtitle | Keywords | First dates in the description |
+|---|---|---|---|
+| UK | Dashboard photo, clock & dates | auto,vehicle,screen,drive,theme,garage,mot,tax,service,insurance,reminder,display,dash,night,glow (97) | MOT, insurance, road tax, service |
+| Australia | Dashboard photo, clock & dates | auto,vehicle,screen,drive,theme,garage,rego,service,insurance,reminder,display,dash,night,glow,ute (98) | rego, insurance, service, trips |
+| Canada | Dashboard photo, clock & dates | auto,vehicle,screen,drive,theme,garage,registration,reminder,oil,tires,display,dash,night,glow (94) | registration, insurance, oil change, winter tires |
 
 ## Description
 Turn one photo of your car into a widget for the car screen and your iPhone.
@@ -46,5 +55,5 @@ One auto-renewable subscription, `com.carglance.app.plus.monthly`, $4.99 a month
 - To add a widget: hold an empty spot on the Home Screen, Edit, Add Widget, Carglance.
 - To see Plus: open Name, then Add it with Plus. It also opens by itself once ever, the first time someone is back on the main screen with a widget in place. The close button shows at once.
 - Plus gets one scene and one clock style every month, each time in an app update. Settings, New every month shows what this version has. Nothing is locked by date or switched on from outside.
-- Settings also has Save my picture and Delete everything I made. Saving to the photo library is the only permission the app can ask for.
+- Settings also has Save my picture and Delete everything I made. Apple's rating question can come once, after the third finished photo or date. Saving to the photo library is the only permission the app can ask for.
 - The app has no server. Photos are cut out on the phone with Apple's Vision framework.

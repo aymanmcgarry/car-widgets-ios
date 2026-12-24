@@ -62,7 +62,7 @@ struct DatesView: View {
                 .multilineTextAlignment(.leading).frame(minHeight: 68).contentShape(.rect)
             }
             if days <= 0, isShown {
-                Button("Done") { model.update { $0.finish(date.id) } }
+                Button("Done") { model.finish(date.id) }
                     .font(.sora(15, .semibold)).foregroundStyle(Color.night)
                     .padding(.horizontal, 14).frame(minHeight: 44).background(Color.ink, in: .rect(cornerRadius: 14))
                     .accessibilityLabel("\(date.title), done")
@@ -100,9 +100,13 @@ struct DateView: View {
         _picked = State(initialValue: start)
     }
 
-    private static let ideas: [(title: LocalizedStringResource, repeats: CarDate.Repeats)] = [
-        ("Registration", .year), ("Insurance", .halfYear), ("Oil change", .halfYear), ("Inspection", .year), ("Road trip", .never),
-    ]
+    /// What car owners have to remember, in the words of the country the phone is set to.
+    private static let ideas: [(title: LocalizedStringResource, repeats: CarDate.Repeats)] = switch Locale.current.region?.identifier {
+    case "GB": [("MOT", .year), ("Insurance", .year), ("Road tax", .year), ("Service", .year), ("Road trip", .never)]
+    case "AU": [("Rego", .year), ("Insurance", .year), ("Service", .halfYear), ("Road trip", .never)]
+    case "CA": [("Registration", .year), ("Insurance", .year), ("Oil change", .halfYear), ("Winter tires", .year), ("Road trip", .never)]
+    default: [("Registration", .year), ("Insurance", .halfYear), ("Oil change", .halfYear), ("Inspection", .year), ("Road trip", .never)]
+    }
     private var title: String { draft.title.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var isSaved: Bool { model.setup.dates.contains { $0.id == draft.id } }
 
@@ -136,7 +140,7 @@ struct DateView: View {
         } footer: {
             HStack(spacing: 12) {
                 if isSaved {
-                    Button("Done") { save(); model.update { $0.finish(draft.id) }; dismiss() }
+                    Button("Done") { save(); model.finish(draft.id); dismiss() }
                         .buttonStyle(MainButton(fill: Color(hex: 0x2F2678), text: .ink))
                 }
                 Button("Save") { save(); dismiss() }.buttonStyle(MainButton())

@@ -50,6 +50,32 @@ final class SavingTests: XCTestCase {
         XCTAssertFalse(model.mayShowPlusOnce, "Not twice")
     }
 
+    func testTheRatingQuestionComesOnceAfterTheThirdThingTheyFinish() async {
+        let model = AppModel(), old = (model.started, model.sawPlus, model.finishedCount, model.askedForRating)
+        defer { (model.started, model.sawPlus, model.finishedCount, model.askedForRating) = old }
+        (model.started, model.sawPlus, model.finishedCount, model.askedForRating) = (true, true, 0, false)
+        await add(model)
+        XCTAssertFalse(model.mayAskForRating, "Not after the first photo")
+        let date = CarDate(title: "Oil change", day: Day(.now), repeats: .halfYear)
+        model.update { $0.keep(date) }
+        model.finish(date.id)
+        XCTAssertFalse(model.mayAskForRating)
+        model.finish(date.id)
+        XCTAssertTrue(model.mayAskForRating)
+        XCTAssertEqual(model.justFinished, 3)
+        model.sawPlus = false
+        XCTAssertFalse(model.mayAskForRating, "Plus may still open by itself")
+        model.sawPlus = true
+        model.openedPlus = true
+        XCTAssertFalse(model.mayAskForRating, "Not next to Plus")
+        model.openedPlus = false
+        model.draft = draft
+        XCTAssertFalse(model.mayAskForRating, "Not while they fit a photo")
+        model.draft = nil
+        model.askedForRating = true
+        XCTAssertFalse(model.mayAskForRating, "Not twice")
+    }
+
     func testAHalfWrittenFileKeepsThePhotos() throws {
         let name = try Store.savePhoto(picture, large: picture)
         try Data(#"{"hasPlus":true,"carNa"#.utf8).write(to: Store.setupURL)

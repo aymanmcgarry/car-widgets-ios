@@ -76,6 +76,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | A damaged file never costs the photos or the rest | `RulesTests.testOneDamagedPartDoesNotCostTheRest`, `SavingTests.testAHalfWrittenFileKeepsThePhotos` |
 | Later versions open what version 1.0 saved. The file says which version it is | `RulesTests.testVersionOneFileOpens`, `SavingTests.testLooksFromVersionOneOpen` |
 | Every screen has a way back, and random tapping never breaks it | `TourTests.testEveryScreen`, `RandomTapTests.testFiveMinutes` |
+| Apple's rating question comes once, after the third thing they finish. Never next to Plus or during a task | `SavingTests.testTheRatingQuestionComesOnceAfterTheThirdThingTheyFinish` |
 | Usable with the largest text and with VoiceOver | `TourTests.testEveryScreenWithTheLargestText`, `AuditTests.testEveryScreen`, `AuditTests.testFirstOpenAndNoPhoto`, `AuditTests.testFitAndPlus`. Phone: P11, P12 |
 
 ## When something gets in the way

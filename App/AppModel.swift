@@ -31,6 +31,35 @@ final class AppModel {
         get { UserDefaults.standard.bool(forKey: "sawPlus") }
         set { UserDefaults.standard.set(newValue, forKey: "sawPlus") }
     }
+    /// Plus was open since the app started, so this is no time to ask for a rating too.
+    var openedPlus = false
+    /// Goes up each time the person finishes something: a photo that looks good, or a date that is done.
+    private(set) var justFinished = 0
+    var finishedCount: Int {
+        get { UserDefaults.standard.integer(forKey: "finished") }
+        set { UserDefaults.standard.set(newValue, forKey: "finished") }
+    }
+    var askedForRating: Bool {
+        get { UserDefaults.standard.bool(forKey: "askedForRating") }
+        set { UserDefaults.standard.set(newValue, forKey: "askedForRating") }
+    }
+
+    /// Apple's own rating question comes once, right after the third thing they finish. Never next to Plus or during a task.
+    var mayAskForRating: Bool {
+        started && !askedForRating && finishedCount >= 3 && !openedPlus && (sawPlus || setup.hasPlus)
+            && draft == nil && !picksPhoto && !showsPlus
+    }
+
+    private func finishedSomething() {
+        finishedCount += 1
+        justFinished += 1
+    }
+
+    /// Marks a date as done. One that comes back moves to its next time.
+    func finish(_ date: UUID) {
+        if update({ $0.finish(date) }) { finishedSomething() }
+    }
+
     /// They told us the widget is on their car screen.
     var worksInCar = false
 
@@ -143,6 +172,7 @@ final class AppModel {
             return false
         }
         for gone in old.photos where !setup.photos.contains(gone) { Store.deletePhoto(gone) }
+        finishedSomething()
         return true
     }
 

@@ -1,10 +1,12 @@
 import PhotosUI
+import StoreKit
 import SwiftUI
 
 struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(Purchases.self) private var purchases
     @Environment(\.scenePhase) private var phase
+    @Environment(\.requestReview) private var requestReview
     @State private var picked: PhotosPickerItem?
     @State private var preparing = false
     @State private var photoFailed = false
@@ -62,6 +64,7 @@ struct RootView: View {
         }
         .onChange(of: phase, initial: true) { _, now in if now == .active { Task { await showPlusOnce() } } }
         .onChange(of: model.path.isEmpty) { _, isHome in if isHome { Task { await showPlusOnce() } } }
+        .onChange(of: model.justFinished) { Task { await askForRatingOnce() } }
         #if DEBUG
         .onAppear { if let draft = Demo.draft { model.draft = draft } }
         #endif
@@ -81,6 +84,15 @@ struct RootView: View {
         guard model.mayShowPlusOnce, !preparing, !photoFailed, purchases.plus != nil,
               UIApplication.shared.applicationState == .active else { return }
         model.openPlus()
+    }
+
+    /// Apple decides whether its question really shows.
+    private func askForRatingOnce() async {
+        // First a moment to see the result.
+        try? await Task.sleep(for: .seconds(2))
+        guard model.mayAskForRating, !preparing, !photoFailed, UIApplication.shared.applicationState == .active else { return }
+        model.askedForRating = true
+        requestReview()
     }
 
     private func open(_ item: PhotosPickerItem) async {

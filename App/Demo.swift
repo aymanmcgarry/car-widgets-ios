@@ -7,6 +7,8 @@ import SwiftUI
 enum Demo {
     static func prepare() {
         let arguments = ProcessInfo.processInfo.arguments
+        // Apple's rating question would cover the screens under test.
+        UserDefaults.standard.set(true, forKey: "askedForRating")
         if arguments.contains("-fresh") {
             UserDefaults.standard.removeObject(forKey: "started")
             UserDefaults.standard.removeObject(forKey: "sawPlus")
