@@ -14215,7 +14215,7 @@
     "zh-Hant": {
      "stringUnit": {
       "state": "translated",
-      "value": "天逾期"
+      "value": "天前到期"
      }
     }
    }
@@ -14392,7 +14392,7 @@
     "zh-Hant": {
      "stringUnit": {
       "state": "translated",
-      "value": "天逾期"
+      "value": "天前到期"
      }
     }
    }
