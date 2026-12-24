@@ -15,4 +15,13 @@ perl -e 'alarm 600; exec @ARGV' xcodebuild test-without-building -project Dashpa
   -destination "id=$UDID" -derivedDataPath dd -parallel-testing-enabled NO -resultBundlePath "$OUT/r.xcresult" > "$OUT/test.log" 2>&1
 RESULT=$?; grep -E "error:|passed|failed" "$OUT/test.log"
 xcrun xcresulttool export attachments --path "$OUT/r.xcresult" --output-path "$OUT/shots"
-rm -rf "$OUT/r.xcresult"; exit $RESULT
+# The app is made for iPhone, but Apple also reviews it on an iPad, where it runs in a smaller window.
+xcrun simctl shutdown "$UDID"
+PAD=$(xcrun simctl create pad "iPad (A16)" com.apple.CoreSimulator.SimRuntime.iOS-26-2)
+xcrun simctl bootstatus "$PAD" -b
+perl -e 'alarm 420; exec @ARGV' xcodebuild test-without-building -project Dashpane.xcodeproj -scheme Dashpane \
+  -destination "id=$PAD" -derivedDataPath dd -parallel-testing-enabled NO -only-testing:DashpaneUITests/TourTests \
+  -resultBundlePath "$OUT/pad.xcresult" > "$OUT/test-pad.log" 2>&1
+PADRESULT=$?; grep -E "error:|passed|failed" "$OUT/test-pad.log"
+xcrun xcresulttool export attachments --path "$OUT/pad.xcresult" --output-path "$OUT/shots-pad"
+rm -rf "$OUT"/*.xcresult; [ $RESULT = 0 ] && [ $PADRESULT = 0 ]

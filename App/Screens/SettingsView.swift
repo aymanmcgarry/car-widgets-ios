@@ -31,11 +31,14 @@ struct SettingsView: View {
                     divider
                     row("Restore purchase") { Task { await purchases.restore() } }
                 }
-                group { row("Help with car setup") { model.path.append(.carGuide) } }
+                group {
+                    row("Help with car setup") { model.path.append(.carGuide) }
+                    if let support = Links.support { divider; row("Email us") { openURL(support) } }
+                }
                 group {
                     row("Privacy") { model.path.append(.privacy) }
                     divider
-                    row("Terms") { openURL(PlusView.terms) }
+                    row("Terms") { openURL(Links.terms) }
                 }
                 if photoCount > 0 {
                     group {
@@ -91,6 +94,9 @@ struct PrivacyView: View {
                 part("We collect nothing", "There is no account, no ads and no tracking. We do not know who you are or how you use the app.")
                 part("Apple handles payments", "If you buy Plus, Apple takes the payment. We never see your card or your name.")
                 part("Deleting", "Use Delete my photo in Settings, or delete the app, and everything is gone.")
+                if let page = Links.privacyPage {
+                    Link("Read the full policy", destination: page).font(.sora(16, .semibold)).foregroundStyle(Glow.pink.color)
+                }
             }
         } footer: { EmptyView() }
     }

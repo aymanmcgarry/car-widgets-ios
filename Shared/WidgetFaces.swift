@@ -163,28 +163,19 @@ struct NameFace: View {
     }
 }
 
-/// Shown when a widget on the screen needs something from the person first.
+/// Shown when a widget has nothing to show yet. Apple allows no upgrade messages in widgets, so it never mentions Plus.
 struct PromptFace: View {
-    let icon: String
-    let title: String
-    let detail: String
-
-    static func locked(_ kind: WidgetKindID) -> PromptFace {
-        PromptFace(icon: "lock.fill", title: kind.title, detail: "Open the app\nto get Plus")
-    }
-    static func unset(_ kind: WidgetKindID) -> PromptFace {
-        PromptFace(icon: "pencil", title: kind.title, detail: "Open the app\nto set it up")
-    }
+    let kind: WidgetKindID
 
     var body: some View {
         Face { side in
             VStack(spacing: side * 0.05) {
-                Image(systemName: icon).font(.system(size: side * 0.16, weight: .semibold)).foregroundStyle(Glow.pink.gradient)
-                Text(title).font(.soraFixed(side * 0.12))
-                Text(detail).font(.soraFixed(side * 0.085, .regular)).foregroundStyle(Color.soft)
+                Image(systemName: "pencil").font(.system(size: side * 0.16, weight: .semibold)).foregroundStyle(Glow.pink.gradient)
+                Text(kind.title).font(.soraFixed(side * 0.12))
+                Text("Open the app\nto set it up").font(.soraFixed(side * 0.085, .regular)).foregroundStyle(Color.soft)
                     .multilineTextAlignment(.center)
             }
         }
-        .accessibilityElement().accessibilityLabel("\(title). \(detail)")
+        .accessibilityElement().accessibilityLabel("\(kind.title). Open the app to set it up.")
     }
 }

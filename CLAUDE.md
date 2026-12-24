@@ -7,3 +7,5 @@
 - No car makers' logos. "CarPlay" stays out of the app name, icon and keywords.
 - Never put the owner's name or email in the app, its listing or its files.
 - Submitting to the App Store needs the owner's go-ahead.
+- No prices, ads or upgrade messages in widgets.
+- `App/PrivacyInfo.xcprivacy` must match what the code uses.

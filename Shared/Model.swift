@@ -33,7 +33,6 @@ struct Setup: Codable, Equatable {
 
     var shownPhotos: [String] { hasPlus ? photos : Array(photos.prefix(1)) }
     var shownClockStyle: ClockStyle { hasPlus ? clockStyle : .ring }
-    var photoLimit: Int { hasPlus ? Setup.maxPhotos : 1 }
 
     func glow(for kind: WidgetKindID) -> Glow {
         guard hasPlus else { return glow }

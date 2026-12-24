@@ -24,7 +24,7 @@ struct FaceProvider: TimelineProvider {
 
     func getSnapshot(in context: Context, completion: @escaping (FaceEntry) -> Void) {
         var setup = Store.load()
-        // The widget gallery shows what the widget looks like, not a lock.
+        // The widget gallery shows what the widget looks like, not an empty one.
         if context.isPreview { setup.hasPlus = true }
         completion(FaceEntry(date: .now, setup: setup, isPreview: context.isPreview))
     }
@@ -49,10 +49,8 @@ struct FaceView: View {
 
     @ViewBuilder private var face: some View {
         let setup = entry.setup
-        if setup.isLocked(kind) {
-            PromptFace.locked(kind)
-        } else if !entry.isPreview, setup.isUnset(kind) {
-            PromptFace.unset(kind)
+        if setup.isLocked(kind) || (!entry.isPreview && setup.isUnset(kind)) {
+            PromptFace(kind: kind)
         } else {
             WidgetFace(kind: kind, setup: setup, date: entry.date)
         }
@@ -74,8 +72,8 @@ struct ClockWidget: Widget {
     var body: some WidgetConfiguration { faceConfiguration(.clock, "A clock in your glow color.") }
 }
 struct CountdownWidget: Widget {
-    var body: some WidgetConfiguration { faceConfiguration(.countdown, "Days to your next trip. Part of Plus.") }
+    var body: some WidgetConfiguration { faceConfiguration(.countdown, "Days to your next trip.") }
 }
 struct NameWidget: Widget {
-    var body: some WidgetConfiguration { faceConfiguration(.name, "Your car’s name. Part of Plus.") }
+    var body: some WidgetConfiguration { faceConfiguration(.name, "Your car’s name.") }
 }

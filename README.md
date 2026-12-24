@@ -9,4 +9,9 @@ Working name: Dashpane. Needs iOS 26.
 - `scripts/make_project.py` writes the Xcode project. New Swift files need no change to it.
 - To test on a Mac at GitHub, change `ci/mac-run.txt` and push. This uses the free Mac minutes shared by five apps.
 
+## Before the App Store
+- Fill in the contact address and privacy page in `App/Links.swift`. Both wait on the owner's company name and website.
+- Try it on a real iPhone, on an iPad and in a car.
+- Widgets never mention prices or Plus. Apple does not allow it.
+
 The Sora font is under the SIL Open Font License (`Shared/Fonts/Sora-OFL.txt`). The sample car is our own drawing.

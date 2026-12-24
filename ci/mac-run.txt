@@ -1,1 +1,1 @@
-run 5: largest text size
+run 6: publishing rules, iPad

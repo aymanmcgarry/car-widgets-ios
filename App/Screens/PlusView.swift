@@ -2,8 +2,6 @@ import StoreKit
 import SwiftUI
 
 struct PlusView: View {
-    static let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
-
     @Environment(AppModel.self) private var model
     @Environment(Purchases.self) private var purchases
     @Environment(\.dismiss) private var dismiss
@@ -67,7 +65,7 @@ struct PlusView: View {
             HStack {
                 Button("Restore") { Task { await purchases.restore() } }
                 Spacer()
-                Link("Terms", destination: Self.terms)
+                Link("Terms", destination: Links.terms)
                 Spacer()
                 Button("Privacy") { showsPrivacy = true }
             }
