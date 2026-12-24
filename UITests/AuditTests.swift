@@ -15,10 +15,12 @@ final class AuditTests: XCTestCase {
         // What lies partly under the fixed buttons or past the edge is only readable after scrolling.
         let fixed = ["Looks good", "Use it with Plus"].map { app.buttons[$0].firstMatch }.first(where: \.exists)
         let bottom = (fixed?.frame.minY ?? .infinity) - 10, edge = app.frame.maxX
+        // Words fade out just below the close button when the page has moved.
+        let close = app.buttons["Close"], top = close.exists ? close.frame.maxY + 15 : 0
         try app.performAccessibilityAudit { issue in
             let label = issue.element?.label ?? "", frame = issue.element?.frame ?? .zero
             let isPicture = self.pictures.contains { label.hasPrefix($0) }
-            let isCovered = issue.auditType == .contrast && (frame.maxY > bottom || frame.maxX > edge)
+            let isCovered = issue.auditType == .contrast && (frame.maxY > bottom || frame.maxX > edge || frame.minY < top)
             let isDigits = !label.isEmpty && label.allSatisfy { $0.isNumber || $0 == ":" }  // the numbers on a clock face
             let isScene = issue.auditType == .contrast && self.scenes.contains { label.hasPrefix($0) }
             let known = isPicture || isDigits || isScene || isCovered || self.isIntended(issue)

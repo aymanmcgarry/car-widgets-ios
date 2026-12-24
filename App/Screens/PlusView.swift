@@ -42,11 +42,12 @@ struct PlusView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) { buttons }
         .overlay(alignment: .top) {
             // Once the page moves, its words pass behind the clock and the close button.
-            LinearGradient(stops: [.init(color: .night, location: 0.85), .init(color: .night.opacity(0), location: 1)],
-                           startPoint: .top, endPoint: .bottom)
-                .frame(height: 64).background(alignment: .top) { Color.night.frame(height: 40).ignoresSafeArea() }
-                .opacity(isScrolled ? 1 : 0).animation(.easeOut(duration: 0.2), value: isScrolled)
-                .allowsHitTesting(false).accessibilityHidden(true)
+            VStack(spacing: 0) {
+                Color.clear.frame(height: 50).background(Color.night, ignoresSafeAreaEdges: .top)
+                LinearGradient(colors: [.night, .night.opacity(0)], startPoint: .top, endPoint: .bottom).frame(height: 14)
+            }
+            .opacity(isScrolled ? 1 : 0).animation(.easeOut(duration: 0.2), value: isScrolled)
+            .allowsHitTesting(false).accessibilityHidden(true)
         }
         .overlay(alignment: .topLeading) {
             Button { dismiss() } label: { RoundIcon(name: "xmark", fill: .ink, tint: .night) }
@@ -161,7 +162,7 @@ private struct CompareTable: View {
             Text(name).font(.sora(16, .semibold)).lineLimit(2)
             Spacer(minLength: 4)
             Text(free).font(.sora(15, isHead ? .semibold : .regular)).foregroundStyle(Color.soft).frame(width: 64)
-            Text(plus).font(.sora(15, .bold)).foregroundStyle(.white).frame(width: 96)
+            Text(plus).font(.sora(15, .bold)).foregroundStyle(.white).padding(.horizontal, 8).frame(width: 96)
         }
         .lineLimit(1).minimumScaleFactor(0.7).frame(minHeight: 44)
         .accessibilityElement(children: .ignore)
