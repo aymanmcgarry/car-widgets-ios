@@ -10,8 +10,12 @@ find "$APP" -type f | sort > "$OUT/release-files.txt"
 grep -E "storekit|xctest" "$OUT/release-files.txt" && { echo "RELEASE: test files inside"; FAILED=1; }
 [ -f "$APP/PrivacyInfo.xcprivacy" ] || { echo "RELEASE: no privacy file"; FAILED=1; }
 for binary in "$APP/Carglance" "$WIDGETS"; do
-  strings -a "$binary" | grep -E -- "^-(demo|fresh|plus|fit|frame|many|nostore)$" && { echo "RELEASE: test shortcuts in $binary"; FAILED=1; }
+  strings -a "$binary" | grep -E -- "^-(demo|fresh|plus|fit|frame|many|nostore|once)$" && { echo "RELEASE: test shortcuts in $binary"; FAILED=1; }
 done
+# Swift hides short texts inside the code, so look for the test type by name too. AppModel proves that names can be read at all.
+nm "$APP/Carglance" > "$OUT/names.txt" 2>/dev/null
+grep -q "9Carglance8AppModel" "$OUT/names.txt" || { echo "RELEASE: the names in the app could not be read"; FAILED=1; }
+grep -q "9Carglance4Demo" "$OUT/names.txt" && { echo "RELEASE: test starting points inside"; FAILED=1; }
 strings -a "$WIDGETS" | grep -E 'Upgrade|Get Plus|Subscri|\$[0-9]' && { echo "RELEASE: selling in the widgets"; FAILED=1; }
 for link in $(strings -a "$APP/Carglance" | grep -oE "https?://[^ \"]+" | sort -u); do
   code=$(curl -sL -o /dev/null -m 20 -w "%{http_code}" "$link"); echo "LINK $code $link"; [ "$code" = 200 ] || FAILED=1
