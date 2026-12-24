@@ -316,8 +316,8 @@ extension WidgetKindID {
     func updates(from now: Date, setup: Setup, calendar: Calendar = .here) -> (dates: [Date], next: Date?) {
         var (dates, next) = plainUpdates(from: now, setup: setup, calendar: calendar)
         // The widget goes back to the free look at the moment Plus stops.
-        if setup.hasPlus, let ends = setup.plusEnds, ends > now, next.map({ ends < $0 }) ?? true {
-            dates = (dates + [ends]).sorted()
+        if setup.hasPlus, let ends = setup.plusEnds, ends > now, next.map({ ends <= $0 }) ?? true {
+            if !dates.contains(ends) { dates = (dates + [ends]).sorted() }
             next = next ?? ends
         }
         return (dates, next)
