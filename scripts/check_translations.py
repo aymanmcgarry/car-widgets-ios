@@ -3,7 +3,7 @@
 import glob, json, re, sys
 
 LANGUAGES = ["es-419", "es", "pt-BR", "ja", "de", "fr", "it", "ko", "zh-Hant"]
-CATALOG = "Shared/Localizable.xcstrings"
+CATALOG = "Later/Localizable.xcstrings"  # outside the app until the languages go live
 WHOLE = r"Setup\.max\w+|-?days|.*\.count"  # these stand for a number, everything else in \( ) for words
 
 def literals(code):

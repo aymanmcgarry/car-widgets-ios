@@ -8,3 +8,15 @@ To add one:
 3. Add their names in every language and to `TourTests.testPlusWithTwentyPhotos`.
 4. Say in “What’s New” and in the reviewer note exactly what was added.
 5. Test the new version over data saved by the one before it.
+
+# Nine languages
+
+`Localizable.xcstrings` (every text) and `InfoPlist.xcstrings` (the photo question) hold Spanish for Mexico and for Spain, Portuguese for Brazil, Japanese, German, French, Italian, Korean and Traditional Chinese. They are not part of version 1. `scripts/check_translations.py` runs on every push, so a new or changed text can't be forgotten.
+
+To switch them on, in the first update after four weeks:
+1. Move the first file to `Shared/` and the second to `App/`, change `CATALOG` in the check, and leave both out of `Package.swift`.
+2. Add the languages to `knownRegions` in `scripts/make_project.py`.
+3. Give each language its own `clockWords` for the Words clock, or leave that clock out there.
+4. Run `TourTests` in each language and look at every picture for cut-off words.
+5. Let a fluent reader check the price page.
+6. Store page, pictures and price names go live in the same update.

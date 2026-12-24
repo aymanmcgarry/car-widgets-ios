@@ -1,0 +1,71 @@
+{
+ "sourceLanguage": "en",
+ "strings": {
+  "NSPhotoLibraryAddUsageDescription": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carglance adds a picture you made to Photos when you choose Save Image, for example your car in the Night glow scene. It cannot see your other photos."
+     }
+    },
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carglance agrega la imagen que guardas, como tu auto en Brillo nocturno, a tu fototeca. No puede ver tus demás fotos."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carglance añade la imagen que guardas, como tu coche en Brillo nocturno, a tu fototeca. No puede ver tus demás fotos."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O Carglance adiciona a imagem que você salva, como o seu carro no Brilho noturno, à sua fototeca. Ele não vê suas outras fotos."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "保存した画像（ナイトグローの車など）を写真ライブラリに追加します。ほかの写真を見ることはできません。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carglance fügt das Bild, das du sicherst, etwa dein Auto im Nachtglühen, zu deiner Mediathek hinzu. Deine anderen Fotos kann es nicht sehen."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carglance ajoute à votre photothèque l’image que vous enregistrez, par exemple votre voiture dans Lueur de nuit. Vos autres photos restent invisibles pour l’app."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carglance aggiunge alla tua libreria l’immagine che salvi, ad esempio la tua auto in Bagliore notturno. Non può vedere le altre foto."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "밤의 빛 속 내 차처럼 저장한 이미지를 사진 보관함에 추가합니다. 다른 사진은 볼 수 없습니다."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carglance 會將你儲存的圖片（例如「夜光」中的車）加入照片圖庫，無法看到你的其他照片。"
+     }
+    }
+   }
+  }
+ },
+ "version": "1.0"
+}

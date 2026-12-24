@@ -19,4 +19,4 @@
 - No prices, ads or upgrade messages in widgets.
 - `App/PrivacyInfo.xcprivacy` must match what the code uses.
 - The app must stay ready for translation. Plain text in `Text`, `Button` and the page helpers translates by itself. Anything kept as a `String` goes through `String(localized:)`, or `localized()` in `Shared/Model.swift`, which also runs on Linux.
-- The first real update adds Spanish (Mexico), Portuguese (Brazil) and Japanese: app, paid screen, store page and screenshots together. The Words clock is written for English, so each language needs its own version of `clockWords`.
+- Nine languages wait in `Later/`, switched off in version 1 (owner, Dec 24, 2026). `scripts/check_translations.py` fails when a text is new or changed: add it in all nine. How to switch them on: `Later/README.md`.
