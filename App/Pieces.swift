@@ -1,0 +1,271 @@
+import SwiftUI
+
+/// Small parts used on many screens.
+
+struct MainButton: ButtonStyle {
+    var fill = Color.ink
+    var text = Color.night
+    @Environment(\.isEnabled) private var isEnabled
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.sora(18, .semibold)).foregroundStyle(text)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 12).frame(maxWidth: .infinity, minHeight: 58)
+            .background(fill, in: .rect(cornerRadius: 18))
+            .contentShape(.rect)
+            .opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.45)
+    }
+}
+
+struct QuietButton: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.sora(17, .semibold)).foregroundStyle(Color.ink)
+            .frame(maxWidth: .infinity, minHeight: 46)
+            .contentShape(.rect)
+            .opacity(configuration.isPressed ? 0.6 : 1)
+    }
+}
+
+struct RoundIcon: View {
+    let name: String
+    var fill = Color.chip
+    var tint = Color.ink
+    var body: some View {
+        Image(systemName: name).font(.system(size: 17, weight: .semibold)).foregroundStyle(tint)
+            .frame(width: 44, height: 44).background(fill, in: .circle)
+    }
+}
+
+/// A dark page with a round back button.
+struct Page<Content: View, Footer: View>: View {
+    var title = ""
+    @ViewBuilder let content: Content
+    @ViewBuilder let footer: Footer
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        ScrollView {
+            content.padding(.horizontal, 24).padding(.bottom, 20).frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            footer.padding(.horizontal, 24).padding(.top, 10).padding(.bottom, 8).background(Color.night)
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            ZStack {
+                Text(title).font(.sora(17, .semibold)).accessibilityAddTraits(.isHeader)
+                HStack {
+                    Button { dismiss() } label: { RoundIcon(name: "chevron.left") }.accessibilityLabel("Back")
+                    Spacer()
+                }
+            }
+            .padding(.horizontal, 20).padding(.vertical, 8).background(Color.night)
+        }
+        .background(Color.night.ignoresSafeArea())
+        .foregroundStyle(Color.ink)
+        .toolbar(.hidden, for: .navigationBar)
+        .background(SwipeBack())
+    }
+}
+
+/// Hiding Apple's top bar also turns off swiping back. This turns it on again.
+private struct SwipeBack: UIViewControllerRepresentable {
+    func makeUIViewController(context: Context) -> Controller { Controller() }
+    func updateUIViewController(_ controller: Controller, context: Context) {}
+
+    final class Controller: UIViewController, UIGestureRecognizerDelegate {
+        override func viewDidAppear(_ animated: Bool) {
+            super.viewDidAppear(animated)
+            navigationController?.interactivePopGestureRecognizer?.delegate = self
+        }
+        func gestureRecognizerShouldBegin(_ gesture: UIGestureRecognizer) -> Bool {
+            (navigationController?.viewControllers.count ?? 0) > 1
+        }
+    }
+}
+
+struct Heading: View {
+    let text: String
+    var body: some View {
+        Text(text).font(.sora(32, .semibold, relativeTo: .largeTitle)).tracking(-1.2)
+            .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// A widget at its real shape.
+struct WidgetTile: View {
+    let kind: WidgetKindID
+    let setup: Setup
+    let side: CGFloat
+    var body: some View {
+        WidgetFace(kind: kind, setup: setup).frame(width: side, height: side)
+            .clipShape(.rect(cornerRadius: side * 0.225, style: .continuous))
+    }
+}
+
+struct GlowPicker: View {
+    @Binding var glow: Glow
+    var body: some View {
+        HStack {
+            ForEach(Glow.allCases) { option in
+                Button { glow = option } label: {
+                    Circle().fill(option.color).frame(width: 36, height: 36)
+                        .overlay { Circle().stroke(Color.ink, lineWidth: 2.5).padding(-5).opacity(option == glow ? 1 : 0) }
+                        .frame(height: 48).frame(maxWidth: .infinity).contentShape(.rect)
+                }
+                .accessibilityLabel(option.name)
+                .accessibilityAddTraits(option == glow ? .isSelected : [])
+            }
+        }
+        .buttonStyle(.plain)
+        .sensoryFeedback(.selection, trigger: glow)
+    }
+}
+
+struct StepList: View {
+    let steps: [(title: String, detail: String)]
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(steps.indices, id: \.self) { index in
+                HStack(alignment: .top, spacing: 16) {
+                    Text("\(index + 1)").font(.soraFixed(18)).foregroundStyle(Color.night)
+                        .frame(width: 40, height: 40).background(Glow.pink.color, in: .circle)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(steps[index].title).font(.sora(18, .semibold))
+                        Text(steps[index].detail).font(.sora(16)).foregroundStyle(Color.soft)
+                    }
+                    .padding(.top, 7)
+                }
+                .padding(.bottom, index == steps.count - 1 ? 0 : 22)
+                .background(alignment: .topLeading) {
+                    if index < steps.count - 1 { Color.line.frame(width: 2).padding(.leading, 19).padding(.top, 40) }
+                }
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+}
+
+/// The night scene with the person's car, or the sample car before they add one.
+struct Hero: View {
+    let image: UIImage?
+    let glow: Glow
+    static let sample = DraftPhoto(photo: UIImage(), cutout: UIImage(named: "SampleCar"), suggestedGlow: .pink)
+
+    var body: some View {
+        GeometryReader { box in
+            let side = max(box.size.width, box.size.height)
+            Group {
+                if let image {
+                    Image(uiImage: image).resizable().scaledToFill()
+                } else {
+                    Canvas { context, size in
+                        context.withCGContext {
+                            PhotoScene.draw(Hero.sample, look: PhotoLook(glow: glow), in: $0, side: size.width)
+                        }
+                    }
+                }
+            }
+            .frame(width: side, height: side)
+            .frame(width: box.size.width, height: box.size.height)
+        }
+        .clipped()
+        .mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.3),
+                                     .init(color: .black, location: 0.72), .init(color: .clear, location: 1)],
+                             startPoint: .top, endPoint: .bottom))
+        .accessibilityHidden(true)
+    }
+}
+
+/// A plain drawing of a car screen with the person's own widgets on it.
+struct CarScreen: View {
+    let setup: Setup
+    let kinds: [WidgetKindID]
+    /// Height of the whole screen. The rest follows from it.
+    let height: CGFloat
+
+    var body: some View {
+        let gap = height * 0.05, tile = (height - gap * 3) / 2
+        HStack(spacing: gap) {
+            VStack(spacing: gap * 0.9) {
+                icon("phone.fill", 0x33C759)
+                icon("location.fill", 0x3B8BFF)
+                icon("music.note", 0xFF4F7B)
+                Spacer(minLength: 0)
+                Image(systemName: "square.grid.2x2.fill").font(.system(size: height * 0.09)).foregroundStyle(Color.ink)
+            }
+            .frame(width: height * 0.12)
+            ForEach(Array(stride(from: 0, to: kinds.count, by: 2)), id: \.self) { column in
+                VStack(spacing: gap) {
+                    ForEach(kinds[column..<min(column + 2, kinds.count)]) { WidgetTile(kind: $0, setup: setup, side: tile) }
+                }
+            }
+            map.clipShape(.rect(cornerRadius: height * 0.07)).frame(width: height * 0.9)
+        }
+        .padding(gap)
+        .frame(height: height)
+        .background(Color(hex: 0x08070F), in: .rect(cornerRadius: height * 0.1))
+        .overlay { RoundedRectangle(cornerRadius: height * 0.1).stroke(Color(hex: 0x34324A), lineWidth: 1.5) }
+        .fixedSize()
+        .accessibilityElement().accessibilityLabel("Picture of a car screen with your widgets")
+    }
+
+    private func icon(_ name: String, _ color: UInt32) -> some View {
+        Image(systemName: name).font(.system(size: height * 0.055, weight: .semibold)).foregroundStyle(.white)
+            .frame(width: height * 0.115, height: height * 0.115)
+            .background(Color(hex: color), in: .rect(cornerRadius: height * 0.03))
+    }
+
+    private var map: some View {
+        Canvas { context, size in
+            context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Color(hex: 0x262A3D)))
+            func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x * size.width, y: y * size.height) }
+            var roads = Path()
+            for step in 0..<5 {
+                let place = CGFloat(step) * 0.26
+                roads.move(to: point(place, -0.1)); roads.addLine(to: point(place - 0.15, 1.1))
+                roads.move(to: point(-0.1, place)); roads.addLine(to: point(1.1, place + 0.12))
+            }
+            context.stroke(roads, with: .color(Color(hex: 0x3A4058)), lineWidth: size.width * 0.022)
+            var route = Path()
+            route.move(to: point(0.45, 0.78)); route.addLine(to: point(0.49, 0.6))
+            route.addLine(to: point(0.72, 0.63)); route.addLine(to: point(0.79, 0.12))
+            context.stroke(route, with: .color(Glow.pink.color),
+                           style: StrokeStyle(lineWidth: size.width * 0.035, lineCap: .round, lineJoin: .round))
+            let dot = CGRect(x: 0.45 * size.width - size.width * 0.05, y: 0.78 * size.height - size.width * 0.05,
+                             width: size.width * 0.1, height: size.width * 0.1)
+            context.fill(Path(ellipseIn: dot), with: .color(.white))
+            context.fill(Path(ellipseIn: dot.insetBy(dx: size.width * 0.02, dy: size.width * 0.02)), with: .color(Glow.pink.color))
+        }
+    }
+}
+
+/// A plain drawing of a Home Screen with the person's own widgets on it.
+struct PhoneScreen: View {
+    let setup: Setup
+    let width: CGFloat
+    var body: some View {
+        let tile = width * 0.4
+        VStack(spacing: width * 0.06) {
+            Capsule().fill(.black).frame(width: width * 0.28, height: width * 0.075)
+            HStack(spacing: width * 0.07) {
+                WidgetTile(kind: .photo, setup: setup, side: tile)
+                WidgetTile(kind: .clock, setup: setup, side: tile)
+            }
+            HStack(spacing: width * 0.07) {
+                ForEach([0x38A6FF, 0xFFB81F, 0x33C78F, 0xFF4F7B] as [UInt32], id: \.self) { color in
+                    RoundedRectangle(cornerRadius: width * 0.04).fill(Color(hex: color)).frame(width: width * 0.165, height: width * 0.165)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.top, width * 0.04)
+        .frame(width: width, height: width * 1.25)
+        .background(LinearGradient(colors: [Color(hex: 0x3A1CA8), Color(hex: 0xC62A92), Color(hex: 0xFF8A4A)],
+                                   startPoint: .topLeading, endPoint: .bottomTrailing))
+        .clipShape(.rect(cornerRadius: width * 0.13))
+        .overlay { RoundedRectangle(cornerRadius: width * 0.13).stroke(Color(hex: 0x15131F), lineWidth: width * 0.03) }
+        .accessibilityElement().accessibilityLabel("Picture of a Home Screen with your widgets")
+    }
+}

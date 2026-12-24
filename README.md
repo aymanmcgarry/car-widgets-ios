@@ -1,10 +1,12 @@
 # Car widgets
 
-An iPhone app that puts your own car on your car screen and Home Screen.
+An iPhone app that turns a photo of your car into widgets for the car screen and the Home Screen.
+Working name: Dashpane. Needs iOS 26.
 
-**Status:** design only. No app code yet. Look 4 (Night drive) is chosen. The logo, the price and the plan still need the owner's approval, and building starts after that.
+- `App/` the app. `Widgets/` the four widgets. `Shared/` the settings, rules and widget pictures both use.
+- `Tests/` the rules, photos and purchases. `UITests/` a walk through the app and the real widgets.
+- `design/` the approved look and all 17 screens.
+- `scripts/make_project.py` writes the Xcode project. New Swift files need no change to it.
+- To test on a Mac at GitHub, change `ci/mac-run.txt` and push. This uses the free Mac minutes shared by five apps.
 
-- `design/screens`: the 17 screens, in order
-- `design/look-4-night-drive.png`: the chosen look
-
-The car photos in `design` are mockups only (Flickr, CC BY 2.0). Do not ship them in the app.
+The Sora font is under the SIL Open Font License (`Shared/Fonts/Sora-OFL.txt`). The sample car is our own drawing.

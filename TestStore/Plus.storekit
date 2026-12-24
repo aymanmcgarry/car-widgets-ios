@@ -1,0 +1,41 @@
+{
+  "identifier" : "6F0A1D52",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "19.99",
+      "familyShareable" : false,
+      "internalID" : "6F0A1D53",
+      "localizations" : [ { "description" : "All 4 widgets, for good", "displayName" : "Plus, one payment", "locale" : "en_US" } ],
+      "productID" : "com.dashpane.app.plus.forever",
+      "referenceName" : "Plus forever",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : { "_locale" : "en_US", "_storefront" : "USA" },
+  "subscriptionGroups" : [
+    {
+      "id" : "6F0A1D54",
+      "localizations" : [],
+      "name" : "Plus",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "9.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6F0A1D55",
+          "introductoryOffer" : null,
+          "localizations" : [ { "description" : "All 4 widgets", "displayName" : "Plus, yearly", "locale" : "en_US" } ],
+          "productID" : "com.dashpane.app.plus.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Plus yearly",
+          "subscriptionGroupID" : "6F0A1D54",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : { "major" : 3, "minor" : 0 }
+}

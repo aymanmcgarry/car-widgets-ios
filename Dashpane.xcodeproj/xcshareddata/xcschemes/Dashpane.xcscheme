@@ -3,9 +3,10 @@
   <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES"><BuildActionEntries>
     <BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="DA5A0000000000000000001E" BuildableName="Dashpane.app" BlueprintName="Dashpane" ReferencedContainer="container:Dashpane.xcodeproj"/></BuildActionEntry>
   </BuildActionEntries></BuildAction>
-  <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES"><Testables>
+  <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES" preferredScreenCaptureFormat="screenshots" systemAttachmentLifetime="keepNever"><Testables>
+    <TestableReference skipped="NO"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="DA5A00000000000000000050" BuildableName="DashpaneTests.xctest" BlueprintName="DashpaneTests" ReferencedContainer="container:Dashpane.xcodeproj"/></TestableReference>
     <TestableReference skipped="NO"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="DA5A00000000000000000032" BuildableName="DashpaneUITests.xctest" BlueprintName="DashpaneUITests" ReferencedContainer="container:Dashpane.xcodeproj"/></TestableReference>
   </Testables></TestAction>
-  <LaunchAction buildConfiguration="Debug"><BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="DA5A0000000000000000001E" BuildableName="Dashpane.app" BlueprintName="Dashpane" ReferencedContainer="container:Dashpane.xcodeproj"/></BuildableProductRunnable></LaunchAction>
+  <LaunchAction buildConfiguration="Debug"><BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="DA5A0000000000000000001E" BuildableName="Dashpane.app" BlueprintName="Dashpane" ReferencedContainer="container:Dashpane.xcodeproj"/></BuildableProductRunnable><StoreKitConfigurationFileReference identifier="../../TestStore/Plus.storekit"/></LaunchAction>
   <ArchiveAction buildConfiguration="Release" revealArchiveInOrganizer="YES"/>
 </Scheme>

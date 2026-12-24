@@ -1,0 +1,98 @@
+import PhotosUI
+import SwiftUI
+
+struct RootView: View {
+    @Environment(AppModel.self) private var model
+    @State private var picked: PhotosPickerItem?
+    @State private var preparing = false
+    @State private var draft: DraftPhoto?
+    @State private var photoFailed = false
+
+    var body: some View {
+        @Bindable var model = model
+        NavigationStack(path: $model.path) {
+            Group {
+                if model.started { HomeView() } else { FirstOpenView() }
+            }
+            .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(for: Screen.self) { screen in
+                switch screen {
+                case .photos: PhotosView()
+                case .edit(let kind): EditView(kind: kind, setup: model.setup)
+                case .place: PlaceView()
+                case .carGuide: CarGuideView()
+                case .phoneGuide: PhoneGuideView()
+                case .notShowing: NotShowingView()
+                case .settings: SettingsView()
+                case .privacy: PrivacyView()
+                }
+            }
+        }
+        .overlay {
+            if preparing {
+                VStack(spacing: 14) {
+                    ProgressView().controlSize(.large).tint(Color.ink)
+                    Text("Finding your car").font(.sora(17, .semibold)).foregroundStyle(Color.ink)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Color.night.opacity(0.85).ignoresSafeArea())
+            }
+        }
+        .photosPicker(isPresented: $model.picksPhoto, selection: $picked, matching: .images)
+        .onChange(of: picked) { _, item in
+            guard let item else { return }
+            picked = nil
+            Task { await open(item) }
+        }
+        .fullScreenCover(item: $draft) { FitPhotoView(draft: $0) }
+        .fullScreenCover(isPresented: $model.showsPlus) { PlusView() }
+        .alert("That photo could not be opened", isPresented: $photoFailed) {
+            Button("OK") {}
+        } message: {
+            Text("Please pick a different one.")
+        }
+        .onOpenURL { url in
+            guard let kind = WidgetKindID(rawValue: url.host() ?? ""), model.started else { return }
+            model.path = [kind == .photo ? .photos : .edit(kind)]
+        }
+    }
+
+    private func open(_ item: PhotosPickerItem) async {
+        preparing = true
+        defer { preparing = false }
+        if let data = try? await item.loadTransferable(type: Data.self), let ready = await model.prepare(data) {
+            draft = ready
+        } else {
+            photoFailed = true
+        }
+    }
+}
+
+struct FirstOpenView: View {
+    @Environment(AppModel.self) private var model
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                Hero(image: nil, glow: .pink).frame(height: 440)
+                    .overlay(alignment: .topLeading) {
+                        Text("Your car, glowing on the screen")
+                            .font(.sora(40, .semibold, relativeTo: .largeTitle)).tracking(-1.6)
+                            .minimumScaleFactor(0.7).accessibilityAddTraits(.isHeader)
+                            .padding(.horizontal, 28).padding(.top, 30)
+                    }
+                Text("Turn one photo into a widget for the car screen and your iPhone.")
+                    .font(.sora(18)).lineSpacing(4).foregroundStyle(Color.soft).padding(.horizontal, 28).padding(.top, 8)
+            }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: 4) {
+                Button("Choose a photo") { model.picksPhoto = true }.buttonStyle(MainButton())
+                Button("Look around first") { model.started = true }.buttonStyle(QuietButton())
+            }
+            .padding(.horizontal, 24).padding(.bottom, 8)
+        }
+        .background(Color.night.ignoresSafeArea())
+        .foregroundStyle(Color.ink)
+    }
+}

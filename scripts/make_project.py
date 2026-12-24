@@ -11,7 +11,7 @@ BASE = {"SDKROOT": "iphoneos", "IPHONEOS_DEPLOYMENT_TARGET": "26.0", "SWIFT_VERS
 DEBUG = {"SWIFT_ACTIVE_COMPILATION_CONDITIONS": "DEBUG", "SWIFT_OPTIMIZATION_LEVEL": "-Onone",
          "ONLY_ACTIVE_ARCH": "YES", "ENABLE_TESTABILITY": "YES", "DEBUG_INFORMATION_FORMAT": "dwarf"}
 RELEASE = {"SWIFT_COMPILATION_MODE": "wholemodule", "VALIDATE_PRODUCT": "YES"}
-APP = {"PRODUCT_BUNDLE_IDENTIFIER": "com.dashpane.app", "PRODUCT_NAME": "Dashpane",
+APP = {"INFOPLIST_FILE": "Config/App-Info.plist", "PRODUCT_BUNDLE_IDENTIFIER": "com.dashpane.app", "PRODUCT_NAME": "Dashpane",
        "CODE_SIGN_ENTITLEMENTS": "Config/Dashpane.entitlements", "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
        "INFOPLIST_KEY_CFBundleDisplayName": "Dashpane",
        "INFOPLIST_KEY_UILaunchScreen_Generation": "YES", "INFOPLIST_KEY_UIUserInterfaceStyle": "Dark",
@@ -24,6 +24,8 @@ WID = {"PRODUCT_BUNDLE_IDENTIFIER": "com.dashpane.app.widgets", "PRODUCT_NAME": 
        "LD_RUNPATH_SEARCH_PATHS": "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"}
 UIT = {"PRODUCT_BUNDLE_IDENTIFIER": "com.dashpane.app.uitests", "PRODUCT_NAME": "$(TARGET_NAME)",
        "TEST_TARGET_NAME": "Dashpane"}
+UNT = {"PRODUCT_BUNDLE_IDENTIFIER": "com.dashpane.app.tests", "PRODUCT_NAME": "$(TARGET_NAME)",
+       "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/Dashpane.app/Dashpane", "BUNDLE_LOADER": "$(TEST_HOST)"}
 
 out = []
 def obj(n, isa, **kw):
@@ -38,11 +40,11 @@ def configs(n, extra):
         obj(n + 1 + k, "XCBuildConfiguration", name=name, buildSettings={**extra, **(more if n == 100 else {})})
     obj(n, "XCConfigurationList", buildConfigurations=[i(n + 1), i(n + 2)], defaultConfigurationIsVisible=0, defaultConfigurationName="Release")
 
-configs(100, BASE); configs(110, APP); configs(120, WID); configs(130, UIT)
-FOLDERS = {10: "App", 11: "Shared", 12: "Widgets", 13: "UITests"}
+configs(100, BASE); configs(110, APP); configs(120, WID); configs(130, UIT); configs(140, UNT)
+FOLDERS = {10: "App", 11: "Shared", 12: "Widgets", 13: "UITests", 14: "Tests", 15: "TestStore"}
 for n, p in FOLDERS.items(): obj(n, "PBXFileSystemSynchronizedRootGroup", path=p, sourceTree="<group>")
 PRODUCTS = {20: ("Dashpane.app", "wrapper.application"), 21: ("DashpaneWidgets.appex", "wrapper.app-extension"),
-            22: ("DashpaneUITests.xctest", "wrapper.cfbundle")}
+            22: ("DashpaneUITests.xctest", "wrapper.cfbundle"), 23: ("DashpaneTests.xctest", "wrapper.cfbundle")}
 for n, (p, t) in PRODUCTS.items():
     obj(n, "PBXFileReference", explicitFileType=t, includeInIndex=0, path=p, sourceTree="BUILT_PRODUCTS_DIR")
 obj(2, "PBXGroup", children=[i(n) for n in FOLDERS] + [i(3)], sourceTree="<group>")
@@ -62,14 +64,15 @@ def depends(n, on, name):
 obj(60, "PBXBuildFile", fileRef=i(21), settings={"ATTRIBUTES": ["RemoveHeadersOnCopy"]})
 obj(61, "PBXCopyFilesBuildPhase", buildActionMask=2147483647, dstPath="", dstSubfolderSpec=13, files=[i(60)],
     name="Embed Widgets", runOnlyForDeploymentPostprocessing=0)
-depends(70, 40, "DashpaneWidgets"); depends(72, 30, "Dashpane")
+depends(70, 40, "DashpaneWidgets"); depends(72, 30, "Dashpane"); depends(74, 30, "Dashpane")
 target(30, "Dashpane", 20, "com.apple.product-type.application", (10, 11), 110, (61,), (70,))
 target(40, "DashpaneWidgets", 21, "com.apple.product-type.app-extension", (11, 12), 120)
-target(50, "DashpaneUITests", 22, "com.apple.product-type.bundle.ui-testing", (13,), 130, (), (72,))
+target(50, "DashpaneUITests", 22, "com.apple.product-type.bundle.ui-testing", (13, 15), 130, (), (72,))
+target(80, "DashpaneTests", 23, "com.apple.product-type.bundle.unit-test", (14, 15), 140, (), (74,))
 obj(1, "PBXProject", attributes={"BuildIndependentTargetsInParallel": 1, "LastUpgradeCheck": 2600,
-    "TargetAttributes": {i(50): {"TestTargetID": i(30)}}}, buildConfigurationList=i(100), compatibilityVersion="Xcode 16.0",
+    "TargetAttributes": {i(50): {"TestTargetID": i(30)}, i(80): {"TestTargetID": i(30)}}}, buildConfigurationList=i(100), compatibilityVersion="Xcode 16.0",
     developmentRegion="en", hasScannedForEncodings=0, knownRegions=["en", "Base"], mainGroup=i(2), productRefGroup=i(3),
-    projectDirPath="", projectRoot="", targets=[i(30), i(40), i(50)])
+    projectDirPath="", projectRoot="", targets=[i(30), i(40), i(50), i(80)])
 
 os.makedirs(os.path.join(ROOT, "xcshareddata", "xcschemes"), exist_ok=True)
 with open(os.path.join(ROOT, "project.pbxproj"), "w") as f:
@@ -84,10 +87,11 @@ with open(os.path.join(ROOT, "xcshareddata", "xcschemes", "Dashpane.xcscheme"), 
   <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES"><BuildActionEntries>
     <BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">{app}</BuildActionEntry>
   </BuildActionEntries></BuildAction>
-  <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES"><Testables>
+  <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES" preferredScreenCaptureFormat="screenshots" systemAttachmentLifetime="keepNever"><Testables>
+    <TestableReference skipped="NO">{ref(80, "DashpaneTests.xctest", "DashpaneTests")}</TestableReference>
     <TestableReference skipped="NO">{ref(50, "DashpaneUITests.xctest", "DashpaneUITests")}</TestableReference>
   </Testables></TestAction>
-  <LaunchAction buildConfiguration="Debug"><BuildableProductRunnable runnableDebuggingMode="0">{app}</BuildableProductRunnable></LaunchAction>
+  <LaunchAction buildConfiguration="Debug"><BuildableProductRunnable runnableDebuggingMode="0">{app}</BuildableProductRunnable><StoreKitConfigurationFileReference identifier="../../TestStore/Plus.storekit"/></LaunchAction>
   <ArchiveAction buildConfiguration="Release" revealArchiveInOrganizer="YES"/>
 </Scheme>
 ''')

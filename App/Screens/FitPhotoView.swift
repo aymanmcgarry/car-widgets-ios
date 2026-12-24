@@ -1,0 +1,114 @@
+import SwiftUI
+
+struct FitPhotoView: View {
+    let draft: DraftPhoto
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var look: PhotoLook
+    @State private var start: PhotoLook?
+    @State private var saving = false
+    @State private var failed = false
+
+    init(draft: DraftPhoto) {
+        self.draft = draft
+        _look = State(initialValue: PhotoLook(night: draft.cutout != nil, glow: draft.suggestedGlow))
+    }
+
+    var body: some View {
+        Page(title: "Fit your photo") {
+            VStack(spacing: 20) {
+                picture
+                Text("Drag or pinch to fit").font(.sora(17)).foregroundStyle(Color.soft)
+                VStack(alignment: .leading, spacing: 16) {
+                    if draft.cutout == nil {
+                        Text("No car was found in this photo, so your background stays. A photo of the whole car works best.")
+                            .font(.sora(15)).foregroundStyle(Color.soft)
+                    } else {
+                        Toggle(isOn: $look.night) {
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text("Put it in the night scene").font(.sora(17, .semibold))
+                                Text("Turn off to keep your background").font(.sora(15)).foregroundStyle(Color.soft)
+                            }
+                        }
+                    }
+                    Color.line.frame(height: 1)
+                    Text("Glow color").font(.sora(17, .semibold))
+                    GlowPicker(glow: $look.glow)
+                }
+                .padding(18).background(Color.card, in: .rect(cornerRadius: 24))
+            }
+            .padding(.top, 8)
+        } footer: {
+            Button(saving ? "Saving" : "Looks good") { save() }.buttonStyle(MainButton()).disabled(saving)
+        }
+        .onChange(of: look.night) {
+            look.zoom = 1
+            look.offset = .zero
+        }
+        .alert("The photo could not be saved", isPresented: $failed) { Button("OK") {} } message: {
+            Text("Your iPhone may be out of space.")
+        }
+    }
+
+    private var picture: some View {
+        GeometryReader { box in
+            let side = box.size.width
+            Canvas { context, size in
+                context.withCGContext { PhotoScene.draw(draft, look: look, in: $0, side: size.width) }
+            }
+            .clipShape(.rect(cornerRadius: 18))
+            .highPriorityGesture(fitting(side: side))
+        }
+        .aspectRatio(1, contentMode: .fit)
+        .overlay { Corners().stroke(Color.ink, style: StrokeStyle(lineWidth: 5, lineCap: .round)).padding(-3).allowsHitTesting(false) }
+        .padding(.horizontal, 8)
+        .accessibilityElement().accessibilityLabel("Your photo in the widget")
+        .accessibilityAdjustableAction { direction in
+            look.zoom *= direction == .increment ? 1.15 : 1 / 1.15
+            look = look.kept(inside: draft)
+        }
+    }
+
+    private func fitting(side: CGFloat) -> some Gesture {
+        DragGesture(minimumDistance: 1).simultaneously(with: MagnifyGesture())
+            .onChanged { value in
+                let from = start ?? look
+                start = from
+                var next = look
+                next.zoom = from.zoom * (value.second?.magnification ?? 1)
+                let move = value.first?.translation ?? .zero
+                next.offset = CGSize(width: from.offset.width + move.width / side, height: from.offset.height + move.height / side)
+                look = next.kept(inside: draft)
+            }
+            .onEnded { _ in start = nil }
+    }
+
+    private func save() {
+        saving = true
+        Task {
+            if await model.addPhoto(draft, look: look) {
+                model.started = true
+                model.path = []
+                dismiss()
+            } else {
+                failed = true
+            }
+            saving = false
+        }
+    }
+}
+
+private struct Corners: Shape {
+    func path(in box: CGRect) -> Path {
+        var path = Path()
+        let radius: CGFloat = 20, reach: CGFloat = 34
+        for (x, y, dx, dy) in [(box.minX, box.minY, 1.0, 1.0), (box.maxX, box.minY, -1, 1),
+                               (box.minX, box.maxY, 1, -1), (box.maxX, box.maxY, -1, -1)] as [(CGFloat, CGFloat, CGFloat, CGFloat)] {
+            path.move(to: CGPoint(x: x, y: y + reach * dy))
+            path.addLine(to: CGPoint(x: x, y: y + radius * dy))
+            path.addQuadCurve(to: CGPoint(x: x + radius * dx, y: y), control: CGPoint(x: x, y: y))
+            path.addLine(to: CGPoint(x: x + reach * dx, y: y))
+        }
+        return path
+    }
+}

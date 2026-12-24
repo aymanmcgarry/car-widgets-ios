@@ -1,20 +1,20 @@
-name: Car screen
-# Uses free Mac minutes, so it runs only when ci/car-screen.txt changes.
+name: Mac
+# Uses free Mac minutes, so it runs only when ci/mac-run.txt changes.
 on:
   push:
-    paths: [ci/car-screen.txt]
+    paths: [ci/mac-run.txt]
 permissions:
   contents: read
 concurrency:
   group: mac
   cancel-in-progress: true
 jobs:
-  car:
+  test:
     runs-on: macos-26
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: scripts/car_screen.sh
+      - run: scripts/simulator.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: out, path: out, retention-days: 5 }
