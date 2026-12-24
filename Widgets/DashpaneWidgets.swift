@@ -23,14 +23,14 @@ struct FaceProvider: TimelineProvider {
     func placeholder(in context: Context) -> FaceEntry { FaceEntry(date: .now, setup: Setup(), isPreview: true) }
 
     func getSnapshot(in context: Context, completion: @escaping (FaceEntry) -> Void) {
-        var setup = Store.load()
+        var setup = Store.load().counted(at: .now)
         // The widget gallery shows what the widget looks like, not an empty one.
-        if context.isPreview { setup.hasPlus = true }
+        if context.isPreview { (setup.hasPlus, setup.plusEnds) = (true, nil) }
         completion(FaceEntry(date: .now, setup: setup, isPreview: context.isPreview))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<FaceEntry>) -> Void) {
-        let setup = Store.load()
+        let setup = Store.load().counted(at: .now)
         let (dates, next) = kind.updates(from: .now, setup: setup)
         let policy: TimelineReloadPolicy = if let next { .after(next) } else { .never }
         completion(Timeline(entries: dates.map { FaceEntry(date: $0, setup: setup) }, policy: policy))
@@ -48,7 +48,7 @@ struct FaceView: View {
     }
 
     @ViewBuilder private var face: some View {
-        let setup = entry.setup
+        let setup = entry.setup.counted(at: entry.date)
         if setup.isLocked(kind) || (!entry.isPreview && setup.isUnset(kind)) {
             PromptFace(kind: kind)
         } else {

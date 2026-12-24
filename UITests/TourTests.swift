@@ -27,27 +27,36 @@ final class TourTests: XCTestCase {
     }
 
     func testEveryScreen() throws {
-        let app = start("-demo", "-nostore")
+        let app = start("-demo", "-month", "2", "-nostore")
         try visitEveryScreen(app) { snap($0) }
     }
 
     func testEveryScreenWithTheLargestText() throws {
-        let app = start("-demo", "-nostore", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL")
+        let app = start("-demo", "-month", "2", "-nostore", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL")
         try visitEveryScreen(app) { snap("large-\($0)") }
     }
 
     func testFittingACarThatWasCutOut() {
-        let app = start("-demo", "-fit")
-        let scene = app.switches.firstMatch
-        XCTAssertTrue(scene.waitForExistence(timeout: 20))
+        let app = start("-demo", "-fit", "-month", "2")
+        XCTAssertTrue(app.buttons["Night glow"].waitForExistence(timeout: 20))
         snap("03-fit-night")
-        let picture = app.descendants(matching: .any)["Your photo in the widget"].firstMatch
-        picture.swipeLeft()
+        app.descendants(matching: .any)["Your photo in the widget"].firstMatch.swipeLeft()
         app.buttons["Violet"].tap()
         snap("03-fit-moved")
+        app.buttons["Northern lights, part of Plus"].tap()
+        XCTAssertTrue(app.buttons["Use it with Plus"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Looks good"].exists)
+        snap("03-fit-locked")
+        app.buttons["My own"].tap()
+        snap("03-fit-own")
         app.buttons["Looks good"].tap()
         XCTAssertTrue(app.buttons["Add to my car or phone"].waitForExistence(timeout: 15))
         snap("03-fit-saved")
+        // The scene can be changed later, without picking the photo again.
+        app.buttons["row-photo"].tap()
+        tap(app.buttons["Change the scene or fit"])
+        XCTAssertTrue(app.buttons["My own"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["My own"].isSelected)
     }
 
     func testWordsSurviveClosingTheApp() {
@@ -66,7 +75,7 @@ final class TourTests: XCTestCase {
     }
 
     func testPlusWithTwentyPhotos() {
-        let app = start("-demo", "-plus", "-many")
+        let app = start("-demo", "-plus", "-many", "-month", "6")
         tap(app.buttons["row-photo"], timeout: 30)
         let full = app.buttons["All 20 photos added"]
         XCTAssertTrue(full.waitForExistence(timeout: 10))
@@ -83,7 +92,7 @@ final class TourTests: XCTestCase {
         tap(app.buttons["Back"])
         tap(app.buttons["row-clock"])
         XCTAssertTrue(app.buttons["Dial"].waitForExistence(timeout: 5))
-        for style in ["Dial", "Digits", "Bar", "Date"] {
+        for style in ["Dial", "Digits", "Bar", "Gauge", "Flip", "Orbit", "Words", "Dots", "Horizon", "Date"] {
             app.buttons[style].tap()
             snap("plus-clock-\(style)")
         }
@@ -107,7 +116,7 @@ final class TourTests: XCTestCase {
     }
 
     func testNoStore() {
-        let app = start("-demo", "-nostore")
+        let app = start("-demo", "-month", "2", "-nostore")
         tap(app.buttons["row-countdown"], timeout: 20)
         tap(app.buttons["Add it with Plus"])
         XCTAssertTrue(app.buttons["Try again"].waitForExistence(timeout: 10))
@@ -123,15 +132,15 @@ final class TourTests: XCTestCase {
         session.clearTransactions()
         session.disableDialogs = true
         defer { session.clearTransactions() }
-        let app = start("-demo")
+        let app = start("-demo", "-month", "2")
         tap(app.buttons["row-countdown"], timeout: 20)
         tap(app.buttons["Add it with Plus"])
         let buy = app.buttons["buy"]
         let isReady = buy.waitForExistence(timeout: 15)
         snap("13-plus-price")
         XCTAssertTrue(isReady)
-        XCTAssertTrue(buy.label.contains("$19.99"))
-        XCTAssertTrue(app.staticTexts["One payment, yours for good. No subscription."].exists)
+        XCTAssertTrue(app.staticTexts["price"].label.contains("$4.99 a month"))
+        XCTAssertTrue(app.staticTexts["Renews every month until you cancel."].exists)
         XCTAssertTrue(app.links["Terms"].exists || app.buttons["Terms"].exists)
         XCTAssertTrue(app.buttons["Restore"].exists && app.buttons["Privacy"].exists && app.buttons["Close"].exists)
         buy.tap()
@@ -140,6 +149,8 @@ final class TourTests: XCTestCase {
         app.buttons["Settings"].tap()
         XCTAssertTrue(app.buttons["Restore purchase"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["Get Plus"].exists)
+        XCTAssertTrue(app.buttons["Manage plan"].exists)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Renews '")).firstMatch.exists)
         snap("17-settings-plus")
     }
 }

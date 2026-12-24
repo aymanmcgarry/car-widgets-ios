@@ -10,10 +10,99 @@ enum WidgetKindID: String, Codable, CaseIterable, Identifiable {
 
 enum ClockStyle: String, Codable, CaseIterable, Identifiable {
     case ring, dial, digits, bar, date
+    // One more every month, see Drop.
+    case gauge, flip, orbit, words, dots, horizon
 
     var id: String { rawValue }
     var title: String { rawValue.capitalized }
     var needsPlus: Bool { self != .ring }
+}
+
+/// What is behind the car in a photo widget.
+enum Backdrop: String, Codable, CaseIterable, Identifiable {
+    case night, aurora, rain, grid, dusk, coast, tunnel
+
+    var id: String { rawValue }
+    var needsPlus: Bool { self != .night }
+    var title: String {
+        switch self {
+        case .night: "Night glow"
+        case .aurora: "Northern lights"
+        case .rain: "City rain"
+        case .grid: "Neon grid"
+        case .dusk: "Desert dusk"
+        case .coast: "Moonlit coast"
+        case .tunnel: "Light tunnel"
+        }
+    }
+}
+
+/// What Plus adds in one month: a scene and a clock style. Everything listed here is already in the app and shows up on
+/// the first day of its month. Add the next months in an update before these run out.
+struct Drop: Identifiable, Equatable {
+    let month: Day
+    let scene: Backdrop
+    let clock: ClockStyle
+
+    var id: String { scene.rawValue }
+
+    static let all = [
+        Drop(month: Day(year: 2027, month: 1, day: 1), scene: .aurora, clock: .gauge),
+        Drop(month: Day(year: 2027, month: 2, day: 1), scene: .rain, clock: .flip),
+        Drop(month: Day(year: 2027, month: 3, day: 1), scene: .grid, clock: .orbit),
+        Drop(month: Day(year: 2027, month: 4, day: 1), scene: .dusk, clock: .words),
+        Drop(month: Day(year: 2027, month: 5, day: 1), scene: .coast, clock: .dots),
+        Drop(month: Day(year: 2027, month: 6, day: 1), scene: .tunnel, clock: .horizon),
+    ]
+
+    func isOut(at date: Date = today, calendar: Calendar = .here) -> Bool { month.date(calendar: calendar) <= date }
+
+    static func newest(at date: Date = today, calendar: Calendar = .here) -> Drop? {
+        all.last { $0.isOut(at: date, calendar: calendar) }
+    }
+    static func coming(at date: Date = today, calendar: Calendar = .here) -> [Drop] {
+        all.filter { !$0.isOut(at: date, calendar: calendar) }
+    }
+
+    #if DEBUG
+    /// Tests can pretend it is another day.
+    static var pretendToday: Date?
+    static var today: Date { pretendToday ?? .now }
+    #else
+    static var today: Date { .now }
+    #endif
+}
+
+extension ClockStyle {
+    /// False until its month comes.
+    func isOut(at date: Date = Drop.today) -> Bool { Drop.all.first { $0.clock == self }?.isOut(at: date) ?? true }
+    static var available: [ClockStyle] { allCases.filter { $0.isOut() } }
+}
+extension Backdrop {
+    func isOut(at date: Date = Drop.today) -> Bool { Drop.all.first { $0.scene == self }?.isOut(at: date) ?? true }
+    static var available: [Backdrop] { allCases.filter { $0.isOut() } }
+}
+
+/// What Apple last said about someone's plan.
+struct PlanNews: Equatable {
+    var paidUntil: Date
+    /// Goes on by itself until Apple says otherwise, also while the phone is offline.
+    var renews = true
+    var isRefunded = false
+    /// The card failed. Apple keeps trying, and may give some extra days.
+    var cardFailed = false
+    var extraDaysUntil: Date?
+
+    /// The moment Plus stops. Nil when no end is known.
+    var end: Date? {
+        if isRefunded { return .distantPast }
+        if let extraDaysUntil { return extraDaysUntil }
+        return renews && !cardFailed ? nil : paidUntil
+    }
+    func apply(to setup: inout Setup, now: Date = .now) {
+        setup.hasPlus = end.map { $0 > now } ?? true
+        setup.plusEnds = setup.hasPlus ? end : nil
+    }
 }
 
 /// Everything a person has set up. Saved as one small file on the phone.
@@ -21,6 +110,8 @@ struct Setup: Codable, Equatable {
     static let maxPhotos = 20
 
     var hasPlus = false
+    /// Set once Plus is known to stop, for example after canceling.
+    var plusEnds: Date?
     var carName = ""
     var photos: [String] = []
     var glow = Glow.pink
@@ -32,6 +123,13 @@ struct Setup: Codable, Equatable {
     var countdownDate: Date? {
         get { countdownDay?.date() }
         set { countdownDay = newValue.map { Day($0) } }
+    }
+
+    /// The setup as it counts at a moment. Plus with an end date stops by itself, also in a widget while the app is closed.
+    func counted(at date: Date) -> Setup {
+        var setup = self
+        if let plusEnds, plusEnds <= date { setup.hasPlus = false }
+        return setup
     }
 
     // The rules for free and Plus live here, so the app and the widgets always agree.
@@ -74,7 +172,7 @@ struct Setup: Codable, Equatable {
 
 extension Setup {
     private enum CodingKeys: String, CodingKey {
-        case hasPlus, carName, photos, glow, widgetGlow, clockStyle, countdownTitle, countdownDay
+        case hasPlus, plusEnds, carName, photos, glow, widgetGlow, clockStyle, countdownTitle, countdownDay
     }
 
     /// Reads each part by itself, so one damaged or missing part never costs the person the rest.
@@ -83,6 +181,7 @@ extension Setup {
         func read<Value: Decodable>(_ key: CodingKeys) -> Value? { try? values.decodeIfPresent(Value.self, forKey: key) }
         self.init()
         hasPlus = read(.hasPlus) ?? hasPlus
+        plusEnds = read(.plusEnds)
         carName = read(.carName) ?? carName
         photos = read(.photos) ?? photos
         glow = read(.glow) ?? glow
@@ -97,6 +196,7 @@ extension Setup {
 struct Day: Codable, Equatable {
     let year: Int, month: Int, day: Int
 
+    init(year: Int, month: Int, day: Int) { (self.year, self.month, self.day) = (year, month, day) }
     init(_ date: Date, calendar: Calendar = .here) {
         let parts = calendar.dateComponents([.year, .month, .day], from: date)
         (year, month, day) = (parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
@@ -141,6 +241,22 @@ func clockParts(_ date: Date, uses24Hours: Bool, calendar: Calendar = .current) 
     let parts = calendar.dateComponents([.hour, .minute], from: date)
     let hour = parts.hour ?? 0
     return (uses24Hours ? String(format: "%02d", hour) : "\(hour % 12 == 0 ? 12 : hour % 12)", String(format: "%02d", parts.minute ?? 0))
+}
+
+/// The time in words, one line each: nine, forty, one.
+func clockWords(_ date: Date, calendar: Calendar = .here) -> [String] {
+    let small = ["twelve", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+                 "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
+    let parts = calendar.dateComponents([.hour, .minute], from: date)
+    let hour = small[(parts.hour ?? 0) % 12], minute = parts.minute ?? 0
+    switch minute {
+    case 0: return [hour, "o’clock"]
+    case 1...9: return [hour, "oh", small[minute]]
+    case 10...19: return [hour, small[minute]]
+    default:
+        let tens = ["twenty", "thirty", "forty", "fifty"][minute / 10 - 2]
+        return minute % 10 == 0 ? [hour, tens] : [hour, tens, small[minute % 10]]
+    }
 }
 
 /// True when the phone is set to 24-hour time.
@@ -197,7 +313,17 @@ enum Glow: String, Codable, CaseIterable, Identifiable {
 
 extension WidgetKindID {
     /// When the widget has to redraw, and when iPhone should ask again. Nil means only when something changes.
-    func updates(from now: Date, setup: Setup, calendar: Calendar = .current) -> (dates: [Date], next: Date?) {
+    func updates(from now: Date, setup: Setup, calendar: Calendar = .here) -> (dates: [Date], next: Date?) {
+        var (dates, next) = plainUpdates(from: now, setup: setup, calendar: calendar)
+        // The widget goes back to the free look at the moment Plus stops.
+        if setup.hasPlus, let ends = setup.plusEnds, ends > now, next.map({ ends < $0 }) ?? true {
+            dates = (dates + [ends]).sorted()
+            next = next ?? ends
+        }
+        return (dates, next)
+    }
+
+    private func plainUpdates(from now: Date, setup: Setup, calendar: Calendar) -> (dates: [Date], next: Date?) {
         switch self {
         case .clock:
             let minute = calendar.dateInterval(of: .minute, for: now)?.start ?? now

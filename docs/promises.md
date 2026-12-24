@@ -8,9 +8,10 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | Promise | Proof |
 |---|---|
 | “Turn one photo into a widget for the car screen and your iPhone.” | `TourTests.testNewPersonLooksAroundThenPicksAPhoto`, `WidgetTests.testHomeScreenWidgets`. Phone: the car screen |
-| Cuts the car out and puts it in a glowing night scene | `TourTests.testFittingACarThatWasCutOut` (with a ready cut-out). Phone: the cutting itself, because Apple's finder does not run in the simulator |
+| Cuts the car out and puts it in a glowing scene | `TourTests.testFittingACarThatWasCutOut` (with a ready cut-out). Phone: the cutting itself, because Apple's finder does not run in the simulator |
+| “Change the scene or fit” works later, without picking the photo again | `SavingTests.testTheSceneCanBeChangedLater`, `TourTests.testFittingACarThatWasCutOut` |
 | Suggests a glow color that suits the paint | `PhotoTests.testGlowStandsOutFromThePaint` |
-| “Turn off to keep your background” | `PhotoTests.testAPlainPhotoNeverShowsEmptyEdges`, `PhotoTests.testPhotoBecomesASmallSquare` |
+| “My own” keeps the photo's background | `TourTests.testFittingACarThatWasCutOut`, `PhotoTests.testAPlainPhotoNeverShowsEmptyEdges`, `PhotoTests.testPhotoBecomesASmallSquare` |
 | “No car was found in this photo, so your background stays. A photo of the whole car works best.” | `TourTests.testNewPersonLooksAroundThenPicksAPhoto`. Phone: photos with no car and with two cars |
 | Wide, tall, tiny, huge and sideways photos all fit | `PhotoTests.testOddPhotosStillFit`, `PhotoTests.testAPhotoTakenSidewaysIsTurned` |
 | A file that is no photo gives a message, not a crash | `PhotoTests.testAFileThatIsNotAPhotoIsRefused` |
@@ -31,10 +32,17 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | Free: the Ring clock and 6 colors, one for all widgets | `RulesTests.testFreeKeepsOnePhotoRingAndOneColor` |
 | Plus: “Add more and they take turns, one an hour.” | `RulesTests.testPhotosTakeTurnsAndMatchTheWidgetUpdates` |
 | Plus: 20 photos, then “All 20 photos added” | `SavingTests.testFreeReplacesThePhotoAndPlusKeepsTwenty`, `TourTests.testPlusWithTwentyPhotos` |
-| Plus: 5 clock styles, all 4 widgets, a color for each | `RulesTests.testFreeKeepsOnePhotoRingAndOneColor`, `TourTests.testPlusWithTwentyPhotos` |
+| Plus: 4 more clock styles, all 4 widgets, a color for each | `RulesTests.testFreeKeepsOnePhotoRingAndOneColor`, `TourTests.testPlusWithTwentyPhotos` |
 | “Try it as long as you like. Plus lets you add it to your car or phone.” | `TourTests.testEveryScreen` |
-| The price comes from Apple: $19.99 | `PurchaseTests.testPrice`, `TourTests.testBuyingPlusFromTheCountdown` |
-| “One payment, yours for good. No subscription.” | `PurchaseTests.testPrice`, `PurchaseTests.testPlusStaysOnWhenAppleSaysNothing` |
+| “Plus gets a new scene for your car and a new clock style on the first of each month.” | `RulesTests.testEveryMonthBringsASceneAndAClock`, `RulesTests.testNewThingsArriveOnTheFirst`, `FaceTests.testEveryScene` |
+| “New this month” and “Coming” show exactly what is in the app | `TourTests.testEveryScreen`, `TourTests.testPlusWithTwentyPhotos` |
+| The Words clock says the time right | `RulesTests.testTheTimeInWords` |
+| The price comes from Apple: $4.99 a month, with no trial | `PurchaseTests.testPrice`, `TourTests.testBuyingPlusFromTheCountdown` |
+| “Renews every month until you cancel.” | `PurchaseTests.testRenewingKeepsPlusOn`, `PurchaseTests.testCanceledPlusStaysUntilThePaidMonthEnds` |
+| “Manage plan” opens Apple's own page to cancel | `TourTests.testBuyingPlusFromTheCountdown` shows it. Phone: cancel there |
+| After canceling, Plus stays until the paid month ends | `PurchaseTests.testCanceledPlusStaysUntilThePaidMonthEnds`, `RulesTests.testPlusFollowsWhatAppleSays` |
+| “Apple could not charge your card. Update it in your Apple Account to keep Plus.” | `PurchaseTests.testAFailedCardGetsTheExtraDaysAndThenEnds`, `PurchaseTests.testAFailedCardWithoutExtraDaysEndsPlus` |
+| When Plus ends, widgets go back to the free look by themselves and nothing is deleted | `RulesTests.testWidgetsGoBackToFreeWhenPlusEnds`. Phone: with the app closed |
 | Paying unlocks at once and leads back to the widget they wanted | `TourTests.testBuyingPlusFromTheCountdown` |
 | Two quick taps pay once | `PurchaseTests.testTwoQuickTapsPayOnce` |
 | Canceling changes nothing and says nothing | `PurchaseTests.testCancelingChangesNothing` |
@@ -42,7 +50,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | “This purchase is waiting for approval. Plus turns on by itself once it is approved.” | `PurchaseTests.testAskToBuyWaitsThenTurnsOn`, `PurchaseTests.testAskToBuyRefusedStaysFree` |
 | A purchase Apple interrupts finishes later and is paid once | `PurchaseTests.testAnInterruptedPurchaseFinishesLaterAndPaysOnce` |
 | Restore works after reinstalling | `PurchaseTests.testRestoreBringsPlusBackAfterReinstalling`. Phone: P19 |
-| “No earlier purchase was found for this Apple Account.” | `PurchaseTests.testRestoreWithNothingToRestoreSaysSo` |
+| “No active plan was found for this Apple Account.” | `PurchaseTests.testRestoreWithNothingToRestoreSaysSo` |
 | A refund locks Plus again and keeps everything the person made | `PurchaseTests.testBuyingTurnsOnAndARefundTurnsOff`, `SavingTests.testARefundKeepsEverythingThePersonMade` |
 | Without a connection Plus stays on, and others can “Try again” | `PurchaseTests.testPlusStaysOnWhenAppleSaysNothing`, `PurchaseTests.testNoStoreOffersToTryAgain`, `TourTests.testNoStore` |
 | Closing Plus leads back to where they were | `TourTests.testEveryScreen` |
@@ -70,6 +78,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 ## Limits
 | Limit | At the limit | One past it |
 |---|---|---|
+| Night glow and My own (free) | Both work | Other scenes can be tried on the photo. “Use it with Plus” opens Plus |
 | 1 photo (free) | It shows on the widget | “Change photo” takes its place. “Add up to” 20 opens Plus |
 | 20 photos (Plus) | “All 20 photos added”, the button is off | Not possible until one is removed |
 | 18 letters in a name, 20 in a countdown title | Shown in full, smaller if needed | Typing stops |
@@ -87,3 +96,4 @@ A photo that is picked but not yet confirmed with “Looks good” is not kept i
 
 ## Not ready for the App Store
 - Everything marked Phone.
+- In App Store Connect: turn on Apple's extra days for failed cards (16 days), and move the months in `Drop.all` if the launch is after January 2027.

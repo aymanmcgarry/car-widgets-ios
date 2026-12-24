@@ -1,6 +1,8 @@
 # Rules for this repo
 
-- The owner approved look 4, logo 5, the plan and the price on Dec 24, 2026: $19.99 once, no subscription. Any price change needs their approval.
+- The owner approved look 4, logo 5 and the plan on Dec 24, 2026. Price since Dec 24, 2026: $4.99 a month, no trial, no yearly plan, no one-time price. Any price change needs their approval.
+- Plus adds one scene and one clock style every month (`Drop.all` in `Shared/Model.swift`). Everything promised is already in the app and listed openly. Add six more months in each update, before they run out.
+- When Plus ends, nothing a person made is deleted.
 - Native SwiftUI, StoreKit 2 and Apple frameworks only. No server, account, ads, tracking, paid service or third-party package.
 - This repo is public: no secrets, private notes or personal details in code, logs or commit messages.
 - Batch changes before a Mac build. Never turn on paid overage.

@@ -1,12 +1,13 @@
 import Observation
 import StoreKit
 
-/// Plus: one payment, kept for good. Apple handles the money, the app only asks if it was paid.
+/// Plus: one plan, paid by the month. Apple handles the money, the app only asks how the plan stands.
 @MainActor @Observable
 final class Purchases {
-    nonisolated static let plusID = "com.dashpane.app.plus.forever"
+    nonisolated static let plusID = "com.dashpane.app.plus.monthly"
 
     private(set) var plus: Product?
+    private(set) var news: PlanNews?
     private(set) var couldNotLoad = false
     private(set) var busy = false
     var message: String?
@@ -71,16 +72,34 @@ final class Purchases {
         do {
             try await sync()
             await refresh()
-            message = model.setup.hasPlus ? "Plus is on." : "No earlier purchase was found for this Apple Account."
+            message = model.setup.hasPlus ? "Plus is on." : "No active plan was found for this Apple Account."
         } catch StoreKitError.userCancelled {
         } catch {
             message = "Could not reach the App Store. Please try again."
         }
     }
 
-    /// Plus only turns off when Apple's own record says it was refunded, never because the phone is offline.
+    /// Asks how the plan stands. Without an answer nothing changes, so Plus never turns off because the phone is offline.
     func refresh() async {
+        model.stopPlusIfOver()
         guard case .verified(let transaction)? = await Transaction.latest(for: Self.plusID) else { return }
-        model.update { $0.hasPlus = transaction.revocationDate == nil }
+        let news = await Self.news(from: transaction)
+        self.news = news
+        model.update { news.apply(to: &$0) }
+    }
+
+    private static func news(from transaction: Transaction) async -> PlanNews {
+        let paidUntil = transaction.expirationDate ?? .now
+        var news = PlanNews(paidUntil: paidUntil, isRefunded: transaction.revocationDate != nil)
+        guard let status = await transaction.subscriptionStatus, let renewal = try? status.renewalInfo.payloadValue else { return news }
+        news.cardFailed = renewal.isInBillingRetry || renewal.expirationReason == .billingError
+        news.extraDaysUntil = status.state == .inGracePeriod ? renewal.gracePeriodExpirationDate : nil
+        news.renews = renewal.willAutoRenew && renewal.expirationReason == nil
+        if status.state == .expired, news.renews {
+            // A renewal the phone has not heard about yet. Give it three days to get online.
+            news.renews = false
+            news.extraDaysUntil = paidUntil.addingTimeInterval(3 * 86400)
+        }
+        return news
     }
 }

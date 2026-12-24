@@ -6,7 +6,7 @@ struct HomeView: View {
     private var setup: Setup { model.setup }
     private var hasPhoto: Bool { !setup.shownPhotos.isEmpty }
     private var title: String {
-        if model.justGotPlus { return "All 4 are yours" }
+        if model.justGotPlus { return "Plus is on" }
         return setup.carName.isEmpty ? "Your widgets" : setup.carName
     }
 
@@ -28,6 +28,10 @@ struct HomeView: View {
                     ForEach(WidgetKindID.allCases) { kind in
                         if kind != .photo { Color.line.frame(height: 1) }
                         row(kind)
+                    }
+                    if let drop = Drop.newest() ?? Drop.coming().first {
+                        Color.line.frame(height: 1)
+                        news(drop)
                     }
                 }
                 .padding(.horizontal, 24).padding(.top, -14)
@@ -63,6 +67,23 @@ struct HomeView: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("row-\(kind.rawValue)")
+    }
+
+    private func news(_ drop: Drop) -> some View {
+        Button { model.path = [.news] } label: {
+            HStack(spacing: 16) {
+                SceneTile(scene: drop.scene, car: nil, glow: setup.glow).frame(width: 78, height: 78).clipShape(.rect(cornerRadius: 17.5, style: .continuous))
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(drop.isOut() ? "New this month" : "Coming in \(drop.monthName)").font(.sora(19, .semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                    Text("\(drop.scene.title) and the \(drop.clock.title) clock").font(.sora(15)).foregroundStyle(Color.soft)
+                }
+                Spacer(minLength: 4)
+                Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.soft)
+            }
+            .multilineTextAlignment(.leading).padding(.vertical, 11).contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("row-news")
     }
 
     /// Locked widgets still show what they would look like.

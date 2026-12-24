@@ -1,5 +1,5 @@
 """Checks docs/promises.md against the code, and the promises that can be proven by reading the code. Runs anywhere."""
-import glob, plistlib, re, sys
+import datetime, glob, plistlib, re, sys
 
 def read(*patterns): return {p: open(p, encoding="utf-8").read() for g in patterns for p in sorted(glob.glob(g, recursive=True))}
 
@@ -25,7 +25,7 @@ problems += [f"{test} exists but proves no promise" for test in sorted(tests - n
 for path, text in shipped.items():
     for word in re.findall(r"URLSession|NWConnection|WKWebView|CFNetwork|ATTrackingManager|ASIdentifierManager|CLLocationManager", text):
         problems.append(f"{path}: {word} breaks the privacy promise")
-    for framework in set(re.findall(r"^import ([\w.]+)", text, re.M)) - {"Foundation", "SwiftUI", "WidgetKit", "StoreKit", "PhotosUI", "Vision", "ImageIO", "Observation", "CoreImage.CIFilterBuiltins"}:
+    for framework in set(re.findall(r"^import ([\w.]+)", text, re.M)) - {"Foundation", "SwiftUI", "UIKit", "BackgroundTasks", "WidgetKit", "StoreKit", "PhotosUI", "Vision", "ImageIO", "Observation", "CoreImage.CIFilterBuiltins"}:
         problems.append(f"{path}: {framework} is not on the list")
 if "XCRemoteSwiftPackageReference" in open("Dashpane.xcodeproj/project.pbxproj").read(): problems.append("an outside package was added")
 
@@ -43,6 +43,11 @@ for path, text in {**widgets, "Shared/WidgetFaces.swift": shared["Shared/WidgetF
         if re.search(r"\bPlus\b|[Uu]pgrade|[Uu]nlock|\$\d|\b[Bb]uy\b", words): problems.append(f"{path}: a widget may not say “{words}”")
 for path, text in shipped.items():
     if path != "App/Demo.swift" and re.search(r"\$\d+\.\d\d", text): problems.append(f"{path}: a price is typed in. It has to come from Apple")
+
+months = re.findall(r"Drop\(month: Day\(year: (\d+), month: (\d+)", shared["Shared/Model.swift"])
+last, today = max(int(y) * 12 + int(m) for y, m in months), datetime.date.today()
+left = last - (today.year * 12 + today.month)
+if left < 2: print(f"::warning::New scenes and clocks run out in {left} months. Add the next six and send an update.")
 
 print(*problems or [f"{len(tests)} tests, every promise has one."], sep="\n")
 sys.exit(bool(problems))

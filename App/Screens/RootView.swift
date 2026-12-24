@@ -5,7 +5,6 @@ struct RootView: View {
     @Environment(AppModel.self) private var model
     @State private var picked: PhotosPickerItem?
     @State private var preparing = false
-    @State private var draft: DraftPhoto?
     @State private var photoFailed = false
 
     var body: some View {
@@ -18,7 +17,8 @@ struct RootView: View {
             .navigationDestination(for: Screen.self) { screen in
                 switch screen {
                 case .photos: PhotosView()
-                case .edit(let kind): EditView(kind: kind, setup: model.setup)
+                case .edit(let kind, let style): EditView(kind: kind, setup: model.setup, style: style)
+                case .news: NewsView()
                 case .place: PlaceView()
                 case .carGuide: CarGuideView()
                 case .phoneGuide: PhoneGuideView()
@@ -44,7 +44,7 @@ struct RootView: View {
             picked = nil
             Task { await open(item) }
         }
-        .fullScreenCover(item: $draft) { FitPhotoView(draft: $0) }
+        .fullScreenCover(item: $model.draft) { FitPhotoView(draft: $0) }
         .fullScreenCover(isPresented: $model.showsPlus) { PlusView() }
         .alert("That photo could not be opened", isPresented: $photoFailed) {
             Button("OK") {}
@@ -52,7 +52,7 @@ struct RootView: View {
             Text("Please pick a different one.")
         }
         #if DEBUG
-        .onAppear { draft = Demo.draft }
+        .onAppear { if let draft = Demo.draft { model.draft = draft } }
         #endif
         .onOpenURL { url in
             guard let kind = WidgetKindID(rawValue: url.host() ?? ""), model.started else { return }
@@ -64,7 +64,7 @@ struct RootView: View {
         preparing = true
         defer { preparing = false }
         if let data = try? await item.loadTransferable(type: Data.self), let ready = await model.prepare(data) {
-            draft = ready
+            model.draft = ready
         } else {
             photoFailed = true
         }

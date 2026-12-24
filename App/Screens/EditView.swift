@@ -10,12 +10,13 @@ struct EditView: View {
     @State private var date: Date
     @FocusState private var typing: Bool
 
-    init(kind: WidgetKindID, setup: Setup) {
+    init(kind: WidgetKindID, setup: Setup, style: ClockStyle? = nil) {
         self.kind = kind
         var draft = setup
         // Plus widgets can be tried in full before paying.
         if kind.needsPlus { draft.hasPlus = true }
         if !setup.hasPlus { draft.clockStyle = .ring }
+        if let style { draft.clockStyle = style }
         if kind == .countdown, draft.countdownTitle.isEmpty { draft.countdownTitle = "Road trip" }
         let start = draft.countdownDate ?? Calendar.current.date(byAdding: .day, value: 12, to: .now) ?? .now
         draft.countdownDate = start
@@ -88,9 +89,9 @@ struct EditView: View {
     private var styles: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Style").font(.sora(20, .semibold)).accessibilityAddTraits(.isHeader)
-            ScrollView(.horizontal, showsIndicators: false) {
+            ScrollViewReader { row in ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
-                    ForEach(ClockStyle.allCases) { style in
+                    ForEach(ClockStyle.available) { style in
                         let chosen = style == draft.clockStyle, locked = style.needsPlus && !model.setup.hasPlus
                         Button { draft.clockStyle = style } label: {
                             HStack(spacing: 7) {
@@ -108,6 +109,7 @@ struct EditView: View {
                 }
                 .padding(.horizontal, 24)
             }
+            .onAppear { row.scrollTo(draft.clockStyle.id, anchor: .center) } }
             .padding(.horizontal, -24)
         }
     }

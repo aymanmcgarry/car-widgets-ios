@@ -13,6 +13,8 @@ final class AppModel {
     /// The widget the person was looking at when they opened Plus.
     var wanted: WidgetKindID?
     private(set) var hero: UIImage?
+    /// The photo being fitted. Setting it opens the fitting screen.
+    var draft: DraftPhoto?
 
     private let photoMaker = PhotoMaker()
 
@@ -34,6 +36,14 @@ final class AppModel {
         WidgetCenter.shared.reloadAllTimelines()
     }
 
+    /// Plus with an end date stops on that date, also without a connection.
+    func stopPlusIfOver() {
+        update { setup in
+            setup = setup.counted(at: .now)
+            if !setup.hasPlus { setup.plusEnds = nil }
+        }
+    }
+
     func openPlus(for kind: WidgetKindID? = nil) {
         wanted = kind
         showsPlus = true
@@ -52,14 +62,34 @@ final class AppModel {
     /// Gets a picked photo ready: fixes its size and tries to cut the car out.
     func prepare(_ data: Data) async -> DraftPhoto? { await photoMaker.prepare(data) }
 
-    /// Adds a photo. Without Plus it takes the place of the current one. False means it could not be saved.
+    /// Opens a photo from the app again, maybe with another scene already chosen.
+    func change(_ name: String, scene: Backdrop? = nil) async {
+        guard var opened = await photoMaker.open(name) else { picksPhoto = true; return }
+        if let scene, opened.cutout != nil {
+            var look = opened.look ?? PhotoLook()
+            look.scene = scene
+            opened.look = look
+        }
+        draft = opened
+    }
+
+    /// The person's own car without its background, for previews. Nil before they add one.
+    func cutout() async -> DraftPhoto? {
+        guard let name = setup.shownPhotos.first, let opened = await photoMaker.open(name), opened.cutout != nil else { return nil }
+        return opened
+    }
+
+    /// Adds a photo, or saves a changed one in its place. Without Plus it takes the place of the current one. False means it could not be saved.
     func addPhoto(_ draft: DraftPhoto, look: PhotoLook) async -> Bool {
         guard let small = await photoMaker.render(draft, look: look, side: PhotoMaker.widgetSide),
               let large = await photoMaker.render(draft, look: look, side: PhotoMaker.appSide),
-              let name = try? Store.savePhoto(small, large: large) else { return false }
+              let parts = await photoMaker.parts(of: draft, look: look),
+              let name = try? Store.savePhoto(small, large: large, parts: parts) else { return false }
         let old = setup.photos
         update { setup in
-            if setup.hasPlus {
+            if let saved = draft.saved, let place = setup.photos.firstIndex(of: saved) {
+                setup.photos[place] = name
+            } else if setup.hasPlus {
                 setup.photos = Array(([name] + setup.photos).prefix(Setup.maxPhotos))
             } else {
                 // Extra photos from before a refund stay on the phone.
@@ -84,5 +114,5 @@ final class AppModel {
 }
 
 enum Screen: Hashable {
-    case photos, edit(WidgetKindID), place, carGuide, phoneGuide, notShowing, settings, privacy
+    case photos, edit(WidgetKindID, ClockStyle? = nil), news, place, carGuide, phoneGuide, notShowing, settings, privacy
 }

@@ -14,11 +14,11 @@ final class SavingTests: XCTestCase {
 
     private func clear() {
         for file in (try? FileManager.default.contentsOfDirectory(at: Store.folder, includingPropertiesForKeys: nil)) ?? []
-        where file.pathExtension == "jpg" { try? FileManager.default.removeItem(at: file) }
+        where ["jpg", "png"].contains(file.pathExtension) || file.lastPathComponent.hasPrefix("look-") { try? FileManager.default.removeItem(at: file) }
         Store.save(Setup())
     }
     private func add(_ model: AppModel) async {
-        let saved = await model.addPhoto(draft, look: PhotoLook(night: false, glow: .sky))
+        let saved = await model.addPhoto(draft, look: PhotoLook(scene: nil, glow: .sky))
         XCTAssertTrue(saved)
     }
 
@@ -57,6 +57,27 @@ final class SavingTests: XCTestCase {
         XCTAssertLessThan(Date.now.timeIntervalSince(start), 2)
     }
 
+    func testTheSceneCanBeChangedLater() async throws {
+        let model = AppModel()
+        model.update { $0.hasPlus = true }
+        let cutout = UIGraphicsImageRenderer(size: CGSize(width: 200, height: 80)).image { UIColor.red.setFill(); $0.fill(CGRect(x: 20, y: 20, width: 160, height: 50)) }
+        let first = DraftPhoto(photo: UIImage(data: picture)!, cutout: cutout, suggestedGlow: .pink)
+        await add(model)
+        let saved = await model.addPhoto(first, look: PhotoLook(scene: .night, glow: .mint, zoom: 1.4))
+        XCTAssertTrue(saved)
+        let names = model.setup.photos
+
+        await model.change(names[0], scene: .rain)
+        let opened = try XCTUnwrap(model.draft)
+        XCTAssertEqual(opened.look, PhotoLook(scene: .rain, glow: .mint, zoom: 1.4))
+        XCTAssertNotNil(opened.cutout)
+        let changed = await model.addPhoto(opened, look: opened.look!)
+        XCTAssertTrue(changed)
+        XCTAssertEqual(model.setup.photos.count, 2, "It takes the place of the old one")
+        XCTAssertEqual(model.setup.photos[1], names[1])
+        XCTAssertFalse(FileManager.default.fileExists(atPath: Store.photoURL(names[0]).path))
+    }
+
     func testARefundKeepsEverythingThePersonMade() {
         let model = AppModel()
         model.update { $0 = Setup(hasPlus: true, carName: "Midnight", photos: ["a", "b"], clockStyle: .dial) }
@@ -73,7 +94,7 @@ final class SavingTests: XCTestCase {
         let model = AppModel()
         await add(model)
         model.removeAllPhotos()
-        let left = try FileManager.default.contentsOfDirectory(atPath: Store.folder.path).filter { $0.hasSuffix(".jpg") }
+        let left = try FileManager.default.contentsOfDirectory(atPath: Store.folder.path).filter { file in ["photo-", "large-", "source-", "cutout-", "look-"].contains { file.hasPrefix($0) } }
         XCTAssertEqual(left, [])
         XCTAssertTrue(Store.load().photos.isEmpty)
     }

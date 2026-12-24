@@ -13,6 +13,7 @@ struct PhotosView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     Text(setup.photos.count > 1 ? "Your photos take turns, one an hour." : "Add more and they take turns, one an hour.")
                         .font(.sora(17)).foregroundStyle(Color.soft)
+                    Text("Tap a photo to change its scene or fit.").font(.sora(15)).foregroundStyle(Color.soft)
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: 2), spacing: 14) {
                         ForEach(setup.photos, id: \.self) { photo($0) }
                     }
@@ -22,6 +23,9 @@ struct PhotosView: View {
                 VStack(spacing: 26) {
                     WidgetTile(kind: .photo, setup: setup, side: 260)
                         .shadow(color: setup.glow.color.opacity(0.4), radius: 34).padding(.top, 34)
+                    if let photo = setup.shownPhotos.first {
+                        Button("Change the scene or fit") { Task { await model.change(photo) } }.buttonStyle(QuietButton())
+                    }
                     Button { model.openPlus(for: .photo) } label: {
                         HStack(spacing: 12) {
                             VStack(alignment: .leading, spacing: 3) {
@@ -58,6 +62,8 @@ struct PhotosView: View {
         Color.card.aspectRatio(1, contentMode: .fit)
             .overlay { PhotoFace(image: UIImage(contentsOfFile: Store.photoURL(name).path)) }
             .clipShape(.rect(cornerRadius: 34, style: .continuous))
+            .onTapGesture { Task { await model.change(name) } }
+            .accessibilityAddTraits(.isButton)
             .overlay(alignment: .topTrailing) {
                 Button { removing = name } label: {
                     Image(systemName: "xmark").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.ink)

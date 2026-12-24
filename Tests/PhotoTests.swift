@@ -14,7 +14,7 @@ final class PhotoTests: XCTestCase {
         let prepared = await maker.prepare(jpeg(CGSize(width: 1500, height: 900)))
         let draft = try XCTUnwrap(prepared)
         XCTAssertLessThanOrEqual(max(draft.photo.size.width, draft.photo.size.height), 1400)
-        let data = await maker.render(draft, look: PhotoLook(night: false), side: PhotoMaker.widgetSide)
+        let data = await maker.render(draft, look: PhotoLook(scene: nil), side: PhotoMaker.widgetSide)
         let image = try XCTUnwrap(data.flatMap(UIImage.init(data:)))
         XCTAssertEqual(image.size, CGSize(width: 720, height: 720))
     }
@@ -30,7 +30,7 @@ final class PhotoTests: XCTestCase {
             }
             let prepared = await maker.prepare(file)
             let draft = try XCTUnwrap(prepared, "\(size)")
-            let data = await maker.render(draft, look: PhotoLook(night: false), side: PhotoMaker.widgetSide)
+            let data = await maker.render(draft, look: PhotoLook(scene: nil), side: PhotoMaker.widgetSide)
             XCTAssertEqual(data.flatMap(UIImage.init(data:))?.size.width, 720, "\(size)")
         }
     }
@@ -53,7 +53,7 @@ final class PhotoTests: XCTestCase {
 
     func testAPlainPhotoNeverShowsEmptyEdges() {
         let draft = DraftPhoto(photo: UIImage(data: jpeg(CGSize(width: 800, height: 400)))!, cutout: nil, suggestedGlow: .pink)
-        let look = PhotoLook(night: false, zoom: 0.3, offset: CGSize(width: 9, height: 9)).kept(inside: draft)
+        let look = PhotoLook(scene: nil, zoom: 0.3, offset: CGSize(width: 9, height: 9)).kept(inside: draft)
         XCTAssertEqual(look.zoom, 1)
         XCTAssertEqual(look.offset.width, 0.5, accuracy: 0.001)
         XCTAssertEqual(look.offset.height, 0, accuracy: 0.001)

@@ -110,9 +110,168 @@ struct ClockFace: View {
                     Text(time).font(.soraFixed(side * 0.15))
                 }
                 .lineLimit(1).minimumScaleFactor(0.6).padding(side * 0.08)
+            case .gauge:
+                DayGauge(progress: dayProgress(date), time: time, day: day, glow: glow, side: side)
+            case .flip:
+                HStack(spacing: side * 0.04) {
+                    FlipCard(text: parts.hour, fill: AnyShapeStyle(Color.ink), side: side)
+                    FlipCard(text: parts.minute, fill: AnyShapeStyle(glow.gradient), side: side)
+                }
+            case .orbit:
+                Orbit(date: date, time: time, glow: glow, side: side)
+            case .words:
+                let words = clockWords(date)
+                VStack(alignment: .leading, spacing: -side * 0.02) {
+                    ForEach(words.indices, id: \.self) { line in
+                        Text(words[line]).foregroundStyle(line == 0 ? AnyShapeStyle(Color.ink) : AnyShapeStyle(glow.gradient))
+                    }
+                }
+                .font(.soraFixed(side * 0.2, .bold)).lineLimit(1).minimumScaleFactor(0.5)
+                .frame(maxWidth: .infinity, alignment: .leading).padding(side * 0.09)
+            case .dots:
+                Dots(hour: parts.hour, minute: Int(parts.minute) ?? 0, day: day, glow: glow, side: side)
+            case .horizon:
+                Horizon(progress: dayProgress(date), time: time, glow: glow, side: side)
             }
         }
         .accessibilityElement().accessibilityLabel("Clock, \(time)")
+    }
+}
+
+private struct DayGauge: View {
+    let progress: Double
+    let time: String
+    let day: String
+    let glow: Glow
+    let side: CGFloat
+    var body: some View {
+        let line = StrokeStyle(lineWidth: side * 0.07, lineCap: .round)
+        ZStack {
+            Track(shape: Circle().trim(from: 0, to: 2.0 / 3).rotation(.degrees(150)).stroke(style: line)).padding(side * 0.14)
+            Circle().trim(from: 0, to: max(0.005, progress) * 2 / 3).rotation(.degrees(150)).stroke(glow.gradient, style: line).padding(side * 0.14)
+            ForEach(0..<9, id: \.self) { mark in
+                Capsule().fill(Color.soft.opacity(0.7)).frame(width: side * 0.012, height: side * 0.03)
+                    .offset(y: -side * 0.28).rotationEffect(.degrees(Double(mark) * 30 - 120))
+            }
+            Text(time).font(.soraFixed(side * 0.19)).lineLimit(1).minimumScaleFactor(0.6).padding(.horizontal, side * 0.24)
+            Text(day).font(.soraFixed(side * 0.09)).foregroundStyle(Color.soft).offset(y: side * 0.25)
+        }
+        .offset(y: side * 0.04)
+    }
+}
+
+/// A card split in two, like the boards at a train station.
+private struct FlipCard: View {
+    let text: String
+    let fill: AnyShapeStyle
+    let side: CGFloat
+    var body: some View {
+        let corner = side * 0.08, half = side * 0.294, gap = side * 0.012
+        let halves = VStack(spacing: gap) {
+            UnevenRoundedRectangle(topLeadingRadius: corner, topTrailingRadius: corner).frame(height: half)
+            UnevenRoundedRectangle(bottomLeadingRadius: corner, bottomTrailingRadius: corner).frame(height: half)
+        }
+        ZStack {
+            VStack(spacing: gap) {
+                Track(shape: UnevenRoundedRectangle(topLeadingRadius: corner, topTrailingRadius: corner)).frame(height: half)
+                Track(shape: UnevenRoundedRectangle(bottomLeadingRadius: corner, bottomTrailingRadius: corner)).frame(height: half).opacity(0.7)
+            }
+            Text(text).font(.soraFixed(side * 0.31, .bold)).foregroundStyle(fill).lineLimit(1).minimumScaleFactor(0.6).mask { halves }
+        }
+        .frame(width: side * 0.41)
+    }
+}
+
+/// The minute goes round on the outer ring, the hour on the inner one.
+private struct Orbit: View {
+    let date: Date
+    let time: String
+    let glow: Glow
+    let side: CGFloat
+    var body: some View {
+        let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+        let minute = Double(parts.minute ?? 0) / 60, hour = (Double((parts.hour ?? 0) % 12) + minute) / 12
+        ZStack {
+            Track(shape: Circle(), width: side * 0.012).frame(width: side * 0.76)
+            Track(shape: Circle(), width: side * 0.012).frame(width: side * 0.54)
+            Circle().trim(from: 0, to: max(0.002, minute)).stroke(glow.gradient, style: StrokeStyle(lineWidth: side * 0.022, lineCap: .round))
+                .rotationEffect(.degrees(-90)).frame(width: side * 0.76)
+            Circle().fill(glow.color).frame(width: side * 0.1).offset(y: -side * 0.38).rotationEffect(.degrees(minute * 360))
+            Circle().fill(Color.ink).frame(width: side * 0.13).offset(y: -side * 0.27).rotationEffect(.degrees(hour * 360))
+            Text(time).font(.soraFixed(side * 0.12)).lineLimit(1)
+        }
+    }
+}
+
+/// One dot for every minute of the hour.
+private struct Dots: View {
+    let hour: String
+    let minute: Int
+    let day: String
+    let glow: Glow
+    let side: CGFloat
+    var body: some View {
+        VStack(spacing: side * 0.05) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(hour).font(.soraFixed(side * 0.24, .bold))
+                Spacer(minLength: 0)
+                Text(day).font(.soraFixed(side * 0.09)).foregroundStyle(Color.soft)
+            }
+            .lineLimit(1).minimumScaleFactor(0.6)
+            VStack(spacing: side * 0.037) {
+                ForEach(0..<6, id: \.self) { row in
+                    HStack(spacing: 0) {
+                        ForEach(0..<10, id: \.self) { column in
+                            Group {
+                                if row * 10 + column < minute { Circle().fill(glow.color) } else { Track(shape: Circle()) }
+                            }
+                            .frame(width: side * 0.054, height: side * 0.054)
+                            if column < 9 { Spacer(minLength: 0) }
+                        }
+                    }
+                }
+            }
+        }
+        .padding(.horizontal, side * 0.11).padding(.vertical, side * 0.08)
+    }
+}
+
+/// The day as a path: it crosses the line at 6 and 18, and is highest at noon.
+private struct Horizon: View {
+    let progress: Double
+    let time: String
+    let glow: Glow
+    let side: CGFloat
+
+    private struct Wave: Shape {
+        func path(in box: CGRect) -> Path {
+            Path { path in
+                for step in 0...60 {
+                    let point = Horizon.point(Double(step) / 60, in: box)
+                    if step == 0 { path.move(to: point) } else { path.addLine(to: point) }
+                }
+            }
+        }
+    }
+    private static func point(_ part: Double, in box: CGRect) -> CGPoint {
+        CGPoint(x: box.minX + box.width * part, y: box.midY - sin(.pi * 2 * (part - 0.25)) * box.height / 2)
+    }
+
+    var body: some View {
+        let line = StrokeStyle(lineWidth: side * 0.022, lineCap: .round, lineJoin: .round)
+        VStack(alignment: .leading, spacing: side * 0.1) {
+            Text(time).font(.soraFixed(side * 0.2)).lineLimit(1).minimumScaleFactor(0.6)
+            GeometryReader { box in
+                let now = Horizon.point(progress, in: CGRect(origin: .zero, size: box.size))
+                Capsule().fill(Color.soft.opacity(0.35)).frame(height: side * 0.008).position(x: box.size.width / 2, y: box.size.height / 2)
+                Track(shape: Wave().stroke(style: line))
+                Wave().stroke(glow.gradient, style: line)
+                    .mask(alignment: .leading) { Rectangle().frame(width: max(0, now.x) + side * 0.02).padding(.vertical, -side * 0.05) .offset(x: -side * 0.02) }
+                Circle().fill(Color.ink).frame(width: side * 0.11).position(now)
+            }
+            .frame(height: side * 0.4)
+        }
+        .padding(.horizontal, side * 0.1).padding(.vertical, side * 0.08)
     }
 }
 

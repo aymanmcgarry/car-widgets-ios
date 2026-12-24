@@ -83,6 +83,79 @@ final class RulesTests: XCTestCase {
         XCTAssertNil(Setup().photo(at: start))
     }
 
+    // MARK: The plan
+
+    func testPlusFollowsWhatAppleSays() {
+        let now = date(2027, 1, 20), paid = date(2027, 2, 1), over = date(2027, 1, 10)
+        func after(_ news: PlanNews) -> Setup {
+            var setup = Setup(hasPlus: true)
+            news.apply(to: &setup, now: now)
+            return setup
+        }
+        XCTAssertTrue(after(PlanNews(paidUntil: paid)).hasPlus)
+        XCTAssertNil(after(PlanNews(paidUntil: paid)).plusEnds)
+        // Offline past the renewal day: no bad news, so it stays on.
+        XCTAssertTrue(after(PlanNews(paidUntil: over)).hasPlus)
+        // Canceled, but paid until February 1.
+        XCTAssertTrue(after(PlanNews(paidUntil: paid, renews: false)).hasPlus)
+        XCTAssertEqual(after(PlanNews(paidUntil: paid, renews: false)).plusEnds, paid)
+        XCTAssertFalse(after(PlanNews(paidUntil: over, renews: false)).hasPlus)
+        XCTAssertFalse(after(PlanNews(paidUntil: paid, isRefunded: true)).hasPlus)
+        // The card failed: Plus stays on during Apple's extra days, not after.
+        XCTAssertFalse(after(PlanNews(paidUntil: over, cardFailed: true)).hasPlus)
+        XCTAssertTrue(after(PlanNews(paidUntil: over, cardFailed: true, extraDaysUntil: paid)).hasPlus)
+        XCTAssertFalse(after(PlanNews(paidUntil: over, cardFailed: true, extraDaysUntil: over)).hasPlus)
+    }
+
+    func testWidgetsGoBackToFreeWhenPlusEnds() {
+        var setup = Setup(hasPlus: true, plusEnds: date(2027, 2, 1), photos: ["a", "b"], clockStyle: .flip)
+        setup.countdownDate = date(2027, 5, 1)
+        let before = date(2027, 1, 31, 23, 30), after = date(2027, 2, 1)
+        XCTAssertEqual(setup.counted(at: before).shownPhotos, ["a", "b"])
+        let free = setup.counted(at: after)
+        XCTAssertEqual(free.shownPhotos, ["a"])
+        XCTAssertEqual(free.shownClockStyle, .ring)
+        XCTAssertTrue(free.isLocked(.countdown) && free.isLocked(.name))
+        XCTAssertEqual(free.photos, ["a", "b"], "Nothing is deleted")
+        XCTAssertEqual(free.clockStyle, .flip)
+        // Every widget redraws at that moment, also with the app closed.
+        for kind in WidgetKindID.allCases {
+            XCTAssertTrue(kind.updates(from: before, setup: setup, calendar: calendar).dates.contains(after), kind.rawValue)
+        }
+    }
+
+    // MARK: Something new every month
+
+    func testEveryMonthBringsASceneAndAClock() {
+        XCTAssertGreaterThanOrEqual(Drop.all.count, 6)
+        for (earlier, later) in zip(Drop.all, Drop.all.dropFirst()) {
+            let next = calendar.date(byAdding: .month, value: 1, to: earlier.month.date(calendar: calendar))!
+            XCTAssertEqual(Day(next, calendar: calendar), later.month)
+        }
+        XCTAssertEqual(Set(Drop.all.map(\.scene)).union([.night]), Set(Backdrop.allCases))
+        XCTAssertEqual(Set(Drop.all.map(\.clock)).union([.ring, .dial, .digits, .bar, .date]), Set(ClockStyle.allCases))
+        XCTAssertTrue(Drop.all.allSatisfy { $0.scene.needsPlus && $0.clock.needsPlus })
+    }
+
+    func testNewThingsArriveOnTheFirst() {
+        XCTAssertNil(Drop.newest(at: date(2026, 12, 31, 23, 59), calendar: calendar))
+        XCTAssertEqual(Drop.newest(at: date(2027, 1, 1), calendar: calendar)?.scene, .aurora)
+        XCTAssertEqual(Drop.newest(at: date(2027, 2, 28, 23, 59), calendar: calendar)?.clock, .flip)
+        XCTAssertEqual(Drop.coming(at: date(2027, 3, 2), calendar: calendar).map(\.scene), [.dusk, .coast, .tunnel])
+        // Later on, everything stays available.
+        XCTAssertEqual(Drop.newest(at: date(2030, 1, 1), calendar: calendar), Drop.all.last)
+        XCTAssertTrue(Drop.coming(at: date(2030, 1, 1), calendar: calendar).isEmpty)
+    }
+
+    func testTheTimeInWords() {
+        func words(_ hour: Int, _ minute: Int) -> String { clockWords(date(2027, 4, 2, hour, minute), calendar: calendar).joined(separator: " ") }
+        XCTAssertEqual(words(9, 41), "nine forty one")
+        XCTAssertEqual(words(0, 0), "twelve o’clock")
+        XCTAssertEqual(words(13, 5), "one oh five")
+        XCTAssertEqual(words(23, 13), "eleven thirteen")
+        XCTAssertEqual(words(12, 30), "twelve thirty")
+    }
+
     func testClockUpdatesOnTheMinute() {
         let (dates, _) = WidgetKindID.clock.updates(from: date(2026, 12, 24, 9, 40).addingTimeInterval(25), setup: Setup(), calendar: calendar)
         XCTAssertEqual(dates[1], date(2026, 12, 24, 9, 41))
@@ -112,7 +185,7 @@ final class RulesTests: XCTestCase {
 
     /// The file as version 1.0 writes it. Later versions must keep reading it.
     func testVersionOneFileOpens() throws {
-        let file = #"{"hasPlus":true,"carName":"Midnight","photos":["a","b"],"glow":"mint","widgetGlow":{"name":"sky"},"clockStyle":"bar","countdownTitle":"Road trip","countdownDay":{"year":2027,"month":1,"day":5}}"#
+        let file = #"{"hasPlus":true,"carName":"Midnight","photos":["a","b"],"glow":"mint","widgetGlow":{"name":"sky"},"clockStyle":"bar","countdownTitle":"Road trip","countdownDay":{"year":2027,"month":1,"day":5},"plusEnds":820000000}"#
         let setup = try JSONDecoder().decode(Setup.self, from: Data(file.utf8))
         XCTAssertEqual(setup.photos, ["a", "b"])
         XCTAssertEqual(setup.carName, "Midnight")

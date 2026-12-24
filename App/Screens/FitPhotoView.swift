@@ -8,11 +8,14 @@ struct FitPhotoView: View {
     @State private var start: PhotoLook?
     @State private var saving = false
     @State private var failed = false
+    @State private var showsPlus = false
 
     init(draft: DraftPhoto) {
         self.draft = draft
-        _look = State(initialValue: PhotoLook(night: draft.cutout != nil, glow: draft.suggestedGlow))
+        _look = State(initialValue: draft.look ?? PhotoLook(scene: draft.cutout == nil ? nil : .night, glow: draft.suggestedGlow))
     }
+
+    private var needsPlus: Bool { !model.setup.hasPlus && look.scene?.needsPlus == true }
 
     var body: some View {
         Page(title: "Fit your photo") {
@@ -24,12 +27,8 @@ struct FitPhotoView: View {
                         Text("No car was found in this photo, so your background stays. A photo of the whole car works best.")
                             .font(.sora(15)).foregroundStyle(Color.soft)
                     } else {
-                        Toggle(isOn: $look.night) {
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text("Put it in the night scene").font(.sora(17, .semibold))
-                                Text("Turn off to keep your background").font(.sora(15)).foregroundStyle(Color.soft)
-                            }
-                        }
+                        Text("Scene").font(.sora(17, .semibold)).accessibilityAddTraits(.isHeader)
+                        scenes
                     }
                     Color.line.frame(height: 1)
                     Text("Glow color").font(.sora(17, .semibold))
@@ -39,15 +38,61 @@ struct FitPhotoView: View {
             }
             .padding(.top, 8)
         } footer: {
-            Button(saving ? "Saving" : "Looks good") { save() }.buttonStyle(MainButton()).disabled(saving)
+            VStack(spacing: 12) {
+                if needsPlus {
+                    Text("This scene is part of Plus. Night glow is free.").font(.sora(15)).foregroundStyle(Color.soft).multilineTextAlignment(.center)
+                    Button("Use it with Plus") { model.wanted = .photo; showsPlus = true }.buttonStyle(MainButton(fill: Glow.pink.color))
+                } else {
+                    Button(saving ? "Saving" : "Looks good") { save() }.buttonStyle(MainButton()).disabled(saving)
+                }
+            }
         }
-        .onChange(of: look.night) {
+        .onChange(of: look.scene == nil) {
             look.zoom = 1
             look.offset = .zero
+        }
+        .fullScreenCover(isPresented: $showsPlus) { PlusView() }
+        .onChange(of: model.setup.hasPlus) { _, isOn in
+            // They paid for this scene, so it goes straight onto the widget.
+            if isOn, showsPlus { showsPlus = false; save() }
         }
         .alert("The photo could not be saved", isPresented: $failed) { Button("OK") {} } message: {
             Text("Your iPhone may be out of space.")
         }
+    }
+
+    private var scenes: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(alignment: .top, spacing: 12) {
+                scene(nil, "My own") {
+                    Image(uiImage: draft.photo).resizable().scaledToFill()
+                }
+                ForEach(Backdrop.available) { backdrop in
+                    scene(backdrop, backdrop.title) { SceneTile(scene: backdrop, car: draft, glow: look.glow) }
+                }
+            }
+            .padding(.horizontal, 18).padding(.vertical, 4)
+        }
+        .padding(.horizontal, -18)
+    }
+
+    private func scene(_ scene: Backdrop?, _ name: String, @ViewBuilder picture: () -> some View) -> some View {
+        let chosen = look.scene == scene, locked = scene?.needsPlus == true && !model.setup.hasPlus
+        return Button { look.scene = scene } label: {
+            VStack(spacing: 8) {
+                Color.clear.frame(width: 84, height: 84).overlay { picture() }.clipShape(.rect(cornerRadius: 20, style: .continuous))
+                    .overlay { RoundedRectangle(cornerRadius: 23, style: .continuous).stroke(Color.ink, lineWidth: 2.5).padding(-4).opacity(chosen ? 1 : 0) }
+                HStack(spacing: 4) {
+                    if locked { Image(systemName: "lock").font(.system(size: 11, weight: .semibold)) }
+                    Text(name).font(.sora(14, .semibold)).multilineTextAlignment(.center)
+                }
+            }
+            .frame(width: 92).contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(locked ? "\(name), part of Plus" : name)
+        .accessibilityAddTraits(chosen ? [.isButton, .isSelected] : .isButton)
     }
 
     private var picture: some View {

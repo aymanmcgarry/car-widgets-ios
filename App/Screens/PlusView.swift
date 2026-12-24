@@ -27,6 +27,12 @@ struct PlusView: View {
                     .minimumScaleFactor(0.7).lineLimit(2)
                     .accessibilityAddTraits(.isHeader).padding(.horizontal, 24).padding(.top, 16)
                 CompareTable().padding(.horizontal, 24).padding(.top, 10)
+                VStack(alignment: .leading, spacing: 5) {
+                    Text("And something new every month").font(.sora(20, .semibold)).accessibilityAddTraits(.isHeader)
+                    Text("1 scene for your car and 1 clock style").font(.sora(16)).foregroundStyle(Color.soft)
+                }
+                .padding(.horizontal, 24).padding(.top, 26)
+                NextMonths().padding(.top, 14).padding(.bottom, 20)
             }
         }
         .scrollBounceBehavior(.basedOnSize)
@@ -50,9 +56,11 @@ struct PlusView: View {
     private var buttons: some View {
         VStack(spacing: 4) {
             if let plus = purchases.plus {
-                Button("Get Plus for \(plus.displayPrice)") { Task { await purchases.buy() } }.buttonStyle(MainButton())
-                    .accessibilityIdentifier("buy")
-                Text("One payment, yours for good. No subscription.").font(.sora(16, .semibold)).padding(.vertical, 8)
+                (Text(plus.displayPrice).font(.sora(30, .bold, relativeTo: .title)) + Text(" a month").font(.sora(18, .semibold)))
+                    .accessibilityIdentifier("price")
+                Button("Start Plus") { Task { await purchases.buy() } }.buttonStyle(MainButton())
+                    .accessibilityIdentifier("buy").padding(.top, 4)
+                Text("Renews every month until you cancel.").font(.sora(15)).foregroundStyle(Color.soft).padding(.top, 8)
             } else if purchases.couldNotLoad {
                 Text("The App Store could not be reached.").font(.sora(16)).foregroundStyle(Color.soft).padding(.bottom, 6)
                 Button("Try again") { Task { await purchases.load() } }.buttonStyle(MainButton())
@@ -86,7 +94,8 @@ private struct NightGlow: View {
 }
 
 private struct CompareTable: View {
-    private let rows = [("Widgets", "2", "All 4"), ("Your photos", "1", "\(Setup.maxPhotos)"), ("Clock styles", "1", "5"), ("Colors at once", "1", "One each")]
+    private let rows = [("Widgets", "2", "All 4"), ("Your photos", "1", "\(Setup.maxPhotos)"), ("Scenes", "1", "\(Backdrop.available.count)"),
+                        ("Clock styles", "1", "\(ClockStyle.available.count)"), ("Colors at once", "1", "One each")]
     var body: some View {
         VStack(spacing: 0) {
             line("", "Free", "Plus", isHead: true)
@@ -110,5 +119,32 @@ private struct CompareTable: View {
         .lineLimit(1).minimumScaleFactor(0.7).frame(minHeight: 40)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(isHead ? "Free and Plus compared" : "\(name): free \(free), Plus \(plus)")
+    }
+}
+
+/// The newest month and the next ones, exactly as they are already in the app.
+private struct NextMonths: View {
+    @Environment(AppModel.self) private var model
+    @State private var car: DraftPhoto?
+
+    var body: some View {
+        let drops = [Drop.newest()].compactMap { $0 } + Drop.coming()
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 12) {
+                ForEach(drops) { drop in
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 6) {
+                            SceneTile(scene: drop.scene, car: car, glow: model.setup.glow).frame(width: 92, height: 92).clipShape(.rect(cornerRadius: 20, style: .continuous))
+                            ClockFace(date: .now, style: drop.clock, glow: model.setup.glow).frame(width: 92, height: 92).clipShape(.rect(cornerRadius: 20, style: .continuous))
+                        }
+                        Text(drop.isOut() ? "This month" : drop.monthName).font(.sora(15, .semibold))
+                    }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("\(drop.isOut() ? "This month" : drop.monthName): \(drop.scene.title) and the \(drop.clock.title) clock")
+                }
+            }
+            .padding(.horizontal, 24)
+        }
+        .task { car = await model.cutout() }
     }
 }

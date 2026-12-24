@@ -15,7 +15,7 @@ run() {
   perl -e 'alarm shift; exec @ARGV' "$limit" xcodebuild test-without-building "${FLAGS[@]}" -destination "id=$id" \
     -parallel-testing-enabled NO -resultBundlePath "$RESULTS/$name.xcresult" "$@" > "$OUT/$name.log" 2>&1
   code=$?
-  grep -E "error:|' (passed|failed)|^AUDIT ISSUE|RANDOM|INTERRUPTED" "$OUT/$name.log"
+  grep -E "error:|' (passed|failed)|^AUDIT ISSUE|RANDOM|INTERRUPTED|PLAN" "$OUT/$name.log"
   echo "RESULT $name: $code"
   xcrun xcresulttool export attachments --path "$RESULTS/$name.xcresult" --output-path "$OUT/shots-$name" > /dev/null
   xcrun simctl shutdown "$id"

@@ -7,6 +7,10 @@ import SwiftUI
 enum Demo {
     static func prepare() {
         let arguments = ProcessInfo.processInfo.arguments
+        // The month in which nothing new is out yet, or a later one.
+        if let place = arguments.firstIndex(of: "-month"), let month = arguments.dropFirst(place + 1).first.flatMap(Int.init) {
+            Drop.pretendToday = Day(year: 2027, month: month, day: 15).date()
+        }
         if arguments.contains("-fresh") {
             UserDefaults.standard.removeObject(forKey: "started")
             Store.save(Setup())
@@ -17,7 +21,8 @@ enum Demo {
             setup.hasPlus = arguments.contains("-plus")
             let small = picture(side: 720), large = picture(side: 1200)
             let count = arguments.contains("-many") ? Setup.maxPhotos : 1
-            setup.photos = (0..<count).compactMap { _ in try? Store.savePhoto(small, large: large) }
+            let parts = PhotoParts(photo: large, cutout: Hero.sample.cutout?.pngData(), look: try? JSONEncoder().encode(PhotoLook()))
+            setup.photos = (0..<count).compactMap { _ in try? Store.savePhoto(small, large: large, parts: parts) }
             setup.carName = "Midnight"
             setup.countdownTitle = "Road trip"
             setup.countdownDate = Calendar.current.date(byAdding: .day, value: 12, to: .now)

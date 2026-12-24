@@ -29,14 +29,37 @@ enum Store {
         try? data.write(to: setupURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
     }
 
-    static func savePhoto(_ data: Data, large: Data) throws -> String {
+    /// Saves the finished pictures, and the parts they were made from, so the scene can be changed later.
+    static func savePhoto(_ data: Data, large: Data, parts: PhotoParts? = nil) throws -> String {
         let name = UUID().uuidString
-        try data.write(to: photoURL(name), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
-        try large.write(to: largePhotoURL(name), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+        func write(_ data: Data?, to url: URL) throws {
+            try data?.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+        }
+        try write(data, to: photoURL(name))
+        try write(large, to: largePhotoURL(name))
+        try write(parts?.photo, to: file("source", name, "jpg"))
+        try write(parts?.cutout, to: file("cutout", name, "png"))
+        try write(parts?.look, to: file("look", name, "json"))
         return name
     }
 
-    static func deletePhoto(_ name: String) {
-        for url in [photoURL(name), largePhotoURL(name)] { try? FileManager.default.removeItem(at: url) }
+    static func parts(of name: String) -> PhotoParts? {
+        guard let photo = try? Data(contentsOf: file("source", name, "jpg")) else { return nil }
+        return PhotoParts(photo: photo, cutout: try? Data(contentsOf: file("cutout", name, "png")), look: try? Data(contentsOf: file("look", name, "json")))
     }
+
+    static func deletePhoto(_ name: String) {
+        for url in [photoURL(name), largePhotoURL(name), file("source", name, "jpg"), file("cutout", name, "png"), file("look", name, "json")] {
+            try? FileManager.default.removeItem(at: url)
+        }
+    }
+
+    private static func file(_ kind: String, _ name: String, _ type: String) -> URL { folder.appendingPathComponent("\(kind)-\(name).\(type)") }
+}
+
+/// What a widget picture was made from.
+struct PhotoParts {
+    var photo: Data
+    var cutout: Data?
+    var look: Data?
 }

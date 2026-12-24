@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 struct SettingsView: View {
@@ -5,6 +6,7 @@ struct SettingsView: View {
     @Environment(Purchases.self) private var purchases
     @Environment(\.openURL) private var openURL
     @State private var asksToDelete = false
+    @State private var managesPlan = false
 
     private var photoCount: Int { model.setup.photos.count }
 
@@ -20,7 +22,13 @@ struct SettingsView: View {
                         Text(model.setup.hasPlus ? "Plus" : "Free").foregroundStyle(Color.soft)
                     }
                     .frame(minHeight: 54).accessibilityElement(children: .combine)
-                    if !model.setup.hasPlus { divider; row("Get Plus") { model.openPlus() } }
+                    if let line = purchases.news?.line {
+                        Text(line).font(.sora(15)).foregroundStyle(Color.soft).frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 14)
+                    }
+                    divider
+                    if model.setup.hasPlus { row("Manage plan") { managesPlan = true } } else { row("Get Plus") { model.openPlus() } }
+                    divider
+                    row("New every month") { model.path.append(.news) }
                     divider
                     row("Restore purchase") { Task { await purchases.restore() } }
                 }
@@ -46,6 +54,8 @@ struct SettingsView: View {
                     .font(.sora(15)).lineSpacing(3).foregroundStyle(Color.soft).padding(.horizontal, 6)
             }
         } footer: { EmptyView() }
+        .manageSubscriptionsSheet(isPresented: $managesPlan)
+        .onChange(of: managesPlan) { _, isOpen in if !isOpen { Task { await purchases.refresh() } } }
         .disabled(purchases.busy)
         .overlay { if purchases.busy { ProgressView().controlSize(.large).tint(Color.ink) } }
         .confirmationDialog(photoCount == 1 ? "Delete your photo from this app?" : "Delete all \(photoCount) photos from this app?",
@@ -97,5 +107,16 @@ struct PrivacyView: View {
             Text(title).font(.sora(18, .semibold))
             Text(text).font(.sora(16)).lineSpacing(4).foregroundStyle(Color.soft)
         }
+    }
+}
+
+extension PlanNews {
+    /// How the plan stands, in one line.
+    var line: String? {
+        let day = Date.FormatStyle.dateTime.month(.wide).day()
+        if isRefunded { return nil }
+        if cardFailed { return "Apple could not charge your card. Update it in your Apple Account to keep Plus." }
+        if let end { return end > .now ? "Plus stays on until \(end.formatted(day))" : nil }
+        return paidUntil > .now ? "Renews \(paidUntil.formatted(day))" : nil
     }
 }

@@ -51,6 +51,18 @@ final class FaceTests: XCTestCase {
         }
     }
 
+    /// Every scene is drawn, and no two look alike.
+    func testEveryScene() throws {
+        var seen: [[[UInt8]]] = []
+        for scene in Backdrop.allCases {
+            let pixels = try draw(SceneTile(scene: scene, car: nil, glow: .pink), "scene-\(scene.rawValue)", side: 340)
+            XCTAssertTrue(pixels.allSatisfy { $0[3] == 255 }, scene.rawValue)
+            XCTAssertGreaterThan(Set(pixels).count, 2000, scene.rawValue)
+            XCTAssertFalse(seen.contains(pixels), scene.rawValue)
+            seen.append(pixels)
+        }
+    }
+
     /// Nothing may touch the edge, whatever people type.
     func testOddWordsStayInside() throws {
         let words = ["", "W", "WWWWWWWWWWWWWWWWWW", "🚗🏁🚗🏁🚗🏁", "سيارتي السريعة جدا", "愛車の名前はとても長い", "Two  words", "'\"<&>\\"]

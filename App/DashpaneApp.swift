@@ -1,3 +1,4 @@
+import BackgroundTasks
 import SwiftUI
 
 @main
@@ -17,6 +18,14 @@ struct DashpaneApp: App {
         _purchases = State(initialValue: purchases)
     }
 
+    private static let checkID = "com.dashpane.app.plus-check"
+
+    private static func askForACheck() {
+        let request = BGAppRefreshTaskRequest(identifier: checkID)
+        request.earliestBeginDate = .now.addingTimeInterval(86400)
+        try? BGTaskScheduler.shared.submit(request)
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -29,7 +38,13 @@ struct DashpaneApp: App {
                 .onChange(of: phase) { _, now in
                     // A refund can come through while the app is in the background.
                     if now == .active { Task { await purchases.refresh() } }
+                    if now == .background { Self.askForACheck() }
                 }
+        }
+        // Many people set their widgets once and rarely open the app. This keeps Plus right in the meantime.
+        .backgroundTask(.appRefresh(Self.checkID)) {
+            await Self.askForACheck()
+            await purchases.refresh()
         }
     }
 }
