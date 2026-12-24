@@ -9,7 +9,7 @@ func post(_ type: CGEventType, _ x: Double, _ y: Double) {
 let n = CommandLine.arguments.dropFirst().compactMap(Double.init)
 post(.mouseMoved, n[0], n[1]); post(.leftMouseDown, n[0], n[1])
 if n.count == 4 {
-    for step in 1...20 { post(.leftMouseDragged, n[0] + (n[2] - n[0]) * Double(step) / 20, n[1] + (n[3] - n[1]) * Double(step) / 20) }
+    for step in 1...40 { post(.leftMouseDragged, n[0] + (n[2] - n[0]) * Double(step) / 40, n[1] + (n[3] - n[1]) * Double(step) / 40) }
     post(.leftMouseUp, n[2], n[3])
 } else {
     usleep(80_000); post(.leftMouseUp, n[0], n[1])

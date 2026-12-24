@@ -8,9 +8,6 @@ extension XCTestCase {
         add(shot)
     }
 
-    /// Prints what is on screen, to find names of things in Apple's own apps.
-    func tree(_ name: String, _ app: XCUIApplication) { print("TREE \(name)\n\(app.debugDescription)\nEND TREE") }
-
     func start(_ arguments: String...) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = arguments

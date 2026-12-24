@@ -23,6 +23,12 @@ enum Demo {
         }
     }
 
+    /// A photo with its car already cut out, because the simulator cannot do that part.
+    static var draft: DraftPhoto? {
+        guard ProcessInfo.processInfo.arguments.contains("-fit"), let photo = UIImage(data: picture(side: 1200)) else { return nil }
+        return DraftPhoto(photo: photo, cutout: Hero.sample.cutout, suggestedGlow: .orange)
+    }
+
     /// The sample car in the night scene, with a thin green frame that shows if any edge gets cut off.
     private static func picture(side: CGFloat) -> Data {
         let format = UIGraphicsImageRendererFormat()

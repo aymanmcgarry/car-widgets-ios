@@ -54,15 +54,15 @@ enum Glow: String, Codable, CaseIterable, Identifiable {
         case .white: 0xA9B2D8
         }
     }
-    /// The deep color behind the name, dark enough for white letters.
-    var deep: UInt32 {
+    /// The two colors behind the name, dark enough for white letters.
+    var nameColors: (UInt32, UInt32) {
         switch self {
-        case .pink: 0xF02C8C
-        case .orange: 0xC2410C
-        case .violet: 0x6A2CF5
-        case .sky: 0x0B6FB8
-        case .mint: 0x0B7A5B
-        case .white: 0x4A5286
+        case .pink: (0xF02C8C, 0xE0452B)
+        case .orange: (0xE8622A, 0xB83280)
+        case .violet: (0x6A2CF5, 0xF02C8C)
+        case .sky: (0x2F5BF0, 0x0E86C4)
+        case .mint: (0x0B7F6B, 0x1D5FBF)
+        case .white: (0x5A639C, 0x2C2766)
         }
     }
     var color: Color { Color(hex: hex) }

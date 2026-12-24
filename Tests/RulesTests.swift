@@ -63,6 +63,18 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(dates.last, date(2026, 12, 24, 11, 40))
     }
 
+    func testClockFollowsTheTimeStyle() {
+        func time(_ hour: Int, _ minute: Int, _ uses24Hours: Bool) -> String {
+            let parts = clockParts(date(2026, 12, 24, hour, minute), uses24Hours: uses24Hours, calendar: calendar)
+            return "\(parts.hour):\(parts.minute)"
+        }
+        XCTAssertEqual(time(9, 41, false), "9:41")
+        XCTAssertEqual(time(0, 5, false), "12:05")
+        XCTAssertEqual(time(21, 41, false), "9:41")
+        XCTAssertEqual(time(21, 41, true), "21:41")
+        XCTAssertEqual(time(9, 5, true), "09:05")
+    }
+
     func testCountdownUpdatesAtMidnight() {
         var setup = Setup(hasPlus: true)
         setup.countdownDate = date(2027, 1, 5)

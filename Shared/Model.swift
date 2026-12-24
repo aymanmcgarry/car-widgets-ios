@@ -89,6 +89,18 @@ struct CountdownText: Equatable {
     }
 }
 
+/// The time without AM or PM, in the person's own 12 or 24 hour style: 9:41, 21:41.
+func clockParts(_ date: Date, uses24Hours: Bool, calendar: Calendar = .current) -> (hour: String, minute: String) {
+    let parts = calendar.dateComponents([.hour, .minute], from: date)
+    let hour = parts.hour ?? 0
+    return (uses24Hours ? String(format: "%02d", hour) : "\(hour % 12 == 0 ? 12 : hour % 12)", String(format: "%02d", parts.minute ?? 0))
+}
+
+/// True when the phone is set to 24-hour time.
+var phoneUses24Hours: Bool {
+    DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: .current)?.contains("a") == false
+}
+
 /// How much of the day has passed, from 0 to 1.
 func dayProgress(_ date: Date, calendar: Calendar = .current) -> Double {
     let parts = calendar.dateComponents([.hour, .minute], from: date)

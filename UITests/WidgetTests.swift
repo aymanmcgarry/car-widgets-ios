@@ -1,10 +1,10 @@
 import XCTest
 
-/// Puts the real widgets on the simulated Home Screen, and tries the car.
+/// Puts the real widgets on the simulated Home Screen.
 final class WidgetTests: XCTestCase {
     private let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
 
-    func test1HomeScreenWidgets() {
+    func testHomeScreenWidgets() {
         continueAfterFailure = true
         let app = start("-demo", "-plus", "-frame")
         XCTAssertTrue(app.buttons["Add to my car or phone"].waitForExistence(timeout: 20))
@@ -21,7 +21,6 @@ final class WidgetTests: XCTestCase {
         if let hit = ours.allElementsBoundByIndex.last(where: \.isHittable) { hit.tap() }
         sleep(3)
         snap("w2-gallery-photo")
-        tree("gallery", home)
         for name in ["w2-gallery-clock", "w2-gallery-countdown", "w2-gallery-name"] {
             home.swipeLeft()
             sleep(1)
@@ -34,13 +33,5 @@ final class WidgetTests: XCTestCase {
         XCUIDevice.shared.press(.home)
         sleep(4)
         snap("w3-home-screen")
-    }
-
-    func test2CarSettings() {
-        XCUIDevice.shared.system.open(URL(string: "prefs:root=General&path=CARPLAY")!)
-        sleep(4)
-        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
-        snap("c1-carplay-settings")
-        tree("carplay", settings)
     }
 }

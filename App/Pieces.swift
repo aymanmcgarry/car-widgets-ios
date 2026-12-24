@@ -50,7 +50,10 @@ struct Page<Content: View, Footer: View>: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            footer.padding(.horizontal, 24).padding(.top, 10).padding(.bottom, 8).background(Color.night)
+            // An empty footer would let its background fill the whole page.
+            if Footer.self != EmptyView.self {
+                footer.padding(.horizontal, 24).padding(.top, 10).padding(.bottom, 8).background(Color.night)
+            }
         }
         .safeAreaInset(edge: .top, spacing: 0) {
             ZStack {
@@ -60,7 +63,10 @@ struct Page<Content: View, Footer: View>: View {
                     Spacer()
                 }
             }
-            .padding(.horizontal, 20).padding(.vertical, 8).background(Color.night)
+            .padding(.horizontal, 20).padding(.vertical, 8)
+            .background {
+                LinearGradient(colors: [.night, .night.opacity(0)], startPoint: .center, endPoint: .bottom).ignoresSafeArea()
+            }
         }
         .background(Color.night.ignoresSafeArea())
         .foregroundStyle(Color.ink)

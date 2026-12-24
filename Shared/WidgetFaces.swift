@@ -14,7 +14,7 @@ struct PhotoFace: View {
                 Face { side in
                     VStack(spacing: side * 0.06) {
                         Image(systemName: "plus").font(.system(size: side * 0.2, weight: .semibold))
-                        Text("Add your car").font(.soraFixed(side * 0.1))
+                        if side > 100 { Text("Add your car").font(.soraFixed(side * 0.1)) }
                     }
                 }
             }
@@ -57,12 +57,8 @@ struct ClockFace: View {
     let style: ClockStyle
     let glow: Glow
 
-    private var time: String {
-        // The hour and minutes in the person's own 12 or 24 hour style, without AM or PM.
-        var format = Date.FormatStyle.dateTime.hour(.defaultDigits(amPM: .omitted)).minute(.twoDigits)
-        format.locale = .autoupdatingCurrent
-        return date.formatted(format)
-    }
+    private var parts: (hour: String, minute: String) { clockParts(date, uses24Hours: phoneUses24Hours) }
+    private var time: String { "\(parts.hour):\(parts.minute)" }
     private var day: String { date.formatted(.dateTime.weekday(.abbreviated).day()) }
 
     var body: some View {
@@ -76,10 +72,9 @@ struct ClockFace: View {
             case .dial:
                 Dial(date: date, glow: glow, side: side)
             case .digits:
-                let parts = time.split { !$0.isNumber }.map(String.init)
                 VStack(spacing: -side * 0.06) {
-                    Text(parts.first ?? "")
-                    Text(parts.last ?? "").foregroundStyle(glow.gradient)
+                    Text(parts.hour)
+                    Text(parts.minute).foregroundStyle(glow.gradient)
                 }
                 .font(.soraFixed(side * 0.44, .bold)).lineLimit(1)
             case .bar:
@@ -156,7 +151,7 @@ struct NameFace: View {
     let name: String
     let glow: Glow
     var body: some View {
-        Face(background: AnyShapeStyle(LinearGradient(colors: [Color(hex: 0x6A2CF5), Color(hex: glow.deep)],
+        Face(background: AnyShapeStyle(LinearGradient(colors: [Color(hex: glow.nameColors.0), Color(hex: glow.nameColors.1)],
                                                      startPoint: .topLeading, endPoint: .bottomTrailing))) { side in
             Text(name).font(.soraFixed(side * 0.3, .bold)).lineSpacing(-side * 0.04)
                 .lineLimit(2).minimumScaleFactor(0.35)

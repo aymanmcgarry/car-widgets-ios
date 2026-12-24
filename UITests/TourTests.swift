@@ -17,7 +17,7 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(photo.waitForExistence(timeout: 20))
         sleep(2)
         snap("02-picker")
-        photo.tap()
+        photo.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         XCTAssertTrue(app.buttons["Looks good"].waitForExistence(timeout: 30))
         sleep(1)
         snap("03-fit")
@@ -70,6 +70,32 @@ final class TourTests: XCTestCase {
         tap(app.buttons["Settings"])
         XCTAssertTrue(app.buttons["Restore purchase"].waitForExistence(timeout: 5))
         snap("17-settings")
+    }
+
+    func testFittingACarThatWasCutOut() {
+        let app = start("-demo", "-fit")
+        let scene = app.switches.firstMatch
+        XCTAssertTrue(scene.waitForExistence(timeout: 20))
+        snap("03-fit-night")
+        let picture = app.descendants(matching: .any)["Your photo in the widget"].firstMatch
+        picture.swipeLeft()
+        app.buttons["Violet"].tap()
+        snap("03-fit-moved")
+        app.buttons["Looks good"].tap()
+        XCTAssertTrue(app.buttons["Add to my car or phone"].waitForExistence(timeout: 15))
+        snap("03-fit-saved")
+    }
+
+    func testVeryLargeText() {
+        let app = start("-demo", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL")
+        XCTAssertTrue(app.buttons["Add to my car or phone"].waitForExistence(timeout: 20))
+        snap("z-large-home")
+        app.buttons["row-countdown"].tap()
+        XCTAssertTrue(app.buttons["Add it with Plus"].waitForExistence(timeout: 5))
+        snap("z-large-countdown")
+        app.buttons["Add it with Plus"].tap()
+        sleep(3)
+        snap("z-large-plus")
     }
 
     func testBuyingPlusFromTheCountdown() throws {

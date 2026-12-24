@@ -51,6 +51,9 @@ struct RootView: View {
         } message: {
             Text("Please pick a different one.")
         }
+        #if DEBUG
+        .onAppear { draft = Demo.draft }
+        #endif
         .onOpenURL { url in
             guard let kind = WidgetKindID(rawValue: url.host() ?? ""), model.started else { return }
             model.path = [kind == .photo ? .photos : .edit(kind)]
