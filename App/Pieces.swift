@@ -10,7 +10,7 @@ struct MainButton: ButtonStyle {
         configuration.label
             .font(.sora(18, .semibold)).foregroundStyle(text)
             .multilineTextAlignment(.center)
-            .padding(.horizontal, 12).frame(maxWidth: .infinity, minHeight: 58)
+            .padding(.horizontal, 12).padding(.vertical, 8).frame(maxWidth: .infinity, minHeight: 58)
             .background(fill, in: .rect(cornerRadius: 18))
             .contentShape(.rect)
             .opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.45)

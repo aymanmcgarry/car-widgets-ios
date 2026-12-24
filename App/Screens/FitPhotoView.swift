@@ -21,7 +21,7 @@ struct FitPhotoView: View {
 
     var body: some View {
         Page(title: String(localized: "Fit your photo")) {
-            VStack(spacing: 20) {
+            VStack(spacing: 14) {
                 picture
                 Text("Drag or pinch to fit").font(.sora(17)).foregroundStyle(Color.soft)
                 VStack(alignment: .leading, spacing: 16) {
@@ -109,11 +109,11 @@ struct FitPhotoView: View {
                 }
             }
             .frame(width: 92).contentShape(.rect)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(locked ? String(localized: "\(name), part of Plus") : name)
         }
         .buttonStyle(.plain)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(locked ? String(localized: "\(name), part of Plus") : name)
-        .accessibilityAddTraits(chosen ? [.isButton, .isSelected] : .isButton)
+        .accessibilityAddTraits(chosen ? .isSelected : [])
     }
 
     private var picture: some View {
@@ -127,7 +127,7 @@ struct FitPhotoView: View {
         }
         .aspectRatio(1, contentMode: .fit)
         .overlay { Corners().stroke(Color.ink, style: StrokeStyle(lineWidth: 5, lineCap: .round)).padding(-3).allowsHitTesting(false) }
-        .padding(.horizontal, 8)
+        .padding(.horizontal, 36)  // small enough that scenes and colors show below it
         .accessibilityElement().accessibilityLabel("Your photo in the widget")
         .accessibilityAdjustableAction { direction in
             look.zoom *= direction == .increment ? 1.15 : 1 / 1.15

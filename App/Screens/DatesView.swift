@@ -59,7 +59,7 @@ struct DatesView: View {
                     if !isShown { Text("Plus").font(.sora(15, .semibold)).foregroundStyle(Glow.orange.color) }
                     Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.soft)
                 }
-                .multilineTextAlignment(.leading).frame(minHeight: 68).contentShape(.rect)
+                .multilineTextAlignment(.leading).padding(.vertical, 10).frame(minHeight: 68).contentShape(.rect)
             }
             if days <= 0, isShown {
                 Button("Done") { model.finish(date.id) }
@@ -127,12 +127,12 @@ struct DateView: View {
                     DatePicker(selection: $picked, displayedComponents: .date) { Text("Date").font(.sora(17, .semibold)) }
                         .padding(.horizontal, 18).frame(minHeight: 64).background(Color.card, in: .rect(cornerRadius: 20))
                     HStack {
-                        Text("Repeats").font(.sora(17, .semibold)).accessibilityHidden(true)
-                        Spacer()
+                        Text("Repeats").font(.sora(17, .semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                        Spacer(minLength: 4)
                         Picker("Repeats", selection: $draft.repeats) {
                             ForEach(CarDate.Repeats.allCases) { Text($0.title).tag($0) }
                         }
-                        .tint(Color.ink)
+                        .tint(Color.ink).fixedSize()
                     }
                     .padding(.horizontal, 18).frame(minHeight: 64).background(Color.card, in: .rect(cornerRadius: 20))
                 }

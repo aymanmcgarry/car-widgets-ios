@@ -43,6 +43,7 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.buttons["Night glow"].waitForExistence(timeout: 20))
         snap("03-fit-night")
         app.descendants(matching: .any)["Your photo in the widget"].firstMatch.swipeLeft()
+        reveal(app.buttons["Violet"], above: app.buttons["Looks good"], from: app.staticTexts["Scene"])
         app.buttons["Violet"].tap()
         snap("03-fit-moved")
         // A phone call or another app in between changes nothing.
@@ -94,8 +95,8 @@ final class TourTests: XCTestCase {
         app.buttons["Remove photo"].firstMatch.tap()
         sleep(1)
         snap("plus-remove-photo")
-        // The last one is the button in the question, the others are on the photos.
-        app.buttons.matching(identifier: "Remove photo").allElementsBoundByIndex.last?.tap()
+        // The crosses on the photos have the same label as the button in the question.
+        app.buttons.matching(NSPredicate(format: "label == 'Remove photo' AND identifier != 'xmark'")).firstMatch.tap()
         XCTAssertTrue(app.buttons["Add a photo"].waitForExistence(timeout: 5))
         goBack(app)
         tap(app.buttons["row-clock"])
@@ -127,6 +128,8 @@ final class TourTests: XCTestCase {
         app.buttons["Save"].tap()
         let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Insurance'")).firstMatch
         XCTAssertTrue(tap(row))
+        XCTAssertTrue(app.buttons["Delete this date"].waitForExistence(timeout: 6))
+        reveal(app.buttons["Delete this date"], above: app.buttons["Save"], from: app.staticTexts["Date"].firstMatch)
         XCTAssertTrue(tap(app.buttons["Delete this date"]))
         XCTAssertTrue(tap(app.buttons["Delete"]))
         XCTAssertTrue(row.waitForNonExistence(timeout: 5))

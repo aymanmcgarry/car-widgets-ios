@@ -22,6 +22,14 @@ extension XCTestCase {
         return true
     }
 
+    /// Scrolls until the element is clear of the buttons that stay at the bottom, as a person would. The finger starts on `from`.
+    func reveal(_ element: XCUIElement, above footer: XCUIElement, from: XCUIElement) {
+        for _ in 0..<5 where element.exists && element.frame.maxY > footer.frame.minY - 10 {
+            let finger = from.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            finger.press(forDuration: 0.05, thenDragTo: finger.withOffset(CGVector(dx: 0, dy: -160)))
+        }
+    }
+
     /// A page on top of another one has the same button. This taps the one that can be reached.
     func goBack(_ app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
         let backs = app.buttons.matching(NSPredicate(format: "label == 'Back'"))
@@ -57,6 +65,7 @@ extension XCTestCase {
         goBack(app)
         try open(app.buttons["row-photo"], "03-photo", shows: app.buttons["Change photo"])
         goBack(app)
+        reveal(app.buttons["row-news"], above: app.buttons["Add to my car or phone"], from: app.buttons["row-dates"])
         try open(app.buttons["row-news"], "18-news", shows: app.staticTexts["New every month"])
         try open(app.buttons["Try Flip clock"], "18-news-clock", shows: app.buttons["Use it with Plus"])
         goBack(app)

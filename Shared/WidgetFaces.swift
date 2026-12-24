@@ -163,7 +163,7 @@ private struct FlipCard: View {
                 Track(shape: UnevenRoundedRectangle(topLeadingRadius: corner, topTrailingRadius: corner)).frame(height: half)
                 Track(shape: UnevenRoundedRectangle(bottomLeadingRadius: corner, bottomTrailingRadius: corner)).frame(height: half).opacity(0.7)
             }
-            Text(text).font(.soraFixed(side * 0.31, .bold)).foregroundStyle(fill).lineLimit(1).minimumScaleFactor(0.6).mask { halves }
+            Text(text).font(.soraFixed(side * 0.27, .bold)).foregroundStyle(fill).lineLimit(1).minimumScaleFactor(0.6).mask { halves }
         }
         .frame(width: side * 0.41)
     }
@@ -226,7 +226,7 @@ struct CountdownFace: View {
                 VStack(spacing: 0) {
                     Text(text.big).font(.soraFixed(side * (text.big.count > 3 ? 0.17 : 0.25)))
                     if !text.small.isEmpty { Text(text.small).font(.soraFixed(side * 0.08, .regular)).foregroundStyle(Color.soft) }
-                    Text(title).font(.soraFixed(side * 0.085))
+                    Text(title).font(.soraFixed(side * 0.085)).padding(.horizontal, side * 0.025)
                 }
                 .lineLimit(1).minimumScaleFactor(0.55).padding(.horizontal, side * 0.21)
             }

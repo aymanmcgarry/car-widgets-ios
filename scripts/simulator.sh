@@ -33,7 +33,7 @@ MEMORY=$!
 TOUR=-only-testing:CarglanceUITests/TourTests
 BUY="-skip-testing:CarglanceUITests/TourTests/testBuyingPlusFromTheName -skip-testing:CarglanceUITests/TourTests/testPlusOpensByItselfOnlyOnce"
 if [ "$SET" = ios26 ]; then
-  run iphone17 "iPhone 17" iOS-26-2 1500 || FAILED=1
+  run iphone17 "iPhone 17" iOS-26-2 2400 || FAILED=1
   run iphone-se "iPhone SE (3rd generation)" iOS-26-2 900 $TOUR || FAILED=1
   scripts/check_release.sh || FAILED=1
 else

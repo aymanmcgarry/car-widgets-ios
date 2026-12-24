@@ -1,3 +1,4 @@
 run 10: Carglance, monthly plan, fixes from run 8, iOS 26.2 then 27.2
 run 11: car dates, additions by update, save and delete, Plus opens once, rating question, yearly plan, sky that follows the time of day
 run 12: the same code plus Live sky free, because no Mac was available for runs 10 and 11
+run 13: fixes from the first build of the new code

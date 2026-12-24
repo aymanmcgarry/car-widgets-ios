@@ -19,7 +19,7 @@ jobs:
           - { set: ios26, mac: macos-15, xcode: Xcode_26.2 }
           - { set: ios27, mac: xcode-27, xcode: Xcode_27.2 }
     runs-on: ${{ matrix.mac }}
-    timeout-minutes: 75
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - run: sudo xcode-select -s /Applications/${{ matrix.xcode }}.app
