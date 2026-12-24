@@ -1,7 +1,7 @@
 import SwiftUI
 import WidgetKit
 import XCTest
-@testable import Dashpane
+@testable import Carglance
 
 /// Draws every widget the way the Home Screen and the car do.
 @MainActor

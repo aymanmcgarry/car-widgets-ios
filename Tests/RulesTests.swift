@@ -1,5 +1,5 @@
 import XCTest
-@testable import Dashpane
+@testable import Carglance
 
 /// These need no iPhone, so they also run on Linux after every change.
 final class RulesTests: XCTestCase {

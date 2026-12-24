@@ -1,5 +1,5 @@
 import XCTest
-@testable import Dashpane
+@testable import Carglance
 
 /// What is saved on the phone, and what happens when it is damaged or full.
 @MainActor
@@ -102,6 +102,6 @@ final class SavingTests: XCTestCase {
     func testTheAppAsksForNoPermission() throws {
         let info = try XCTUnwrap(Bundle.main.infoDictionary)
         XCTAssertEqual(info.keys.filter { $0.hasSuffix("UsageDescription") }, [])
-        XCTAssertEqual(Bundle.main.bundleIdentifier, "com.dashpane.app")
+        XCTAssertEqual(Bundle.main.bundleIdentifier, "com.carglance.app")
     }
 }

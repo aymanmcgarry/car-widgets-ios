@@ -4,7 +4,7 @@
 # The simulated car screen offers no widgets, so the car itself has to be checked with a real iPhone.
 set -x
 SET=$1; OUT="$PWD/out"; RESULTS="$PWD/results"; mkdir -p "$OUT" "$RESULTS"; FAILED=0
-FLAGS=(-project Dashpane.xcodeproj -scheme Dashpane -derivedDataPath dd)
+FLAGS=(-project Carglance.xcodeproj -scheme Carglance -derivedDataPath dd)
 
 # run NAME DEVICE RUNTIME LIMIT-IN-SECONDS TEST-OPTIONS...
 run() {
@@ -27,22 +27,22 @@ xcodebuild build-for-testing "${FLAGS[@]}" -destination "generic/platform=iOS Si
 CODE=$?; grep -E "error:|warning: |BUILD" "$OUT/build.log"; [ $CODE = 0 ] || exit 1
 
 # How much memory the app uses, every 15 seconds.
-( while sleep 15; do ps axo rss,command | awk -v t="$(date +%T)" '/Dashpane.app\/Dashpane/ && !/awk/ {print t, int($1/1024) " MB"}'; done > "$OUT/memory.txt" ) &
+( while sleep 15; do ps axo rss,command | awk -v t="$(date +%T)" '/Carglance.app\/Carglance/ && !/awk/ {print t, int($1/1024) " MB"}'; done > "$OUT/memory.txt" ) &
 MEMORY=$!
 
-TOUR=-only-testing:DashpaneUITests/TourTests
-BUY=-skip-testing:DashpaneUITests/TourTests/testBuyingPlusFromTheCountdown
+TOUR=-only-testing:CarglanceUITests/TourTests
+BUY=-skip-testing:CarglanceUITests/TourTests/testBuyingPlusFromTheCountdown
 if [ "$SET" = ios26 ]; then
   run iphone17 "iPhone 17" iOS-26-2 1500 || FAILED=1
   run iphone-se "iPhone SE (3rd generation)" iOS-26-2 700 $TOUR || FAILED=1
   scripts/check_release.sh || FAILED=1
 else
-  run iphone17 "iPhone 17" iOS-27-2 1500 -skip-testing:DashpaneTests/PurchaseTests $BUY || FAILED=1
+  run iphone17 "iPhone 17" iOS-27-2 1500 -skip-testing:CarglanceTests/PurchaseTests $BUY || FAILED=1
   run iphone18-pro-max "iPhone 18 Pro Max" iOS-27-2 700 $TOUR $BUY || FAILED=1
-  run ipad "iPad (A16)" iOS-27-2 1000 $TOUR -only-testing:DashpaneUITests/RandomTapTests $BUY || FAILED=1
+  run ipad "iPad (A16)" iOS-27-2 1000 $TOUR -only-testing:CarglanceUITests/RandomTapTests $BUY || FAILED=1
   run iphone-duo "iPhone Duo" iOS-27-2 300 $TOUR/testEveryScreen || FAILED=1
   # Only to learn whether Apple's test store works again. It does not decide the result.
-  run purchases-ios27 "iPhone 17" iOS-27-2 300 -only-testing:DashpaneTests/PurchaseTests
+  run purchases-ios27 "iPhone 17" iOS-27-2 300 -only-testing:CarglanceTests/PurchaseTests
 fi
 kill $MEMORY
 exit $FAILED

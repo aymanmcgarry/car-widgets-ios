@@ -14,10 +14,10 @@ final class WidgetTests: XCTestCase {
         XCTAssertTrue(tap(home.buttons["Edit"]), "Edit")
         XCTAssertTrue(tap(home.buttons["Add Widget"]), "Add Widget")
         let search = home.searchFields.firstMatch
-        if tap(search, timeout: 10) { search.typeText("Dashpane") }
+        if tap(search, timeout: 10) { search.typeText("Carglance") }
         sleep(2)
         snap("w1-search")
-        let ours = home.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Dashpane'"))
+        let ours = home.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Carglance'"))
         if let hit = ours.allElementsBoundByIndex.last(where: \.isHittable) { hit.tap() }
         sleep(3)
         snap("w2-gallery-photo")

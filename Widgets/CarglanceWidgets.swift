@@ -2,7 +2,7 @@ import SwiftUI
 import WidgetKit
 
 @main
-struct DashpaneWidgets: WidgetBundle {
+struct CarglanceWidgets: WidgetBundle {
     var body: some Widget {
         PhotoWidget()
         ClockWidget()
@@ -43,7 +43,7 @@ struct FaceView: View {
 
     var body: some View {
         face
-            .widgetURL(URL(string: "dashpane://\(kind.rawValue)"))
+            .widgetURL(URL(string: "carglance://\(kind.rawValue)"))
             .containerBackground(Color.widgetBack, for: .widget)
     }
 

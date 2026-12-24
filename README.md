@@ -1,7 +1,7 @@
 # Car widgets
 
 An iPhone app that turns a photo of your car into widgets for the car screen and the Home Screen.
-Working name: Dashpane. Needs iOS 26.
+Name: Carglance (the owner picked it on Dec 24, 2026). Needs iOS 26.
 
 - `App/` the app. `Widgets/` the four widgets. `Shared/` the settings, rules and widget pictures both use.
 - `Tests/` the rules, photos and purchases. `UITests/` a walk through the app and the real widgets.

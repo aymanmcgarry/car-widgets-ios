@@ -27,7 +27,7 @@ for path, text in shipped.items():
         problems.append(f"{path}: {word} breaks the privacy promise")
     for framework in set(re.findall(r"^import ([\w.]+)", text, re.M)) - {"Foundation", "SwiftUI", "UIKit", "BackgroundTasks", "WidgetKit", "StoreKit", "PhotosUI", "Vision", "ImageIO", "Observation", "CoreImage.CIFilterBuiltins"}:
         problems.append(f"{path}: {framework} is not on the list")
-if "XCRemoteSwiftPackageReference" in open("Dashpane.xcodeproj/project.pbxproj").read(): problems.append("an outside package was added")
+if "XCRemoteSwiftPackageReference" in open("Carglance.xcodeproj/project.pbxproj").read(): problems.append("an outside package was added")
 
 # The kinds of code Apple wants explained in the privacy file.
 kinds = {"UserDefaults": r"UserDefaults", "FileTimestamp": r"[mM]odificationDate|creationDate|\bstat\(", "DiskSpace": r"volumeAvailable|systemFreeSize",

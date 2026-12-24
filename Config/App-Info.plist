@@ -3,5 +3,5 @@
 <plist version="1.0"><dict>
 <key>UIAppFonts</key><array><string>Sora-Regular.ttf</string><string>Sora-SemiBold.ttf</string><string>Sora-Bold.ttf</string></array>
 <key>UIBackgroundModes</key><array><string>fetch</string></array>
-<key>BGTaskSchedulerPermittedIdentifiers</key><array><string>com.dashpane.app.plus-check</string></array>
+<key>BGTaskSchedulerPermittedIdentifiers</key><array><string>com.carglance.app.plus-check</string></array>
 </dict></plist>

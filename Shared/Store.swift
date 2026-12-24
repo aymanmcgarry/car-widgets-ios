@@ -2,7 +2,7 @@ import Foundation
 
 /// Files shared by the app and its widgets. Everything stays on the phone.
 enum Store {
-    static let group = "group.com.dashpane.app"
+    static let group = "group.com.carglance.app"
 
     static let folder: URL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)
         ?? FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]

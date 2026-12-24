@@ -1,7 +1,7 @@
-"""Writes Dashpane.xcodeproj. Folders are synchronized, so new Swift files need no change here."""
+"""Writes Carglance.xcodeproj. Folders are synchronized, so new Swift files need no change here."""
 import os
 
-ROOT = os.path.join(os.path.dirname(__file__), "..", "Dashpane.xcodeproj")
+ROOT = os.path.join(os.path.dirname(__file__), "..", "Carglance.xcodeproj")
 def i(n): return f"DA5A{n:020X}"
 
 BASE = {"SDKROOT": "iphoneos", "IPHONEOS_DEPLOYMENT_TARGET": "26.0", "SWIFT_VERSION": "5.0",
@@ -11,21 +11,21 @@ BASE = {"SDKROOT": "iphoneos", "IPHONEOS_DEPLOYMENT_TARGET": "26.0", "SWIFT_VERS
 DEBUG = {"SWIFT_ACTIVE_COMPILATION_CONDITIONS": "DEBUG", "SWIFT_OPTIMIZATION_LEVEL": "-Onone",
          "ONLY_ACTIVE_ARCH": "YES", "ENABLE_TESTABILITY": "YES", "DEBUG_INFORMATION_FORMAT": "dwarf"}
 RELEASE = {"SWIFT_COMPILATION_MODE": "wholemodule", "VALIDATE_PRODUCT": "YES"}
-APP = {"INFOPLIST_FILE": "Config/App-Info.plist", "PRODUCT_BUNDLE_IDENTIFIER": "com.dashpane.app", "PRODUCT_NAME": "Dashpane",
-       "CODE_SIGN_ENTITLEMENTS": "Config/Dashpane.entitlements", "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
-       "INFOPLIST_KEY_CFBundleDisplayName": "Dashpane",
+APP = {"INFOPLIST_FILE": "Config/App-Info.plist", "PRODUCT_BUNDLE_IDENTIFIER": "com.carglance.app", "PRODUCT_NAME": "Carglance",
+       "CODE_SIGN_ENTITLEMENTS": "Config/Carglance.entitlements", "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+       "INFOPLIST_KEY_CFBundleDisplayName": "Carglance",
        "INFOPLIST_KEY_UILaunchScreen_Generation": "YES", "INFOPLIST_KEY_UIUserInterfaceStyle": "Dark",
        "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationPortrait",
        "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",
        "LD_RUNPATH_SEARCH_PATHS": "$(inherited) @executable_path/Frameworks"}
-WID = {"PRODUCT_BUNDLE_IDENTIFIER": "com.dashpane.app.widgets", "PRODUCT_NAME": "DashpaneWidgets",
-       "CODE_SIGN_ENTITLEMENTS": "Config/Dashpane.entitlements", "INFOPLIST_FILE": "Config/Widgets-Info.plist",
-       "INFOPLIST_KEY_CFBundleDisplayName": "Dashpane", "SKIP_INSTALL": "YES", "APPLICATION_EXTENSION_API_ONLY": "YES",
+WID = {"PRODUCT_BUNDLE_IDENTIFIER": "com.carglance.app.widgets", "PRODUCT_NAME": "CarglanceWidgets",
+       "CODE_SIGN_ENTITLEMENTS": "Config/Carglance.entitlements", "INFOPLIST_FILE": "Config/Widgets-Info.plist",
+       "INFOPLIST_KEY_CFBundleDisplayName": "Carglance", "SKIP_INSTALL": "YES", "APPLICATION_EXTENSION_API_ONLY": "YES",
        "LD_RUNPATH_SEARCH_PATHS": "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"}
-UIT = {"PRODUCT_BUNDLE_IDENTIFIER": "com.dashpane.app.uitests", "PRODUCT_NAME": "$(TARGET_NAME)",
-       "TEST_TARGET_NAME": "Dashpane"}
-UNT = {"PRODUCT_BUNDLE_IDENTIFIER": "com.dashpane.app.tests", "PRODUCT_NAME": "$(TARGET_NAME)",
-       "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/Dashpane.app/Dashpane", "BUNDLE_LOADER": "$(TEST_HOST)"}
+UIT = {"PRODUCT_BUNDLE_IDENTIFIER": "com.carglance.app.uitests", "PRODUCT_NAME": "$(TARGET_NAME)",
+       "TEST_TARGET_NAME": "Carglance"}
+UNT = {"PRODUCT_BUNDLE_IDENTIFIER": "com.carglance.app.tests", "PRODUCT_NAME": "$(TARGET_NAME)",
+       "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/Carglance.app/Carglance", "BUNDLE_LOADER": "$(TEST_HOST)"}
 
 out = []
 def obj(n, isa, **kw):
@@ -43,8 +43,8 @@ def configs(n, extra):
 configs(100, BASE); configs(110, APP); configs(120, WID); configs(130, UIT); configs(140, UNT)
 FOLDERS = {10: "App", 11: "Shared", 12: "Widgets", 13: "UITests", 14: "Tests", 15: "TestStore"}
 for n, p in FOLDERS.items(): obj(n, "PBXFileSystemSynchronizedRootGroup", path=p, sourceTree="<group>")
-PRODUCTS = {20: ("Dashpane.app", "wrapper.application"), 21: ("DashpaneWidgets.appex", "wrapper.app-extension"),
-            22: ("DashpaneUITests.xctest", "wrapper.cfbundle"), 23: ("DashpaneTests.xctest", "wrapper.cfbundle")}
+PRODUCTS = {20: ("Carglance.app", "wrapper.application"), 21: ("CarglanceWidgets.appex", "wrapper.app-extension"),
+            22: ("CarglanceUITests.xctest", "wrapper.cfbundle"), 23: ("CarglanceTests.xctest", "wrapper.cfbundle")}
 for n, (p, t) in PRODUCTS.items():
     obj(n, "PBXFileReference", explicitFileType=t, includeInIndex=0, path=p, sourceTree="BUILT_PRODUCTS_DIR")
 obj(2, "PBXGroup", children=[i(n) for n in FOLDERS] + [i(3)], sourceTree="<group>")
@@ -64,11 +64,11 @@ def depends(n, on, name):
 obj(60, "PBXBuildFile", fileRef=i(21), settings={"ATTRIBUTES": ["RemoveHeadersOnCopy"]})
 obj(61, "PBXCopyFilesBuildPhase", buildActionMask=2147483647, dstPath="", dstSubfolderSpec=13, files=[i(60)],
     name="Embed Widgets", runOnlyForDeploymentPostprocessing=0)
-depends(70, 40, "DashpaneWidgets"); depends(72, 30, "Dashpane"); depends(74, 30, "Dashpane")
-target(30, "Dashpane", 20, "com.apple.product-type.application", (10, 11), 110, (61,), (70,))
-target(40, "DashpaneWidgets", 21, "com.apple.product-type.app-extension", (11, 12), 120)
-target(50, "DashpaneUITests", 22, "com.apple.product-type.bundle.ui-testing", (13, 15), 130, (), (72,))
-target(80, "DashpaneTests", 23, "com.apple.product-type.bundle.unit-test", (14, 15), 140, (), (74,))
+depends(70, 40, "CarglanceWidgets"); depends(72, 30, "Carglance"); depends(74, 30, "Carglance")
+target(30, "Carglance", 20, "com.apple.product-type.application", (10, 11), 110, (61,), (70,))
+target(40, "CarglanceWidgets", 21, "com.apple.product-type.app-extension", (11, 12), 120)
+target(50, "CarglanceUITests", 22, "com.apple.product-type.bundle.ui-testing", (13, 15), 130, (), (72,))
+target(80, "CarglanceTests", 23, "com.apple.product-type.bundle.unit-test", (14, 15), 140, (), (74,))
 obj(1, "PBXProject", attributes={"BuildIndependentTargetsInParallel": 1, "LastUpgradeCheck": 2600,
     "TargetAttributes": {i(50): {"TestTargetID": i(30)}, i(80): {"TestTargetID": i(30)}}}, buildConfigurationList=i(100), compatibilityVersion="Xcode 16.0",
     developmentRegion="en", hasScannedForEncodings=0, knownRegions=["en", "Base"], mainGroup=i(2), productRefGroup=i(3),
@@ -79,17 +79,17 @@ with open(os.path.join(ROOT, "project.pbxproj"), "w") as f:
     f.write("// !$*UTF8*$!\n{\n\tarchiveVersion = 1;\n\tclasses = {};\n\tobjectVersion = 77;\n\tobjects = {\n"
             + "".join(sorted(out)) + f"\t}};\n\trootObject = {i(1)};\n}}\n")
 ref = lambda n, prod, name: (f'<BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="{i(n)}" '
-                             f'BuildableName="{prod}" BlueprintName="{name}" ReferencedContainer="container:Dashpane.xcodeproj"/>')
-app = ref(30, "Dashpane.app", "Dashpane")
-with open(os.path.join(ROOT, "xcshareddata", "xcschemes", "Dashpane.xcscheme"), "w") as f:
+                             f'BuildableName="{prod}" BlueprintName="{name}" ReferencedContainer="container:Carglance.xcodeproj"/>')
+app = ref(30, "Carglance.app", "Carglance")
+with open(os.path.join(ROOT, "xcshareddata", "xcschemes", "Carglance.xcscheme"), "w") as f:
     f.write(f'''<?xml version="1.0" encoding="UTF-8"?>
 <Scheme LastUpgradeVersion="2600" version="1.7">
   <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES"><BuildActionEntries>
     <BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">{app}</BuildActionEntry>
   </BuildActionEntries></BuildAction>
   <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES" preferredScreenCaptureFormat="screenshots" systemAttachmentLifetime="keepNever"><Testables>
-    <TestableReference skipped="NO">{ref(80, "DashpaneTests.xctest", "DashpaneTests")}</TestableReference>
-    <TestableReference skipped="NO">{ref(50, "DashpaneUITests.xctest", "DashpaneUITests")}</TestableReference>
+    <TestableReference skipped="NO">{ref(80, "CarglanceTests.xctest", "CarglanceTests")}</TestableReference>
+    <TestableReference skipped="NO">{ref(50, "CarglanceUITests.xctest", "CarglanceUITests")}</TestableReference>
   </Testables></TestAction>
   <LaunchAction buildConfiguration="Debug"><BuildableProductRunnable runnableDebuggingMode="0">{app}</BuildableProductRunnable><StoreKitConfigurationFileReference identifier="../../TestStore/Plus.storekit"/></LaunchAction>
   <ArchiveAction buildConfiguration="Release" revealArchiveInOrganizer="YES"/>

@@ -20,7 +20,7 @@
           "localizations" : [
             { "description" : "All 4 widgets and something new every month", "displayName" : "Plus, monthly", "locale" : "en_US" }
           ],
-          "productID" : "com.dashpane.app.plus.monthly",
+          "productID" : "com.carglance.app.plus.monthly",
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "Plus monthly",
           "subscriptionGroupID" : "21800001",

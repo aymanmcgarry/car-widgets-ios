@@ -2,7 +2,7 @@ import BackgroundTasks
 import SwiftUI
 
 @main
-struct DashpaneApp: App {
+struct CarglanceApp: App {
     @State private var model: AppModel
     @State private var purchases: Purchases
     @Environment(\.scenePhase) private var phase
@@ -18,7 +18,7 @@ struct DashpaneApp: App {
         _purchases = State(initialValue: purchases)
     }
 
-    private static let checkID = "com.dashpane.app.plus-check"
+    private static let checkID = "com.carglance.app.plus-check"
 
     private static func askForACheck() {
         let request = BGAppRefreshTaskRequest(identifier: checkID)

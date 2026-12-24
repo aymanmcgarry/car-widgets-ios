@@ -1,6 +1,6 @@
 import ImageIO
 import XCTest
-@testable import Dashpane
+@testable import Carglance
 
 final class PhotoTests: XCTestCase {
     private func jpeg(_ size: CGSize) -> Data {

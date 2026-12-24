@@ -4,7 +4,7 @@ import StoreKit
 /// Plus: one plan, paid by the month. Apple handles the money, the app only asks how the plan stands.
 @MainActor @Observable
 final class Purchases {
-    nonisolated static let plusID = "com.dashpane.app.plus.monthly"
+    nonisolated static let plusID = "com.carglance.app.plus.monthly"
 
     private(set) var plus: Product?
     private(set) var news: PlanNews?

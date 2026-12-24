@@ -1,6 +1,6 @@
 import StoreKitTest
 import XCTest
-@testable import Dashpane
+@testable import Carglance
 
 @MainActor
 final class PurchaseTests: XCTestCase {
