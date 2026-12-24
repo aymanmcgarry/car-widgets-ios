@@ -1,0 +1,46 @@
+# fr
+
+Draft, not live. A fluent reader checks the payment lines first.
+
+**Name:** Widget Voiture : Carglance
+**Subtitle:** Photo, horloge et dates
+**Keywords:** auto,vehicule,ecran,tableau,bord,fond,theme,garage,controle,technique,entretien,assurance,nuit,neon
+**Plans:** Plus, annuel · Plus, mensuel
+**Plan text:** Les 4 widgets et du nouveau chaque mois
+
+## Picture captions
+1. Votre voiture sur son écran
+2. Une photo. Détourée pour vous.
+3. De l’aube à la nuit, tout seul
+4. La prochaine échéance, d’un coup d’œil
+5. Une horloge qui va à votre voiture
+6. Votre photo reste sur votre téléphone
+
+## Description
+Mettez votre propre voiture sur l’écran de votre voiture.
+
+Choisissez une photo. Carglance détoure votre voiture sur votre iPhone et en fait un widget pour l’écran de la voiture et l’écran d’accueil. Rien n’est envoyé.
+
+CIEL VIVANT, GRATUIT
+Votre voiture se tient sous un ciel qui suit l’heure du jour : aube, jour, coucher du soleil, soir et nuit. Il change tout seul, même quand l’app est fermée.
+
+GRATUIT
+• Un widget avec votre propre voiture, dans 2 décors et 6 couleurs de lueur
+• Une horloge qui se remplit au fil de la journée
+• 1 date à retenir, comme le contrôle technique. Elle compte les jours et signale un retard
+• Pas de pub, pas de compte, pas de limite de temps
+
+PLUS
+• 3 décors et 7 styles d’horloge de plus
+• 20 dates : contrôle technique, assurance, vidange, entretien, voyages
+• 20 photos à tour de rôle, une par heure
+• Un widget avec le nom de votre voiture, et une couleur pour chaque widget
+• 1 nouveau décor et 1 nouveau style d’horloge chaque mois
+Essayez les décors, les horloges et le nom dans l’app avant de payer.
+
+Plus se paie au mois ou à l’année. Il se renouvelle jusqu’à ce que vous annuliez dans les réglages de votre compte Apple. Quand il prend fin, vos photos restent et les widgets gratuits continuent de fonctionner.
+
+Nécessite iOS 26. Fonctionne avec CarPlay, dans les voitures qui en sont équipées.
+
+Conditions : https://jobcatcherapp.com/terms
+Confidentialité : https://jobcatcherapp.com/privacy/carglance

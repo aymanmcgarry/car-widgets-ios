@@ -208,7 +208,7 @@
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "%@, erledigt"
+      "value": "%@, fertig"
      }
     },
     "fr": {
@@ -3925,7 +3925,7 @@
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Erledigt"
+      "value": "Fertig"
      }
     },
     "fr": {
@@ -5388,7 +5388,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Revisão"
+      "value": "Vistoria"
      }
     },
     "ja": {
@@ -8828,7 +8828,7 @@
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Révision"
+      "value": "Immatriculation"
      }
     },
     "it": {

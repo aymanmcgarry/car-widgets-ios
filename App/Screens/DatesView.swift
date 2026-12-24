@@ -105,7 +105,8 @@ struct DateView: View {
     case "GB": [("MOT", .year), ("Insurance", .year), ("Road tax", .year), ("Service", .year), ("Road trip", .never)]
     case "AU": [("Rego", .year), ("Insurance", .year), ("Service", .halfYear), ("Road trip", .never)]
     case "CA": [("Registration", .year), ("Insurance", .year), ("Oil change", .halfYear), ("Winter tires", .year), ("Road trip", .never)]
-    case "DE", "FR", "IT", "JP", "KR": [("Registration", .year), ("Insurance", .year), ("Oil change", .year), ("Inspection", .twoYears), ("Road trip", .never)]
+    case "FR": [("Insurance", .year), ("Service", .year), ("Oil change", .year), ("Inspection", .twoYears), ("Road trip", .never)]
+    case "DE", "IT", "JP", "KR": [("Registration", .year), ("Insurance", .year), ("Oil change", .year), ("Inspection", .twoYears), ("Road trip", .never)]
     case "US": [("Registration", .year), ("Insurance", .halfYear), ("Oil change", .halfYear), ("Inspection", .year), ("Road trip", .never)]
     default: [("Registration", .year), ("Insurance", .year), ("Oil change", .halfYear), ("Inspection", .year), ("Road trip", .never)]
     }

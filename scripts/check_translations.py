@@ -56,5 +56,11 @@ if __name__ == "__main__":
             if not value: problems.append(f"{language}: missing “{words}”")
             elif marks(value) != marks(words): problems.append(f"{language}: other numbers or names in “{value}”")
             elif value.count("\n") != words.count("\n"): problems.append(f"{language}: other lines in “{value}”")
+    for language in LANGUAGES:
+        page = open(f"Later/store/{language}.md", encoding="utf-8").read()
+        plans = re.search(r"\*\*Plans:\*\* (.*) · (.*)", page).groups()
+        for field, longest in (("Name", 30), ("Subtitle", 30), ("Keywords", 100), ("Plan text", 45)):
+            if len(re.search(rf"\*\*{field}:\*\* (.*)", page)[1]) > longest: problems.append(f"{language}: {field} is longer than {longest}")
+        if max(map(len, plans)) > 30: problems.append(f"{language}: a plan name is longer than 30")
     print(*problems or [f"{len(needed)} texts in {len(LANGUAGES)} languages."], sep="\n")
     sys.exit(bool(problems))

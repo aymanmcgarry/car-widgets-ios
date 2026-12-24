@@ -1,0 +1,46 @@
+# it
+
+Draft, not live. A fluent reader checks the payment lines first.
+
+**Name:** Widget Auto: Carglance
+**Subtitle:** Foto, orologio e scadenze
+**Keywords:** macchina,veicolo,schermo,cruscotto,sfondo,tema,garage,bollo,revisione,assicurazione,tagliando,neon
+**Plans:** Plus, annuale · Plus, mensile
+**Plan text:** Tutti e 4 i widget e novità ogni mese
+
+## Picture captions
+1. La tua auto sullo schermo dell’auto
+2. Una foto. Ritagliata per te.
+3. Dall’alba alla notte, da solo
+4. La prossima scadenza, subito
+5. Un orologio adatto alla tua auto
+6. La tua foto resta sul telefono
+
+## Description
+Metti la tua auto sullo schermo della tua auto.
+
+Scegli una foto. Carglance ritaglia la tua auto sull’iPhone e la trasforma in un widget per lo schermo dell’auto e la schermata Home. Nulla viene caricato.
+
+CIELO VIVO, GRATIS
+La tua auto sta sotto un cielo che segue l’ora del giorno: alba, giorno, tramonto, sera e notte. Cambia da solo, anche ad app chiusa.
+
+GRATIS
+• Un widget con la tua auto, in 2 scene e 6 colori del bagliore
+• Un orologio che si riempie durante il giorno
+• 1 data da ricordare, come il bollo. Conta i giorni e segnala il ritardo
+• Niente pubblicità, niente account, nessun limite di tempo
+
+PLUS
+• Altre 3 scene e altri 7 stili di orologio
+• 20 date: bollo, assicurazione, revisione, cambio olio, viaggi
+• 20 foto che si alternano, una ogni ora
+• Un widget con il nome della tua auto e un colore per ogni widget
+• 1 nuova scena e 1 nuovo stile di orologio ogni mese
+Prova scene, orologi e nome nell’app prima di pagare.
+
+Plus si paga ogni mese o ogni anno. Si rinnova finché non annulli nelle impostazioni del tuo account Apple. Quando finisce, le tue foto restano e i widget gratuiti continuano a funzionare.
+
+Richiede iOS 26. Funziona con CarPlay, nelle auto che ce l’hanno.
+
+Termini: https://jobcatcherapp.com/terms
+Privacy: https://jobcatcherapp.com/privacy/carglance

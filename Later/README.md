@@ -19,4 +19,4 @@ To switch them on, in the first update after four weeks:
 3. Give each language its own `clockWords` for the Words clock, or leave that clock out there.
 4. Run `TourTests` in each language and look at every picture for cut-off words.
 5. Let a fluent reader check the price page.
-6. Store page, pictures and price names go live in the same update.
+6. The store pages wait in `store/`, one file per language, with their length limits checked. Read the search words again first. Store page, pictures and price names go live in the same update.
