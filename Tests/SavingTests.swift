@@ -30,6 +30,27 @@ final class SavingTests: XCTestCase {
         XCTAssertEqual(Store.load(), setup)
     }
 
+    func testPlusOpensByItselfOnlyWhenNobodyIsBusy() {
+        let model = AppModel(), old = (model.started, model.sawPlus)
+        defer { (model.started, model.sawPlus) = old }
+        model.sawPlus = false
+        model.started = false
+        XCTAssertFalse(model.mayShowPlusOnce, "Not during the first steps")
+        model.started = true
+        XCTAssertTrue(model.mayShowPlusOnce)
+        model.path = [.place]
+        XCTAssertFalse(model.mayShowPlusOnce, "Not while they are on another page")
+        model.path = []
+        model.draft = draft
+        XCTAssertFalse(model.mayShowPlusOnce, "Not while they fit a photo")
+        model.draft = nil
+        model.update { $0.hasPlus = true }
+        XCTAssertFalse(model.mayShowPlusOnce, "Not for people who pay")
+        model.update { $0.hasPlus = false }
+        model.sawPlus = true
+        XCTAssertFalse(model.mayShowPlusOnce, "Not twice")
+    }
+
     func testAHalfWrittenFileKeepsThePhotos() throws {
         let name = try Store.savePhoto(picture, large: picture)
         try Data(#"{"hasPlus":true,"carNa"#.utf8).write(to: Store.setupURL)

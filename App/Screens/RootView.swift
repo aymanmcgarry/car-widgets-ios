@@ -3,6 +3,8 @@ import SwiftUI
 
 struct RootView: View {
     @Environment(AppModel.self) private var model
+    @Environment(Purchases.self) private var purchases
+    @Environment(\.scenePhase) private var phase
     @State private var picked: PhotosPickerItem?
     @State private var preparing = false
     @State private var photoFailed = false
@@ -51,6 +53,8 @@ struct RootView: View {
         } message: {
             Text("Please pick a different one.")
         }
+        .onChange(of: phase, initial: true) { _, now in if now == .active { Task { await showPlusOnce() } } }
+        .onChange(of: model.path.isEmpty) { _, isHome in if isHome { Task { await showPlusOnce() } } }
         #if DEBUG
         .onAppear { if let draft = Demo.draft { model.draft = draft } }
         #endif
@@ -58,6 +62,18 @@ struct RootView: View {
             guard let kind = WidgetKindID(rawValue: url.host() ?? ""), model.started else { return }
             model.path = [kind == .photo ? .photos : .edit(kind)]
         }
+    }
+
+    /// Without a price there is nothing to show yet, so it waits for another time.
+    private func showPlusOnce() async {
+        guard model.mayShowPlusOnce, await model.hasPlacedWidget() else { return }
+        await purchases.refresh()
+        await purchases.load()
+        // First a moment to see their own widgets again.
+        try? await Task.sleep(for: .seconds(1.5))
+        guard model.mayShowPlusOnce, !preparing, !photoFailed, purchases.plus != nil,
+              UIApplication.shared.applicationState == .active else { return }
+        model.openPlus()
     }
 
     private func open(_ item: PhotosPickerItem) async {

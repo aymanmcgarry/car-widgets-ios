@@ -53,6 +53,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | “No active plan was found for this Apple Account.” | `PurchaseTests.testRestoreWithNothingToRestoreSaysSo` |
 | A refund locks Plus again and keeps everything the person made | `PurchaseTests.testBuyingTurnsOnAndARefundTurnsOff`, `SavingTests.testARefundKeepsEverythingThePersonMade` |
 | Without a connection Plus stays on, and others can “Try again” | `PurchaseTests.testPlusStaysOnWhenAppleSaysNothing`, `PurchaseTests.testNoStoreOffersToTryAgain`, `TourTests.testNoStore` |
+| Plus opens by itself once ever, after the first widget is in place. Never without a price, during a task or for people who pay | `TourTests.testPlusOpensByItselfOnlyOnce`, `TourTests.testPlusDoesNotOpenByItselfWithoutAPrice`, `SavingTests.testPlusOpensByItselfOnlyWhenNobodyIsBusy` |
 | Closing Plus leads back to where they were | `TourTests.testEveryScreen` |
 
 ## Private and safe
@@ -91,6 +92,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | 3. “Looks good” | Shows the result and lets them fix the fit |
 | 4. “Add to my car or phone” | Apps may not add widgets themselves |
 | 5. Pick car or phone, follow four steps | The two places work differently |
+| 6. Back in the app, Plus opens by itself, once ever | They have seen their widget. The close button shows at once and leads back to the main screen |
 
 A photo that is picked but not yet confirmed with “Looks good” is not kept if iPhone closes the app. Picking it again takes two taps.
 

@@ -42,6 +42,6 @@ One auto-renewable subscription, `com.carglance.app.plus.monthly`, $4.99 a month
 ## Note to the reviewer
 - No account is needed. Choose any photo with a car, then tap Looks good.
 - To add a widget: hold an empty spot on the Home Screen, Edit, Add Widget, Carglance.
-- To see Plus: open Countdown, then Add it with Plus.
+- To see Plus: open Countdown, then Add it with Plus. It also opens by itself once ever, the first time someone is back on the main screen with a widget in place. The close button shows at once.
 - Plus adds one scene and one clock style on the first of every month. The next months are already in this version and are listed openly under Settings, New every month, with their dates. Nothing is switched on from outside. Updates add the months after that.
 - The app has no server. Photos are cut out on the phone with Apple's Vision framework.

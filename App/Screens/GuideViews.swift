@@ -57,7 +57,7 @@ struct CarGuideView: View {
             }
         } footer: {
             VStack(spacing: 2) {
-                Button("It worked") { model.path = [] }.buttonStyle(MainButton())
+                Button("It worked") { model.worksInCar = true; model.path = [] }.buttonStyle(MainButton())
                 Button("I don’t see it") { model.path.append(.notShowing) }.buttonStyle(QuietButton())
             }
         }

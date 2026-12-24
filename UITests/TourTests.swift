@@ -126,6 +126,39 @@ final class TourTests: XCTestCase {
         app.alerts.buttons["OK"].tap()
     }
 
+    private func sayItWorkedInTheCar(_ app: XCUIApplication) {
+        tap(app.buttons["Add to my car or phone"], timeout: 20)
+        tap(app.buttons["In my car. Needs CarPlay and iOS 26 or later"])
+        XCTAssertTrue(tap(app.buttons["It worked"]))
+        XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 5))
+    }
+
+    func testPlusOpensByItselfOnlyOnce() throws {
+        let session = try SKTestSession(configurationFileNamed: "Plus")
+        session.resetToDefaultState()
+        session.clearTransactions()
+        let app = start("-demo", "-once", "-month", "2")
+        XCTAssertFalse(app.buttons["buy"].waitForExistence(timeout: 6), "Not before a widget is in place")
+        sayItWorkedInTheCar(app)
+        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 20))
+        snap("19-plus-once")
+        app.buttons["Close"].tap()
+        XCTAssertTrue(app.buttons["Add to my car or phone"].waitForExistence(timeout: 5), "Closing leads back to their widgets")
+        sayItWorkedInTheCar(app)
+        XCTAssertFalse(app.buttons["buy"].waitForExistence(timeout: 6), "Never a second time")
+        app.terminate()
+        app.launchArguments = []
+        app.launch()
+        sayItWorkedInTheCar(app)
+        XCTAssertFalse(app.buttons["buy"].waitForExistence(timeout: 6), "Also not after opening the app again")
+    }
+
+    func testPlusDoesNotOpenByItselfWithoutAPrice() {
+        let app = start("-demo", "-once", "-month", "2", "-nostore")
+        sayItWorkedInTheCar(app)
+        XCTAssertFalse(app.buttons["Restore"].waitForExistence(timeout: 6))
+    }
+
     func testBuyingPlusFromTheCountdown() throws {
         let session = try SKTestSession(configurationFileNamed: "Plus")
         session.resetToDefaultState()

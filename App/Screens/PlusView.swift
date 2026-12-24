@@ -46,6 +46,7 @@ struct PlusView: View {
         .disabled(purchases.busy)
         .overlay { if purchases.busy { ProgressView().controlSize(.large).tint(Color.ink) } }
         .task { await purchases.load() }
+        .onChange(of: purchases.plus != nil, initial: true) { _, hasPrice in if hasPrice { model.sawPlus = true } }
         .onChange(of: model.setup.hasPlus) { _, isOn in if isOn { model.plusBought() } }
         .alert(purchases.message ?? "", isPresented: Binding(get: { purchases.message != nil }, set: { if !$0 { purchases.message = nil } })) {
             Button("OK") {}

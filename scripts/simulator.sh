@@ -31,15 +31,15 @@ CODE=$?; grep -E "error:|warning: |BUILD" "$OUT/build.log"; [ $CODE = 0 ] || exi
 MEMORY=$!
 
 TOUR=-only-testing:CarglanceUITests/TourTests
-BUY=-skip-testing:CarglanceUITests/TourTests/testBuyingPlusFromTheCountdown
+BUY="-skip-testing:CarglanceUITests/TourTests/testBuyingPlusFromTheCountdown -skip-testing:CarglanceUITests/TourTests/testPlusOpensByItselfOnlyOnce"
 if [ "$SET" = ios26 ]; then
   run iphone17 "iPhone 17" iOS-26-2 1500 || FAILED=1
-  run iphone-se "iPhone SE (3rd generation)" iOS-26-2 700 $TOUR || FAILED=1
+  run iphone-se "iPhone SE (3rd generation)" iOS-26-2 900 $TOUR || FAILED=1
   scripts/check_release.sh || FAILED=1
 else
   run iphone17 "iPhone 17" iOS-27-2 1500 -skip-testing:CarglanceTests/PurchaseTests $BUY || FAILED=1
-  run iphone18-pro-max "iPhone 18 Pro Max" iOS-27-2 700 $TOUR $BUY || FAILED=1
-  run ipad "iPad (A16)" iOS-27-2 1000 $TOUR -only-testing:CarglanceUITests/RandomTapTests $BUY || FAILED=1
+  run iphone18-pro-max "iPhone 18 Pro Max" iOS-27-2 900 $TOUR $BUY || FAILED=1
+  run ipad "iPad (A16)" iOS-27-2 1200 $TOUR -only-testing:CarglanceUITests/RandomTapTests $BUY || FAILED=1
   run iphone-duo "iPhone Duo" iOS-27-2 300 $TOUR/testEveryScreen || FAILED=1
   # Only to learn whether Apple's test store works again. It does not decide the result.
   run purchases-ios27 "iPhone 17" iOS-27-2 300 -only-testing:CarglanceTests/PurchaseTests

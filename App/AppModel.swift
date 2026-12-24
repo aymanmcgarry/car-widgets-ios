@@ -23,6 +23,28 @@ final class AppModel {
         set { withMutation(keyPath: \.started) { UserDefaults.standard.set(newValue, forKey: "started") } }
     }
 
+    /// True from the first time the person sees Plus with its price, however they got there.
+    var sawPlus: Bool {
+        get { UserDefaults.standard.bool(forKey: "sawPlus") }
+        set { UserDefaults.standard.set(newValue, forKey: "sawPlus") }
+    }
+    /// They told us the widget is on their car screen.
+    var worksInCar = false
+
+    /// Plus opens by itself once ever, on the main screen, after the first widget is in place. Never while someone is busy.
+    var mayShowPlusOnce: Bool {
+        started && !sawPlus && !setup.hasPlus && path.isEmpty && draft == nil && !picksPhoto && !showsPlus
+    }
+
+    func hasPlacedWidget() async -> Bool {
+        if worksInCar { return true }
+        return await withCheckedContinuation { answer in
+            WidgetCenter.shared.getCurrentConfigurations { result in
+                answer.resume(returning: ((try? result.get()) ?? []).isEmpty == false)
+            }
+        }
+    }
+
     init() { loadHero() }
 
     func update(_ change: (inout Setup) -> Void) {

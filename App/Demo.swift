@@ -13,10 +13,13 @@ enum Demo {
         }
         if arguments.contains("-fresh") {
             UserDefaults.standard.removeObject(forKey: "started")
+            UserDefaults.standard.removeObject(forKey: "sawPlus")
             Store.save(Setup())
         }
         if arguments.contains("-demo") {
             UserDefaults.standard.set(true, forKey: "started")
+            // Plus opens by itself only in the tests that ask for it.
+            UserDefaults.standard.set(!arguments.contains("-once"), forKey: "sawPlus")
             var setup = Setup()
             setup.hasPlus = arguments.contains("-plus")
             let small = picture(side: 720), large = picture(side: 1200)
