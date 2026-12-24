@@ -6,6 +6,8 @@ struct FitPhotoView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var look: PhotoLook
     @State private var start: PhotoLook?
+    /// The time of day the preview shows, for the sky that follows the clock.
+    @State private var part = DayPart(at: .now)
     @State private var saving = false
     @State private var failed = false
     @State private var showsPlus = false
@@ -29,6 +31,7 @@ struct FitPhotoView: View {
                     } else {
                         Text("Scene").font(.sora(17, .semibold)).accessibilityAddTraits(.isHeader)
                         scenes
+                        if look.scene == .sky { times }
                     }
                     Color.line.frame(height: 1)
                     Text("Glow color").font(.sora(17, .semibold))
@@ -77,6 +80,23 @@ struct FitPhotoView: View {
         .padding(.horizontal, -18)
     }
 
+    /// Lets people see the whole day before they choose this scene.
+    private var times: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("The sky over your car follows the time of day.").font(.sora(15)).foregroundStyle(Color.soft)
+            HStack(spacing: 6) {
+                ForEach(DayPart.allCases) { time in
+                    Button { part = time } label: {
+                        Text(time.title).font(.sora(14, .semibold)).foregroundStyle(part == time ? Color.night : Color.ink)
+                            .lineLimit(1).minimumScaleFactor(0.6).padding(.horizontal, 4)
+                            .frame(maxWidth: .infinity, minHeight: 44).background(part == time ? Color.ink : Color.chip, in: .rect(cornerRadius: 12))
+                    }
+                    .buttonStyle(.plain).accessibilityAddTraits(part == time ? .isSelected : [])
+                }
+            }
+        }
+    }
+
     private func scene(_ scene: Backdrop?, _ name: String, @ViewBuilder picture: () -> some View) -> some View {
         let chosen = look.scene == scene, locked = scene?.needsPlus == true && !model.setup.hasPlus
         return Button { look.scene = scene } label: {
@@ -100,7 +120,7 @@ struct FitPhotoView: View {
         GeometryReader { box in
             let side = box.size.width
             Canvas { context, size in
-                context.withCGContext { PhotoScene.draw(draft, look: look, in: $0, side: size.width) }
+                context.withCGContext { PhotoScene.draw(draft, look: look, in: $0, side: size.width, part: part) }
             }
             .clipShape(.rect(cornerRadius: 18))
             .highPriorityGesture(fitting(side: side))

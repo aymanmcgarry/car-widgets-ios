@@ -69,21 +69,32 @@ extension Backdrop {
     private static let floor: CGFloat = 0.64
 
     /// The light on the edge of the car. The night scene uses the person's own glow color.
-    func rim(_ glow: Glow) -> UInt32 {
+    func rim(_ glow: Glow, _ part: DayPart) -> UInt32 {
         switch self {
         case .night: glow.hex
+        case .sky: Sky(part).rim
         case .aurora: 0x2BF0A0
         case .rain: 0xFF9A4A
         case .grid: 0xFF4FD0
         }
     }
 
-    func draw(glow: Glow, in context: CGContext, side: CGFloat) {
+    /// How dark the car gets, so it sits in the scene.
+    func shade(_ part: DayPart) -> (color: UInt32, strength: CGFloat) {
+        self == .sky ? Sky(part).shade : (0x120A3C, 0.16)
+    }
+
+    func softShadow(under car: CGRect, in context: CGContext, side: CGFloat) {
+        Pen(context: context, side: side).light(0x05061A, 0.95, car.midX / side, (car.maxY - car.height * 0.03) / side, car.width * 0.56 / side, tall: 0.16)
+    }
+
+    func draw(glow: Glow, part: DayPart, in context: CGContext, side: CGFloat) {
         let pen = Pen(context: context, side: side)
         context.saveGState()
         context.clip(to: CGRect(x: 0, y: 0, width: side, height: side))
         switch self {
         case .night: drawNight(pen, glow)
+        case .sky: drawSky(pen, part)
         case .aurora: drawAurora(pen)
         case .rain: drawRain(pen)
         case .grid: drawGrid(pen)
@@ -101,6 +112,42 @@ extension Backdrop {
         guard let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: dark, locations: nil) else { return }
         pen.context.clip(to: CGRect(x: 0, y: Self.floor * pen.side, width: pen.side, height: pen.side))
         pen.context.drawLinearGradient(gradient, start: pen.point(0, Self.floor), end: pen.point(0, 1), options: [])
+    }
+
+    private func drawSky(_ pen: Pen, _ part: DayPart) {
+        let sky = Sky(part)
+        pen.fade(sky.colors, from: 0, to: Self.floor)
+        if sky.stars > 0 { pen.stars(sky.stars, to: part == .night ? 0.5 : 0.28, dice(11)) }
+        if let sun = sky.sun {
+            pen.light(sun.halo, 0.95, sun.x, sun.y, 0.42)
+            pen.dot(sun.x, sun.y, sun.size, sun.color)
+        }
+        if part == .night {
+            pen.light(0xBFD4FF, 0.5, 0.77, 0.18, 0.24)
+            pen.dot(0.77, 0.18, 0.055, 0xF4F7FF)
+            for crater: (CGFloat, CGFloat, CGFloat) in [(0.755, 0.165, 0.012), (0.785, 0.195, 0.016), (0.79, 0.16, 0.008)] {
+                pen.dot(crater.0, crater.1, crater.2, 0xCBD6F2)
+            }
+        }
+        let clouds: [(x: CGFloat, y: CGFloat, width: CGFloat)] = [(0.22, 0.2, 0.2), (0.6, 0.3, 0.26), (0.95, 0.24, 0.18), (0.08, 0.38, 0.16)]
+        let puffs: [(x: CGFloat, y: CGFloat, size: CGFloat)] = [(-0.3, 0.02, 0.5), (0, 0, 0.8), (0.34, 0.03, 0.55)]
+        for cloud in clouds {
+            for puff in puffs {
+                pen.light(sky.cloud, part == .day ? 0.75 : 0.4, cloud.x + puff.x * cloud.width, cloud.y + puff.y, puff.size * cloud.width, tall: 0.22)
+            }
+        }
+        pen.shape([(0, 0.64), (0, 0.53), (0.1, 0.5), (0.21, 0.545), (0.33, 0.47), (0.45, 0.54), (0.58, 0.5),
+                   (0.7, 0.55), (0.83, 0.485), (0.93, 0.53), (1, 0.51), (1, 0.64)], sky.far)
+        pen.shape([(0, 0.64), (0, 0.595), (0.14, 0.575), (0.3, 0.605), (0.46, 0.585), (0.62, 0.61), (0.8, 0.575), (1, 0.6), (1, 0.64)], sky.near)
+        pen.fade(sky.road, from: Self.floor, to: 1)
+        if let sun = sky.sun {
+            // The road takes some of the sun's color.
+            pen.context.saveGState()
+            pen.context.clip(to: CGRect(x: 0, y: Self.floor * pen.side, width: pen.side, height: pen.side))
+            pen.light(sun.halo, part == .day ? 0.12 : 0.5, sun.x, 0.7, 0.5, tall: 0.3)
+            pen.context.restoreGState()
+        }
+        for index in 0..<5 { pen.box(0.02 + CGFloat(index) * 0.22, 0.93, 0.12, 0.008, 0xFFFFFF, part == .day ? 0.75 : 0.4) }
     }
 
     private func drawAurora(_ pen: Pen) {
@@ -173,5 +220,44 @@ extension Backdrop {
             let y = Self.floor + 0.36 * pow(CGFloat(index) / 8, 2)
             pen.line(0, y, to: 1, y, 0x38D6FF, 0.55, width: 0.003)
         }
+    }
+}
+
+/// The colors of the sky and the road at a time of day.
+private struct Sky {
+    var colors: [UInt32]
+    var sun: (x: CGFloat, y: CGFloat, size: CGFloat, color: UInt32, halo: UInt32)?
+    var stars = 0
+    var cloud: UInt32
+    var far: UInt32
+    var near: UInt32
+    var road: [UInt32]
+    var rim: UInt32
+    var shade: (color: UInt32, strength: CGFloat)
+
+    init(_ part: DayPart) {
+        switch part {
+        case .dawn:
+            self.init([0x3B3F8F, 0xB07CC6, 0xFFB08A, 0xFFE0A6], sun: (0.2, 0.56, 0.05, 0xFFF1C9, 0xFFB46B), cloud: 0xFFD3D9,
+                      far: 0x8D6CB0, near: 0x4F4385, road: [0x6A5A94, 0x2C274F], rim: 0xFFC58A, shade: (0x3A2A6A, 0.14))
+        case .day:
+            self.init([0x1E7BE0, 0x55ADF5, 0xBFE6FF], sun: (0.8, 0.17, 0.055, 0xFFFFFF, 0xFFF3B8), cloud: 0xFFFFFF,
+                      far: 0x6FA9D8, near: 0x3E9A74, road: [0x77859A, 0x4A5568], rim: 0xFFFFFF, shade: (0x103060, 0.03))
+        case .sunset:
+            self.init([0x3A2A8C, 0xC23C86, 0xFF7A3C, 0xFFD25E], sun: (0.7, 0.55, 0.085, 0xFFF0A8, 0xFF8A3C), cloud: 0xFF9E7A,
+                      far: 0x8A2F72, near: 0x4A1D5C, road: [0x7A3A5E, 0x2A1638], rim: 0xFFB04A, shade: (0x5A1A3C, 0.16))
+        case .dusk:
+            self.init([0x0B1550, 0x2F3FA0, 0x8A5CC8, 0xF08AA8], stars: 16, cloud: 0x7A6AC8,
+                      far: 0x3A3A86, near: 0x1C1F56, road: [0x34346E, 0x12122F], rim: 0xC79BFF, shade: (0x120A3C, 0.24))
+        case .night:
+            self.init([0x030720, 0x0B1A4C, 0x24408A], stars: 60, cloud: 0x2A4488,
+                      far: 0x14275F, near: 0x0A1538, road: [0x1A2752, 0x070B1E], rim: 0x9FC4FF, shade: (0x050A28, 0.34))
+        }
+    }
+
+    private init(_ colors: [UInt32], sun: (x: CGFloat, y: CGFloat, size: CGFloat, color: UInt32, halo: UInt32)? = nil, stars: Int = 0,
+                 cloud: UInt32, far: UInt32, near: UInt32, road: [UInt32], rim: UInt32, shade: (color: UInt32, strength: CGFloat)) {
+        (self.colors, self.sun, self.stars, self.cloud) = (colors, sun, stars, cloud)
+        (self.far, self.near, self.road, self.rim, self.shade) = (far, near, road, rim, shade)
     }
 }

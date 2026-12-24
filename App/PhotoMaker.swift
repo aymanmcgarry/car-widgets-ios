@@ -71,13 +71,13 @@ actor PhotoMaker {
                           look: parts.look.flatMap { try? JSONDecoder().decode(PhotoLook.self, from: $0) })
     }
 
-    func render(_ draft: DraftPhoto, look: PhotoLook, side: CGFloat) -> Data? {
+    func render(_ draft: DraftPhoto, look: PhotoLook, side: CGFloat, part: DayPart = .day) -> Data? {
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
         format.opaque = true
         return UIGraphicsImageRenderer(size: CGSize(width: side, height: side), format: format)
             .jpegData(withCompressionQuality: 0.88) { drawing in
-                PhotoScene.draw(draft, look: look, in: drawing.cgContext, side: side)
+                PhotoScene.draw(draft, look: look, in: drawing.cgContext, side: side, part: part)
             }
     }
 }
@@ -119,11 +119,11 @@ struct PhotoLook: Codable, Equatable {
 
 /// Draws the widget picture. The fitting screen and the saved file both use it, so they always match.
 enum PhotoScene {
-    static func draw(_ draft: DraftPhoto, look: PhotoLook, in context: CGContext, side: CGFloat) {
+    static func draw(_ draft: DraftPhoto, look: PhotoLook, in context: CGContext, side: CGFloat, part: DayPart = DayPart(at: .now)) {
         UIGraphicsPushContext(context)
         defer { UIGraphicsPopContext() }
         if let scene = look.scene, let car = draft.cutout {
-            CarScene.draw(car, look: look, scene: scene, in: context, side: side)
+            CarScene.draw(car, look: look, scene: scene, part: part, in: context, side: side)
         } else {
             let size = draft.photo.size
             let fill = side / min(size.width, size.height) * look.zoom
@@ -153,8 +153,8 @@ extension Glow {
 
 /// The car in front of a scene, with light along its edge.
 enum CarScene {
-    static func draw(_ car: UIImage, look: PhotoLook, scene: Backdrop, in context: CGContext, side: CGFloat) {
-        scene.draw(glow: look.glow, in: context, side: side)
+    static func draw(_ car: UIImage, look: PhotoLook, scene: Backdrop, part: DayPart, in context: CGContext, side: CGFloat) {
+        scene.draw(glow: look.glow, part: part, in: context, side: side)
         let width = side * 0.9 * look.zoom
         var box = CGSize(width: width, height: width * car.size.height / car.size.width)
         let tallest = side * 0.62 * look.zoom
@@ -162,19 +162,24 @@ enum CarScene {
         let place = CGRect(x: (side - box.width) / 2 + look.offset.width * side,
                            y: side * 0.76 - box.height + look.offset.height * side, width: box.width, height: box.height)
 
-        context.saveGState()
-        context.setShadow(offset: .zero, blur: side * 0.05, color: UIColor.black.cgColor)
-        context.setFillColor(UIColor(white: 0, alpha: 0.85).cgColor)
-        context.fillEllipse(in: CGRect(x: place.minX + box.width * 0.04, y: place.maxY - box.height * 0.09,
-                                       width: box.width * 0.92, height: box.height * 0.12))
-        context.restoreGState()
+        if scene == .sky {
+            // A bright road shows the shadow, so it is soft.
+            scene.softShadow(under: place, in: context, side: side)
+        } else {
+            context.saveGState()
+            context.setShadow(offset: .zero, blur: side * 0.05, color: UIColor.black.cgColor)
+            context.setFillColor(UIColor(white: 0, alpha: 0.85).cgColor)
+            context.fillEllipse(in: CGRect(x: place.minX + box.width * 0.04, y: place.maxY - box.height * 0.09,
+                                           width: box.width * 0.92, height: box.height * 0.12))
+            context.restoreGState()
+        }
 
         // Light on the edges, then the car itself, slightly darkened to sit in the scene.
         context.saveGState()
-        context.setShadow(offset: CGSize(width: 0, height: -side * 0.004), blur: side * 0.02, color: UIColor(Color(hex: scene.rim(look.glow))).cgColor)
+        context.setShadow(offset: CGSize(width: 0, height: -side * 0.004), blur: side * 0.02, color: UIColor(Color(hex: scene.rim(look.glow, part))).cgColor)
         car.draw(in: place)
         context.restoreGState()
-        let shade = car.withTintColor(UIColor(Color(hex: 0x120A3C)), renderingMode: .alwaysOriginal)
-        shade.draw(in: place, blendMode: .normal, alpha: 0.16)
+        let shade = scene.shade(part)
+        car.withTintColor(UIColor(Color(hex: shade.color)), renderingMode: .alwaysOriginal).draw(in: place, blendMode: .normal, alpha: shade.strength)
     }
 }

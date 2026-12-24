@@ -58,6 +58,7 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(next(start, .halfYear, date(2028, 3, 1)), Day(year: 2028, month: 7, day: 31), "Skips the times that have passed")
         XCTAssertNil(next(start, .never, date(2027, 2, 1)))
         XCTAssertEqual(next(Day(year: 2028, month: 2, day: 29), .year, date(2028, 3, 1)), Day(year: 2029, month: 2, day: 28))
+        XCTAssertEqual(next(Day(year: 2027, month: 5, day: 1), .twoYears, date(2027, 5, 2)), Day(year: 2029, month: 5, day: 1))
         var setup = Setup(dates: [CarDate(title: "Trip", day: start)])
         setup.finish(setup.dates[0].id, at: date(2027, 2, 1), calendar: calendar)
         XCTAssertTrue(setup.dates.isEmpty)
@@ -175,11 +176,30 @@ final class RulesTests: XCTestCase {
         }
     }
 
+    /// The sky over the car: dawn, day, sunset, dusk and night, and the widget redraws at each change.
+    func testTheSkyFollowsTheTimeOfDay() {
+        let parts = (0..<24).map { DayPart(at: date(2026, 12, 24, $0), calendar: calendar) }
+        XCTAssertEqual(parts, Array(repeating: .night, count: 5) + Array(repeating: .dawn, count: 3) + Array(repeating: .day, count: 9)
+            + [.sunset, .sunset, .dusk, .dusk, .night, .night, .night])
+        let now = date(2026, 12, 24, 18, 30)
+        XCTAssertEqual(DayPart.changes(after: now, calendar: calendar),
+                       [date(2026, 12, 24, 19), date(2026, 12, 24, 21), date(2026, 12, 25, 5), date(2026, 12, 25, 8), date(2026, 12, 25, 17)])
+        var setup = Setup()
+        XCTAssertEqual(WidgetKindID.photo.updates(from: now, setup: setup, calendar: calendar).dates, [now])
+        setup.photos = ["a"]
+        let (dates, next) = WidgetKindID.photo.updates(from: now, setup: setup, calendar: calendar)
+        XCTAssertEqual(dates, [now] + DayPart.changes(after: now, calendar: calendar))
+        XCTAssertEqual(next, dates.last)
+        setup.hasPlus = true
+        setup.photos = ["a", "b"]
+        XCTAssertTrue(WidgetKindID.photo.updates(from: now, setup: setup, calendar: calendar).dates.contains(date(2026, 12, 24, 21)))
+    }
+
     // MARK: Something new every month
 
     /// Plus promises a scene and a clock style in every update. Nothing in the app is left out of the list, and nothing is announced that is not in it.
     func testTheListOfNewThingsIsWhatIsInTheApp() {
-        XCTAssertEqual(Set(Drop.all.map(\.scene)).union([.night]), Set(Backdrop.allCases))
+        XCTAssertEqual(Set(Drop.all.map(\.scene)).union([.night, .sky]), Set(Backdrop.allCases))
         XCTAssertEqual(Set(Drop.all.map(\.clock)).union([.ring, .dial, .digits, .bar, .date]), Set(ClockStyle.allCases))
         XCTAssertEqual(Set(Drop.all.map(\.id)).count, Drop.all.count)
         XCTAssertTrue(Drop.all.allSatisfy { $0.scene.needsPlus && $0.clock.needsPlus })

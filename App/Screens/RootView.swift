@@ -62,7 +62,7 @@ struct RootView: View {
         } message: {
             Text("Your last change could not be saved. Free up some space and try again.")
         }
-        .onChange(of: phase, initial: true) { _, now in if now == .active { Task { await showPlusOnce() } } }
+        .onChange(of: phase, initial: true) { _, now in if now == .active { model.loadHero(); Task { await showPlusOnce() } } }
         .onChange(of: model.path.isEmpty) { _, isHome in if isHome { Task { await showPlusOnce() } } }
         .onChange(of: model.justFinished) { Task { await askForRatingOnce() } }
         #if DEBUG

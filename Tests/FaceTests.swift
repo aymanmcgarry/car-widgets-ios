@@ -63,6 +63,22 @@ final class FaceTests: XCTestCase {
         }
     }
 
+    /// The sky that follows the clock looks different at every time of day.
+    func testEverySky() throws {
+        var seen: [Data] = []
+        for part in DayPart.allCases {
+            let size = CGSize(width: 340, height: 340)
+            let picture = UIGraphicsImageRenderer(size: size).image { PhotoScene.draw(Hero.sample, look: PhotoLook(scene: .sky), in: $0.cgContext, side: 340, part: part) }
+            let shot = XCTAttachment(image: picture)
+            shot.name = "sky-\(part.rawValue)"
+            shot.lifetime = .keepAlways
+            add(shot)
+            let data = try XCTUnwrap(picture.pngData())
+            XCTAssertFalse(seen.contains(data), part.rawValue)
+            seen.append(data)
+        }
+    }
+
     /// Nothing may touch the edge, whatever people type.
     func testOddWordsStayInside() throws {
         let words = ["", "W", "WWWWWWWWWWWWWWWWWW", "🚗🏁🚗🏁🚗🏁", "سيارتي السريعة جدا", "愛車の名前はとても長い", "Two  words", "'\"<&>\\"]

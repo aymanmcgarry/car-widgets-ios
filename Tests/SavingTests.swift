@@ -76,6 +76,22 @@ final class SavingTests: XCTestCase {
         XCTAssertFalse(model.mayAskForRating, "Not twice")
     }
 
+    func testASkyThatFollowsTheClockKeepsAPictureForEachTime() async throws {
+        let model = AppModel()
+        let car = DraftPhoto(photo: UIImage(data: picture)!, cutout: Hero.sample.cutout, suggestedGlow: .pink)
+        let isSaved = await model.addPhoto(car, look: PhotoLook(scene: .sky))
+        XCTAssertTrue(isSaved)
+        let name = try XCTUnwrap(model.setup.photos.first)
+        let midnight = Calendar.here.startOfDay(for: .now)
+        let shown = [6, 12, 18, 20, 23].compactMap { hour in
+            Calendar.here.date(bySettingHour: hour, minute: 0, second: 0, of: midnight).flatMap { try? Data(contentsOf: Store.picture(of: name, at: $0)) }
+        }
+        XCTAssertEqual(Set(shown).count, 5)
+        model.removePhoto(name)
+        let left = try FileManager.default.contentsOfDirectory(atPath: Store.folder.path).filter { $0.contains(name) }
+        XCTAssertEqual(left, [], "Every picture is gone")
+    }
+
     func testAHalfWrittenFileKeepsThePhotos() throws {
         let name = try Store.savePhoto(picture, large: picture)
         try Data(#"{"hasPlus":true,"carNa"#.utf8).write(to: Store.setupURL)

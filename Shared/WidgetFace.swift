@@ -9,7 +9,7 @@ struct WidgetFace: View {
     var body: some View {
         switch kind {
         case .photo:
-            PhotoFace(image: setup.photo(at: date).flatMap { UIImage(contentsOfFile: Store.photoURL($0).path) })
+            PhotoFace(image: setup.photo(at: date).flatMap { UIImage(contentsOfFile: Store.picture(of: $0, at: date).path) })
         case .clock:
             ClockFace(date: date, style: setup.shownClockStyle, glow: setup.glow(for: .clock))
         case .dates:

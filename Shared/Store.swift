@@ -13,6 +13,14 @@ enum Store {
 
     static func largePhotoURL(_ name: String) -> URL { folder.appendingPathComponent("large-\(name).jpg") }
 
+    /// The picture to show at a moment. Only a photo whose sky follows the clock has more than one.
+    static func picture(of name: String, at date: Date = .now, large: Bool = false) -> URL {
+        let sky = skyURL(name, DayPart(at: date), large: large)
+        if FileManager.default.fileExists(atPath: sky.path) { return sky }
+        return large ? largePhotoURL(name) : photoURL(name)
+    }
+    private static func skyURL(_ name: String, _ part: DayPart, large: Bool) -> URL { file("\(large ? "largesky" : "sky")-\(part.rawValue)", name, "jpg") }
+
     static func load() -> Setup {
         guard let data = try? Data(contentsOf: setupURL) else { return Setup() }
         if let setup = try? JSONDecoder().decode(Setup.self, from: data) { return setup }
@@ -34,7 +42,7 @@ enum Store {
     }
 
     /// Saves the finished pictures, and the parts they were made from, so the scene can be changed later.
-    static func savePhoto(_ data: Data, large: Data, parts: PhotoParts? = nil) throws -> String {
+    static func savePhoto(_ data: Data, large: Data, parts: PhotoParts? = nil, skies: [DayPart: (small: Data, large: Data)] = [:]) throws -> String {
         let name = UUID().uuidString
         func write(_ data: Data?, to url: URL) throws {
             try data?.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
@@ -45,6 +53,10 @@ enum Store {
             try write(parts?.photo, to: file("source", name, "jpg"))
             try write(parts?.cutout, to: file("cutout", name, "png"))
             try write(parts?.look, to: file("look", name, "json"))
+            for (part, sky) in skies {
+                try write(sky.small, to: skyURL(name, part, large: false))
+                try write(sky.large, to: skyURL(name, part, large: true))
+            }
         } catch {
             // Half a photo is no use and takes up space the phone does not have.
             deletePhoto(name)
@@ -59,7 +71,8 @@ enum Store {
     }
 
     static func deletePhoto(_ name: String) {
-        for url in [photoURL(name), largePhotoURL(name), file("source", name, "jpg"), file("cutout", name, "png"), file("look", name, "json")] {
+        let skies = DayPart.allCases.flatMap { [skyURL(name, $0, large: false), skyURL(name, $0, large: true)] }
+        for url in [photoURL(name), largePhotoURL(name), file("source", name, "jpg"), file("cutout", name, "png"), file("look", name, "json")] + skies {
             try? FileManager.default.removeItem(at: url)
         }
     }

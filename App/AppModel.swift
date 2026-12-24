@@ -121,8 +121,9 @@ final class AppModel {
         path = []
     }
 
-    private func loadHero() {
-        hero = setup.shownPhotos.first.flatMap { UIImage(contentsOfFile: Store.largePhotoURL($0).path) }
+    /// Also when the app comes back, because the sky may have changed.
+    func loadHero() {
+        hero = setup.shownPhotos.first.flatMap { UIImage(contentsOfFile: Store.picture(of: $0, large: true).path) }
     }
 
     /// Gets a picked photo ready: fixes its size and tries to cut the car out.
@@ -147,10 +148,18 @@ final class AppModel {
 
     /// Adds a photo, or saves a changed one in its place. Without Plus it takes the place of the current one. False means it could not be saved.
     func addPhoto(_ draft: DraftPhoto, look: PhotoLook) async -> Bool {
+        var skies: [DayPart: (small: Data, large: Data)] = [:]
+        if look.scene == .sky, draft.cutout != nil {
+            for part in DayPart.allCases {
+                guard let small = await photoMaker.render(draft, look: look, side: PhotoMaker.widgetSide, part: part),
+                      let large = await photoMaker.render(draft, look: look, side: PhotoMaker.appSide, part: part) else { return false }
+                skies[part] = (small, large)
+            }
+        }
         guard let small = await photoMaker.render(draft, look: look, side: PhotoMaker.widgetSide),
               let large = await photoMaker.render(draft, look: look, side: PhotoMaker.appSide),
               let parts = await photoMaker.parts(of: draft, look: look),
-              let name = try? Store.savePhoto(small, large: large, parts: parts) else { return false }
+              let name = try? Store.savePhoto(small, large: large, parts: parts, skies: skies) else { return false }
         let old = setup
         let isSaved = update { setup in
             if let saved = draft.saved, let place = setup.photos.firstIndex(of: saved) {

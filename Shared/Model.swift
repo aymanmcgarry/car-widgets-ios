@@ -41,16 +41,52 @@ enum ClockStyle: String, Codable, CaseIterable, Identifiable {
 
 /// What is behind the car in a photo widget.
 enum Backdrop: String, Codable, CaseIterable, Identifiable {
-    case night, aurora, rain, grid
+    case night, sky, aurora, rain, grid
 
     var id: String { rawValue }
     var needsPlus: Bool { self != .night }
     var title: String {
         switch self {
         case .night: localized("Night glow")
+        case .sky: localized("Dawn to night")
         case .aurora: localized("Northern lights")
         case .rain: localized("City rain")
         case .grid: localized("Neon grid")
+        }
+    }
+}
+
+/// The time of day, for the scene whose sky follows the clock.
+enum DayPart: String, CaseIterable, Identifiable {
+    case dawn, day, sunset, dusk, night
+
+    /// The hour each one starts. The night goes on until dawn.
+    private static let starts: [(hour: Int, part: DayPart)] = [(5, .dawn), (8, .day), (17, .sunset), (19, .dusk), (21, .night)]
+
+    init(at date: Date, calendar: Calendar = .here) {
+        let hour = calendar.component(.hour, from: date)
+        self = Self.starts.last { $0.hour <= hour }?.part ?? .night
+    }
+
+    /// The next moments the sky changes.
+    static func changes(after now: Date, count: Int = 5, calendar: Calendar = .here) -> [Date] {
+        let today = calendar.startOfDay(for: now)
+        let all = (0...(count / 5 + 1)).flatMap { days in
+            starts.compactMap { start in
+                calendar.date(byAdding: .day, value: days, to: today).flatMap { calendar.date(bySettingHour: start.hour, minute: 0, second: 0, of: $0) }
+            }
+        }
+        return Array(all.filter { $0 > now }.prefix(count))
+    }
+
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .dawn: localized("Dawn")
+        case .day: localized("Day")
+        case .sunset: localized("Sunset")
+        case .dusk: localized("Dusk")
+        case .night: localized("Night")
         }
     }
 }
@@ -209,7 +245,7 @@ private struct Readable<Value: Decodable>: Decodable {
 /// A day to remember for the car, such as the next registration.
 struct CarDate: Codable, Equatable, Identifiable {
     enum Repeats: String, Codable, CaseIterable, Identifiable {
-        case never, halfYear, year
+        case never, halfYear, year, twoYears
 
         var id: String { rawValue }
         var title: String {
@@ -217,6 +253,7 @@ struct CarDate: Codable, Equatable, Identifiable {
             case .never: localized("Never")
             case .halfYear: localized("Every 6 months")
             case .year: localized("Every year")
+            case .twoYears: localized("Every 2 years")
             }
         }
         var months: Int? {
@@ -224,6 +261,7 @@ struct CarDate: Codable, Equatable, Identifiable {
             case .never: nil
             case .halfYear: 6
             case .year: 12
+            case .twoYears: 24
             }
         }
     }
@@ -386,10 +424,14 @@ extension WidgetKindID {
             let dates = [now] + (1...120).map { minute.addingTimeInterval(Double($0) * 60) }
             return (dates, dates.last)
         case .photo:
-            guard setup.shownPhotos.count > 1 else { return ([now], nil) }
+            guard !setup.shownPhotos.isEmpty else { return ([now], nil) }
+            // A sky that follows the clock changes a few times a day.
+            let skies = DayPart.changes(after: now, calendar: calendar)
+            guard setup.shownPhotos.count > 1 else { return ([now] + skies, skies.last) }
             // Same hour steps as Setup.photo(at:).
             let hour = (now.timeIntervalSinceReferenceDate / 3600).rounded(.down)
-            let dates = [now] + (1...6).map { Date(timeIntervalSinceReferenceDate: (hour + Double($0)) * 3600) }
+            let turns = (1...6).map { Date(timeIntervalSinceReferenceDate: (hour + Double($0)) * 3600) }
+            let dates = [now] + Set(turns + skies.filter { $0 < turns[5] }).sorted()
             return (dates, dates.last)
         case .dates:
             guard !setup.shownDates.isEmpty else { return ([now], nil) }

@@ -46,7 +46,7 @@ struct SettingsView: View {
                     group {
                         // Free for everyone, also for photos that only show with Plus.
                         if !photos.isEmpty {
-                            ShareLink(items: photos.map(Store.largePhotoURL)) { label(photos.count == 1 ? "Save my picture" : "Save my pictures") }
+                            ShareLink(items: photos.map { Store.picture(of: $0, large: true) }) { label(photos.count == 1 ? "Save my picture" : "Save my pictures") }
                             Text("Choose Save Image. The first time, iPhone asks if Carglance may add pictures to Photos.")
                                 .font(.sora(15)).foregroundStyle(Color.soft).frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 14)
                             divider

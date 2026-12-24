@@ -60,7 +60,7 @@ struct PhotosView: View {
 
     private func photo(_ name: String) -> some View {
         Color.card.aspectRatio(1, contentMode: .fit)
-            .overlay { PhotoFace(image: UIImage(contentsOfFile: Store.photoURL(name).path)) }
+            .overlay { PhotoFace(image: UIImage(contentsOfFile: Store.picture(of: name).path)) }
             .clipShape(.rect(cornerRadius: 34, style: .continuous))
             .onTapGesture { Task { await model.change(name) } }
             .accessibilityAddTraits(.isButton)
