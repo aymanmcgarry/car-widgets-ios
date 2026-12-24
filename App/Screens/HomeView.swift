@@ -18,6 +18,7 @@ struct HomeView: View {
                         HStack {
                             Text(title).font(.sora(30, .semibold, relativeTo: .largeTitle)).tracking(-1)
                                 .lineLimit(1).minimumScaleFactor(0.6).accessibilityAddTraits(.isHeader)
+                                .besideWindowButtons()
                             Spacer()
                             Button { model.path = [.settings] } label: { RoundIcon(name: "slider.horizontal.3") }
                                 .accessibilityLabel("Settings")

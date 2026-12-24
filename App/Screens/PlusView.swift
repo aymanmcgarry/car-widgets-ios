@@ -39,7 +39,7 @@ struct PlusView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) { buttons }
         .overlay(alignment: .topLeading) {
             Button { dismiss() } label: { RoundIcon(name: "xmark", fill: .ink, tint: .night) }
-                .accessibilityLabel("Close").padding(.leading, 20).padding(.top, 8)
+                .accessibilityLabel("Close").besideWindowButtons().padding(.leading, 20).padding(.top, 8)
         }
         .background(Color.night.ignoresSafeArea())
         .foregroundStyle(Color.ink)
@@ -50,7 +50,8 @@ struct PlusView: View {
         .alert(purchases.message ?? "", isPresented: Binding(get: { purchases.message != nil }, set: { if !$0 { purchases.message = nil } })) {
             Button("OK") {}
         }
-        .sheet(isPresented: $showsPrivacy) { NavigationStack { PrivacyView() } }
+        .sheet(isPresented: $showsPrivacy) { NavigationStack { PrivacyView() }.textSizeLimit() }
+        .textSizeLimit()
     }
 
     private var buttons: some View {
@@ -68,16 +69,22 @@ struct PlusView: View {
                 ProgressView().tint(Color.ink).frame(height: 100)
             }
             HStack {
-                Button("Restore") { Task { await purchases.restore() } }
+                Button { Task { await purchases.restore() } } label: { small("Restore") }
                 Spacer()
-                Link("Terms", destination: Links.terms)
+                Link(destination: Links.terms) { small("Terms") }
                 Spacer()
-                Button("Privacy") { showsPrivacy = true }
+                Button { showsPrivacy = true } label: { small("Privacy") }
             }
-            .font(.sora(15)).foregroundStyle(Color.soft).frame(minHeight: 44).padding(.horizontal, 12)
+            .padding(.horizontal, 12)
         }
         .multilineTextAlignment(.center)
         .padding(.horizontal, 24).padding(.top, 12).background(Color.night)
+    }
+
+    /// Small words, but a full-size place to tap.
+    private func small(_ title: LocalizedStringResource) -> some View {
+        Text(title).font(.sora(15)).foregroundStyle(Color.soft).lineLimit(1).minimumScaleFactor(0.7)
+            .frame(minWidth: 60, minHeight: 44).contentShape(.rect)
     }
 }
 
@@ -106,18 +113,18 @@ private struct CompareTable: View {
             }
         }
         .background(alignment: .trailing) {
-            LinearGradient(colors: [Color(hex: 0x7A2CF0), Color(hex: 0xF02C8C)], startPoint: .top, endPoint: .bottom)
+            LinearGradient(colors: [Color(hex: 0x7A2CF0), Color(hex: 0xD81E78)], startPoint: .top, endPoint: .bottom)
                 .frame(width: 96).clipShape(.rect(cornerRadius: 18))
         }
     }
     private func line(_ name: String, _ free: String, _ plus: String, isHead: Bool = false) -> some View {
         HStack(spacing: 0) {
-            Text(name).font(.sora(16, .semibold))
+            Text(name).font(.sora(16, .semibold)).lineLimit(2)
             Spacer(minLength: 4)
             Text(free).font(.sora(15, isHead ? .semibold : .regular)).foregroundStyle(Color.soft).frame(width: 64)
             Text(plus).font(.sora(15, .bold)).foregroundStyle(.white).frame(width: 96)
         }
-        .lineLimit(1).minimumScaleFactor(0.7).frame(minHeight: 38)
+        .lineLimit(1).minimumScaleFactor(0.7).frame(minHeight: 44)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(isHead ? "Free and Plus compared" : "\(name): free \(free), Plus \(plus)")
     }

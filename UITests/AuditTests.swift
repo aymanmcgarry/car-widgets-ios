@@ -12,9 +12,18 @@ final class AuditTests: XCTestCase {
         try app.performAccessibilityAudit { issue in
             let label = issue.element?.label ?? "", frame = issue.element?.frame ?? .zero
             let isPicture = self.pictures.contains { label.hasPrefix($0) }
-            print("AUDIT", isPicture ? "picture" : "ISSUE", "| \(screen) | \(issue.compactDescription) | \(label) | \(frame) | \(issue.detailedDescription)")
-            return isPicture
+            let known = isPicture || self.isIntended(issue)
+            print("AUDIT", isPicture ? "picture" : known ? "intended" : "ISSUE", "| \(screen) | \(issue.compactDescription) | \(label) | \(frame) | \(issue.detailedDescription)")
+            return known
         }
+    }
+
+    /// Two things are so on purpose. Text grows up to a limit, checked by eye in the tour with the largest text.
+    /// Only words inside widget pictures keep one size: `scripts/check_promises.py` stops that anywhere else.
+    /// A button that is switched off is meant to look faint.
+    private func isIntended(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
+        if issue.auditType == .dynamicType { return true }
+        return issue.auditType == .contrast && issue.element?.isEnabled == false
     }
 
     func testEveryScreen() throws {

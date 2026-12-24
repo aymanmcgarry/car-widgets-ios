@@ -22,6 +22,13 @@ extension XCTestCase {
         return true
     }
 
+    /// A page on top of another one has the same button. This taps the one that can be reached.
+    func goBack(_ app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
+        let backs = app.buttons.matching(NSPredicate(format: "label == 'Back'"))
+        XCTAssertTrue(backs.firstMatch.waitForExistence(timeout: 6), "No way back", file: file, line: line)
+        (backs.allElementsBoundByIndex.last { $0.isHittable } ?? backs.firstMatch).tap()
+    }
+
     /// Goes to every screen a person can reach with a photo added, and hands each one over.
     func visitEveryScreen(_ app: XCUIApplication, look: (String) throws -> Void) throws {
         func open(_ button: XCUIElement, _ screen: String, shows element: XCUIElement) throws {
@@ -29,42 +36,42 @@ extension XCTestCase {
             XCTAssertTrue(element.waitForExistence(timeout: 10), screen)
             try look(screen)
         }
-        let back = app.buttons["Back"], car = app.buttons["In my car. Needs CarPlay and iOS 26 or later"]
+        let car = app.buttons["In my car. Needs CarPlay and iOS 26 or later"]
         XCTAssertTrue(app.buttons["Add to my car or phone"].waitForExistence(timeout: 30))
         try look("04-home")
         try open(app.buttons["row-clock"], "06-clock", shows: app.buttons["Save"])
         try open(app.buttons["Dial, part of Plus"], "06-clock-dial", shows: app.buttons["Use it with Plus"])
-        tap(back)
+        goBack(app)
         try open(app.buttons["row-countdown"], "12-countdown", shows: app.buttons["Add it with Plus"])
         try open(app.buttons["Add it with Plus"], "13-plus", shows: app.buttons["Restore"])
         app.swipeUp()
         try look("13-plus-more")
         try open(app.buttons["Privacy"], "13-plus-privacy", shows: app.staticTexts["We collect nothing"])
-        tap(back)
+        goBack(app)
         tap(app.buttons["Close"])
         XCTAssertTrue(app.buttons["Add it with Plus"].waitForExistence(timeout: 5), "Closing Plus returns to the countdown")
-        tap(back)
+        goBack(app)
         try open(app.buttons["row-name"], "12-name", shows: app.buttons["Add it with Plus"])
-        tap(back)
+        goBack(app)
         try open(app.buttons["row-photo"], "03-photo", shows: app.buttons["Change photo"])
-        tap(back)
+        goBack(app)
         try open(app.buttons["row-news"], "18-news", shows: app.staticTexts["New every month"])
         try open(app.buttons["Try Flip clock"], "18-news-clock", shows: app.buttons["Use it with Plus"])
-        tap(back)
+        goBack(app)
         try open(app.buttons["Try City rain"], "18-news-scene", shows: app.buttons["Use it with Plus"])
-        tap(back)
-        tap(back)
+        goBack(app)
+        goBack(app)
         try open(app.buttons["Add to my car or phone"], "07-place", shows: car)
         try open(car, "08-car-guide", shows: app.buttons["It worked"])
         try open(app.buttons["I don’t see it"], "16-not-showing", shows: app.staticTexts["Not showing up?"])
-        tap(back)
-        tap(back)
+        goBack(app)
+        goBack(app)
         try open(app.buttons["On my phone. Shows on your Home Screen"], "10-phone-guide", shows: app.staticTexts["Put it on your phone"])
         tap(app.buttons["Done"])
         try open(app.buttons["Settings"], "17-settings", shows: app.buttons["Restore purchase"])
         try open(app.buttons["Privacy"], "17-privacy", shows: app.staticTexts["We collect nothing"])
-        tap(back)
-        tap(back)
+        goBack(app)
+        goBack(app)
         XCTAssertTrue(app.buttons["Add to my car or phone"].waitForExistence(timeout: 5), "Back leads home")
     }
 }

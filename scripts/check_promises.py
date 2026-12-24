@@ -44,6 +44,9 @@ for path, text in {**widgets, "Shared/WidgetFaces.swift": shared["Shared/WidgetF
 for path, text in shipped.items():
     if path != "App/Demo.swift" and re.search(r"\$\d+\.\d\d", text): problems.append(f"{path}: a price is typed in. It has to come from Apple")
 
+for path, text in app.items():
+    if "soraFixed" in text or "fixedSize:" in text: problems.append(f"{path}: these words do not grow with the text size")
+
 months = re.findall(r"Drop\(month: Day\(year: (\d+), month: (\d+)", shared["Shared/Model.swift"])
 last, today = max(int(y) * 12 + int(m) for y, m in months), datetime.date.today()
 left = last - (today.year * 12 + today.month)

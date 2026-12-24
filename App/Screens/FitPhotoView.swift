@@ -51,6 +51,7 @@ struct FitPhotoView: View {
             look.zoom = 1
             look.offset = .zero
         }
+        .textSizeLimit()
         .fullScreenCover(isPresented: $showsPlus) { PlusView() }
         .onChange(of: model.setup.hasPlus) { _, isOn in
             // They paid for this scene, so it goes straight onto the widget.

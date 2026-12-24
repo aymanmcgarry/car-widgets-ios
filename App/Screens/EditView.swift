@@ -128,7 +128,7 @@ struct EditView: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label).font(.sora(15)).foregroundStyle(Color.soft)
             TextField(String(localized: label), text: text, prompt: Text(prompt).foregroundStyle(Color.soft.opacity(0.6)))
-                .font(.sora(20, .semibold)).submitLabel(.done).focused($typing)
+                .font(.sora(20, .semibold)).submitLabel(.done).focused($typing).accessibilityLabel(Text(label))
                 .onChange(of: text.wrappedValue) { _, new in
                     if new.count > limit { text.wrappedValue = String(new.prefix(limit)) }
                 }

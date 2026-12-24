@@ -27,6 +27,15 @@ struct QuietButton: ButtonStyle {
     }
 }
 
+extension View {
+    /// Larger than this, long words no longer fit beside the widgets.
+    /// A page that opens on top of the app does not get the limit from the page below, so each one sets it again.
+    func textSizeLimit() -> some View { dynamicTypeSize(...DynamicTypeSize.accessibility1) }
+
+    /// Moves a button in the top corner aside when an iPad window has its own buttons there.
+    func besideWindowButtons() -> some View { containerCornerOffset(.leading) }
+}
+
 struct RoundIcon: View {
     let name: String
     var fill = Color.chip
@@ -60,6 +69,7 @@ struct Page<Content: View, Footer: View>: View {
                 Text(title).font(.sora(17, .semibold)).accessibilityAddTraits(.isHeader)
                 HStack {
                     Button { dismiss() } label: { RoundIcon(name: "chevron.left") }.accessibilityLabel("Back")
+                        .besideWindowButtons()
                     Spacer()
                 }
             }
@@ -135,7 +145,7 @@ struct StepList: View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(steps.indices, id: \.self) { index in
                 HStack(alignment: .top, spacing: 16) {
-                    Text("\(index + 1)").font(.soraFixed(18)).foregroundStyle(Color.night)
+                    Text("\(index + 1)").font(.sora(18, .semibold)).minimumScaleFactor(0.6).foregroundStyle(Color.night)
                         .frame(width: 40, height: 40).background(Glow.pink.color, in: .circle)
                     VStack(alignment: .leading, spacing: 3) {
                         Text(steps[index].title).font(.sora(18, .semibold))

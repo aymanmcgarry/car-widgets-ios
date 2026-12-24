@@ -35,8 +35,10 @@ final class RandomTapTests: XCTestCase {
         // The way home must still work from wherever this ended.
         let settings = app.buttons["Settings"]
         for _ in 0..<14 where !(settings.exists && settings.isHittable) {
-            let ways = ["OK", "Cancel", "Close", "Back", "Looks good", "Done", "Look around first"].map { app.buttons[$0].firstMatch }
-            ways.first { $0.exists && $0.isHittable }?.tap()
+            for way in ["OK", "Cancel", "Close", "Back", "Looks good", "Done", "Look around first"] {
+                let buttons = app.buttons.matching(NSPredicate(format: "label == %@", way)).allElementsBoundByIndex
+                if let top = buttons.last(where: { $0.isHittable }) { top.tap(); break }
+            }
             sleep(1)
         }
         snap("random-home")

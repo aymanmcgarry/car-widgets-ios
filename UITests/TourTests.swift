@@ -89,7 +89,7 @@ final class TourTests: XCTestCase {
         // The last one is the button in the question, the others are on the photos.
         app.buttons.matching(identifier: "Remove photo").allElementsBoundByIndex.last?.tap()
         XCTAssertTrue(app.buttons["Add a photo"].waitForExistence(timeout: 5))
-        tap(app.buttons["Back"])
+        goBack(app)
         tap(app.buttons["row-clock"])
         XCTAssertTrue(app.buttons["Dial"].waitForExistence(timeout: 5))
         for style in ["Dial", "Digits", "Bar", "Gauge", "Flip", "Orbit", "Words", "Dots", "Horizon", "Date"] {
