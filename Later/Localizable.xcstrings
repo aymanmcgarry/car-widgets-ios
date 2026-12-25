@@ -620,37 +620,37 @@
        "zero": {
         "stringUnit": {
          "state": "translated",
-         "value": "دون تأخير"
+         "value": "في الموعد"
         }
        },
        "one": {
         "stringUnit": {
          "state": "translated",
-         "value": "متأخر يومًا واحدًا"
+         "value": "تأخير يوم واحد"
         }
        },
        "two": {
         "stringUnit": {
          "state": "translated",
-         "value": "متأخر يومين"
+         "value": "تأخير يومين"
         }
        },
        "few": {
         "stringUnit": {
          "state": "translated",
-         "value": "متأخر %lld أيام"
+         "value": "تأخير %lld أيام"
         }
        },
        "many": {
         "stringUnit": {
          "state": "translated",
-         "value": "متأخر %lld يومًا"
+         "value": "تأخير %lld يومًا"
         }
        },
        "other": {
         "stringUnit": {
          "state": "translated",
-         "value": "متأخر %lld يوم"
+         "value": "تأخير %lld يوم"
         }
        }
       }
@@ -721,7 +721,7 @@
        "zero": {
         "stringUnit": {
          "state": "translated",
-         "value": "لا صور"
+         "value": "لا توجد صور"
         }
        },
        "one": {
@@ -819,7 +819,7 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "متأخر يومًا واحدًا"
+      "value": "تأخير يوم واحد"
      }
     }
    }
@@ -1703,7 +1703,7 @@
        "zero": {
         "stringUnit": {
          "state": "translated",
-         "value": "لا مواعيد"
+         "value": "لا توجد مواعيد"
         }
        },
        "one": {
@@ -1804,7 +1804,7 @@
        "zero": {
         "stringUnit": {
          "state": "translated",
-         "value": "لا صور"
+         "value": "لا توجد صور"
         }
        },
        "one": {
@@ -1967,7 +1967,7 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "موجود من قبل"
+      "value": "موجود بالفعل"
      }
     }
    }
@@ -2747,7 +2747,7 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "تحقق من إصدار ⁨iPhone⁩"
+      "value": "تحقق من إصدار ⁨iOS⁩"
      }
     }
    }
@@ -3332,7 +3332,7 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "ألوان في وقت واحد"
+      "value": "عدد الألوان معًا"
      }
     }
    }
@@ -10944,7 +10944,7 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "صورة السيارة النموذجية من تصوير ⁨Bill Abbott⁩، برخصة ⁨CC BY 4.0⁩، مع تعديلات"
+      "value": "صورة السيارة التوضيحية من تصوير ⁨Bill Abbott⁩، برخصة ⁨CC BY 4.0⁩، مع تعديلات"
      }
     }
    }
@@ -14454,7 +14454,7 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "ما هو الموعد؟"
+      "value": "ما الذي تريد تذكّره؟"
      }
     }
    }
@@ -15364,7 +15364,7 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "⁨iPhone⁩ ممتلئ"
+      "value": "مساحة تخزين ⁨iPhone⁩ ممتلئة"
      }
     }
    }
@@ -15819,7 +15819,7 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "إصدارك"
+      "value": "نسختك"
      }
     }
    }
@@ -16307,7 +16307,7 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "يومان من التأخير"
+      "value": "من أيام التأخير"
      }
     }
    }
@@ -16405,7 +16405,7 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "يومان منذ"
+      "value": "من الأيام منذ"
      }
     }
    }
@@ -16503,7 +16503,7 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "يومان حتى"
+      "value": "من الأيام حتى"
      }
     }
    }

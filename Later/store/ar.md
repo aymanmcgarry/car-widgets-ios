@@ -10,7 +10,7 @@ Draft, not live. A fluent reader checks the payment lines first. In App Store Co
 
 ## Picture captions
 1. سيارتك على شاشة سيارتك
-2. صورة واحدة، ونحن نقصّها لك
+2. صورة واحدة، ويقصّ التطبيق سيارتك منها
 3. من الفجر إلى الليل، تلقائيًا
 4. اعرف موعدك القادم بنظرة
 5. ساعة تليق بسيارتك
