@@ -34,6 +34,7 @@ struct CarglanceApp: App {
                 .tint(Glow.pink.color)
                 .textSizeLimit()
                 .task { await purchases.watch() }
+                .task(id: model.setup.plusEnds) { await purchases.waitForTheEnd() }
                 .onChange(of: phase) { _, now in
                     // A refund can come through while the app is in the background.
                     if now == .active { Task { await purchases.refresh() } }

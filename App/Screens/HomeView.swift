@@ -16,7 +16,7 @@ struct HomeView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                Hero(image: model.hero, glow: setup.glow).frame(height: 300)
+                Hero(image: model.hero, glow: setup.glow).toTheSides(height: 300)
                     .overlay(alignment: .top) {
                         HStack {
                             Text(title).font(.sora(30, .semibold, relativeTo: .largeTitle)).tight(-1)

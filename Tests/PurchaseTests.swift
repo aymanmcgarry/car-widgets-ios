@@ -1,3 +1,4 @@
+import StoreKit
 import StoreKitTest
 import XCTest
 @testable import Carglance
@@ -226,6 +227,18 @@ final class PurchaseTests: XCTestCase {
         await purchases.restore()
         XCTAssertFalse(model.setup.hasPlus)
         XCTAssertEqual(purchases.message, "No active plan was found for this Apple Account.")
+    }
+
+    /// The state of a refused purchase on iOS 27. Apple's own states are 1 to 5.
+    func testAStateThatIsNoneOfApplesDoesNotCount() {
+        XCTAssertFalse(Purchases.isReal(.init(rawValue: 0)))
+        for state in [Product.SubscriptionInfo.RenewalState.subscribed, .expired, .inBillingRetryPeriod, .inGracePeriod, .revoked] { XCTAssertTrue(Purchases.isReal(state)) }
+    }
+
+    func testPlusStopsAtItsEndWhileTheAppIsOpen() async {
+        model.update { $0.hasPlus = true; $0.plusEnds = .now.addingTimeInterval(2) }
+        await purchases.waitForTheEnd()
+        XCTAssertFalse(model.setup.hasPlus)
     }
 
     func testPlusStaysOnWhenAppleSaysNothing() async {

@@ -130,6 +130,7 @@ struct PlanNews: Equatable {
     var paidUntil: Date
     /// Goes on by itself until Apple says otherwise, also while the phone is offline.
     var renews = true
+    /// The money went back, or it was never paid because a parent said no.
     var isRefunded = false
     /// The card failed. Apple keeps trying, and may give some extra days.
     var cardFailed = false

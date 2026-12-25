@@ -1,3 +1,2 @@
-ios26-ends: the end of every page comes clear of the buttons at the bottom, and a planted mistake is noticed
-ios26-ends: the same, now that the workflow file reads well
-ios26-ends: the strip behind the buttons counts too, the fitting page showed that it hid half a color
+ios27-changed: a refused Ask to Buy stays free on iOS 27, and the iPhone Duo with the clock beside the page
+ios26-ends: the end of every page clears the strip behind the buttons, and purchases still work

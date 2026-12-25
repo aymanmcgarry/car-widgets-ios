@@ -121,7 +121,7 @@ struct FirstOpenView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                Hero(image: nil, glow: .pink).frame(height: 440)
+                Hero(image: nil, glow: .pink).toTheSides(height: 440)
                     .overlay(alignment: .topLeading) {
                         Text("Your car, glowing on the screen")
                             .font(.sora(40, .semibold, relativeTo: .largeTitle)).tight(-1.6)

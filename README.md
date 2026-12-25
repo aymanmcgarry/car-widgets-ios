@@ -10,7 +10,7 @@ Name: Carglance (the owner picked it on Dec 24, 2026). Needs iOS 26.
 - `App/Scenes.swift` draws the scenes. `Drop.all` in `Shared/Model.swift` says which scene and clock arrive in which month.
 - `docs/store-page.md` is the draft for the App Store page.
 - `docs/promises.md` lists every promise the app makes and the test that proves it. `scripts/check_promises.py` checks the list.
-- To test on Macs at GitHub, change `ci/mac-run.txt` and push. For one small set, add a line to `ci/small-run.txt`. iOS 26.2 runs everything with test purchases, iOS 27 runs the rest.
+- To test on Macs at GitHub, change `ci/mac-run.txt` and push. For one small set, write it in `ci/small-run.txt`. iOS 26.2 runs everything with test purchases, iOS 27 runs the rest.
 
 ## Before the App Store
 - The privacy, terms and contact pages in `App/Links.swift` must stay true to what the app does.

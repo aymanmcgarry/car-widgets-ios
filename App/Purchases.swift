@@ -108,14 +108,33 @@ final class Purchases {
         for id in [Self.monthlyID, Self.yearlyID] {
             if case .verified(let transaction)? = await Transaction.latest(for: id) { found.append(transaction) }
         }
-        let kept = found.filter { $0.revocationDate == nil && !$0.isUpgraded }
+        var kept: [Transaction] = []
+        for transaction in found where transaction.revocationDate == nil && !transaction.isUpgraded {
+            if await transaction.subscriptionStatus.map({ Self.isReal($0.state) }) ?? true { kept.append(transaction) }
+        }
         return (kept.isEmpty ? found : kept).max { ($0.expirationDate ?? .distantPast) < ($1.expirationDate ?? .distantPast) }
+    }
+
+    /// On iOS 27 a purchase that a parent refused still looks paid. Only its state gives it away: 0, which is none of Apple's five.
+    static func isReal(_ state: Product.SubscriptionInfo.RenewalState) -> Bool { state.rawValue != 0 }
+
+    /// Apple sends nothing at the moment a plan runs out. An app that stays open looks again by itself.
+    func waitForTheEnd() async {
+        guard let end = model.setup.plusEnds else { return }
+        try? await Task.sleep(for: .seconds(max(0, end.timeIntervalSinceNow) + 1))
+        // In a task of its own, because the end date changes on the way and that stops this one.
+        if !Task.isCancelled { await Task { await self.refresh() }.value }
     }
 
     private static func news(from transaction: Transaction) async -> PlanNews {
         let paidUntil = transaction.expirationDate ?? .now
         var news = PlanNews(paidUntil: paidUntil, isRefunded: transaction.revocationDate != nil)
-        guard let status = await transaction.subscriptionStatus, let renewal = try? status.renewalInfo.payloadValue else { return news }
+        guard let status = await transaction.subscriptionStatus else { return news }
+        guard isReal(status.state) else {
+            news.isRefunded = true
+            return news
+        }
+        guard let renewal = try? status.renewalInfo.payloadValue else { return news }
         news.cardFailed = renewal.isInBillingRetry || renewal.expirationReason == .billingError
         news.extraDaysUntil = status.state == .inGracePeriod ? renewal.gracePeriodExpirationDate : nil
         news.renews = renewal.willAutoRenew && renewal.expirationReason == nil

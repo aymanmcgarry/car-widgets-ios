@@ -243,6 +243,14 @@ struct Hero: View {
     }
 }
 
+extension View {
+    /// Fills the width of the screen, also where the clock sits beside the page, as on the cover of an iPhone Duo.
+    /// What is laid on top of it stays clear of that clock.
+    func toTheSides(height: CGFloat) -> some View {
+        Color.clear.frame(height: height).background { ignoresSafeArea(.container, edges: .horizontal) }
+    }
+}
+
 /// A plain drawing of a car screen with the person's own widgets on it.
 struct CarScreen: View {
     let setup: Setup

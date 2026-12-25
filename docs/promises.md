@@ -53,7 +53,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | Two quick taps pay once | `PurchaseTests.testTwoQuickTapsPayOnce` |
 | Canceling changes nothing and says nothing | `PurchaseTests.testCancelingChangesNothing` |
 | “The purchase did not go through. Please try again.” | `PurchaseTests.testAFailedPaymentCanBeTriedAgain` |
-| “This purchase is waiting for approval. Plus turns on by itself once it is approved.” | `PurchaseTests.testAskToBuyWaitsThenTurnsOn`, `PurchaseTests.testAskToBuyRefusedStaysFree` |
+| “This purchase is waiting for approval. Plus turns on by itself once it is approved.” | `PurchaseTests.testAskToBuyWaitsThenTurnsOn`, `PurchaseTests.testAskToBuyRefusedStaysFree`, `TourTests.testARefusedAskToBuyStaysFree`, `PurchaseTests.testAStateThatIsNoneOfApplesDoesNotCount` |
 | A purchase Apple interrupts finishes later and is paid once | `PurchaseTests.testAnInterruptedPurchaseFinishesLaterAndPaysOnce` |
 | Restore works after reinstalling | `PurchaseTests.testRestoreBringsPlusBackAfterReinstalling`. Phone: P19 |
 | “No active plan was found for this Apple Account.” | `PurchaseTests.testRestoreWithNothingToRestoreSaysSo` |
@@ -96,7 +96,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | iPhone closes the app halfway | `TourTests.testWordsSurviveClosingTheApp`, `TourTests.testATypedDateSurvivesClosingTheApp` | Typed words are kept. A photo not yet confirmed has to be picked again |
 | Photo saving is refused | `SavingTests.testTheOnlyPermissionIsSavingAPicture`. Phone: refuse it | iPhone says so. The picture stays in the app. Nothing else needs a permission |
 | The phone is full | `SavingTests.testAFullPhoneSaysSoAndKeepsWhatWasThere` | “Your last change could not be saved. Free up some space and try again.” What was there stays |
-| Plus ends | `RulesTests.testWidgetsGoBackToFreeWhenPlusEnds`, `SavingTests.testEveryPictureCanBeSavedWithoutPlus` | The free look, nothing deleted, everything can be saved |
+| Plus ends | `RulesTests.testWidgetsGoBackToFreeWhenPlusEnds`, `PurchaseTests.testPlusStopsAtItsEndWhileTheAppIsOpen`, `SavingTests.testEveryPictureCanBeSavedWithoutPlus` | The free look, nothing deleted, everything can be saved |
 | Low Power Mode | `RulesTests.testClockUpdatesOnTheMinute`. Phone: an hour with it on | iPhone may refresh widgets less often. The clock has two hours of times ready |
 
 ## Limits

@@ -267,6 +267,30 @@ final class TourTests: XCTestCase {
         XCTFail("Plus stays on after the test purchase is taken back")
     }
 
+    /// On iOS 27 a refused purchase still looks paid to the app.
+    func testARefusedAskToBuyStaysFree() throws {
+        let session = try SKTestSession(configurationFileNamed: "Plus")
+        session.resetToDefaultState()
+        session.clearTransactions()
+        session.disableDialogs = true
+        session.askToBuyEnabled = true
+        let app = start("-demo")
+        addTeardownBlock { self.takePlusBack(session, app) }
+        tap(app.buttons["row-name"], timeout: 20)
+        tap(app.buttons[t("Add it with Plus")])
+        XCTAssertTrue(tap(app.buttons["buy"], timeout: 15))
+        XCTAssertTrue(tap(app.alerts.buttons[t("OK")], timeout: 15), "The app says that it waits for approval")
+        try session.declineAskToBuyTransaction(identifier: XCTUnwrap(session.allTransactions().first).identifier)
+        sleep(5)
+        XCTAssertTrue(app.buttons["buy"].exists, "The price page would close by itself if Plus were on")
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["row-name"].waitForExistence(timeout: 20))
+        sleep(5)
+        snap("refused")
+        XCTAssertTrue(app.buttons["row-name"].label.hasSuffix(t("Plus")), "Plus is on although it was refused")
+    }
+
     func testBuyingPlusFromTheName() throws {
         let session = try SKTestSession(configurationFileNamed: "Plus")
         session.resetToDefaultState()
