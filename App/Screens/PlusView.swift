@@ -156,7 +156,7 @@ private struct CompareTable: View {
             }
         }
         .background(alignment: .trailing) {
-            LinearGradient(colors: [Color(hex: 0x7A2CF0), Color(hex: 0xD81E78)], startPoint: .top, endPoint: .bottom)
+            LinearGradient(colors: [Color(hex: 0x7A2CF0), Color(hex: 0xB81565)], startPoint: .top, endPoint: .bottom)
                 .frame(width: 96).clipShape(.rect(cornerRadius: 18))
         }
     }

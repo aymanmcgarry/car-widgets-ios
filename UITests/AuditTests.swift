@@ -11,7 +11,18 @@ final class AuditTests: XCTestCase {
     /// Buttons that are a small picture with a name below it. The check measures the picture as if it were text.
     private let scenes = ["My own", "Night glow", "Live sky", "Northern lights", "City rain", "Neon grid"]
 
+    /// The check compares a picture with the places of the words. While a page still moves the two differ, so a page
+    /// with something to report is looked at again when it stands still. Only what is wrong then counts, and it fails the test.
     private func audit(_ app: XCUIApplication, _ screen: String) throws {
+        var found = 0
+        try check(app, screen, "FIRST LOOK") { found += 1; return true }
+        guard found > 0 else { return }
+        sleep(4)
+        snap("audit-\(screen)")
+        try check(app, screen, "ISSUE") { false }
+    }
+
+    private func check(_ app: XCUIApplication, _ screen: String, _ word: String, isFine: @escaping () -> Bool) throws {
         // What lies partly under the fixed buttons or past the edge is only readable after scrolling.
         let fixed = ["Looks good", "Use it with Plus"].map { app.buttons[$0].firstMatch }.first(where: \.exists)
         let bottom = (fixed?.frame.minY ?? .infinity) - 10, edge = app.frame.maxX
@@ -24,8 +35,8 @@ final class AuditTests: XCTestCase {
             let isDigits = !label.isEmpty && label.allSatisfy { $0.isNumber || $0 == ":" }  // the numbers on a clock face
             let isScene = issue.auditType == .contrast && self.scenes.contains { label.hasPrefix($0) }
             let known = isPicture || isDigits || isScene || isCovered || self.isIntended(issue)
-            print("AUDIT", isPicture ? "picture" : known ? "intended" : "ISSUE", "| \(screen) | \(issue.compactDescription) | \(label) | \(frame) | \(issue.detailedDescription)")
-            return known
+            print("AUDIT", isPicture ? "picture" : known ? "intended" : word, "| \(screen) | \(issue.compactDescription) | \(label) | \(frame) | \(issue.detailedDescription)")
+            return known || isFine()
         }
     }
 

@@ -21,9 +21,10 @@ final class TourTests: XCTestCase {
         sleep(2)
         snap("02-picker")
         photo.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-        // In an iPad window the first tap can land while the photos still move.
+        // In an iPad window Apple's photo page gives its places from the window's corner, not the screen's. Tap from our own window then.
         if !app.buttons[t("Looks good")].waitForExistence(timeout: 15), photo.exists {
-            photo.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            let window = app.windows.firstMatch, corner = window.coordinate(withNormalizedOffset: .zero)
+            corner.withOffset(CGVector(dx: photo.frame.midX - window.frame.minX, dy: photo.frame.midY - window.frame.minY)).tap()
         }
         XCTAssertTrue(app.buttons[t("Looks good")].waitForExistence(timeout: 30))
         sleep(1)
@@ -85,9 +86,12 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(tap(field))
         field.typeText(" Two")
         XCTAssertEqual(field.value as? String, t("Midnight") + " Two")
-        XCUIDevice.shared.press(.home)
-        // The system only closes apps that are in the background, and an iPad takes longer to put them there.
-        let isAway = app.wait(for: .runningBackground, timeout: 10) || app.state == .runningBackgroundSuspended
+        // The system only closes apps that are in the background. On an iPad the first press can be missed while the keyboard moves.
+        var isAway = false
+        for _ in 0..<3 where !isAway {
+            XCUIDevice.shared.press(.home)
+            isAway = app.wait(for: .runningBackground, timeout: 10) || app.state == .runningBackgroundSuspended
+        }
         XCTAssertTrue(isAway, "State \(app.state.rawValue)")
         sleep(2)
         app.terminate()
