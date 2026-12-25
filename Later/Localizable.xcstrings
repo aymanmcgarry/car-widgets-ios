@@ -2427,6 +2427,71 @@
     }
    }
   },
+  "Cancel": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cancelar"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cancelar"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cancelar"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "キャンセル"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abbrechen"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Annuler"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Annulla"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "취소"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "取消"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إلغاء"
+     }
+    }
+   }
+  },
   "Car widgets need iOS 26 or later. Yours is iOS %@, so you’re fine.": {
    "extractionState": "manual",
    "localizations": {

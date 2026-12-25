@@ -47,12 +47,12 @@ struct PhotosView: View {
             Button(setup.hasPlus ? (isFull ? "All \(Setup.maxPhotos) photos added" : "Add a photo") : "Change photo") { model.picksPhoto = true }
                 .buttonStyle(MainButton()).disabled(setup.hasPlus && isFull)
         }
-        .confirmationDialog("Remove this photo from your widget?", isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }),
-                            titleVisibility: .visible) {
+        .alert("Remove this photo from your widget?", isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } })) {
             Button("Remove photo", role: .destructive) {
                 if let removing { model.removePhoto(removing) }
                 if setup.photos.isEmpty { model.path = [] }
             }
+            Button("Cancel", role: .cancel) {}
         } message: {
             Text("The one in your photo library stays.")
         }

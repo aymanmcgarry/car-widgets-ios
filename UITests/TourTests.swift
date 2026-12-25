@@ -81,13 +81,7 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.buttons[t("My own")].isSelected)
     }
 
-    func testWordsSurviveClosingTheApp() {
-        let app = start("-demo", "-plus")
-        tap(app.buttons["row-name"], timeout: 20)
-        let field = app.textFields[t("Your car’s name")]
-        XCTAssertTrue(tap(field))
-        field.typeText(" Two")
-        XCTAssertEqual(field.value as? String, t("Midnight") + " Two")
+    private func closeAndOpenAgain(_ app: XCUIApplication) {
         // The system only closes apps that are in the background. On an iPad the first press can be missed while the keyboard moves.
         // If windows stay open next to each other, another app takes over.
         var isAway = false
@@ -101,8 +95,31 @@ final class TourTests: XCTestCase {
         app.terminate()
         app.launchArguments = []
         app.launch()
+    }
+
+    func testWordsSurviveClosingTheApp() {
+        let app = start("-demo", "-plus")
+        tap(app.buttons["row-name"], timeout: 20)
+        let field = app.textFields[t("Your car’s name")]
+        XCTAssertTrue(tap(field))
+        field.typeText(" Two")
+        XCTAssertEqual(field.value as? String, t("Midnight") + " Two")
+        closeAndOpenAgain(app)
         XCTAssertTrue(app.staticTexts[t("Midnight") + " Two"].firstMatch.waitForExistence(timeout: 20))
         XCTAssertTrue(app.buttons[t("Add to my car or phone")].exists, "The photo is still there")
+    }
+
+    func testATypedDateSurvivesClosingTheApp() {
+        let app = start("-demo", "-plus")
+        tap(app.buttons["row-dates"], timeout: 20)
+        XCTAssertTrue(tap(app.buttons[t("Add a date")]))
+        let field = app.textFields[t("What is it?")]
+        XCTAssertTrue(tap(field))
+        field.typeText("Polish")
+        XCTAssertEqual(field.value as? String, "Polish")
+        closeAndOpenAgain(app)
+        XCTAssertTrue(tap(app.buttons["row-dates"], timeout: 20))
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Polish'")).firstMatch.waitForExistence(timeout: 10), "Without tapping Save")
     }
 
     func testPlusWithTwentyPhotos() {

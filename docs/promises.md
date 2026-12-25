@@ -80,7 +80,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 ## Works every time
 | Promise | Proof |
 |---|---|
-| Everything comes back after closing the app, also words not saved yet | `SavingTests.testEverythingComesBack`, `TourTests.testWordsSurviveClosingTheApp` |
+| Everything comes back after closing the app, also words not saved yet | `SavingTests.testEverythingComesBack`, `TourTests.testWordsSurviveClosingTheApp`, `TourTests.testATypedDateSurvivesClosingTheApp` |
 | A damaged file never costs the photos or the rest | `RulesTests.testOneDamagedPartDoesNotCostTheRest`, `SavingTests.testAHalfWrittenFileKeepsThePhotos` |
 | Later versions open what version 1.0 saved. The file says which version it is | `RulesTests.testVersionOneFileOpens`, `SavingTests.testLooksFromVersionOneOpen` |
 | Every screen has a way back, and random tapping never breaks it | `TourTests.testEveryScreen`, `RandomTapTests.testFiveMinutes` |
@@ -92,7 +92,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 |---|---|---|
 | No internet | `TourTests.testNoStore` | Everything works except buying. “The App Store could not be reached.” |
 | A phone call or another app | `TourTests.testFittingACarThatWasCutOut` | The same screen, with their changes |
-| iPhone closes the app halfway | `TourTests.testWordsSurviveClosingTheApp` | Typed words are kept. A photo not yet confirmed has to be picked again |
+| iPhone closes the app halfway | `TourTests.testWordsSurviveClosingTheApp`, `TourTests.testATypedDateSurvivesClosingTheApp` | Typed words are kept. A photo not yet confirmed has to be picked again |
 | Photo saving is refused | `SavingTests.testTheOnlyPermissionIsSavingAPicture`. Phone: refuse it | iPhone says so. The picture stays in the app. Nothing else needs a permission |
 | The phone is full | `SavingTests.testAFullPhoneSaysSoAndKeepsWhatWasThere` | “Your last change could not be saved. Free up some space and try again.” What was there stays |
 | Plus ends | `RulesTests.testWidgetsGoBackToFreeWhenPlusEnds`, `SavingTests.testEveryPictureCanBeSavedWithoutPlus` | The free look, nothing deleted, everything can be saved |
