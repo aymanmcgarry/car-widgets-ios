@@ -54,6 +54,7 @@ struct FitPhotoView: View {
             look.zoom = 1
             look.offset = .zero
         }
+        .roomForTheClock()
         .textSizeLimit()
         .fullScreenCover(isPresented: $showsPlus) { PlusView() }
         .onChange(of: model.setup.hasPlus) { _, isOn in

@@ -5,3 +5,4 @@ run 13: fixes from the first build of the new code
 run 14: fixes from the runs on iOS 26 and 27
 run 15: price page detail, iPad fixes in the tests, real screens for the store pictures
 run 16: a red sample car, export of dates and names, clearer words, more of the table on a small iPhone, room around the clock after the photo picker
+run 17: room around the clock after the photo picker on iOS 26.0, right-to-left layout (languages still off), store screens at 9:41

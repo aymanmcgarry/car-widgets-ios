@@ -17,7 +17,7 @@ run() {
     xcrun simctl shutdown "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
   fi
   # The clock widget shows the real time, so the bar above it does too.
-  xcrun simctl status_bar "$id" override --batteryState charged --batteryLevel 100
+  xcrun simctl status_bar "$id" override --batteryState discharging --batteryLevel 100 --cellularMode active --cellularBars 4 ${BAR_TIME:+--time "$BAR_TIME"}
   perl -e 'alarm shift; exec @ARGV' "$limit" xcodebuild test-without-building "${FLAGS[@]}" -destination "id=$id" \
     -parallel-testing-enabled NO -resultBundlePath "$RESULTS/$name.xcresult" "$@" > "$OUT/$name.log" 2>&1
   code=$?
@@ -47,7 +47,9 @@ if [ "$SET" = ios26 ]; then
   run iphone17 "iPhone 17" iOS-26-2 2400 -skip-testing:CarglanceUITests/StoreTests || FAILED=1
   run iphone-se "iPhone SE (3rd generation)" iOS-26-2 900 $TOUR || FAILED=1
   # Pictures for the store page and the website, with the car from design/store-car.
-  TEST_RUNNER_STORE_CAR="$PWD/design/store-car" run store "iPhone 17" iOS-26-2 600 -only-testing:CarglanceUITests/StoreTests || FAILED=1
+  export TEST_RUNNER_STORE_CAR="$PWD/design/store-car"
+  BAR_TIME=9:41 run store "iPhone 17" iOS-26-2 600 -only-testing:CarglanceUITests/StoreTests/testScreensForEachCountry || FAILED=1
+  run store-home "iPhone 17" iOS-26-2 300 -only-testing:CarglanceUITests/StoreTests/testHomeScreenForTheStore || FAILED=1
   # The first iOS the app runs on, when this Mac has it.
   if xcrun simctl create oldest "iPhone 17" com.apple.CoreSimulator.SimRuntime.iOS-26-0; then
     run ios26-0 "iPhone 17" iOS-26-0 600 $TOUR/testEveryScreen $TOUR/testNewPersonLooksAroundThenPicksAPhoto || FAILED=1

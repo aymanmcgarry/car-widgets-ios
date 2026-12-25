@@ -110,7 +110,7 @@ struct RootView: View {
 /// A full screen that opens while Apple's photo picker still slides away loses its room around the clock.
 @MainActor
 private func pickerIsGone() async {
-    let window = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first
+    let window = UIApplication.shared.window
     for _ in 0..<30 where window?.rootViewController?.presentedViewController != nil {
         try? await Task.sleep(for: .milliseconds(100))
     }

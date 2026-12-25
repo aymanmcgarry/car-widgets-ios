@@ -4,7 +4,15 @@ import SwiftUI
 struct WidgetFace: View {
     let kind: WidgetKindID
     let setup: Setup
-    var date = Date.now
+    var date = WidgetFace.now
+
+    /// The time in the previews. The store pictures ask for 9:41, like the clock above them.
+    static var now: Date {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-time") { return Calendar.current.date(bySettingHour: 9, minute: 41, second: 0, of: .now) ?? .now }
+        #endif
+        return .now
+    }
 
     var body: some View {
         switch kind {

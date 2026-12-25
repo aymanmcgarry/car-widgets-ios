@@ -36,6 +36,27 @@ extension View {
     func besideWindowButtons() -> some View { containerCornerOffset(.leading) }
 }
 
+extension UIApplication {
+    var window: UIWindow? { connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first }
+}
+
+extension View {
+    /// On iOS 26.0 a full screen that follows Apple's photo picker loses the room around the clock and at the bottom. This gives it back.
+    func roomForTheClock() -> some View { modifier(RoomForTheClock()) }
+}
+
+private struct RoomForTheClock: ViewModifier {
+    @State private var missing = EdgeInsets()
+    func body(content: Content) -> some View {
+        content.safeAreaPadding(missing)
+            .onGeometryChange(for: EdgeInsets.self) { $0.safeAreaInsets } action: { room in
+                let needed = UIApplication.shared.window?.safeAreaInsets ?? .zero
+                // With the keyboard open there is more room at the bottom, never less.
+                missing = EdgeInsets(top: max(0, needed.top - room.top), leading: 0, bottom: max(0, needed.bottom - room.bottom), trailing: 0)
+            }
+    }
+}
+
 struct RoundIcon: View {
     let name: String
     var fill = Color.chip

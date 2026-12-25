@@ -11,7 +11,7 @@ grep -E "storekit|xctest" "$OUT/release-files.txt" && { echo "RELEASE: test file
 grep -E "/[a-zA-Z-]+\.lproj/" "$OUT/release-files.txt" | grep -vE "/(en|Base)\.lproj/" && { echo "RELEASE: a language that waits is inside"; FAILED=1; }
 [ -f "$APP/PrivacyInfo.xcprivacy" ] || { echo "RELEASE: no privacy file"; FAILED=1; }
 for binary in "$APP/Carglance" "$WIDGETS"; do
-  strings -a "$binary" | grep -E -- "^-(demo|fresh|plus|fit|frame|many|nostore|once)$" && { echo "RELEASE: test shortcuts in $binary"; FAILED=1; }
+  strings -a "$binary" | grep -E -- "^-(demo|fresh|plus|fit|frame|many|nostore|once|time)$" && { echo "RELEASE: test shortcuts in $binary"; FAILED=1; }
 done
 # Swift hides short texts inside the code, so look for the test type by name too. AppModel proves that names can be read at all.
 nm "$APP/Carglance" > "$OUT/names.txt" 2>/dev/null
