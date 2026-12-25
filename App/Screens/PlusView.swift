@@ -156,7 +156,7 @@ private struct CompareTable: View {
             }
         }
         .background(alignment: .trailing) {
-            LinearGradient(colors: [Color(hex: 0x7A2CF0), Color(hex: 0xB81565)], startPoint: .top, endPoint: .bottom)
+            LinearGradient(colors: [Color(hex: 0x5A1FC8), Color(hex: 0xA0114F)], startPoint: .top, endPoint: .bottom)
                 .frame(width: 96).clipShape(.rect(cornerRadius: 18))
         }
     }
@@ -187,10 +187,10 @@ private struct NewestThings: View {
                             SceneTile(scene: drop.scene, car: car, glow: model.setup.glow).frame(width: 92, height: 92).clipShape(.rect(cornerRadius: 20, style: .continuous))
                             ClockFace(date: .now, style: drop.clock, glow: model.setup.glow).frame(width: 92, height: 92).clipShape(.rect(cornerRadius: 20, style: .continuous))
                         }
+                        .accessibilityHidden(true)
                         Text(drop.scene.title).font(.sora(15, .semibold))
+                            .accessibilityLabel("\(drop.scene.title) and the \(drop.clock.title) clock")
                     }
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("\(drop.scene.title) and the \(drop.clock.title) clock")
                 }
             }
             .padding(.horizontal, 24)

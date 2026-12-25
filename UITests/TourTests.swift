@@ -21,10 +21,12 @@ final class TourTests: XCTestCase {
         sleep(2)
         snap("02-picker")
         photo.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-        // In an iPad window Apple's photo page gives its places from the window's corner, not the screen's. Tap from our own window then.
-        if !app.buttons[t("Looks good")].waitForExistence(timeout: 15), photo.exists {
-            let window = app.windows.firstMatch, corner = window.coordinate(withNormalizedOffset: .zero)
-            corner.withOffset(CGVector(dx: photo.frame.midX - window.frame.minX, dy: photo.frame.midY - window.frame.minY)).tap()
+        // On an iPad the app is a window in the middle of the screen. Apple's photo page gives its places from the
+        // window's corner, so a tap can land beside the window. Tap from our own window then, or from the screen's corner.
+        let screen = XCUIApplication(bundleIdentifier: "com.apple.springboard"), window = app.windows.firstMatch
+        for corner in [window, screen] where !app.buttons[t("Looks good")].waitForExistence(timeout: 12) && photo.exists {
+            let side = corner == screen ? max(0, (screen.frame.width - window.frame.width) / 2) : 0
+            corner.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: side + photo.frame.midX, dy: photo.frame.midY)).tap()
         }
         XCTAssertTrue(app.buttons[t("Looks good")].waitForExistence(timeout: 30))
         sleep(1)
@@ -87,10 +89,12 @@ final class TourTests: XCTestCase {
         field.typeText(" Two")
         XCTAssertEqual(field.value as? String, t("Midnight") + " Two")
         // The system only closes apps that are in the background. On an iPad the first press can be missed while the keyboard moves.
+        // If windows stay open next to each other, another app takes over.
         var isAway = false
-        for _ in 0..<3 where !isAway {
-            XCUIDevice.shared.press(.home)
+        for turn in 1...3 where !isAway {
+            if turn < 3 { XCUIDevice.shared.press(.home) } else { XCUIApplication(bundleIdentifier: "com.apple.Preferences").activate() }
             isAway = app.wait(for: .runningBackground, timeout: 10) || app.state == .runningBackgroundSuspended
+            if !isAway { snap("still-open-\(turn)") }
         }
         XCTAssertTrue(isAway, "State \(app.state.rawValue)")
         sleep(2)
