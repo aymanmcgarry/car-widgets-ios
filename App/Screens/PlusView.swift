@@ -189,8 +189,9 @@ private struct NewestThings: View {
                         }
                         .accessibilityHidden(true)
                         Text(drop.scene.title).font(.sora(15, .semibold))
-                            .accessibilityLabel("\(drop.scene.title) and the \(drop.clock.title) clock")
                     }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("\(drop.scene.title) and the \(drop.clock.title) clock")
                 }
             }
             .padding(.horizontal, 24)

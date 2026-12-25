@@ -215,13 +215,28 @@ final class TourTests: XCTestCase {
         XCTAssertFalse(app.buttons[t("Restore")].waitForExistence(timeout: 6))
     }
 
+    /// Apple's test store can hold on to a purchase for a moment. The next test starts only once the app is free again.
+    private func takePlusBack(_ session: SKTestSession, _ app: XCUIApplication) {
+        let locked = app.buttons.matching(NSPredicate(format: "identifier == 'row-name' AND label ENDSWITH %@", t("Plus"))).firstMatch
+        for _ in 0..<5 {
+            app.terminate()
+            session.clearTransactions()
+            sleep(2)
+            app.launch()
+            _ = app.buttons["row-name"].waitForExistence(timeout: 20)
+            sleep(3)
+            if locked.exists { return app.terminate() }
+        }
+        XCTFail("Plus stays on after the test purchase is taken back")
+    }
+
     func testBuyingPlusFromTheName() throws {
         let session = try SKTestSession(configurationFileNamed: "Plus")
         session.resetToDefaultState()
         session.clearTransactions()
         session.disableDialogs = true
-        defer { session.clearTransactions() }
         let app = start("-demo")
+        defer { takePlusBack(session, app) }
         tap(app.buttons["row-name"], timeout: 20)
         tap(app.buttons[t("Add it with Plus")])
         let buy = app.buttons["buy"]
