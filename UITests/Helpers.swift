@@ -40,6 +40,9 @@ func t(_ english: String) -> String {
 }
 
 extension XCTestCase {
+    /// Where the solid strip behind the buttons at the bottom starts: 10 points above the first of them. One point for rounding.
+    private func edge(of footer: XCUIElement) -> CGFloat { footer.frame.minY - 10 + 1 }
+
     func snap(_ name: String) {
         let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot(), quality: .medium)
         shot.name = name
@@ -73,11 +76,11 @@ extension XCTestCase {
 
     /// Scrolls until the element is clear of the buttons that stay at the bottom, as a person would. The finger starts on `from`.
     func reveal(_ element: XCUIElement, above footer: XCUIElement, from: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        for _ in 0..<5 where element.exists && element.frame.maxY > footer.frame.minY - 10 {
+        for _ in 0..<5 where element.exists && element.frame.maxY > edge(of: footer) {
             let finger = from.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
             finger.press(forDuration: 0.05, thenDragTo: finger.withOffset(CGVector(dx: 0, dy: -160)))
         }
-        XCTAssertLessThanOrEqual(element.frame.maxY, footer.frame.minY + 1, "Still under the buttons at the bottom: \(element.label)", file: file, line: line)
+        XCTAssertLessThanOrEqual(element.frame.maxY, edge(of: footer), "Still under the buttons at the bottom: \(element.label)", file: file, line: line)
     }
 
     /// Scrolls to the end of a page. The last thing on it has to come clear of the buttons that stay at the bottom.
@@ -85,15 +88,15 @@ extension XCTestCase {
         XCTAssertTrue(last.waitForExistence(timeout: 10), "\(screen): the last thing on the page is not there", file: file, line: line)
         XCTAssertTrue(footer.exists, "\(screen): no buttons at the bottom", file: file, line: line)
         let window = app.windows.firstMatch
-        for _ in 0..<8 where last.frame.maxY > footer.frame.minY + 1 {
+        for _ in 0..<8 where last.frame.maxY > edge(of: footer) {
             let finger = window.coordinate(withNormalizedOffset: .zero)
                 .withOffset(CGVector(dx: window.frame.width / 2, dy: footer.frame.minY - window.frame.minY - 30))
             finger.press(forDuration: 0.05, thenDragTo: finger.withOffset(CGVector(dx: 0, dy: -220)))
             sleep(1)  // the page comes to rest
         }
-        let end = last.frame, top = footer.frame.minY
-        if end.maxY > top + 1 { snap("covered-\(screen)") }
-        XCTAssertLessThanOrEqual(end.maxY, top + 1, "\(screen): the end of the page stays under the buttons", file: file, line: line)
+        let end = last.frame, top = edge(of: footer)
+        if end.maxY > top { snap("covered-\(screen)") }
+        XCTAssertLessThanOrEqual(end.maxY, top, "\(screen): the end of the page stays under the buttons", file: file, line: line)
     }
 
     /// The end of every page that has buttons at the bottom. A screen that is not named here fails, so a new one is not forgotten.
