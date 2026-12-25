@@ -2,6 +2,7 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.layoutDirection) private var direction
     /// How far an iPad window's own buttons push the title aside. A scrolling page does not hear about them, so a spot behind it does.
     @State private var aside: CGFloat = 0
 
@@ -43,7 +44,11 @@ struct HomeView: View {
         }
         .background(alignment: .topLeading) {
             Color.clear.frame(width: 44, height: 44)
-                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minX } action: { aside = max(0, $0 - 26) }
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { place in
+                    // From right to left, the page starts on the right.
+                    let start = direction == .leftToRight ? place.minX : (UIApplication.shared.window?.bounds.width ?? place.maxX) - place.maxX
+                    aside = max(0, start - 26)
+                }
                 .besideWindowButtons().padding(.leading, 26).padding(.top, 8).accessibilityHidden(true)
         }
         .background(Color.night.ignoresSafeArea())

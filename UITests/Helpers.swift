@@ -31,7 +31,8 @@ func t(_ english: String) -> String {
         let ends = shape.components(separatedBy: "%@")
         if english.hasPrefix(ends[0]), english.hasSuffix(ends[1]), let found = Words.find(shape) {
             let middle = String(english.dropFirst(ends[0].count).dropLast(ends[1].count))
-            return String(format: found, middle.isEmpty ? "" : t(middle))
+            // From right to left, the system puts invisible marks around a text that goes into another one.
+            return String(format: found, middle.isEmpty ? "" : "\u{2068}\(t(middle))\u{2069}")
         }
     }
     XCTFail("Not translated: \(english)")

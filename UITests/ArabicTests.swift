@@ -27,6 +27,9 @@ final class ArabicTests: XCTestCase {
             if element.elementType == .image { print("ARABIC picture | \(screen) | \(element.label)") }
             else { XCTFail("\(screen): not in Arabic: \(element.label)") }
         }
+        if element.elementType == .staticText, !element.label.isEmpty, element.frame.width == 0, element.frame.height > 0 {
+            XCTFail("\(screen): no room for: \(element.label)")
+        }
         if element.elementType == .staticText, element.frame.width > 0, element.frame.minX < window.minX - 1 || element.frame.maxX > window.maxX + 1 {
             print("ARABIC past the edge | \(screen) | \(element.label) | \(element.frame)")
         }

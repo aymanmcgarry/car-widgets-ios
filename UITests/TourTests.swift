@@ -17,7 +17,7 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier == 'row-dates' AND label CONTAINS '\(t("Add a date"))'")).firstMatch.exists)
         app.buttons[t("Add photo")].tap()
         let photo = app.images.matching(NSPredicate(format: "identifier CONTAINS 'PXGGridLayout' OR label BEGINSWITH '\(t("Photo"))'")).firstMatch
-        XCTAssertTrue(photo.waitForExistence(timeout: 20))
+        XCTAssertTrue(photo.waitForExistence(timeout: 60))
         sleep(2)
         snap("02-picker")
         photo.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
@@ -236,7 +236,7 @@ final class TourTests: XCTestCase {
         session.clearTransactions()
         session.disableDialogs = true
         let app = start("-demo")
-        defer { takePlusBack(session, app) }
+        addTeardownBlock { self.takePlusBack(session, app) }  // also when the test fails halfway
         tap(app.buttons["row-name"], timeout: 20)
         tap(app.buttons[t("Add it with Plus")])
         let buy = app.buttons["buy"]

@@ -1,1 +1,2 @@
 run 1: every screen in Arabic, and what run 19 of version 1 did not get to
+run 2: room for the title on the main screen from right to left, and the test steps read the marks around inserted words
