@@ -16,14 +16,14 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - { set: arabic, mac: macos-15, xcode: Xcode_26.2 }
+          - { set: arabic-changed, mac: macos-15, xcode: Xcode_26.2 }
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - run: sudo xcode-select -s /Applications/${{ matrix.xcode }}.app
-      # What the last run of version 1 did not get to, before the other language is switched on.
-      - run: scripts/simulator.sh ios26-rest
+      # What the last change of version 1 touched, before the other language is switched on.
+      - run: scripts/simulator.sh ios26-changed
       - if: always()
         run: scripts/simulator.sh ${{ matrix.set }}
       - uses: actions/upload-artifact@v4

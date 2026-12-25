@@ -164,7 +164,7 @@ private struct CompareTable: View {
         HStack(spacing: 0) {
             Text(name).font(.sora(16, .semibold)).lineLimit(2)
             Spacer(minLength: 4)
-            Text(free).font(.sora(15, isHead ? .semibold : .regular)).foregroundStyle(Color.soft).frame(width: 64)
+            Text(free).font(.sora(15, isHead ? .semibold : .regular)).foregroundStyle(Color.soft).padding(.horizontal, 4).frame(width: 64)
             Text(plus).font(.sora(15, .bold)).foregroundStyle(.white).padding(.horizontal, 8).frame(width: 96)
         }
         .lineLimit(1).minimumScaleFactor(0.7).frame(minHeight: 44)

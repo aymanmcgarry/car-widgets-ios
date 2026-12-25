@@ -122,6 +122,23 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Polish'")).firstMatch.waitForExistence(timeout: 10), "Without tapping Save")
     }
 
+    func testDeletingEverythingAsksFirst() {
+        let app = start("-demo", "-plus")
+        XCTAssertTrue(tap(app.buttons[t("Settings")], timeout: 30))
+        let made = app.buttons[t("Save my dates and car name")], delete = app.buttons[t("Delete everything I made")]
+        XCTAssertTrue(made.waitForExistence(timeout: 10))
+        app.swipeUp()
+        XCTAssertTrue(tap(delete))
+        XCTAssertTrue(app.alerts.buttons[t("Cancel")].waitForExistence(timeout: 5))
+        snap("17-delete-everything")
+        app.alerts.buttons[t("Cancel")].tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(made.exists, "Cancel keeps everything")
+        XCTAssertTrue(tap(delete))
+        XCTAssertTrue(tap(app.alerts.buttons[t("Delete")]))
+        XCTAssertTrue(made.waitForNonExistence(timeout: 5), "Nothing is left to save")
+    }
+
     func testPlusWithTwentyPhotos() {
         let app = start("-demo", "-plus", "-many")
         tap(app.buttons["row-photo"], timeout: 30)

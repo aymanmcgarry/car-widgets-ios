@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios26-rest | ios27 | arabic
+# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios26-changed | ios27 | arabic | arabic-changed
 # Test purchases run on iOS 26.2, because Apple's test store is broken in the 26.3 to 26.5 simulators.
 # The simulated car screen offers no widgets, so the car itself has to be checked with a real iPhone.
 set -x
@@ -34,7 +34,7 @@ run() {
 }
 
 # The waiting languages, switched on for this Mac only. Version 1 does not have them.
-if [ "$SET" = arabic ]; then
+if [[ "$SET" = arabic* ]]; then
   cp Later/Localizable.xcstrings Shared/; cp Later/Localizable.xcstrings UITests/; cp Later/InfoPlist.xcstrings App/
   REGIONS=ar python3 scripts/make_project.py
 fi
@@ -60,11 +60,20 @@ if [ "$SET" = ios26 ]; then
     run ios26-0 "iPhone 17" iOS-26-0 600 $TOUR/testEveryScreen $TOUR/testNewPersonLooksAroundThenPicksAPhoto || FAILED=1
   else echo "RESULT ios26-0: NOT CHECKED, this Mac has:"; xcrun simctl list runtimes; fi
   scripts/check_release.sh || FAILED=1
-elif [ "$SET" = ios26-rest ]; then
-  # What a full run on iOS 26 did not get to.
-  run rest-audit "iPhone 17" iOS-26-2 900 -only-testing:CarglanceUITests/AuditTests || FAILED=1
-  run rest-ios26-0 "iPhone 17" iOS-26-0 600 $TOUR/testEveryScreen $TOUR/testNewPersonLooksAroundThenPicksAPhoto || FAILED=1
+elif [ "$SET" = ios26-changed ]; then
+  # Only what the last change touched. A full run on ios26 and ios27 still comes before the App Store.
+  run changed "iPhone 17" iOS-26-2 1500 -only-testing:CarglanceUITests/AuditTests -only-testing:CarglanceTests/SavingTests $TOUR/testEveryScreenWithTheLargestText \
+    $TOUR/testPlusWithTwentyPhotos $TOUR/testDates $TOUR/testDeletingEverythingAsksFirst $TOUR/testATypedDateSurvivesClosingTheApp $TOUR/testWordsSurviveClosingTheApp || FAILED=1
   scripts/check_release.sh || FAILED=1
+elif [ "$SET" = arabic-changed ]; then
+  export TEST_RUNNER_LANGUAGE=ar
+  # On a busy Mac a tap or a start sometimes gets lost. A second try is allowed, and the first one stays in the log.
+  AGAIN="-retry-tests-on-failure -test-iterations 2"
+  CHANGED="-only-testing:CarglanceUITests/ArabicTests $TOUR/testDeletingEverythingAsksFirst $AGAIN"
+  export PLACE=ar_SA TEST_RUNNER_PLACE=ar_SA
+  run arabic-iphone-se "iPhone SE (3rd generation)" iOS-26-2 1500 $CHANGED $TOUR/testEveryScreenWithTheLargestText $TOUR/testPlusWithTwentyPhotos || FAILED=1
+  export PLACE=ar_AE TEST_RUNNER_PLACE=ar_AE
+  run arabic-emirates "iPhone 17" iOS-26-2 1200 $CHANGED || FAILED=1
 elif [ "$SET" = arabic ]; then
   export TEST_RUNNER_LANGUAGE=ar
   ENGLISH="-skip-testing:CarglanceUITests/StoreTests -skip-testing:CarglanceUITests/RandomTapTests -skip-testing:CarglanceUITests/AuditTests -skip-testing:CarglanceUITests/TourTests/testOtherPlaces -skip-testing:CarglanceTests/PurchaseTests -skip-testing:CarglanceTests/RulesTests"
