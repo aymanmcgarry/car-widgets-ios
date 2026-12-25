@@ -20,6 +20,8 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | Widgets keep their picture in the car, where Apple removes the background | `FaceTests.testEveryWidgetPaintsItsOwnBackground`. Phone: the car |
 | Widgets stay readable in the Clear and Tinted looks | `FaceTests.testClearAndTintedLooksStayReadable`, `WidgetTests.testHomeScreenWidgets` |
 | Tapping a widget opens the app | `WidgetTests.testHomeScreenWidgets` |
+| Arabic, once the languages are switched on: every screen reads from the right and no English is left | `ArabicTests.testEveryScreenIsArabicAndMirrored`, on a Mac with `scripts/simulator.sh arabic`. Version 1 has no Arabic: `check_release.sh` |
+| Numbers are written the way the person writes them | `RulesTests.testNumbersFollowThePlace` |
 | The clock is right, in the phone's 12 or 24 hour style | `RulesTests.testClockFollowsTheTimeStyle`, `RulesTests.testClockUpdatesOnTheMinute`. Phone: over a day |
 | Dates counts whole days, says Today, then counts how late something is, or the days since a trip | `RulesTests.testCountdownCountsWholeDays`, `RulesTests.testCountdownUpdatesAtMidnight`, `RulesTests.testTheRingFillsOverTheLastThirtyDays` |
 | The date stays the same when traveling, and on phones with another calendar | `RulesTests.testTheDayStaysTheSameWhenTraveling`, `TourTests.testOtherPlaces` |

@@ -27,7 +27,7 @@ struct PlusView: View {
                     .clipped()
                     .background { NightGlow().padding(.top, -140) }
                     .padding(.top, isShort ? 8 : 44)
-                Text("Fill the whole screen").font(.sora(30, .semibold, relativeTo: .largeTitle)).tracking(-1.2)
+                Text("Fill the whole screen").font(.sora(30, .semibold, relativeTo: .largeTitle)).tight(-1.2)
                     .minimumScaleFactor(0.7).lineLimit(2)
                     .accessibilityAddTraits(.isHeader).padding(.horizontal, 24).padding(.top, 16)
                 CompareTable().padding(.horizontal, 24).padding(.top, 10)
@@ -143,9 +143,9 @@ private struct NightGlow: View {
 }
 
 private struct CompareTable: View {
-    private let rows = [(String(localized: "Widgets"), "3", String(localized: "All 4")), (String(localized: "Your photos"), "1", "\(Setup.maxPhotos)"), (String(localized: "Dates to remember"), "1", "\(Setup.maxDates)"),
-                        (String(localized: "Scenes"), "\(Backdrop.allCases.filter { !$0.needsPlus }.count)", "\(Backdrop.allCases.count)"),
-                        (String(localized: "Clock styles"), "1", "\(ClockStyle.allCases.count)"), (String(localized: "Colors at once"), "1", String(localized: "One each")),
+    private let rows = [(String(localized: "Widgets"), digits(3), String(localized: "All 4")), (String(localized: "Your photos"), digits(1), digits(Setup.maxPhotos)), (String(localized: "Dates to remember"), digits(1), digits(Setup.maxDates)),
+                        (String(localized: "Scenes"), digits(Backdrop.allCases.filter { !$0.needsPlus }.count), digits(Backdrop.allCases.count)),
+                        (String(localized: "Clock styles"), digits(1), digits(ClockStyle.allCases.count)), (String(localized: "Colors at once"), digits(1), String(localized: "One each")),
                         (String(localized: "New scene and clock"), String(localized: "None"), String(localized: "Monthly"))]
     var body: some View {
         VStack(spacing: 0) {

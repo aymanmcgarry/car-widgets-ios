@@ -28,7 +28,7 @@ struct PlaceView: View {
                         Text(detail).font(.sora(16)).foregroundStyle(Color.soft)
                     }
                     Spacer()
-                    Image(systemName: "chevron.right").font(.system(size: 16, weight: .semibold)).foregroundStyle(Color.soft)
+                    Image(systemName: "chevron.forward").font(.system(size: 16, weight: .semibold)).foregroundStyle(Color.soft)
                 }
                 .multilineTextAlignment(.leading).padding(18)
             }
@@ -91,7 +91,7 @@ struct NotShowingView: View {
                 Heading(text: "Not showing up?").padding(.bottom, 10)
                 tip("iphone", "Check your iPhone version", "Car widgets need iOS 26 or later. Yours is iOS \(UIDevice.current.systemVersion), so you’re fine.")
                 tip("car.fill", "Check your car", "It must have CarPlay. If maps and music from your phone show on the screen, it does.")
-                tip("chevron.left", "Look on the left", "Widgets have their own page. Swipe right from your first page of apps.")
+                tip("chevron.backward", "Look on the left", "Widgets have their own page. Swipe right from your first page of apps.")
                 tip("arrow.clockwise", "Turn it off and on", "Unplug the phone, wait ten seconds and connect again.")
             }
         } footer: {

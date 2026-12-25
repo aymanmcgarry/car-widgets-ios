@@ -97,7 +97,7 @@ struct SettingsView: View {
         HStack {
             Text(title)
             Spacer()
-            Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.soft)
+            Image(systemName: "chevron.forward").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.soft)
         }
         .frame(minHeight: 54).contentShape(.rect)
     }

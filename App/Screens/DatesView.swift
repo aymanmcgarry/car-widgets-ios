@@ -57,7 +57,7 @@ struct DatesView: View {
                     }
                     Spacer(minLength: 4)
                     if !isShown { Text("Plus").font(.sora(15, .semibold)).foregroundStyle(Glow.orange.color) }
-                    Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.soft)
+                    Image(systemName: "chevron.forward").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.soft)
                 }
                 .multilineTextAlignment(.leading).padding(.vertical, 10).frame(minHeight: 68).contentShape(.rect)
             }

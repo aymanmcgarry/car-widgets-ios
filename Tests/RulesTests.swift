@@ -227,6 +227,13 @@ final class RulesTests: XCTestCase {
         }
     }
 
+    func testNumbersFollowThePlace() {
+        XCTAssertEqual(digits(7, atLeast: 2, locale: Locale(identifier: "en_US")), "07")
+        XCTAssertEqual(digits(1200, locale: Locale(identifier: "de_DE")), "1200")
+        XCTAssertEqual(digits(12, locale: Locale(identifier: "ar_SA")), "١٢")
+        XCTAssertEqual(digits(12, locale: Locale(identifier: "ar_AE")), "12")
+    }
+
     func testCountdownUpdatesAtMidnight() {
         var setup = Setup(hasPlus: true)
         setup.dates = [CarDate(title: "Trip", day: Day(year: 2027, month: 1, day: 5))]

@@ -1,8 +1,10 @@
-"""Finds every text a person can see and checks that it is translated into all nine languages. Runs anywhere.
+"""Finds every text a person can see and checks that it is translated into all ten languages. Runs anywhere.
 `--list` prints the texts. The languages are switched off in version 1, see Later/README.md."""
 import glob, json, re, sys
 
-LANGUAGES = ["es-419", "es", "pt-BR", "ja", "de", "fr", "it", "ko", "zh-Hant"]
+LANGUAGES = ["es-419", "es", "pt-BR", "ja", "de", "fr", "it", "ko", "zh-Hant", "ar"]
+PLURALS = {"ar": {"zero", "one", "two", "few", "many", "other"}}  # texts with a number need every form
+AFTER_NUMBER = r"(days (?:to|late|since))\|(two|few|many)"  # see `localized(_:after:)` in Shared/Model.swift
 CATALOG = "Later/Localizable.xcstrings"  # outside the app until the languages go live
 WHOLE = r"Setup\.max\w+|-?days|.*\.count"  # these stand for a number, everything else in \( ) for words
 
@@ -49,10 +51,17 @@ if __name__ == "__main__":
     catalog = json.load(open(CATALOG, encoding="utf-8"))["strings"]
     marks = lambda words: sorted(re.sub(r"\d\$", "", mark) for mark in re.findall(r"%(?:\d\$)?(?:@|lld)", words))
     problems = [f"not translated: “{words}” ({path})" for words, path in needed.items() if words not in catalog]
-    problems += [f"no longer used: “{words}”" for words in catalog if words not in needed]
+    problems += [f"no longer used: “{words}”" for words in catalog if words not in needed and not re.fullmatch(AFTER_NUMBER, words)]
     for words, entry in catalog.items():
-        for language in LANGUAGES:
-            value = entry.get("localizations", {}).get(language, {}).get("stringUnit", {}).get("value", "")
+        for language in ["ar"] if re.fullmatch(AFTER_NUMBER, words) else LANGUAGES:
+            text = entry.get("localizations", {}).get(language, {})
+            if language in PLURALS and "%lld" in words:
+                forms = {form: unit["stringUnit"]["value"] for form, unit in text.get("variations", {}).get("plural", {}).items()}
+                if set(forms) != PLURALS[language]: problems.append(f"{language}: not every number form of “{words}”")
+                # The words for 0, 1 and 2 may say the number themselves.
+                problems += [f"{language}: “{words}” needs its number in “{form}”" for form in ("few", "many", "other") if "%lld" not in forms.get(form, "")]
+                continue
+            value = text.get("stringUnit", {}).get("value", "")
             if not value: problems.append(f"{language}: missing “{words}”")
             elif marks(value) != marks(words): problems.append(f"{language}: other numbers or names in “{value}”")
             elif value.count("\n") != words.count("\n"): problems.append(f"{language}: other lines in “{value}”")

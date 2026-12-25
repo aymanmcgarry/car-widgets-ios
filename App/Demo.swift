@@ -24,20 +24,20 @@ enum Demo {
             let count = arguments.contains("-many") ? Setup.maxPhotos : 1
             let parts = PhotoParts(photo: large, cutout: car.cutout?.pngData(), look: try? JSONEncoder().encode(PhotoLook()))
             setup.photos = (0..<count).compactMap { _ in try? Store.savePhoto(small, large: large, parts: parts) }
-            setup.carName = "Midnight"
+            setup.carName = localized("Midnight")
             func day(_ days: Int) -> Day { Day(Calendar.here.date(byAdding: .day, value: days, to: .now) ?? .now) }
-            setup.dates = [CarDate(title: "Registration", day: day(12), repeats: .year)]
+            setup.dates = [CarDate(title: localized("Registration"), day: day(12), repeats: .year)]
             if arguments.contains("-many") {
-                setup.dates += [CarDate(title: "Oil change", day: day(-3), repeats: .halfYear), CarDate(title: "Road trip", day: day(40))]
+                setup.dates += [CarDate(title: localized("Oil change"), day: day(-3), repeats: .halfYear), CarDate(title: localized("Road trip"), day: day(40))]
             }
             // For the store pictures: "MOT|12;Service|48"
             if let list = value(after: "-dates") {
                 setup.dates = list.split(separator: ";").compactMap { item in
                     let parts = item.split(separator: "|")
-                    return parts.count == 2 ? CarDate(title: String(parts[0]), day: day(Int(parts[1]) ?? 0), repeats: .year) : nil
+                    return parts.count == 2 ? CarDate(title: localized(String(parts[0])), day: day(Int(parts[1]) ?? 0), repeats: .year) : nil
                 }
             }
-            if value(after: "-car") != nil { (setup.glow, setup.carName) = (.sky, "Ruby") }
+            if value(after: "-car") != nil { (setup.glow, setup.carName) = (.sky, localized("Ruby")) }
             Store.save(setup)
         }
     }

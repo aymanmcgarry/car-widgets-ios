@@ -18,7 +18,7 @@ struct HomeView: View {
                 Hero(image: model.hero, glow: setup.glow).frame(height: 300)
                     .overlay(alignment: .top) {
                         HStack {
-                            Text(title).font(.sora(30, .semibold, relativeTo: .largeTitle)).tracking(-1)
+                            Text(title).font(.sora(30, .semibold, relativeTo: .largeTitle)).tight(-1)
                                 .lineLimit(1).minimumScaleFactor(0.6).accessibilityAddTraits(.isHeader)
                                 .padding(.leading, aside)
                             Spacer()
@@ -63,7 +63,7 @@ struct HomeView: View {
                 Spacer(minLength: 4)
                 Text(setup.hasPlus ? "On" : kind.needsPlus ? "Plus" : "Free").font(.sora(15, .semibold))
                     .foregroundStyle(setup.isLocked(kind) ? Glow.orange.color : Color.soft)
-                Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.soft)
+                Image(systemName: "chevron.forward").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.soft)
             }
             .multilineTextAlignment(.leading).padding(.vertical, 11).contentShape(.rect)
         }
@@ -80,7 +80,7 @@ struct HomeView: View {
                     Text("\(drop.scene.title) and the \(drop.clock.title) clock").font(.sora(15)).foregroundStyle(Color.soft)
                 }
                 Spacer(minLength: 4)
-                Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.soft)
+                Image(systemName: "chevron.forward").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.soft)
             }
             .multilineTextAlignment(.leading).padding(.vertical, 11).contentShape(.rect)
         }

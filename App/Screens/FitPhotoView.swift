@@ -125,6 +125,7 @@ struct FitPhotoView: View {
             .clipShape(.rect(cornerRadius: 18))
             .highPriorityGesture(fitting(side: side))
         }
+        .environment(\.layoutDirection, .leftToRight)  // the photo follows the finger in every language
         .aspectRatio(1, contentMode: .fit)
         .overlay { Corners().stroke(Color.ink, style: StrokeStyle(lineWidth: 5, lineCap: .round)).padding(-3).allowsHitTesting(false) }
         .padding(.horizontal, 36)  // small enough that scenes and colors show below it

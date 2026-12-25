@@ -63,6 +63,7 @@ struct GlowRing: View {
                 .rotationEffect(.degrees(-90))
         }
         .padding(side * 0.1)
+        .environment(\.layoutDirection, .leftToRight)  // rings fill clockwise in every language
     }
 }
 
@@ -70,6 +71,7 @@ struct ClockFace: View {
     let date: Date
     let style: ClockStyle
     let glow: Glow
+    @Environment(\.layoutDirection) private var direction
 
     private var parts: (hour: String, minute: String) { clockParts(date, uses24Hours: uses24Hours()) }
     private var time: String { "\(parts.hour):\(parts.minute)" }
@@ -121,6 +123,8 @@ struct ClockFace: View {
                 Orbit(date: date, time: time, glow: glow, side: side)
             }
         }
+        // Clocks are not mirrored in languages that read from the right. Only the bar with its words is.
+        .environment(\.layoutDirection, style == .bar ? direction : .leftToRight)
         .accessibilityElement().accessibilityLabel("Clock, \(time)")
     }
 }

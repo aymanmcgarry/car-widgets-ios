@@ -3,6 +3,22 @@ import Foundation
 /// Words people see, in their own language once the app has it. Without a translation they stay as written.
 func localized(_ english: String) -> String { Bundle.main.localizedString(forKey: english, value: nil, table: nil) }
 
+/// The same for words after a number. Arabic has other words after 2, 3 and 12.
+func localized(_ english: String, after count: Int) -> String {
+    let form = switch count % 100 {
+    case 2 where count == 2: "two"
+    case 3...10: "few"
+    case 11...99: "many"
+    default: "other"
+    }
+    return Bundle.main.localizedString(forKey: "\(english)|\(form)", value: localized(english), table: nil)
+}
+
+/// A number the way this person writes it: 7, or ٧ in Saudi Arabia.
+func digits(_ number: Int, atLeast length: Int = 1, locale: Locale = .current) -> String {
+    number.formatted(.number.grouping(.never).precision(.integerLength(length...)).locale(locale))
+}
+
 enum WidgetKindID: String, Codable, CaseIterable, Identifiable {
     case photo, clock, dates, name
 
@@ -328,10 +344,10 @@ struct CountdownText: Equatable {
         let days = Self.days(to: target, now: now, calendar: calendar)
         switch days {
         case 0: (big, small) = (localized("Today"), "")
-        case 1: (big, small) = ("1", localized("day to"))
-        case 2...: (big, small) = ("\(days)", localized("days to"))
-        case -1: (big, small) = ("1", mustBeDone ? localized("day late") : localized("day since"))
-        default: (big, small) = ("\(-days)", mustBeDone ? localized("days late") : localized("days since"))
+        case 1: (big, small) = (digits(1), localized("day to"))
+        case 2...: (big, small) = (digits(days), localized("days to", after: days))
+        case -1: (big, small) = (digits(1), mustBeDone ? localized("day late") : localized("day since"))
+        default: (big, small) = (digits(-days), mustBeDone ? localized("days late", after: -days) : localized("days since", after: -days))
         }
         // The ring fills over the last 30 days.
         progress = days <= 0 ? 1 : max(0.04, 1 - Double(min(days, 30)) / 30)
@@ -339,10 +355,10 @@ struct CountdownText: Equatable {
 }
 
 /// The time without AM or PM, in the person's own 12 or 24 hour style: 9:41, 21:41.
-func clockParts(_ date: Date, uses24Hours: Bool, calendar: Calendar = .current) -> (hour: String, minute: String) {
+func clockParts(_ date: Date, uses24Hours: Bool, calendar: Calendar = .current, locale: Locale = .current) -> (hour: String, minute: String) {
     let parts = calendar.dateComponents([.hour, .minute], from: date)
     let hour = parts.hour ?? 0
-    return (uses24Hours ? String(format: "%02d", hour) : "\(hour % 12 == 0 ? 12 : hour % 12)", String(format: "%02d", parts.minute ?? 0))
+    return (uses24Hours ? digits(hour, atLeast: 2, locale: locale) : digits(hour % 12 == 0 ? 12 : hour % 12, locale: locale), digits(parts.minute ?? 0, atLeast: 2, locale: locale))
 }
 
 /// True when the phone is set to 24-hour time.

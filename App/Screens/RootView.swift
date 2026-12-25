@@ -124,7 +124,7 @@ struct FirstOpenView: View {
                 Hero(image: nil, glow: .pink).frame(height: 440)
                     .overlay(alignment: .topLeading) {
                         Text("Your car, glowing on the screen")
-                            .font(.sora(40, .semibold, relativeTo: .largeTitle)).tracking(-1.6)
+                            .font(.sora(40, .semibold, relativeTo: .largeTitle)).tight(-1.6)
                             .minimumScaleFactor(0.7).accessibilityAddTraits(.isHeader)
                             .padding(.horizontal, 28).padding(.top, 30)
                     }

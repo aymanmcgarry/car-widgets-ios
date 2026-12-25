@@ -71,7 +71,7 @@ target(50, "CarglanceUITests", 22, "com.apple.product-type.bundle.ui-testing", (
 target(80, "CarglanceTests", 23, "com.apple.product-type.bundle.unit-test", (14, 15), 140, (), (74,))
 obj(1, "PBXProject", attributes={"BuildIndependentTargetsInParallel": 1, "LastUpgradeCheck": 2600,
     "TargetAttributes": {i(50): {"TestTargetID": i(30)}, i(80): {"TestTargetID": i(30)}}}, buildConfigurationList=i(100), compatibilityVersion="Xcode 16.0",
-    developmentRegion="en", hasScannedForEncodings=0, knownRegions=["en", "Base"], mainGroup=i(2), productRefGroup=i(3),
+    developmentRegion="en", hasScannedForEncodings=0, knownRegions=["en", "Base"] + os.environ.get("REGIONS", "").split(), mainGroup=i(2), productRefGroup=i(3),
     projectDirPath="", projectRoot="", targets=[i(30), i(40), i(50), i(80)])
 
 os.makedirs(os.path.join(ROOT, "xcshareddata", "xcschemes"), exist_ok=True)

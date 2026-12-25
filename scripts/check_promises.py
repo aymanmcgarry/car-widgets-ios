@@ -47,7 +47,7 @@ for path, text in shipped.items():
 for path, text in app.items():
     if "soraFixed" in text or "fixedSize:" in text: problems.append(f"{path}: these words do not grow with the text size")
 
-left = len(glob.glob("Later/*.swift"))
+left = len(glob.glob("Later/[0-9]*.swift"))
 if left < 2: print(f"::warning::Only {left} monthly updates are ready. Draw the next ones.")
 
 print(*problems or [f"{len(tests)} tests, every promise has one."], sep="\n")

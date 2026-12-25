@@ -57,6 +57,12 @@
       "state": "translated",
       "value": "%@和%@時鐘"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ وساعة %@"
+     }
     }
    }
   },
@@ -115,6 +121,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "%@時鐘"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ساعة %@"
      }
     }
    }
@@ -175,6 +187,12 @@
       "state": "translated",
       "value": "%@樣式"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "نمط %@"
+     }
     }
    }
   },
@@ -233,6 +251,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "%@，完成"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@، تم"
      }
     }
    }
@@ -293,6 +317,12 @@
       "state": "translated",
       "value": "%@，屬於 Plus"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@، ضمن ⁨Plus⁩"
+     }
     }
    }
   },
@@ -351,6 +381,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "%@。打開 App 進行設定。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@. افتح التطبيق لإعدادها."
      }
     }
    }
@@ -411,6 +447,12 @@
       "state": "translated",
       "value": "%@：免費 %@，Plus %@"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@: مجانًا %@، مع ⁨Plus⁩ %@"
+     }
     }
    }
   },
@@ -469,6 +511,48 @@
      "stringUnit": {
       "state": "translated",
       "value": "%lld 天前"
+     }
+    },
+    "ar": {
+     "variations": {
+      "plural": {
+       "zero": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "اليوم"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "أمس"
+        }
+       },
+       "two": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "قبل يومين"
+        }
+       },
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "قبل %lld أيام"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "قبل %lld يومًا"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "قبل %lld يوم"
+        }
+       }
+      }
      }
     }
    }
@@ -529,6 +613,48 @@
       "state": "translated",
       "value": "逾期 %lld 天"
      }
+    },
+    "ar": {
+     "variations": {
+      "plural": {
+       "zero": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "دون تأخير"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "متأخر يومًا واحدًا"
+        }
+       },
+       "two": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "متأخر يومين"
+        }
+       },
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "متأخر %lld أيام"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "متأخر %lld يومًا"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "متأخر %lld يوم"
+        }
+       }
+      }
+     }
     }
    }
   },
@@ -587,6 +713,48 @@
      "stringUnit": {
       "state": "translated",
       "value": "%lld 張照片輪流顯示"
+     }
+    },
+    "ar": {
+     "variations": {
+      "plural": {
+       "zero": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "لا صور"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "صورة واحدة"
+        }
+       },
+       "two": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "صورتان تتناوبان"
+        }
+       },
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld صور تتناوب"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld صورة تتناوب"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld صورة تتناوب"
+        }
+       }
+      }
      }
     }
    }
@@ -647,6 +815,12 @@
       "state": "translated",
       "value": "逾期 1 天"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "متأخر يومًا واحدًا"
+     }
     }
    }
   },
@@ -705,6 +879,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "1 個車用場景和 1 個時鐘樣式"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مشهد واحد لسيارتك ونمط ساعة واحد"
      }
     }
    }
@@ -765,6 +945,12 @@
       "state": "translated",
       "value": "使用你的光暈顏色的時鐘。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ساعة بلون التوهج الذي تختاره."
+     }
     }
    }
   },
@@ -823,6 +1009,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "將%@加到我的畫面"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إضافة %@ إلى شاشتي"
      }
     }
    }
@@ -883,6 +1075,12 @@
       "state": "translated",
       "value": "加入日期"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إضافة موعد"
+     }
     }
    }
   },
@@ -941,6 +1139,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "加入一張照片"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إضافة صورة"
      }
     }
    }
@@ -1001,6 +1205,12 @@
       "state": "translated",
       "value": "透過 Plus 加入"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إضافته مع ⁨Plus⁩"
+     }
     }
    }
   },
@@ -1059,6 +1269,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "加入更多照片，每小時輪流顯示一張。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أضف المزيد وستتناوب، صورة كل ساعة."
      }
     }
    }
@@ -1119,6 +1335,12 @@
       "state": "translated",
       "value": "透過 Plus 加入更多"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إضافة المزيد مع ⁨Plus⁩"
+     }
     }
    }
   },
@@ -1177,6 +1399,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "加入照片"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إضافة صورة"
      }
     }
    }
@@ -1237,6 +1465,12 @@
       "state": "translated",
       "value": "加到車上或手機上"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إضافة إلى سيارتي أو هاتفي"
+     }
     }
    }
   },
@@ -1295,6 +1529,48 @@
      "stringUnit": {
       "state": "translated",
       "value": "最多加入 %lld 張照片"
+     }
+    },
+    "ar": {
+     "variations": {
+      "plural": {
+       "zero": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "لا يمكن إضافة صور"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "إضافة صورة واحدة"
+        }
+       },
+       "two": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "إضافة صورتين كحد أقصى"
+        }
+       },
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "إضافة حتى %lld صور"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "إضافة حتى %lld صورة"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "إضافة حتى %lld صورة"
+        }
+       }
+      }
      }
     }
    }
@@ -1355,6 +1631,12 @@
       "state": "translated",
       "value": "加入你的車"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أضف سيارتك"
+     }
     }
    }
   },
@@ -1413,6 +1695,48 @@
      "stringUnit": {
       "state": "translated",
       "value": "已加入全部 %lld 個日期"
+     }
+    },
+    "ar": {
+     "variations": {
+      "plural": {
+       "zero": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "لا مواعيد"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تمت إضافة الموعد الوحيد"
+        }
+       },
+       "two": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تمت إضافة الموعدين"
+        }
+       },
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تمت إضافة كل المواعيد، وهي %lld مواعيد"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تمت إضافة كل المواعيد، وهي %lld موعدًا"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تمت إضافة كل المواعيد، وهي %lld موعد"
+        }
+       }
+      }
      }
     }
    }
@@ -1473,6 +1797,48 @@
       "state": "translated",
       "value": "已加入全部 %lld 張照片"
      }
+    },
+    "ar": {
+     "variations": {
+      "plural": {
+       "zero": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "لا صور"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تمت إضافة الصورة الوحيدة"
+        }
+       },
+       "two": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تمت إضافة الصورتين"
+        }
+       },
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تمت إضافة كل الصور، وهي %lld صور"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تمت إضافة كل الصور، وهي %lld صورة"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تمت إضافة كل الصور، وهي %lld صورة"
+        }
+       }
+      }
+     }
     }
    }
   },
@@ -1531,6 +1897,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "全部 4 個"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الأربع كلها"
      }
     }
    }
@@ -1591,6 +1963,12 @@
       "state": "translated",
       "value": "已經有了"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "موجود من قبل"
+     }
     }
    }
   },
@@ -1649,6 +2027,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "每個月還有新內容"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "وجديد كل شهر"
      }
     }
    }
@@ -1709,6 +2093,12 @@
       "state": "translated",
       "value": "Apple 無法從你的卡片扣款。請在 Apple 帳號中更新卡片，以保留 Plus。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعذّر على ⁨Apple⁩ تحصيل المبلغ من بطاقتك. حدّث البطاقة في حساب ⁨Apple⁩ للاحتفاظ بـ ⁨Plus⁩."
+     }
     }
    }
   },
@@ -1767,6 +2157,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "Apple 無法確認這筆購買。請在一分鐘後試試「回復」。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعذّر على ⁨Apple⁩ تأكيد عملية الشراء هذه. يمكنك تجربة «استعادة» بعد دقيقة."
      }
     }
    }
@@ -1827,6 +2223,12 @@
       "state": "translated",
       "value": "由 Apple 處理付款"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الدفع يتم عبر ⁨Apple⁩"
+     }
     }
    }
   },
@@ -1885,6 +2287,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "返回"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "رجوع"
      }
     }
    }
@@ -1945,6 +2353,12 @@
       "state": "translated",
       "value": "長條"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الشريط"
+     }
     }
    }
   },
@@ -2003,6 +2417,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "用傳輸線或無線都可以。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بالكابل أو لاسلكيًا، كلاهما يعمل."
      }
     }
    }
@@ -2063,6 +2483,12 @@
       "state": "translated",
       "value": "車用小工具需要 iOS 26 或以上版本。你的是 iOS %@，沒問題。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تحتاج أدوات السيارة إلى ⁨iOS 26⁩ أو أحدث. لديك ⁨iOS %@⁩، فلا مشكلة هنا."
+     }
     }
    }
   },
@@ -2121,6 +2547,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "更換照片"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تغيير الصورة"
      }
     }
    }
@@ -2181,6 +2613,12 @@
       "state": "translated",
       "value": "更改場景或位置"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تغيير المشهد أو الضبط"
+     }
     }
    }
   },
@@ -2239,6 +2677,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "檢查你的車"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تحقق من سيارتك"
      }
     }
    }
@@ -2299,6 +2743,12 @@
       "state": "translated",
       "value": "檢查 iPhone 版本"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تحقق من إصدار ⁨iPhone⁩"
+     }
     }
    }
   },
@@ -2357,6 +2807,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "選擇「儲存影像」。第一次時，iPhone 會詢問是否允許 Carglance 將圖片加入「照片」。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اختر «حفظ الصورة». في المرة الأولى، يسألك ⁨iPhone⁩ هل تسمح لتطبيق ⁨Carglance⁩ بإضافة صور إلى تطبيق الصور."
      }
     }
    }
@@ -2417,6 +2873,12 @@
       "state": "translated",
       "value": "選擇照片"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اختيار صورة"
+     }
     }
    }
   },
@@ -2475,6 +2937,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "城市夜雨"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مطر المدينة"
      }
     }
    }
@@ -2535,6 +3003,12 @@
       "state": "translated",
       "value": "時鐘"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الساعة"
+     }
     }
    }
   },
@@ -2593,6 +3067,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "時鐘樣式"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أنماط الساعة"
      }
     }
    }
@@ -2653,6 +3133,12 @@
       "state": "translated",
       "value": "時鐘，%@"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الساعة، %@"
+     }
     }
    }
   },
@@ -2711,6 +3197,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "關閉"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إغلاق"
      }
     }
    }
@@ -2771,6 +3263,12 @@
       "state": "translated",
       "value": "顏色"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اللون"
+     }
     }
    }
   },
@@ -2829,6 +3327,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "同時使用的顏色"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ألوان في وقت واحد"
      }
     }
    }
@@ -2889,6 +3393,12 @@
       "state": "translated",
       "value": "將手機連接到車"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "وصّل هاتفك بسيارتك"
+     }
     }
    }
   },
@@ -2947,6 +3457,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "無法連接 App Store。請再試一次。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعذّر الوصول إلى ⁨App Store⁩. يُرجى المحاولة مرة أخرى."
      }
     }
    }
@@ -3007,6 +3523,12 @@
       "state": "translated",
       "value": "日期"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التاريخ"
+     }
     }
    }
   },
@@ -3065,6 +3587,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "要記住的日期"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "موعد للتذكّر"
      }
     }
    }
@@ -3125,6 +3653,12 @@
       "state": "translated",
       "value": "日期"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المواعيد"
+     }
     }
    }
   },
@@ -3183,6 +3717,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "要記住的日期"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مواعيد للتذكّر"
      }
     }
    }
@@ -3243,6 +3783,12 @@
       "state": "translated",
       "value": "黎明"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الفجر"
+     }
     }
    }
   },
@@ -3301,6 +3847,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "白天"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "النهار"
      }
     }
    }
@@ -3361,6 +3913,12 @@
       "state": "translated",
       "value": "刪除"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حذف"
+     }
     }
    }
   },
@@ -3419,6 +3977,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "刪除我製作的所有內容"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حذف كل ما أنشأته"
      }
     }
    }
@@ -3479,6 +4043,12 @@
       "state": "translated",
       "value": "刪除這個日期"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حذف هذا الموعد"
+     }
     }
    }
   },
@@ -3537,6 +4107,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "要刪除這個日期嗎？"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هل تريد حذف هذا الموعد؟"
      }
     }
    }
@@ -3597,6 +4173,12 @@
       "state": "translated",
       "value": "要刪除你的照片、車名和日期嗎？"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هل تريد حذف صورك واسم سيارتك ومواعيدك؟"
+     }
     }
    }
   },
@@ -3655,6 +4237,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "刪除"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الحذف"
      }
     }
    }
@@ -3715,6 +4303,12 @@
       "state": "translated",
       "value": "指針"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "العقارب"
+     }
     }
    }
   },
@@ -3773,6 +4367,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "數字"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الأرقام"
      }
     }
    }
@@ -3833,6 +4433,12 @@
       "state": "translated",
       "value": "在主畫面上操作。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "افعل ذلك على الشاشة الرئيسية."
+     }
     }
    }
   },
@@ -3891,6 +4497,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "只需做一次，請先把車停好。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تفعل ذلك مرة واحدة، والسيارة متوقفة."
      }
     }
    }
@@ -3951,6 +4563,12 @@
       "state": "translated",
       "value": "完成"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تم"
+     }
     }
    }
   },
@@ -4009,6 +4627,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "拖到你喜歡的位置。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اسحبها إلى المكان الذي يناسبك."
      }
     }
    }
@@ -4069,6 +4693,12 @@
       "state": "translated",
       "value": "拖移或兩指縮放來調整"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اسحب أو قرّب بإصبعين للضبط"
+     }
     }
    }
   },
@@ -4127,6 +4757,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "黃昏"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الغسق"
      }
     }
    }
@@ -4187,6 +4823,12 @@
       "state": "translated",
       "value": "「編輯」在左上角。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "زر «تعديل» في أعلى اليمين."
+     }
     }
    }
   },
@@ -4245,6 +4887,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "每 2 年"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كل سنتين"
      }
     }
    }
@@ -4305,6 +4953,12 @@
       "state": "translated",
       "value": "每 6 個月"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كل ستة أشهر"
+     }
     }
    }
   },
@@ -4363,6 +5017,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "每年"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كل سنة"
      }
     }
    }
@@ -4423,6 +5083,12 @@
       "state": "translated",
       "value": "填滿整個螢幕"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "املأ الشاشة كلها"
+     }
     }
    }
   },
@@ -4481,6 +5147,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "隨著一天慢慢填滿"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تمتلئ على مدار اليوم"
      }
     }
    }
@@ -4541,6 +5213,12 @@
       "state": "translated",
       "value": "找到這個 App，選擇你的小工具。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ابحث عن هذا التطبيق واختر أداتك."
+     }
     }
    }
   },
@@ -4599,6 +5277,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "正在尋找你的車"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جارٍ العثور على سيارتك"
      }
     }
    }
@@ -4659,6 +5343,12 @@
       "state": "translated",
       "value": "調整照片"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ضبط صورتك"
+     }
     }
    }
   },
@@ -4717,6 +5407,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "翻頁"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "البطاقات"
      }
     }
    }
@@ -4777,6 +5473,12 @@
       "state": "translated",
       "value": "免費"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مجاني"
+     }
     }
    }
   },
@@ -4835,6 +5537,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "免費版與 Plus 比較"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مقارنة بين المجاني و⁨Plus⁩"
      }
     }
    }
@@ -4895,6 +5603,12 @@
       "state": "translated",
       "value": "儀表"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "العدّاد"
+     }
     }
    }
   },
@@ -4953,6 +5667,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "取得 Plus"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الحصول على ⁨Plus⁩"
      }
     }
    }
@@ -5013,6 +5733,12 @@
       "state": "translated",
       "value": "光暈顏色"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لون التوهج"
+     }
     }
    }
   },
@@ -5071,6 +5797,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "車用設定說明"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مساعدة في إعداد السيارة"
      }
     }
    }
@@ -5131,6 +5863,12 @@
       "state": "translated",
       "value": "按住空白處"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المس منطقة فارغة مع الاستمرار"
+     }
     }
    }
   },
@@ -5189,6 +5927,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "我沒看到"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا أراها"
      }
     }
    }
@@ -5249,6 +5993,12 @@
       "state": "translated",
       "value": "如果你購買 Plus，付款由 Apple 處理。我們永遠不會看到你的卡片或姓名。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إذا اشتريت ⁨Plus⁩، فإن ⁨Apple⁩ هي التي تستلم الدفعة. لا نرى بطاقتك ولا اسمك أبدًا."
+     }
     }
    }
   },
@@ -5307,6 +6057,48 @@
      "stringUnit": {
       "state": "translated",
       "value": "%lld 天後"
+     }
+    },
+    "ar": {
+     "variations": {
+      "plural": {
+       "zero": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "اليوم"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "غدًا"
+        }
+       },
+       "two": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "بعد يومين"
+        }
+       },
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "بعد %lld أيام"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "بعد %lld يومًا"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "بعد %lld يوم"
+        }
+       }
+      }
      }
     }
    }
@@ -5367,6 +6159,12 @@
       "state": "translated",
       "value": "車上"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "في سيارتي"
+     }
     }
    }
   },
@@ -5425,6 +6223,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "定期驗車"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الفحص الدوري"
      }
     }
    }
@@ -5485,6 +6289,12 @@
       "state": "translated",
       "value": "保險"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التأمين"
+     }
     }
    }
   },
@@ -5543,6 +6353,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "車上必須有 CarPlay。如果手機的地圖和音樂會顯示在螢幕上，就表示有。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يجب أن تدعم كاربلاي. إذا كانت الخرائط والموسيقى من هاتفك تظهر على شاشتها، فهي تدعمه."
      }
     }
    }
@@ -5603,6 +6419,12 @@
       "state": "translated",
       "value": "成功了"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "نجح الأمر"
+     }
     }
    }
   },
@@ -5661,6 +6483,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "即時天空"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "السماء الحية"
      }
     }
    }
@@ -5721,6 +6549,12 @@
       "state": "translated",
       "value": "先看看"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إلقاء نظرة أولًا"
+     }
     }
    }
   },
@@ -5779,6 +6613,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "看看左邊"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "انظر إلى الصفحة المجاورة"
      }
     }
    }
@@ -5839,6 +6679,12 @@
       "state": "translated",
       "value": "看起來不錯"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تبدو جيدة"
+     }
     }
    }
   },
@@ -5897,6 +6743,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "MOT"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "فحص ⁨MOT⁩"
      }
     }
    }
@@ -5957,6 +6809,12 @@
       "state": "translated",
       "value": "管理訂閱項目"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إدارة الاشتراك"
+     }
     }
    }
   },
@@ -6015,6 +6873,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "標示為完成"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تحديد كمنجز"
      }
     }
    }
@@ -6075,6 +6939,12 @@
       "state": "translated",
       "value": "閃電"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "نجمة الليل"
+     }
     }
    }
   },
@@ -6133,6 +7003,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "薄荷綠"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "نعناعي"
      }
     }
    }
@@ -6193,6 +7069,12 @@
       "state": "translated",
       "value": "每月"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شهريًا"
+     }
     }
    }
   },
@@ -6251,6 +7133,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "我的車，%@"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سيارتي، %@"
      }
     }
    }
@@ -6311,6 +7199,12 @@
       "state": "translated",
       "value": "我的背景"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "خلفيتي"
+     }
     }
    }
   },
@@ -6369,6 +7263,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "我的車"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سيارتي"
      }
     }
    }
@@ -6429,6 +7329,12 @@
       "state": "translated",
       "value": "名稱"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الاسم"
+     }
     }
    }
   },
@@ -6487,6 +7393,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "為你的車取名"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سمِّ سيارتك"
      }
     }
    }
@@ -6547,6 +7459,12 @@
       "state": "translated",
       "value": "需要 CarPlay 和 iOS 26 或以上版本"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تحتاج إلى كاربلاي و⁨iOS 26⁩ أو أحدث"
+     }
     }
    }
   },
@@ -6605,6 +7523,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "霓虹格線"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شبكة نيون"
      }
     }
    }
@@ -6665,6 +7589,12 @@
       "state": "translated",
       "value": "永不"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أبدًا"
+     }
     }
    }
   },
@@ -6723,6 +7653,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "每月新內容"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جديد كل شهر"
      }
     }
    }
@@ -6783,6 +7719,12 @@
       "state": "translated",
       "value": "這個版本的新內容"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الجديد في هذا الإصدار"
+     }
     }
    }
   },
@@ -6841,6 +7783,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "新場景和時鐘"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مشهد وساعة جديدان"
      }
     }
    }
@@ -6901,6 +7849,12 @@
       "state": "translated",
       "value": "夜晚"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الليل"
+     }
     }
    }
   },
@@ -6959,6 +7913,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "夜光"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "توهج الليل"
      }
     }
    }
@@ -7019,6 +7979,12 @@
       "state": "translated",
       "value": "沒有帳號、沒有廣告、沒有追蹤。所有內容都儲存在這支手機上。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا حساب ولا إعلانات ولا تتبّع. كل شيء محفوظ على هذا الهاتف."
+     }
     }
    }
   },
@@ -7077,6 +8043,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "在這個 Apple 帳號中找不到有效的訂閱項目。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم يُعثر على اشتراك نشط لحساب ⁨Apple⁩ هذا."
      }
     }
    }
@@ -7137,6 +8109,12 @@
       "state": "translated",
       "value": "在這張照片中找不到車，因此保留原本的背景。拍到整台車的照片效果最好。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم يُعثر على سيارة في هذه الصورة، لذلك تبقى خلفيتك كما هي. أفضل نتيجة تكون بصورة للسيارة كاملة."
+     }
     }
    }
   },
@@ -7195,6 +8173,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "無"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا شيء"
      }
     }
    }
@@ -7255,6 +8239,12 @@
       "state": "translated",
       "value": "北極光"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الشفق القطبي"
+     }
     }
    }
   },
@@ -7313,6 +8303,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "沒有顯示？"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا تظهر؟"
      }
     }
    }
@@ -7373,6 +8369,12 @@
       "state": "translated",
       "value": "好"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "موافق"
+     }
     }
    }
   },
@@ -7431,6 +8433,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "更換機油"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تغيير الزيت"
      }
     }
    }
@@ -7491,6 +8499,12 @@
       "state": "translated",
       "value": "已開啟"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مفعّل"
+     }
     }
    }
   },
@@ -7549,6 +8563,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "手機上"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "على هاتفي"
      }
     }
    }
@@ -7609,6 +8629,12 @@
       "state": "translated",
       "value": "所有小工具共用一種顏色。Plus 讓每個小工具有自己的顏色。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لون واحد لكل أدواتك. مع ⁨Plus⁩ تحصل كل أداة على لونها."
+     }
     }
    }
   },
@@ -7667,6 +8693,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "各有一種"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لون لكل أداة"
      }
     }
    }
@@ -7727,6 +8759,12 @@
       "state": "translated",
       "value": "打開 iPhone「設定」"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "افتح إعدادات ⁨iPhone⁩"
+     }
     }
    }
   },
@@ -7785,6 +8823,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "打開 App\n進行設定"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "افتح التطبيق\nلإعدادها"
      }
     }
    }
@@ -7845,6 +8889,12 @@
       "state": "translated",
       "value": "橙色"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "برتقالي"
+     }
     }
    }
   },
@@ -7903,6 +8953,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "軌道"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المدار"
      }
     }
    }
@@ -7963,6 +9019,12 @@
       "state": "translated",
       "value": "照片"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الصورة"
+     }
     }
    }
   },
@@ -8021,6 +9083,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "你的車的照片"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "صورة سيارتك"
      }
     }
    }
@@ -8081,6 +9149,12 @@
       "state": "translated",
       "value": "顯示你的小工具的主畫面圖片"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "صورة لشاشة رئيسية عليها أدواتك"
+     }
     }
    }
   },
@@ -8139,6 +9213,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "顯示你的小工具的車用螢幕圖片"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "صورة لشاشة سيارة عليها أدواتك"
      }
     }
    }
@@ -8199,6 +9279,12 @@
       "state": "translated",
       "value": "粉紅色"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "وردي"
+     }
     }
    }
   },
@@ -8258,6 +9344,12 @@
       "state": "translated",
       "value": "請選擇另一張。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يُرجى اختيار صورة أخرى."
+     }
     }
    }
   },
@@ -8313,6 +9405,12 @@
      }
     },
     "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plus"
+     }
+    },
+    "ar": {
      "stringUnit": {
       "state": "translated",
       "value": "Plus"
@@ -8376,6 +9474,12 @@
       "state": "translated",
       "value": "Plus 每個月都會透過 App 更新，獲得一個新的車用場景和一個新的時鐘樣式。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يحصل ⁨Plus⁩ كل شهر على مشهد جديد لسيارتك ونمط ساعة جديد، ضمن تحديث للتطبيق."
+     }
     }
    }
   },
@@ -8434,6 +9538,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "Plus 已啟用"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تم تفعيل ⁨Plus⁩"
      }
     }
    }
@@ -8494,6 +9604,12 @@
       "state": "translated",
       "value": "Plus 已啟用。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تم تفعيل ⁨Plus⁩."
+     }
     }
    }
   },
@@ -8552,6 +9668,48 @@
      "stringUnit": {
       "state": "translated",
       "value": "Plus 最多可保存 %lld 個日期，並顯示下一個。"
+     }
+    },
+    "ar": {
+     "variations": {
+      "plural": {
+       "zero": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "لا يحفظ ⁨Plus⁩ أي موعد."
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "يحفظ ⁨Plus⁩ موعدًا واحدًا ويعرضه."
+        }
+       },
+       "two": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "يحفظ ⁨Plus⁩ موعدين ويعرض أقربهما."
+        }
+       },
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "يحفظ ⁨Plus⁩ حتى %lld مواعيد ويعرض أقربها."
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "يحفظ ⁨Plus⁩ حتى %lld موعدًا ويعرض أقربها."
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "يحفظ ⁨Plus⁩ حتى %lld موعد ويعرض أقربها."
+        }
+       }
+      }
      }
     }
    }
@@ -8612,6 +9770,12 @@
       "state": "translated",
       "value": "Plus 有效期至 %@"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يبقى ⁨Plus⁩ مفعّلًا حتى %@"
+     }
     }
    }
   },
@@ -8670,6 +9834,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "隱私權"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الخصوصية"
      }
     }
    }
@@ -8730,6 +9900,12 @@
       "state": "translated",
       "value": "放到車上"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ضعها في سيارتك"
+     }
     }
    }
   },
@@ -8788,6 +9964,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "放到手機上"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ضعها على هاتفك"
      }
     }
    }
@@ -8848,6 +10030,12 @@
       "state": "translated",
       "value": "閱讀完整政策"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قراءة السياسة كاملة"
+     }
     }
    }
   },
@@ -8906,6 +10094,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "牌照稅"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "رخصة السيارة"
      }
     }
    }
@@ -8966,6 +10160,12 @@
       "state": "translated",
       "value": "Rego"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "رخصة السيارة"
+     }
     }
    }
   },
@@ -9024,6 +10224,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "移除照片"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إزالة الصورة"
      }
     }
    }
@@ -9084,6 +10290,12 @@
       "state": "translated",
       "value": "要從小工具移除這張照片嗎？"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هل تريد إزالة هذه الصورة من أداتك؟"
+     }
     }
    }
   },
@@ -9142,6 +10354,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "將於 %@ 自動續訂"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يتجدد في %@"
      }
     }
    }
@@ -9202,6 +10420,12 @@
       "state": "translated",
       "value": "每月自動續訂，直到你取消。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يتجدد كل شهر إلى أن تلغيه."
+     }
     }
    }
   },
@@ -9260,6 +10484,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "每年自動續訂，直到你取消。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يتجدد كل سنة إلى أن تلغيه."
      }
     }
    }
@@ -9320,6 +10550,12 @@
       "state": "translated",
       "value": "重複"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التكرار"
+     }
     }
    }
   },
@@ -9378,6 +10614,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "回復"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "استعادة"
      }
     }
    }
@@ -9438,6 +10680,12 @@
       "state": "translated",
       "value": "回復購買"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "استعادة الشراء"
+     }
     }
    }
   },
@@ -9496,6 +10744,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "圓環"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الحلقة"
      }
     }
    }
@@ -9556,6 +10810,12 @@
       "state": "translated",
       "value": "道路稅"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ضريبة الطريق"
+     }
     }
    }
   },
@@ -9614,6 +10874,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "開車旅行"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "رحلة بالسيارة"
      }
     }
    }
@@ -9674,6 +10940,12 @@
       "state": "translated",
       "value": "範例汽車照片：Bill Abbott，CC BY 4.0，經過編輯"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "صورة السيارة النموذجية من تصوير ⁨Bill Abbott⁩، برخصة ⁨CC BY 4.0⁩، مع تعديلات"
+     }
     }
    }
   },
@@ -9732,6 +11004,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "儲存"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حفظ"
      }
     }
    }
@@ -9792,6 +11070,12 @@
       "state": "translated",
       "value": "儲存我的日期和車名"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حفظ مواعيدي واسم سيارتي"
+     }
     }
    }
   },
@@ -9850,6 +11134,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "儲存我的圖片"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حفظ صورتي"
      }
     }
    }
@@ -9910,6 +11200,12 @@
       "state": "translated",
       "value": "儲存我的所有圖片"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حفظ صوري"
+     }
     }
    }
   },
@@ -9968,6 +11264,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "正在儲存"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جارٍ الحفظ"
      }
     }
    }
@@ -10028,6 +11330,12 @@
       "state": "translated",
       "value": "場景"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المشهد"
+     }
     }
    }
   },
@@ -10086,6 +11394,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "場景"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المشاهد"
      }
     }
    }
@@ -10146,6 +11460,12 @@
       "state": "translated",
       "value": "搜尋 Carglance"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ابحث عن ⁨Carglance⁩"
+     }
     }
    }
   },
@@ -10204,6 +11524,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "傳送意見"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إرسال ملاحظات"
      }
     }
    }
@@ -10264,6 +11590,12 @@
       "state": "translated",
       "value": "保養"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الصيانة"
+     }
     }
    }
   },
@@ -10322,6 +11654,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "設定"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الإعدادات"
      }
     }
    }
@@ -10382,6 +11720,12 @@
       "state": "translated",
       "value": "顯示在主畫面"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تظهر على الشاشة الرئيسية"
+     }
     }
    }
   },
@@ -10440,6 +11784,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "天藍色"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سماوي"
      }
     }
    }
@@ -10500,6 +11850,12 @@
       "state": "translated",
       "value": "樣式"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "النمط"
+     }
     }
    }
   },
@@ -10558,6 +11914,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "以每月 %@ 訂閱"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اشتراك مقابل %@ شهريًا"
      }
     }
    }
@@ -10618,6 +11980,12 @@
       "state": "translated",
       "value": "以每年 %@ 訂閱"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اشتراك مقابل %@ سنويًا"
+     }
     }
    }
   },
@@ -10676,6 +12044,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "日落"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الغروب"
      }
     }
    }
@@ -10736,6 +12110,12 @@
       "state": "translated",
       "value": "點一下「加入小工具」"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اضغط على «إضافة أداة»"
+     }
     }
    }
   },
@@ -10794,6 +12174,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "點一下「加入小工具」"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اضغط على «إضافة أدوات»"
      }
     }
    }
@@ -10854,6 +12240,12 @@
       "state": "translated",
       "value": "點一下「編輯」，再點「加入小工具」"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اضغط على «تعديل» ثم «إضافة أداة»"
+     }
     }
    }
   },
@@ -10912,6 +12304,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "點一下「一般」，再點「CarPlay」。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اضغط على «عام» ثم «كاربلاي»."
      }
     }
    }
@@ -10972,6 +12370,12 @@
       "state": "translated",
       "value": "點一下照片即可更改場景或位置。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اضغط على صورة لتغيير مشهدها أو ضبطها."
+     }
     }
    }
   },
@@ -11030,6 +12434,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "點一下你的車，再點「小工具」"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اضغط على سيارتك ثم «الأدوات»"
      }
     }
    }
@@ -11090,6 +12500,12 @@
       "state": "translated",
       "value": "條款"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الشروط"
+     }
     }
    }
   },
@@ -11148,6 +12564,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "無法打開那張照片"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعذّر فتح تلك الصورة"
      }
     }
    }
@@ -11208,6 +12630,12 @@
       "state": "translated",
       "value": "無法連接 App Store。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعذّر الوصول إلى ⁨App Store⁩."
+     }
     }
    }
   },
@@ -11266,6 +12694,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "App 只會看到你選擇的照片。去背在你的 iPhone 上進行，不會上傳任何內容。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يرى التطبيق إلا الصور التي تختارها. يتم قص سيارتك من الصورة على ⁨iPhone⁩، ولا يُرفع أي شيء."
      }
     }
    }
@@ -11326,6 +12760,12 @@
       "state": "translated",
       "value": "照片圖庫中的照片會保留。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تبقى الصورة الموجودة في مكتبة صورك."
+     }
     }
    }
   },
@@ -11384,6 +12824,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "無法儲存照片"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعذّر حفظ الصورة"
      }
     }
    }
@@ -11444,6 +12890,12 @@
       "state": "translated",
       "value": "購買未完成。請再試一次。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم تتم عملية الشراء. يُرجى المحاولة مرة أخرى."
+     }
     }
    }
   },
@@ -11502,6 +12954,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "車上方的天空會隨著時間變化。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "السماء فوق سيارتك تتبع وقت اليوم."
      }
     }
    }
@@ -11562,6 +13020,12 @@
       "state": "translated",
       "value": "再滑到你要的小工具。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ثم اسحب للوصول إلى الأداة التي تريدها."
+     }
     }
    }
   },
@@ -11620,6 +13084,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "沒有帳號、廣告或追蹤。我們不知道你是誰，也不知道你如何使用這個 App。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يوجد حساب ولا إعلانات ولا تتبّع. لا نعرف من أنت ولا كيف تستخدم التطبيق."
      }
     }
    }
@@ -11680,6 +13150,12 @@
       "state": "translated",
       "value": "每小時輪流顯示一張"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تتناوب، صورة كل ساعة"
+     }
     }
    }
   },
@@ -11738,6 +13214,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "這個動作無法還原。照片圖庫中的照片會保留。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يمكن التراجع عن هذا. تبقى الصور الموجودة في مكتبة صورك."
      }
     }
    }
@@ -11798,6 +13280,12 @@
       "state": "translated",
       "value": "這筆購買正在等待核准。核准後 Plus 會自動啟用。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عملية الشراء هذه في انتظار الموافقة. يتفعّل ⁨Plus⁩ تلقائيًا بعد الموافقة عليها."
+     }
     }
    }
   },
@@ -11856,6 +13344,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "這個場景屬於 Plus。「夜光」和「即時天空」免費。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هذا المشهد ضمن ⁨Plus⁩. «توهج الليل» و«السماء الحية» مجانيان."
      }
     }
    }
@@ -11916,6 +13410,12 @@
       "state": "translated",
       "value": "這個樣式屬於 Plus。「圓環」免費。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هذا النمط ضمن ⁨Plus⁩. نمط «الحلقة» مجاني."
+     }
     }
    }
   },
@@ -11974,6 +13474,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "今天"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اليوم"
      }
     }
    }
@@ -12034,6 +13540,12 @@
       "state": "translated",
       "value": "明天"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "غدًا"
+     }
     }
    }
   },
@@ -12092,6 +13604,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "試試%@"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تجربة %@"
      }
     }
    }
@@ -12152,6 +13670,12 @@
       "state": "translated",
       "value": "再試一次"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إعادة المحاولة"
+     }
     }
    }
   },
@@ -12210,6 +13734,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "試試看"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تجربة"
      }
     }
    }
@@ -12270,6 +13800,12 @@
       "state": "translated",
       "value": "想試多久都可以。有了 Plus，就能加到車上或手機上。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جرّبه كما تشاء. يتيح لك ⁨Plus⁩ إضافته إلى سيارتك أو هاتفك."
+     }
     }
    }
   },
@@ -12328,6 +13864,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "拔下再重新連接"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أعد التوصيل"
      }
     }
    }
@@ -12388,6 +13930,12 @@
       "state": "translated",
       "value": "將一張照片變成車用螢幕和 iPhone 的小工具。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حوّل صورة واحدة إلى أداة لشاشة السيارة و⁨iPhone⁩."
+     }
     }
    }
   },
@@ -12446,6 +13994,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "拔下手機，等十秒後再連接。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "افصل الهاتف، وانتظر عشر ثوانٍ، ثم وصّله من جديد."
      }
     }
    }
@@ -12506,6 +14060,12 @@
       "state": "translated",
       "value": "在 Carglance 的設定中使用「刪除我製作的所有內容」，或刪除 App，所有內容就會消失。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "استخدم «حذف كل ما أنشأته» في الإعدادات، أو احذف التطبيق، فيُمحى كل شيء."
+     }
     }
    }
   },
@@ -12564,6 +14124,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "透過 Plus 使用"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "استخدامه مع ⁨Plus⁩"
      }
     }
    }
@@ -12624,6 +14190,12 @@
       "state": "translated",
       "value": "使用時鐘"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "استخدام الساعة"
+     }
     }
    }
   },
@@ -12682,6 +14254,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "紫色"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بنفسجي"
      }
     }
    }
@@ -12742,6 +14320,12 @@
       "state": "translated",
       "value": "我們不收集任何資料"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا نجمع أي شيء"
+     }
     }
    }
   },
@@ -12800,6 +14384,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "你的車下一個到期的事項。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الموعد القادم لسيارتك."
      }
     }
    }
@@ -12860,6 +14450,12 @@
       "state": "translated",
       "value": "這是什麼？"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ما هو الموعد؟"
+     }
     }
    }
   },
@@ -12918,6 +14514,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "你想放在哪裡？"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أين تريدها؟"
      }
     }
    }
@@ -12978,6 +14580,12 @@
       "state": "translated",
       "value": "白色"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أبيض"
+     }
     }
    }
   },
@@ -13036,6 +14644,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "小工具"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الأدوات"
      }
     }
    }
@@ -13096,6 +14710,12 @@
       "state": "translated",
       "value": "小工具有自己的頁面。從 App 圖像的第一頁向右滑。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "للأدوات صفحة خاصة بها. اسحب جانبيًا من أول صفحة للتطبيقات."
+     }
     }
    }
   },
@@ -13154,6 +14774,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "冬季輪胎"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الإطارات الشتوية"
      }
     }
    }
@@ -13214,6 +14840,12 @@
       "state": "translated",
       "value": "昨天"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أمس"
+     }
     }
    }
   },
@@ -13272,6 +14904,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "只需做一次。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تفعل ذلك مرة واحدة فقط."
      }
     }
    }
@@ -13332,6 +14970,12 @@
       "state": "translated",
       "value": "你的車會以名稱列出。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تظهر سيارتك باسمها في القائمة."
+     }
     }
    }
   },
@@ -13390,6 +15034,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "你的車，填滿小工具"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سيارتك تملأ الأداة"
      }
     }
    }
@@ -13450,6 +15100,12 @@
       "state": "translated",
       "value": "你的車，填滿小工具。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سيارتك تملأ الأداة."
+     }
     }
    }
   },
@@ -13508,6 +15164,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "你的車，在螢幕上發光"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سيارتك تتوهج على الشاشة"
      }
     }
    }
@@ -13568,6 +15230,12 @@
       "state": "translated",
       "value": "你的車名"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اسم سيارتك"
+     }
     }
    }
   },
@@ -13626,6 +15294,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "你的車名。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اسم سيارتك."
      }
     }
    }
@@ -13686,6 +15360,12 @@
       "state": "translated",
       "value": "你的 iPhone 儲存空間已滿"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "⁨iPhone⁩ ممتلئ"
+     }
     }
    }
   },
@@ -13744,6 +15424,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "你的 iPhone 可能沒有空間了。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قد لا تتوفر مساحة كافية على ⁨iPhone⁩."
      }
     }
    }
@@ -13804,6 +15490,12 @@
       "state": "translated",
       "value": "無法儲存上次的更動。請清出一些空間後再試一次。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعذّر حفظ آخر تغيير. وفّر بعض المساحة وحاول مرة أخرى."
+     }
     }
    }
   },
@@ -13862,6 +15554,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "小工具中的照片"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "صورتك في الأداة"
      }
     }
    }
@@ -13922,6 +15620,12 @@
       "state": "translated",
       "value": "你的照片"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "صورك"
+     }
     }
    }
   },
@@ -13980,6 +15684,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "你的照片留在手機上"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "صورك تبقى على هاتفك"
      }
     }
    }
@@ -14040,6 +15750,12 @@
       "state": "translated",
       "value": "你的照片每小時輪流顯示一張。"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تتناوب صورك، صورة كل ساعة."
+     }
     }
    }
   },
@@ -14098,6 +15814,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "你的版本"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إصدارك"
      }
     }
    }
@@ -14158,6 +15880,12 @@
       "state": "translated",
       "value": "你的小工具"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أدواتك"
+     }
     }
    }
   },
@@ -14216,6 +15944,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "每月"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شهريًا"
      }
     }
    }
@@ -14276,6 +16010,12 @@
       "state": "translated",
       "value": "每年"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سنويًا"
+     }
     }
    }
   },
@@ -14334,6 +16074,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "天前到期"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يوم تأخير"
      }
     }
    }
@@ -14394,6 +16140,12 @@
       "state": "translated",
       "value": "天前"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يوم منذ"
+     }
     }
    }
   },
@@ -14452,6 +16204,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "天後"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يوم حتى"
      }
     }
    }
@@ -14512,6 +16270,45 @@
       "state": "translated",
       "value": "天前到期"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يوم تأخير"
+     }
+    }
+   }
+  },
+  "days late|few": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أيام تأخير"
+     }
+    }
+   }
+  },
+  "days late|many": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يومًا من التأخير"
+     }
+    }
+   }
+  },
+  "days late|two": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يومان من التأخير"
+     }
     }
    }
   },
@@ -14570,6 +16367,45 @@
      "stringUnit": {
       "state": "translated",
       "value": "天前"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يوم منذ"
+     }
+    }
+   }
+  },
+  "days since|few": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أيام منذ"
+     }
+    }
+   }
+  },
+  "days since|many": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يومًا منذ"
+     }
+    }
+   }
+  },
+  "days since|two": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يومان منذ"
      }
     }
    }
@@ -14630,6 +16466,45 @@
       "state": "translated",
       "value": "天後"
      }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يوم حتى"
+     }
+    }
+   }
+  },
+  "days to|few": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أيام حتى"
+     }
+    }
+   }
+  },
+  "days to|many": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يومًا حتى"
+     }
+    }
+   }
+  },
+  "days to|two": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يومان حتى"
+     }
     }
    }
   },
@@ -14688,6 +16563,12 @@
      "stringUnit": {
       "state": "translated",
       "value": "小工具"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أدواتي"
      }
     }
    }

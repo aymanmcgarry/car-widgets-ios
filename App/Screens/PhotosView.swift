@@ -34,7 +34,7 @@ struct PhotosView: View {
                             }
                             Spacer()
                             Text("Plus").font(.sora(15, .semibold)).foregroundStyle(Glow.orange.color)
-                            Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.soft)
+                            Image(systemName: "chevron.forward").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.soft)
                         }
                         .multilineTextAlignment(.leading).padding(18)
                         .background(Color.card, in: .rect(cornerRadius: 22)).contentShape(.rect)

@@ -8,6 +8,7 @@ APP=dd-release/Build/Products/Release-iphonesimulator/Carglance.app
 WIDGETS="$APP/PlugIns/CarglanceWidgets.appex/CarglanceWidgets"
 find "$APP" -type f | sort > "$OUT/release-files.txt"
 grep -E "storekit|xctest" "$OUT/release-files.txt" && { echo "RELEASE: test files inside"; FAILED=1; }
+grep -E "/[a-zA-Z-]+\.lproj/" "$OUT/release-files.txt" | grep -vE "/(en|Base)\.lproj/" && { echo "RELEASE: a language that waits is inside"; FAILED=1; }
 [ -f "$APP/PrivacyInfo.xcprivacy" ] || { echo "RELEASE: no privacy file"; FAILED=1; }
 for binary in "$APP/Carglance" "$WIDGETS"; do
   strings -a "$binary" | grep -E -- "^-(demo|fresh|plus|fit|frame|many|nostore|once)$" && { echo "RELEASE: test shortcuts in $binary"; FAILED=1; }

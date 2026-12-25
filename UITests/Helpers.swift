@@ -1,5 +1,43 @@
 import XCTest
 
+/// The app's own translations, when the simulator is set to another language: `scripts/simulator.sh arabic`.
+enum Words {
+    private static let settings = ProcessInfo.processInfo.environment
+    static let place = Locale(identifier: settings["PLACE"] ?? "en_US")
+    static let bundle = settings["LANGUAGE"].flatMap { Bundle(for: TourTests.self).path(forResource: $0, ofType: "lproj") }.flatMap(Bundle.init(path:))
+
+    static func find(_ english: String) -> String? {
+        let found = bundle?.localizedString(forKey: english, value: "?", table: nil)
+        return found == "?" ? nil : found
+    }
+}
+
+/// What the app shows for an English text, in the language of the simulator.
+func t(_ english: String) -> String {
+    guard Words.bundle != nil else { return english }
+    if let found = Words.find(english) { return found }
+    let parts = english.components(separatedBy: " ")
+    if parts.count > 2, let number = Int(parts[0]), parts[1] == "days" {  // a widget: 12 days to Registration
+        let key = "days \(parts[2])", rest = parts.dropFirst(3).joined(separator: " ")
+        let form = number == 2 ? "two" : (3...10).contains(number % 100) ? "few" : (11...99).contains(number % 100) ? "many" : "other"
+        let shown = number.formatted(.number.grouping(.never).locale(Words.place))
+        return [shown, Words.find("\(key)|\(form)") ?? t(key), rest.isEmpty ? "" : t(rest)].filter { !$0.isEmpty }.joined(separator: " ")
+    }
+    if let number = parts.compactMap({ Int($0) }).first, let found = Words.find(english.replacingOccurrences(of: "\(number)", with: "%lld")) {
+        return String(format: found, locale: Words.place, number)
+    }
+    if english.contains(". ") { return english.components(separatedBy: ". ").map(t).joined(separator: ". ") }
+    for shape in ["Add %@ to my screen", "Renews %@", "Try %@", "%@, part of Plus", "%@, done", "%@ clock", "%@ style"] {
+        let ends = shape.components(separatedBy: "%@")
+        if english.hasPrefix(ends[0]), english.hasSuffix(ends[1]), let found = Words.find(shape) {
+            let middle = String(english.dropFirst(ends[0].count).dropLast(ends[1].count))
+            return String(format: found, middle.isEmpty ? "" : t(middle))
+        }
+    }
+    XCTFail("Not translated: \(english)")
+    return english
+}
+
 extension XCTestCase {
     func snap(_ name: String) {
         let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot(), quality: .medium)
@@ -42,7 +80,7 @@ extension XCTestCase {
 
     /// A page on top of another one has the same button. This taps the one that can be reached.
     func goBack(_ app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
-        let backs = app.buttons.matching(NSPredicate(format: "label == 'Back'"))
+        let backs = app.buttons.matching(NSPredicate(format: "label == '\(t("Back"))'"))
         XCTAssertTrue(backs.firstMatch.waitForExistence(timeout: 6), "No way back", file: file, line: line)
         (backs.allElementsBoundByIndex.last { $0.isHittable } ?? backs.firstMatch).tap()
     }
@@ -51,54 +89,54 @@ extension XCTestCase {
     func visitEveryScreen(_ app: XCUIApplication, look: (String) throws -> Void) throws {
         func open(_ button: XCUIElement, _ screen: String, shows element: XCUIElement) throws {
             // With large letters the lower rows start under the button that stays at the bottom.
-            let footer = app.buttons["Add to my car or phone"]
+            let footer = app.buttons[t("Add to my car or phone")]
             if button.waitForExistence(timeout: 20), button.identifier.hasPrefix("row-"), footer.exists { reveal(button, above: footer, from: app) }
             XCTAssertTrue(tap(button, timeout: 20), "No way to \(screen)")
             XCTAssertTrue(element.waitForExistence(timeout: 10), screen)
             try look(screen)
         }
-        let car = app.buttons["In my car. Needs CarPlay and iOS 26 or later"]
-        XCTAssertTrue(app.buttons["Add to my car or phone"].waitForExistence(timeout: 30))
+        let car = app.buttons[t("In my car. Needs CarPlay and iOS 26 or later")]
+        XCTAssertTrue(app.buttons[t("Add to my car or phone")].waitForExistence(timeout: 30))
         try look("04-home")
-        try open(app.buttons["row-clock"], "06-clock", shows: app.buttons["Save"])
-        try open(app.buttons["Dial, part of Plus"], "06-clock-dial", shows: app.buttons["Use it with Plus"])
+        try open(app.buttons["row-clock"], "06-clock", shows: app.buttons[t("Save")])
+        try open(app.buttons[t("Dial, part of Plus")], "06-clock-dial", shows: app.buttons[t("Use it with Plus")])
         goBack(app)
-        try open(app.buttons["row-dates"], "12-dates", shows: app.buttons["Add more with Plus"])
-        try open(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Registration'")).firstMatch, "12-date", shows: app.buttons["Save"])
-        XCTAssertTrue(app.buttons["Mark as done"].exists, "Next to Save, the button says what it does")
+        try open(app.buttons["row-dates"], "12-dates", shows: app.buttons[t("Add more with Plus")])
+        try open(app.buttons.matching(NSPredicate(format: "label BEGINSWITH '\(t("Registration"))'")).firstMatch, "12-date", shows: app.buttons[t("Save")])
+        XCTAssertTrue(app.buttons[t("Mark as done")].exists, "Next to Save, the button says what it does")
         goBack(app)
         goBack(app)
-        try open(app.buttons["row-name"], "12-name", shows: app.buttons["Add it with Plus"])
-        try open(app.buttons["Add it with Plus"], "13-plus", shows: app.buttons["Restore"])
+        try open(app.buttons["row-name"], "12-name", shows: app.buttons[t("Add it with Plus")])
+        try open(app.buttons[t("Add it with Plus")], "13-plus", shows: app.buttons[t("Restore")])
         app.swipeUp()
         sleep(1)
         try look("13-plus-more")
-        try open(app.buttons["Privacy"], "13-plus-privacy", shows: app.staticTexts["We collect nothing"])
+        try open(app.buttons[t("Privacy")], "13-plus-privacy", shows: app.staticTexts[t("We collect nothing")])
         goBack(app)
-        tap(app.buttons["Close"])
-        XCTAssertTrue(app.buttons["Add it with Plus"].waitForExistence(timeout: 5), "Closing Plus returns to the name")
+        tap(app.buttons[t("Close")])
+        XCTAssertTrue(app.buttons[t("Add it with Plus")].waitForExistence(timeout: 5), "Closing Plus returns to the name")
         goBack(app)
-        try open(app.buttons["row-photo"], "03-photo", shows: app.buttons["Change photo"])
+        try open(app.buttons["row-photo"], "03-photo", shows: app.buttons[t("Change photo")])
         goBack(app)
-        reveal(app.buttons["row-news"], above: app.buttons["Add to my car or phone"], from: app.buttons["row-dates"])
-        try open(app.buttons["row-news"], "18-news", shows: app.staticTexts["New every month"])
-        try open(app.buttons["Try Flip clock"], "18-news-clock", shows: app.buttons["Use it with Plus"])
+        reveal(app.buttons["row-news"], above: app.buttons[t("Add to my car or phone")], from: app.buttons["row-dates"])
+        try open(app.buttons["row-news"], "18-news", shows: app.staticTexts[t("New every month")])
+        try open(app.buttons[t("Try Flip clock")], "18-news-clock", shows: app.buttons[t("Use it with Plus")])
         goBack(app)
-        try open(app.buttons["Try City rain"], "18-news-scene", shows: app.buttons["Use it with Plus"])
-        goBack(app)
-        goBack(app)
-        try open(app.buttons["Add to my car or phone"], "07-place", shows: car)
-        try open(car, "08-car-guide", shows: app.buttons["It worked"])
-        try open(app.buttons["I don’t see it"], "16-not-showing", shows: app.staticTexts["Not showing up?"])
+        try open(app.buttons[t("Try City rain")], "18-news-scene", shows: app.buttons[t("Use it with Plus")])
         goBack(app)
         goBack(app)
-        try open(app.buttons["On my phone. Shows on your Home Screen"], "10-phone-guide", shows: app.staticTexts["Put it on your phone"])
-        tap(app.buttons["Done"])
-        try open(app.buttons["Settings"], "17-settings", shows: app.buttons["Restore purchase"])
-        XCTAssertTrue(app.buttons["Send feedback"].exists && app.buttons["Save my picture"].exists && app.buttons["Save my dates and car name"].exists && app.buttons["Delete everything I made"].exists)
-        try open(app.buttons["Privacy"], "17-privacy", shows: app.staticTexts["We collect nothing"])
+        try open(app.buttons[t("Add to my car or phone")], "07-place", shows: car)
+        try open(car, "08-car-guide", shows: app.buttons[t("It worked")])
+        try open(app.buttons[t("I don’t see it")], "16-not-showing", shows: app.staticTexts[t("Not showing up?")])
         goBack(app)
         goBack(app)
-        XCTAssertTrue(app.buttons["Add to my car or phone"].waitForExistence(timeout: 5), "Back leads home")
+        try open(app.buttons[t("On my phone. Shows on your Home Screen")], "10-phone-guide", shows: app.staticTexts[t("Put it on your phone")])
+        tap(app.buttons[t("Done")])
+        try open(app.buttons[t("Settings")], "17-settings", shows: app.buttons[t("Restore purchase")])
+        XCTAssertTrue(app.buttons[t("Send feedback")].exists && app.buttons[t("Save my picture")].exists && app.buttons[t("Save my dates and car name")].exists && app.buttons[t("Delete everything I made")].exists)
+        try open(app.buttons[t("Privacy")], "17-privacy", shows: app.staticTexts[t("We collect nothing")])
+        goBack(app)
+        goBack(app)
+        XCTAssertTrue(app.buttons[t("Add to my car or phone")].waitForExistence(timeout: 5), "Back leads home")
     }
 }

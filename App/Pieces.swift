@@ -68,7 +68,7 @@ struct Page<Content: View, Footer: View>: View {
             ZStack {
                 Text(title).font(.sora(17, .semibold)).accessibilityAddTraits(.isHeader)
                 HStack {
-                    Button { dismiss() } label: { RoundIcon(name: "chevron.left") }.accessibilityLabel("Back")
+                    Button { dismiss() } label: { RoundIcon(name: "chevron.backward") }.accessibilityLabel("Back")
                         .besideWindowButtons()
                     Spacer()
                 }
@@ -106,7 +106,7 @@ private struct SwipeBack: UIViewControllerRepresentable {
 struct Heading: View {
     let text: LocalizedStringResource
     var body: some View {
-        Text(text).font(.sora(32, .semibold, relativeTo: .largeTitle)).tracking(-1.2)
+        Text(text).font(.sora(32, .semibold, relativeTo: .largeTitle)).tight(-1.2)
             .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
     }
 }

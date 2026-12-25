@@ -19,4 +19,4 @@
 - No prices, ads or upgrade messages in widgets.
 - `App/PrivacyInfo.xcprivacy` must match what the code uses.
 - The app must stay ready for translation. Plain text in `Text`, `Button` and the page helpers translates by itself. Anything kept as a `String` goes through `String(localized:)`, or `localized()` in `Shared/Model.swift`, which also runs on Linux.
-- Nine languages wait in `Later/`, switched off in version 1 (owner, Dec 24, 2026). `scripts/check_translations.py` fails when a text is new or changed: add it in all nine. How to switch them on: `Later/README.md`.
+- Ten languages, Arabic included, wait in `Later/`, switched off in version 1 (owner, Dec 24, 2026). `scripts/check_translations.py` fails when a text is new or changed: add it in all ten. Arabic needs all six number forms. How to switch them on: `Later/README.md`.

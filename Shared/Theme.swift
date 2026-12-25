@@ -26,6 +26,11 @@ extension Font {
     }
 }
 
+extension Text {
+    /// Moves letters closer together. Arabic letters join up, so there it would tear words apart.
+    func tight(_ by: CGFloat) -> Text { tracking(Bundle.main.preferredLocalizations.first?.hasPrefix("ar") == true ? 0 : by) }
+}
+
 extension Glow {
     var color: Color { Color(hex: hex) }
     var gradient: LinearGradient {
