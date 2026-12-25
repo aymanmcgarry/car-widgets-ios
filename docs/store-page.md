@@ -58,12 +58,3 @@ One group, “Plus”, with two auto-renewable subscriptions that give the same 
 | `com.carglance.app.plus.monthly` | $4.99 a month | Plus, monthly | 2 |
 
 Both say: All 4 widgets and something new every month. Extra days for failed cards: on, 16 days.
-
-## Note to the reviewer
-- No account is needed. Choose any photo with a car, then tap Looks good.
-- What sets the app apart is Live sky, free: under Scene, tap Live sky, then Dawn, Day, Sunset, Dusk or Night.
-- To add a widget: hold an empty spot on the Home Screen, Edit, Add Widget, Carglance.
-- To see Plus: open Name, then Add it with Plus. It also opens by itself once ever, the first time someone is back on the main screen with a widget in place. The close button shows at once.
-- Plus gets one scene and one clock style every month, each time in an app update. Settings, New every month shows what this version has. Nothing is locked by date or switched on from outside.
-- Settings also has Save my picture and Delete everything I made. Apple's rating question can come once, after the third finished photo or date. Saving to the photo library is the only permission the app can ask for.
-- The app has no server. Photos are cut out on the phone with Apple's Vision framework.

@@ -1,1 +1,2 @@
 ios26-ends: the end of every page comes clear of the buttons at the bottom, and a planted mistake is noticed
+ios26-ends: the same, now that the workflow file reads well
