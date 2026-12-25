@@ -7,7 +7,7 @@ Nothing here is submitted. The owner approves it first. Every claim is in `promi
 **Keywords:** auto,vehicle,screen,drive,theme,garage,registration,reminder,oil,display,dash,night,glow,neon (93 of 100)
 **Searches to aim for:** car widgets, car dashboard widgets, car dashboard. Small apps fill most of their top 10 (US App Store, December 24, 2026).
 
-Search them again when the fresh-eyes check passes, before the name is frozen.
+Searched again on December 25, 2026, after the fresh-eyes check passed: in all four countries, 6 to 10 of the first 10 apps for these searches have under 1,000 ratings. The App Store suggests “car widgets” and “car dashboard” in all four, and “car dashboard widgets” in the United States. Name, subtitle and keywords stay as they are.
 
 **First screenshot:** the car screen with the owner's own car on it. Caption: “Your car on your car screen”, with Live sky below it. None of the 10 apps we compared on December 24, 2026 shows such a sky.
 
