@@ -176,7 +176,7 @@ struct Setup: Codable, Equatable {
     // The rules for free and Plus live here, so the app and the widgets always agree.
 
     var shownPhotos: [String] { hasPlus ? photos : Array(photos.prefix(1)) }
-    var shownDates: [CarDate] { hasPlus ? dates : Array(dates.prefix(1)) }
+    var shownDates: [CarDate] { hasPlus ? dates : Array(dates.prefix(2)) }
     var canAddDate: Bool { dates.count < (hasPlus ? Self.maxDates : 1) }
     var shownClockStyle: ClockStyle { hasPlus ? clockStyle : .ring }
 
@@ -208,7 +208,7 @@ struct Setup: Codable, Equatable {
     func nextDate(at now: Date, calendar: Calendar = .here) -> CarDate? {
         let today = calendar.startOfDay(for: now)
         func start(_ date: CarDate) -> Date { date.day.date(calendar: calendar) }
-        let open = shownDates.filter { $0.repeats != .never || start($0) >= today }
+        let open = shownDates.filter { $0.repeats != .never || start($0) > today }
         return open.min { start($0) < start($1) } ?? shownDates.max { start($0) < start($1) }
     }
 
@@ -248,7 +248,6 @@ extension Setup {
         photos = read(.photos) ?? photos
         glow = read(.glow) ?? glow
         widgetGlow = read(.widgetGlow) ?? widgetGlow
-        clockStyle = read(.clockStyle) ?? clockStyle
         dates = (read(.dates) as [Readable<CarDate>]?)?.compactMap(\.value) ?? dates
     }
 }

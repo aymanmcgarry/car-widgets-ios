@@ -114,7 +114,7 @@ final class Purchases {
 
     private static func news(from transaction: Transaction) async -> PlanNews {
         let paidUntil = transaction.expirationDate ?? .now
-        var news = PlanNews(paidUntil: paidUntil, isRefunded: transaction.revocationDate != nil)
+        var news = PlanNews(paidUntil: paidUntil, isRefunded: false)
         guard let status = await transaction.subscriptionStatus, let renewal = try? status.renewalInfo.payloadValue else { return news }
         news.cardFailed = renewal.isInBillingRetry || renewal.expirationReason == .billingError
         news.extraDaysUntil = status.state == .inGracePeriod ? renewal.gracePeriodExpirationDate : nil

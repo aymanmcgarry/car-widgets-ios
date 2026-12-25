@@ -60,6 +60,8 @@ if [ "$SET" = ios26 ]; then
     run ios26-0 "iPhone 17" iOS-26-0 600 $TOUR/testEveryScreen $TOUR/testNewPersonLooksAroundThenPicksAPhoto || FAILED=1
   else echo "RESULT ios26-0: NOT CHECKED, this Mac has:"; xcrun simctl list runtimes; fi
   scripts/check_release.sh || FAILED=1
+elif [ "$SET" = planted ]; then
+  run planted "iPhone 17" iOS-26-2 3000 -only-testing:CarglanceTests $TOUR || FAILED=1
 elif [ "$SET" = ios26-rest ]; then
   # What a full run on iOS 26 did not get to.
   run rest-audit "iPhone 17" iOS-26-2 900 -only-testing:CarglanceUITests/AuditTests || FAILED=1

@@ -79,7 +79,7 @@ struct Page<Content: View, Footer: View>: View {
             content.padding(.horizontal, 24).padding(.bottom, 20).frame(maxWidth: .infinity, alignment: .leading)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
+        .overlay(alignment: .bottom) {
             // An empty footer would let its background fill the whole page.
             if Footer.self != EmptyView.self {
                 footer.padding(.horizontal, 24).padding(.top, 10).padding(.bottom, 8).background(Color.night)
