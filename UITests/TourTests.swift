@@ -43,12 +43,14 @@ final class TourTests: XCTestCase {
 
     func testEveryScreen() throws {
         let app = start("-demo", "-nostore")
-        try visitEveryScreen(app) { snap($0) }
+        try visitEveryScreen(app) { snap($0); checkEnd(of: $0, app) }
+        checkEnd(of: "04-home", app, last: app.buttons["row-news"], above: app.buttons[t("Add to my car or phone")])
     }
 
     func testEveryScreenWithTheLargestText() throws {
         let app = start("-demo", "-nostore", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL")
-        try visitEveryScreen(app) { snap("large-\($0)") }
+        try visitEveryScreen(app) { snap("large-\($0)"); checkEnd(of: $0, app) }
+        checkEnd(of: "04-home", app, last: app.buttons["row-news"], above: app.buttons[t("Add to my car or phone")])
     }
 
     func testFittingACarThatWasCutOut() {
@@ -71,6 +73,7 @@ final class TourTests: XCTestCase {
         snap("03-fit-locked")
         app.buttons[t("My own")].tap()
         snap("03-fit-own")
+        checkEnd(of: "03-fit", app, last: app.buttons[t("White")], above: app.buttons[t("Looks good")])
         app.buttons[t("Looks good")].tap()
         XCTAssertTrue(app.buttons[t("Add to my car or phone")].waitForExistence(timeout: 15))
         snap("03-fit-saved")

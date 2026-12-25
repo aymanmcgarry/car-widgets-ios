@@ -1,0 +1,22 @@
+name: Small
+# One small set of tests on a Mac. The last line of ci/small-run.txt starts with the name of the set.
+# It waits for the other Mac runs of this app.
+on:
+  push:
+    paths: [ci/small-run.txt]
+permissions:
+  contents: read
+concurrency:
+  group: mac
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo xcode-select -s /Applications/Xcode_26.2.app
+      - run: scripts/simulator.sh "$(tail -n 1 ci/small-run.txt | cut -d: -f1)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: out-small, path: out, retention-days: 7 }

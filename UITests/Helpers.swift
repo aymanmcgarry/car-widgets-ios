@@ -72,10 +72,50 @@ extension XCTestCase {
     }
 
     /// Scrolls until the element is clear of the buttons that stay at the bottom, as a person would. The finger starts on `from`.
-    func reveal(_ element: XCUIElement, above footer: XCUIElement, from: XCUIElement) {
+    func reveal(_ element: XCUIElement, above footer: XCUIElement, from: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
         for _ in 0..<5 where element.exists && element.frame.maxY > footer.frame.minY - 10 {
             let finger = from.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
             finger.press(forDuration: 0.05, thenDragTo: finger.withOffset(CGVector(dx: 0, dy: -160)))
+        }
+        XCTAssertLessThanOrEqual(element.frame.maxY, footer.frame.minY + 1, "Still under the buttons at the bottom: \(element.label)", file: file, line: line)
+    }
+
+    /// Scrolls to the end of a page. The last thing on it has to come clear of the buttons that stay at the bottom.
+    func checkEnd(of screen: String, _ app: XCUIApplication, last: XCUIElement, above footer: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(last.waitForExistence(timeout: 10), "\(screen): the last thing on the page is not there", file: file, line: line)
+        XCTAssertTrue(footer.exists, "\(screen): no buttons at the bottom", file: file, line: line)
+        let window = app.windows.firstMatch
+        for _ in 0..<8 where last.frame.maxY > footer.frame.minY + 1 {
+            let finger = window.coordinate(withNormalizedOffset: .zero)
+                .withOffset(CGVector(dx: window.frame.width / 2, dy: footer.frame.minY - window.frame.minY - 30))
+            finger.press(forDuration: 0.05, thenDragTo: finger.withOffset(CGVector(dx: 0, dy: -220)))
+            sleep(1)  // the page comes to rest
+        }
+        let end = last.frame, top = footer.frame.minY
+        if end.maxY > top + 1 { snap("covered-\(screen)") }
+        XCTAssertLessThanOrEqual(end.maxY, top + 1, "\(screen): the end of the page stays under the buttons", file: file, line: line)
+    }
+
+    /// The end of every page that has buttons at the bottom. A screen that is not named here fails, so a new one is not forgotten.
+    func checkEnd(of screen: String, _ app: XCUIApplication) {
+        func text(_ words: String) -> XCUIElement { app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", t(words))).firstMatch }
+        let color = text("One color for all your widgets. Plus gives each its own.")
+        switch screen {
+        case "06-clock-dial", "18-news-clock": checkEnd(of: screen, app, last: color, above: text("This style is part of Plus. Ring is free."))
+        case "12-dates": checkEnd(of: screen, app, last: color, above: text("Plus keeps up to 20 dates and shows the next one."))
+        case "12-date": checkEnd(of: screen, app, last: app.buttons[t("Delete this date")], above: app.buttons[t("Mark as done")])
+        case "12-name": checkEnd(of: screen, app, last: app.buttons[t("White")], above: text("Try it as long as you like. Plus lets you add it to your car or phone."))
+        case "13-plus-more": checkEnd(of: screen, app, last: app.descendants(matching: .any)["newest"].firstMatch, above: text("The App Store could not be reached."))
+        case "03-photo":
+            let more = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", t("Add up to 20 photos"))).firstMatch
+            checkEnd(of: screen, app, last: more, above: app.buttons[t("Change photo")])
+        case "18-news-scene": checkEnd(of: screen, app, last: app.buttons[t("White")], above: text("This scene is part of Plus. Night glow and Live sky are free."))
+        case "08-car-guide": checkEnd(of: screen, app, last: text("Find this app and pick your widget."), above: app.buttons[t("It worked")])
+        case "16-not-showing": checkEnd(of: screen, app, last: text("Unplug the phone, wait ten seconds and connect again."), above: app.buttons[t("Done")])
+        case "10-phone-guide": checkEnd(of: screen, app, last: text("Drag it where you like."), above: app.buttons[t("Done")])
+        case "04-home", "06-clock", "13-plus": break  // home comes last in the tour, the other two are the pages of the next step
+        case "13-plus-privacy", "18-news", "07-place", "17-settings", "17-privacy": break  // nothing stays at the bottom
+        default: XCTFail("\(screen): say here what is last on this page and what stays at the bottom")
         }
     }
 

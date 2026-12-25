@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios26-changed | ios27 | arabic | arabic-changed
+# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios26-changed | ios26-ends | ios27 | arabic | arabic-changed
 # Test purchases run on iOS 26.2, because Apple's test store is broken in the 26.3 to 26.5 simulators.
 # The simulated car screen offers no widgets, so the car itself has to be checked with a real iPhone.
 set -x
@@ -65,6 +65,21 @@ elif [ "$SET" = ios26-changed ]; then
   run changed "iPhone 17" iOS-26-2 1500 -only-testing:CarglanceUITests/AuditTests -only-testing:CarglanceTests/SavingTests $TOUR/testEveryScreenWithTheLargestText \
     $TOUR/testPlusWithTwentyPhotos $TOUR/testDates $TOUR/testDeletingEverythingAsksFirst $TOUR/testATypedDateSurvivesClosingTheApp $TOUR/testWordsSurviveClosingTheApp || FAILED=1
   scripts/check_release.sh || FAILED=1
+elif [ "$SET" = ios26-ends ]; then
+  # The end of every page comes clear of the buttons at the bottom, in normal and largest letters, on a tall and a small iPhone.
+  ENDS="$TOUR/testEveryScreen $TOUR/testEveryScreenWithTheLargestText $TOUR/testFittingACarThatWasCutOut $TOUR/testDates"
+  run ends-iphone17 "iPhone 17" iOS-26-2 1200 $ENDS || FAILED=1
+  run ends-iphone-se "iPhone SE (3rd generation)" iOS-26-2 1200 $ENDS || FAILED=1
+  # Then the same with a mistake put in on purpose: the buttons lie over the page. The tests have to notice.
+  perl -0pi -e 's/(basedOnSize\)\s+)\.safeAreaInset\(edge: \.bottom, spacing: 0\)/$1.overlay(alignment: .bottom)/' App/Pieces.swift
+  git diff --quiet App/Pieces.swift && { echo "The mistake was not put in"; FAILED=1; }
+  xcodebuild build-for-testing "${FLAGS[@]}" -destination "generic/platform=iOS Simulator" ARCHS=arm64 \
+    CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > "$OUT/build-planted.log" 2>&1 || { echo "The mistake does not build"; FAILED=1; }
+  for name in testEveryScreen testEveryScreenWithTheLargestText testFittingACarThatWasCutOut; do
+    run "planted-$name" "iPhone 17" iOS-26-2 600 $TOUR/$name
+    grep -q "stays under the buttons\|Still under the buttons" "$OUT/planted-$name.log" || { echo "RESULT planted-$name: NOT NOTICED"; FAILED=1; }
+  done
+  git checkout App/Pieces.swift
 elif [ "$SET" = arabic-changed ]; then
   export TEST_RUNNER_LANGUAGE=ar
   # On a busy Mac a tap or a start sometimes gets lost. A second try is allowed, and the first one stays in the log.

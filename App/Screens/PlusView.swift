@@ -192,6 +192,7 @@ private struct NewestThings: View {
                     }
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("\(drop.scene.title) and the \(drop.clock.title) clock")
+                    .accessibilityIdentifier("newest")
                 }
             }
             .padding(.horizontal, 24)

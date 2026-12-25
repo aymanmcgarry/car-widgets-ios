@@ -86,6 +86,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | Every screen has a way back, and random tapping never breaks it | `TourTests.testEveryScreen`, `RandomTapTests.testFiveMinutes` |
 | Apple's rating question comes once, after the third thing they finish. Never next to Plus or during a task | `SavingTests.testTheRatingQuestionComesOnceAfterTheThirdThingTheyFinish` |
 | Usable with the largest text and with VoiceOver | `TourTests.testEveryScreenWithTheLargestText`, `AuditTests.testEveryScreen`, `AuditTests.testFirstOpenAndNoPhoto`, `AuditTests.testFitAndPlus`. Phone: P11, P12 |
+| The last thing on every page comes clear of the buttons at the bottom, also with the largest text | `TourTests.testEveryScreen`, `TourTests.testEveryScreenWithTheLargestText`, `TourTests.testFittingACarThatWasCutOut` |
 
 ## When something gets in the way
 | What happens | Proof | What the person sees |
