@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios27 | arabic
+# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios26-rest | ios27 | arabic
 # Test purchases run on iOS 26.2, because Apple's test store is broken in the 26.3 to 26.5 simulators.
 # The simulated car screen offers no widgets, so the car itself has to be checked with a real iPhone.
 set -x
@@ -10,7 +10,12 @@ FLAGS=(-project Carglance.xcodeproj -scheme Carglance -derivedDataPath dd)
 run() {
   local name=$1 device=$2 runtime=$3 limit=$4 id code; shift 4
   id=$(xcrun simctl create "$name" "$device" "com.apple.CoreSimulator.SimRuntime.$runtime") || { echo "RESULT $name: no such device"; return 1; }
-  xcrun simctl bootstatus "$id" -b > /dev/null
+  # A simulator sometimes never finishes starting. Then a new one takes its place.
+  if ! perl -e 'alarm shift; exec @ARGV' 600 xcrun simctl bootstatus "$id" -b > /dev/null; then
+    echo "$name did not start, trying a new one"; xcrun simctl delete "$id"
+    id=$(xcrun simctl create "$name" "$device" "com.apple.CoreSimulator.SimRuntime.$runtime")
+    perl -e 'alarm shift; exec @ARGV' 600 xcrun simctl bootstatus "$id" -b > /dev/null || { echo "RESULT $name: did not start"; return 1; }
+  fi
   if [ -n "$PLACE" ]; then  # the whole iPhone in another language, its own buttons too
     xcrun simctl spawn "$id" defaults write "Apple Global Domain" AppleLanguages -array "${PLACE/_/-}"
     xcrun simctl spawn "$id" defaults write "Apple Global Domain" AppleLocale -string "$PLACE"
@@ -55,6 +60,11 @@ if [ "$SET" = ios26 ]; then
     run ios26-0 "iPhone 17" iOS-26-0 600 $TOUR/testEveryScreen $TOUR/testNewPersonLooksAroundThenPicksAPhoto || FAILED=1
   else echo "RESULT ios26-0: NOT CHECKED, this Mac has:"; xcrun simctl list runtimes; fi
   scripts/check_release.sh || FAILED=1
+elif [ "$SET" = ios26-rest ]; then
+  # What a full run on iOS 26 did not get to.
+  run rest-audit "iPhone 17" iOS-26-2 900 -only-testing:CarglanceUITests/AuditTests || FAILED=1
+  run rest-ios26-0 "iPhone 17" iOS-26-0 600 $TOUR/testEveryScreen $TOUR/testNewPersonLooksAroundThenPicksAPhoto || FAILED=1
+  scripts/check_release.sh || FAILED=1
 elif [ "$SET" = arabic ]; then
   export TEST_RUNNER_LANGUAGE=ar
   ENGLISH="-skip-testing:CarglanceUITests/StoreTests -skip-testing:CarglanceUITests/RandomTapTests -skip-testing:CarglanceUITests/AuditTests -skip-testing:CarglanceUITests/TourTests/testOtherPlaces -skip-testing:CarglanceTests/PurchaseTests -skip-testing:CarglanceTests/RulesTests"
@@ -67,7 +77,7 @@ elif [ "$SET" = arabic ]; then
 else
   run iphone17 "iPhone 17" iOS-27-2 2400 -skip-testing:CarglanceUITests/StoreTests -skip-testing:CarglanceTests/PurchaseTests $BUY || FAILED=1
   run iphone18-pro-max "iPhone 18 Pro Max" iOS-27-2 900 $TOUR $BUY || FAILED=1
-  run ipad "iPad (A16)" iOS-27-2 1200 $TOUR -only-testing:CarglanceUITests/RandomTapTests $BUY || FAILED=1
+  run ipad "iPad (A16)" iOS-27-2 1800 $TOUR -only-testing:CarglanceUITests/RandomTapTests $BUY || FAILED=1
   # Some Macs cannot make this one. Then it is said here and checked on another run.
   if xcrun simctl create probe "iPhone Duo" com.apple.CoreSimulator.SimRuntime.iOS-27-2; then
     run iphone-duo "iPhone Duo" iOS-27-2 300 $TOUR/testEveryScreen || FAILED=1

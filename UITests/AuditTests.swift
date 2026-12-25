@@ -28,7 +28,7 @@ final class AuditTests: XCTestCase {
         let bottom = (fixed?.frame.minY ?? .infinity) - 10, edge = app.frame.maxX
         // Words fade out just below the close button when the page has moved.
         let close = app.buttons["Close"], top = close.exists ? close.frame.maxY + 15 : 0
-        try app.performAccessibilityAudit { issue in
+        let look: (XCUIAccessibilityAuditIssue) -> Bool = { issue in
             let label = issue.element?.label ?? "", frame = issue.element?.frame ?? .zero
             let isPicture = self.pictures.contains { label.hasPrefix($0) }
             let isCovered = issue.auditType == .contrast && (frame.maxY > bottom || frame.maxX > edge || frame.minY < top)
@@ -37,6 +37,11 @@ final class AuditTests: XCTestCase {
             let known = isPicture || isDigits || isScene || isCovered || self.isIntended(issue)
             print("AUDIT", isPicture ? "picture" : known ? "intended" : word, "| \(screen) | \(issue.compactDescription) | \(label) | \(frame) | \(issue.detailedDescription)")
             return known || isFine()
+        }
+        do { try app.performAccessibilityAudit(for: .all, look) } catch let error as NSError where error.code == -56 {
+            // "Audit failed to complete in time": the Mac was busy. Nothing was checked, so check again.
+            sleep(10)
+            try app.performAccessibilityAudit(for: .all, look)
         }
     }
 
