@@ -92,6 +92,20 @@ final class SavingTests: XCTestCase {
         XCTAssertEqual(left, [], "Every picture is gone")
     }
 
+    func testDatesAndNameCanBeSavedWithoutPlus() {
+        var setup = Setup(hasPlus: true)
+        XCTAssertEqual(setup.writtenOut, "")
+        setup.carName = "Ruby"
+        setup.keep(CarDate(title: "Road trip", day: Day(year: 2027, month: 8, day: 3)))
+        setup.keep(CarDate(title: "Registration", day: Day(year: 2027, month: 1, day: 5), repeats: .year))
+        setup.hasPlus = false
+        let lines = setup.writtenOut.split(separator: "\n")
+        XCTAssertEqual(lines.count, 3, "Also the date that only shows with Plus")
+        XCTAssertEqual(lines.first, "Ruby")
+        XCTAssertTrue(lines[1].hasPrefix("Registration: ") && lines[1].contains("2027") && lines[1].contains("Every year"))
+        XCTAssertTrue(lines[2].hasPrefix("Road trip: ") && !lines[2].contains("("))
+    }
+
     func testAHalfWrittenFileKeepsThePhotos() throws {
         let name = try Store.savePhoto(picture, large: picture)
         try Data(#"{"hasPlus":true,"carNa"#.utf8).write(to: Store.setupURL)

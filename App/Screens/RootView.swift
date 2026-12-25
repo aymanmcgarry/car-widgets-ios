@@ -99,10 +99,20 @@ struct RootView: View {
         preparing = true
         defer { preparing = false }
         if let data = try? await item.loadTransferable(type: Data.self), let ready = await model.prepare(data) {
+            await pickerIsGone()
             model.draft = ready
         } else {
             photoFailed = true
         }
+    }
+}
+
+/// A full screen that opens while Apple's photo picker still slides away loses its room around the clock.
+@MainActor
+private func pickerIsGone() async {
+    let window = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first
+    for _ in 0..<30 where window?.rootViewController?.presentedViewController != nil {
+        try? await Task.sleep(for: .milliseconds(100))
     }
 }
 

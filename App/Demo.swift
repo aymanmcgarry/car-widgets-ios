@@ -37,6 +37,7 @@ enum Demo {
                     return parts.count == 2 ? CarDate(title: String(parts[0]), day: day(Int(parts[1]) ?? 0), repeats: .year) : nil
                 }
             }
+            if value(after: "-car") != nil { (setup.glow, setup.carName) = (.sky, "Ruby") }
             Store.save(setup)
         }
     }
@@ -51,7 +52,7 @@ enum Demo {
     private static let car: DraftPhoto = {
         guard let folder = value(after: "-car"), let photo = UIImage(contentsOfFile: folder + "/photo.jpg"),
               let cutout = UIImage(contentsOfFile: folder + "/cutout.webp") else { return Hero.sample }
-        return DraftPhoto(photo: photo, cutout: cutout, suggestedGlow: .orange)
+        return DraftPhoto(photo: photo, cutout: cutout, suggestedGlow: .sky)
     }()
 
     /// With `-nostore`, the App Store cannot be reached.
@@ -73,7 +74,7 @@ enum Demo {
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
         return UIGraphicsImageRenderer(size: CGSize(width: side, height: side), format: format).jpegData(withCompressionQuality: 0.9) {
-            PhotoScene.draw(car, look: PhotoLook(), in: $0.cgContext, side: side)
+            PhotoScene.draw(car, look: PhotoLook(glow: value(after: "-car") == nil ? .pink : .sky), in: $0.cgContext, side: side)
             guard ProcessInfo.processInfo.arguments.contains("-frame") else { return }
             UIColor.green.setStroke()
             $0.cgContext.stroke(CGRect(x: 0, y: 0, width: side, height: side).insetBy(dx: side * 0.01, dy: side * 0.01), width: side * 0.02)

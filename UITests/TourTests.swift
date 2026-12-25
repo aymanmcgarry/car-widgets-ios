@@ -13,6 +13,8 @@ final class TourTests: XCTestCase {
         app.buttons["Look around first"].tap()
         XCTAssertTrue(app.buttons["Use the clock"].waitForExistence(timeout: 5))
         snap("05-no-photo")
+        XCTAssertFalse(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'days to'")).firstMatch.exists, "No made-up deadline")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier == 'row-dates' AND label CONTAINS 'Add a date'")).firstMatch.exists)
         app.buttons["Add photo"].tap()
         let photo = app.images.matching(NSPredicate(format: "identifier CONTAINS 'PXGGridLayout' OR label BEGINSWITH 'Photo'")).firstMatch
         XCTAssertTrue(photo.waitForExistence(timeout: 20))
@@ -26,10 +28,14 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.buttons["Looks good"].waitForExistence(timeout: 30))
         sleep(1)
         snap("03-fit")
+        let top = app.buttons["Back"].firstMatch.frame.minY
         app.buttons["Looks good"].doubleTap()
         XCTAssertTrue(app.buttons["Add to my car or phone"].waitForExistence(timeout: 15))
         snap("04-home-own-photo")
         XCTAssertLessThan(Date.now.timeIntervalSince(opened), 120, "A new person sees their own widget within two minutes")
+        tap(app.buttons["Settings"])
+        XCTAssertTrue(app.buttons["Restore purchase"].waitForExistence(timeout: 5))
+        XCTAssertEqual(top, app.buttons["Back"].firstMatch.frame.minY, accuracy: 3, "The first screen after Apple's picker stays clear of the clock too")
     }
 
     func testEveryScreen() throws {
@@ -217,6 +223,8 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(buy.label.contains("$19.99 a year"))
         XCTAssertTrue(app.staticTexts["Renews every year until you cancel."].exists)
         XCTAssertTrue(app.buttons["yearly"].label.contains("$19.99"))
+        let row = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Dates to remember'")).firstMatch
+        XCTAssertLessThan(row.frame.maxY, app.buttons["yearly"].frame.minY, "Three things Plus gives show above the prices, also on a small iPhone")
         app.buttons["monthly"].tap()
         XCTAssertTrue(app.buttons["monthly"].label.contains("$4.99"))
         XCTAssertTrue(buy.label.contains("$4.99 a month"))

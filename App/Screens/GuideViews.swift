@@ -74,7 +74,7 @@ struct PhoneGuideView: View {
                 Text("You only do this once.").font(.sora(17)).foregroundStyle(Color.soft).padding(.top, 7).padding(.bottom, 22)
                 StepList(steps: [("Hold down an empty spot", "Do this on your Home Screen."),
                                  ("Tap Edit, then Add Widget", "Edit is at the top left."),
-                                 ("Search for this app", "Then swipe to the widget you want."),
+                                 ("Search for Carglance", "Then swipe to the widget you want."),
                                  ("Tap Add Widget", "Drag it where you like.")])
             }
         } footer: {

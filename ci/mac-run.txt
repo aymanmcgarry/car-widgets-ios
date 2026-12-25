@@ -4,3 +4,4 @@ run 12: the same code plus Live sky free, because no Mac was available for runs 
 run 13: fixes from the first build of the new code
 run 14: fixes from the runs on iOS 26 and 27
 run 15: price page detail, iPad fixes in the tests, real screens for the store pictures
+run 16: a red sample car, export of dates and names, clearer words, more of the table on a small iPhone, room around the clock after the photo picker

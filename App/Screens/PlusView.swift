@@ -7,6 +7,8 @@ struct PlusView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showsPrivacy = false
     @State private var isScrolled = false
+    /// On a small iPhone the picture is smaller, so more of the table shows above the prices.
+    @State private var isShort = false
 
     private var preview: Setup {
         var setup = model.setup
@@ -18,13 +20,13 @@ struct PlusView: View {
         @Bindable var purchases = purchases
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                Color.clear.frame(height: 216)
+                Color.clear.frame(height: isShort ? 150 : 216)
                     .overlay(alignment: .leading) {
-                        CarScreen(setup: preview, kinds: [.photo, .clock, .dates, .name], height: 190).padding(.leading, 20)
+                        CarScreen(setup: preview, kinds: [.photo, .clock, .dates, .name], height: isShort ? 128 : 190).padding(.leading, isShort ? 76 : 20)
                     }
                     .clipped()
                     .background { NightGlow().padding(.top, -140) }
-                    .padding(.top, 44)
+                    .padding(.top, isShort ? 8 : 44)
                 Text("Fill the whole screen").font(.sora(30, .semibold, relativeTo: .largeTitle)).tracking(-1.2)
                     .minimumScaleFactor(0.7).lineLimit(2)
                     .accessibilityAddTraits(.isHeader).padding(.horizontal, 24).padding(.top, 16)
@@ -54,6 +56,7 @@ struct PlusView: View {
                 .accessibilityLabel("Close").besideWindowButtons().padding(.leading, 20).padding(.top, 8)
         }
         .background(Color.night.ignoresSafeArea())
+        .onGeometryChange(for: Bool.self) { $0.size.height < 700 } action: { isShort = $0 }
         .foregroundStyle(Color.ink)
         .disabled(purchases.busy)
         .overlay { if purchases.busy { ProgressView().controlSize(.large).tint(Color.ink) } }

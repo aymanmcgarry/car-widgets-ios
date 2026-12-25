@@ -51,6 +51,10 @@ struct SettingsView: View {
                                 .font(.sora(15)).foregroundStyle(Color.soft).frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 14)
                             divider
                         }
+                        if !model.setup.writtenOut.isEmpty {
+                            ShareLink(item: model.setup.writtenOut) { label("Save my dates and car name") }
+                            divider
+                        }
                         Button { asksToDelete = true } label: {
                             Text("Delete everything I made").foregroundStyle(Glow.pink.color)
                                 .frame(maxWidth: .infinity, minHeight: 54, alignment: .leading).contentShape(.rect)
@@ -59,6 +63,9 @@ struct SettingsView: View {
                 }
                 Text("No account, no ads, no tracking. Everything is saved on this phone.")
                     .font(.sora(15)).lineSpacing(3).foregroundStyle(Color.soft).padding(.horizontal, 6)
+                Link("Sample car photo by Bill Abbott, CC BY 4.0, edited", destination: Links.credits)
+                    .font(.sora(15)).foregroundStyle(Color.soft).multilineTextAlignment(.leading)
+                    .frame(minHeight: 44, alignment: .leading).padding(.horizontal, 6)
             }
         } footer: { EmptyView() }
         .manageSubscriptionsSheet(isPresented: $managesPlan)
@@ -93,6 +100,16 @@ struct SettingsView: View {
             Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.soft)
         }
         .frame(minHeight: 54).contentShape(.rect)
+    }
+}
+
+extension Setup {
+    /// The name and every date as plain text, to keep outside the app. Free, also for dates that only show with Plus.
+    var writtenOut: String {
+        let list = dates.sorted { $0.day.date() < $1.day.date() }.map { date in
+            "\(date.title): \(date.day.date().formatted(date: .long, time: .omitted))" + (date.repeats == .never ? "" : " (\(date.repeats.title))")
+        }
+        return ((carName.isEmpty ? [] : [carName]) + list).joined(separator: "\n")
     }
 }
 

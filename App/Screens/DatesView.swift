@@ -143,7 +143,7 @@ struct DateView: View {
         } footer: {
             HStack(spacing: 12) {
                 if isSaved {
-                    Button("Done") { save(); model.finish(draft.id); dismiss() }
+                    Button("Mark as done") { save(); model.finish(draft.id); dismiss() }
                         .buttonStyle(MainButton(fill: Color(hex: 0x2F2678), text: .ink))
                 }
                 Button("Save") { save(); dismiss() }.buttonStyle(MainButton())

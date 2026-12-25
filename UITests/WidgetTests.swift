@@ -50,8 +50,14 @@ final class WidgetTests: XCTestCase {
             home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)).tap()
             sleep(1)
             XCUIDevice.shared.press(.home)
+            sleep(2)
+            // Our widgets are on the second page.
+            home.swipeLeft()
             sleep(3)
+            XCTAssertTrue(home.icons["Carglance"].firstMatch.isHittable, "The page with our widgets")
             snap("w5-\(look)")
+            home.swipeRight()
+            sleep(1)
         }
     }
 }

@@ -14,7 +14,10 @@ final class StoreTests: XCTestCase {
             let app = XCUIApplication()
             app.launchArguments = ["-demo", "-plus", "-car", car, "-dates", dates] + place
             app.launch()
-            XCTAssertTrue(tap(app.buttons["row-dates"], timeout: 30))
+            XCTAssertTrue(app.buttons["row-dates"].waitForExistence(timeout: 30))
+            sleep(1)
+            snap("store-\(name)-home")
+            app.buttons["row-dates"].tap()
             XCTAssertTrue(app.buttons["Add a date"].waitForExistence(timeout: 10))
             sleep(1)
             snap("store-\(name)-dates")
@@ -22,8 +25,12 @@ final class StoreTests: XCTestCase {
             app.launchArguments = ["-demo", "-plus", "-car", car, "-fit"] + place
             app.launch()
             XCTAssertTrue(app.buttons["Looks good"].waitForExistence(timeout: 30))
-            sleep(2)
-            snap("store-\(name)-fit")
+            tap(app.buttons["Live sky"])
+            for time in ["Day", "Sunset"] {
+                tap(app.buttons[time])
+                sleep(1)
+                snap("store-\(name)-fit-\(time.lowercased())")
+            }
             app.terminate()
         }
     }

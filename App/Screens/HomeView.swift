@@ -89,10 +89,20 @@ struct HomeView: View {
     }
 
     /// Locked widgets still show what they would look like.
-    private func tile(_ kind: WidgetKindID) -> some View {
+    @ViewBuilder private func tile(_ kind: WidgetKindID) -> some View {
+        if kind == .dates, setup.isUnset(kind) {
+            // An example here would look like a real deadline.
+            Face { side in Image(systemName: "plus").font(.system(size: side * 0.2, weight: .semibold)) }
+                .frame(width: 78, height: 78).clipShape(.rect(cornerRadius: 17.5, style: .continuous)).accessibilityHidden(true)
+        } else {
+            WidgetTile(kind: kind, setup: shown(kind), side: 78)
+        }
+    }
+
+    private func shown(_ kind: WidgetKindID) -> Setup {
         var preview = setup
         if kind.needsPlus { preview.hasPlus = true }
-        return WidgetTile(kind: kind, setup: preview, side: 78)
+        return preview
     }
 
     private func detail(_ kind: WidgetKindID) -> String {
@@ -101,7 +111,7 @@ struct HomeView: View {
             if !hasPhoto { return String(localized: "Add your car") }
             return setup.shownPhotos.count > 1 ? String(localized: "\(setup.shownPhotos.count) photos taking turns") : String(localized: "Your car, full widget")
         case .clock: return setup.shownClockStyle == .ring ? String(localized: "Fills through the day") : String(localized: "\(setup.shownClockStyle.title) style")
-        case .dates: return setup.nextDate(at: .now)?.title ?? String(localized: "What is due next")
+        case .dates: return setup.nextDate(at: .now)?.title ?? String(localized: "Add a date")
         case .name: return setup.carName.isEmpty ? String(localized: "Name your car") : setup.carName
         }
     }

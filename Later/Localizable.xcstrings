@@ -5960,6 +5960,65 @@
     }
    }
   },
+  "Mark as done": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Marcar como hecho"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Marcar como hecho"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Marcar como feito"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "完了にする"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Als erledigt markieren"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Marquer comme fait"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Segna come fatto"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "완료로 표시"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "標示為完成"
+     }
+    }
+   }
+  },
   "Midnight": {
    "extractionState": "manual",
    "localizations": {
@@ -9559,6 +9618,65 @@
     }
    }
   },
+  "Sample car photo by Bill Abbott, CC BY 4.0, edited": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Foto del auto de ejemplo: Bill Abbott, CC BY 4.0, editada"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Foto del coche de ejemplo: Bill Abbott, CC BY 4.0, editada"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Foto do carro de exemplo: Bill Abbott, CC BY 4.0, editada"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "サンプルの車の写真：Bill Abbott、CC BY 4.0、編集済み"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Foto des Beispielautos: Bill Abbott, CC BY 4.0, bearbeitet"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Photo de la voiture d’exemple : Bill Abbott, CC BY 4.0, modifiée"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Foto dell’auto di esempio: Bill Abbott, CC BY 4.0, modificata"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "예시 자동차 사진: Bill Abbott, CC BY 4.0, 편집됨"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "範例汽車照片：Bill Abbott，CC BY 4.0，經過編輯"
+     }
+    }
+   }
+  },
   "Save": {
    "extractionState": "manual",
    "localizations": {
@@ -9614,6 +9732,65 @@
      "stringUnit": {
       "state": "translated",
       "value": "儲存"
+     }
+    }
+   }
+  },
+  "Save my dates and car name": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Guardar mis fechas y el nombre del auto"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Guardar mis fechas y el nombre del coche"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Salvar minhas datas e o nome do carro"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "日付と車の名前を保存"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Meine Termine und den Autonamen sichern"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enregistrer mes dates et le nom de ma voiture"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Salva le mie date e il nome dell’auto"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "내 날짜와 차 이름 저장"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "儲存我的日期和車名"
      }
     }
    }
@@ -9913,61 +10090,61 @@
     }
    }
   },
-  "Search for this app": {
+  "Search for Carglance": {
    "extractionState": "manual",
    "localizations": {
     "es-419": {
      "stringUnit": {
       "state": "translated",
-      "value": "Busca esta app"
+      "value": "Busca Carglance"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Busca esta app"
+      "value": "Busca Carglance"
      }
     },
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Busque este app"
+      "value": "Busque Carglance"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "このアプリを検索"
+      "value": "「Carglance」を検索"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Nach dieser App suchen"
+      "value": "Nach Carglance suchen"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Cherchez cette app"
+      "value": "Cherchez Carglance"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Cerca questa app"
+      "value": "Cerca Carglance"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "이 앱 검색하기"
+      "value": "Carglance 검색하기"
      }
     },
     "zh-Hant": {
      "stringUnit": {
       "state": "translated",
-      "value": "搜尋這個 App"
+      "value": "搜尋 Carglance"
      }
     }
    }
@@ -12564,65 +12741,6 @@
      "stringUnit": {
       "state": "translated",
       "value": "我們不收集任何資料"
-     }
-    }
-   }
-  },
-  "What is due next": {
-   "extractionState": "manual",
-   "localizations": {
-    "es-419": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Lo próximo que vence"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Lo próximo que vence"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "O que vence a seguir"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "次の予定"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Was als Nächstes ansteht"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "La prochaine échéance"
-     }
-    },
-    "it": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "La prossima scadenza"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "다가오는 일정"
-     }
-    },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "下一個到期的事項"
      }
     }
    }

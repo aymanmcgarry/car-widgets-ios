@@ -17,4 +17,4 @@ Name: Carglance (the owner picked it on Dec 24, 2026). Needs iOS 26.
 - Try it on a real iPhone, on an iPad and in a car.
 - Widgets never mention prices or Plus. Apple does not allow it.
 
-The Sora font is under the SIL Open Font License (`Shared/Fonts/Sora-OFL.txt`). The sample car is our own drawing.
+The Sora font is under the SIL Open Font License (`Shared/Fonts/Sora-OFL.txt`). The sample car is a photo by [Bill Abbott](https://www.flickr.com/photos/wbaiv/34522220696/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with the background and every badge removed.

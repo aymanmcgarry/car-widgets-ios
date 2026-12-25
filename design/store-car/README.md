@@ -1,4 +1,5 @@
-The car in the App Store pictures. It is not part of the app: only the picture tests open it (`UITests/StoreTests.swift`).
+The car in the App Store pictures and, as `SampleCar`, in the app itself.
 
-Photo: "Audi S3" by Rocking Cars, https://www.flickr.com/photos/rockingcars/19522137778, CC BY 2.0
-(https://creativecommons.org/licenses/by/2.0/). Changed: cropped, badges and number plate removed, background removed in `cutout.webp`.
+Photo by Bill Abbott, https://www.flickr.com/photos/wbaiv/34522220696/, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Changed: badges removed, windows darkened, red brightened, sky and road extended. Background removed in `cutout.webp`.
+The credit is in the app under Settings and at https://jobcatcherapp.com/credits.

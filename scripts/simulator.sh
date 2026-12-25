@@ -38,6 +38,10 @@ if [ "$SET" = ios26 ]; then
   run iphone-se "iPhone SE (3rd generation)" iOS-26-2 900 $TOUR || FAILED=1
   # Pictures for the store page and the website, with the car from design/store-car.
   TEST_RUNNER_STORE_CAR="$PWD/design/store-car" run store "iPhone 17" iOS-26-2 600 -only-testing:CarglanceUITests/StoreTests || FAILED=1
+  # The first iOS the app runs on, when this Mac has it.
+  if xcrun simctl create oldest "iPhone 17" com.apple.CoreSimulator.SimRuntime.iOS-26-0; then
+    run ios26-0 "iPhone 17" iOS-26-0 600 $TOUR/testEveryScreen $TOUR/testNewPersonLooksAroundThenPicksAPhoto || FAILED=1
+  else echo "RESULT ios26-0: NOT CHECKED, this Mac has:"; xcrun simctl list runtimes; fi
   scripts/check_release.sh || FAILED=1
 else
   run iphone17 "iPhone 17" iOS-27-2 2400 -skip-testing:CarglanceUITests/StoreTests -skip-testing:CarglanceTests/PurchaseTests $BUY || FAILED=1

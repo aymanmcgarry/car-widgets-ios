@@ -23,7 +23,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | The clock is right, in the phone's 12 or 24 hour style | `RulesTests.testClockFollowsTheTimeStyle`, `RulesTests.testClockUpdatesOnTheMinute`. Phone: over a day |
 | Dates counts whole days, says Today, then counts how late something is, or the days since a trip | `RulesTests.testCountdownCountsWholeDays`, `RulesTests.testCountdownUpdatesAtMidnight`, `RulesTests.testTheRingFillsOverTheLastThirtyDays` |
 | The date stays the same when traveling, and on phones with another calendar | `RulesTests.testTheDayStaysTheSameWhenTraveling`, `TourTests.testOtherPlaces` |
-| Dates shows what is due next. Something that comes back stays until “Done”, then moves to its next time. A trip makes way once it is over | `RulesTests.testTheWidgetShowsWhatIsDueNext`, `RulesTests.testDoneMovesADateToItsNextTime`, `TourTests.testDates` |
+| Dates shows what is due next. Something that comes back stays until “Mark as done”, then moves to its next time. A trip makes way once it is over | `RulesTests.testTheWidgetShowsWhatIsDueNext`, `RulesTests.testDoneMovesADateToItsNextTime`, `TourTests.testDates` |
 | Any name or title fits in its widget | `FaceTests.testOddWordsStayInside` |
 | The four car steps and four phone steps are right | `TourTests.testEveryScreen` shows them. Phone: follow them |
 
@@ -67,6 +67,9 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | “The app only sees the photos you pick. Cutting out your car happens on your iPhone, and nothing is uploaded.” | `SavingTests.testTheOnlyPermissionIsSavingAPicture`, `check_promises.py` |
 | “Use Delete everything I made in Settings, or delete the app, and it is all gone.” | `SavingTests.testDeletingEverythingRemovesTheFilesAndKeepsPlus`. Phone: P21 |
 | “Save my pictures” is free, also after Plus ends | `SavingTests.testEveryPictureCanBeSavedWithoutPlus`, `TourTests.testEveryScreen`. Phone: save one to Photos |
+| “Save my dates and car name” gives everything typed as plain text, free, also after Plus ends | `SavingTests.testDatesAndNameCanBeSavedWithoutPlus`, `TourTests.testEveryScreen` |
+| “Sample car photo by Bill Abbott, CC BY 4.0, edited” credits the photo the app starts with. No car maker's name or badge shows | `TourTests.testEveryScreen` shows it |
+| Without a date, Dates says “Add a date” and shows no made-up deadline | `TourTests.testNewPersonLooksAroundThenPicksAPhoto` |
 | Works offline, except buying | `check_promises.py`, `TourTests.testNoStore`. Phone: P9 |
 | No prices or selling in widgets | `check_promises.py`, `check_release.sh` |
 | Nothing made for testing is in the version customers get | `check_release.sh` |
