@@ -1,0 +1,3 @@
+run 1: every screen in Arabic, and what run 19 of version 1 did not get to
+run 2: room for the title on the main screen from right to left, and the test steps read the marks around inserted words
+run 3: only what changed: Cancel in the questions before deleting, room next to the Plus column, the Arabic check on the two devices where a step got lost

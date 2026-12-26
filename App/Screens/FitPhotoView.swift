@@ -1,0 +1,183 @@
+import SwiftUI
+
+struct FitPhotoView: View {
+    let draft: DraftPhoto
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var look: PhotoLook
+    @State private var start: PhotoLook?
+    /// The time of day the preview shows, for the sky that follows the clock.
+    @State private var part = DayPart(at: .now)
+    @State private var saving = false
+    @State private var failed = false
+    @State private var showsPlus = false
+
+    init(draft: DraftPhoto) {
+        self.draft = draft
+        _look = State(initialValue: draft.look ?? PhotoLook(scene: draft.cutout == nil ? nil : .night, glow: draft.suggestedGlow))
+    }
+
+    private var needsPlus: Bool { !model.setup.hasPlus && look.scene?.needsPlus == true }
+
+    var body: some View {
+        Page(title: String(localized: "Fit your photo")) {
+            VStack(spacing: 14) {
+                picture
+                Text("Drag or pinch to fit").font(.sora(17)).foregroundStyle(Color.soft)
+                VStack(alignment: .leading, spacing: 16) {
+                    if draft.cutout == nil {
+                        Text("No car was found in this photo, so your background stays. A photo of the whole car works best.")
+                            .font(.sora(15)).foregroundStyle(Color.soft)
+                    } else {
+                        Text("Scene").font(.sora(17, .semibold)).accessibilityAddTraits(.isHeader)
+                        scenes
+                        if look.scene == .sky { times }
+                    }
+                    Color.line.frame(height: 1)
+                    Text("Glow color").font(.sora(17, .semibold))
+                    GlowPicker(glow: $look.glow)
+                }
+                .padding(18).background(Color.card, in: .rect(cornerRadius: 24))
+            }
+            .padding(.top, 8)
+        } footer: {
+            VStack(spacing: 12) {
+                if needsPlus {
+                    Text("This scene is part of Plus. Night glow and Live sky are free.").font(.sora(15)).foregroundStyle(Color.soft).multilineTextAlignment(.center)
+                    Button("Use it with Plus") { model.wanted = .photo; showsPlus = true }.buttonStyle(MainButton(fill: Glow.pink.color))
+                } else {
+                    Button(saving ? "Saving" : "Looks good") { save() }.buttonStyle(MainButton()).disabled(saving)
+                }
+            }
+        }
+        .onChange(of: look.scene == nil) {
+            look.zoom = 1
+            look.offset = .zero
+        }
+        .roomForTheClock()
+        .textSizeLimit()
+        .fullScreenCover(isPresented: $showsPlus) { PlusView() }
+        .onChange(of: model.setup.hasPlus) { _, isOn in
+            // They paid for this scene, so it goes straight onto the widget.
+            if isOn, showsPlus { showsPlus = false; save() }
+        }
+        .alert("The photo could not be saved", isPresented: $failed) { Button("OK") {} } message: {
+            Text("Your iPhone may be out of space.")
+        }
+    }
+
+    private var scenes: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(alignment: .top, spacing: 12) {
+                scene(nil, String(localized: "My own")) {
+                    Image(uiImage: draft.photo).resizable().scaledToFill()
+                }
+                ForEach(Backdrop.allCases) { backdrop in
+                    scene(backdrop, backdrop.title) { SceneTile(scene: backdrop, car: draft, glow: look.glow) }
+                }
+            }
+            .padding(.horizontal, 18).padding(.vertical, 4)
+        }
+        .padding(.horizontal, -18)
+    }
+
+    /// Lets people see the whole day before they choose this scene.
+    private var times: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("The sky over your car follows the time of day.").font(.sora(15)).foregroundStyle(Color.soft)
+            HStack(spacing: 6) {
+                ForEach(DayPart.allCases) { time in
+                    Button { part = time } label: {
+                        Text(time.title).font(.sora(14, .semibold)).foregroundStyle(part == time ? Color.night : Color.ink)
+                            .lineLimit(1).minimumScaleFactor(0.6).padding(.horizontal, 4)
+                            .frame(maxWidth: .infinity, minHeight: 44).background(part == time ? Color.ink : Color.chip, in: .rect(cornerRadius: 12))
+                    }
+                    .buttonStyle(.plain).accessibilityAddTraits(part == time ? .isSelected : [])
+                }
+            }
+        }
+    }
+
+    private func scene(_ scene: Backdrop?, _ name: String, @ViewBuilder picture: () -> some View) -> some View {
+        let chosen = look.scene == scene, locked = scene?.needsPlus == true && !model.setup.hasPlus
+        return Button { look.scene = scene } label: {
+            VStack(spacing: 8) {
+                Color.clear.frame(width: 84, height: 84).overlay { picture() }.clipShape(.rect(cornerRadius: 20, style: .continuous))
+                    .overlay { RoundedRectangle(cornerRadius: 23, style: .continuous).stroke(Color.ink, lineWidth: 2.5).padding(-4).opacity(chosen ? 1 : 0) }
+                HStack(spacing: 4) {
+                    if locked { Image(systemName: "lock").font(.system(size: 11, weight: .semibold)) }
+                    Text(name).font(.sora(14, .semibold)).multilineTextAlignment(.center)
+                }
+            }
+            .frame(width: 92).contentShape(.rect)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(locked ? String(localized: "\(name), part of Plus") : name)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(chosen ? .isSelected : [])
+    }
+
+    private var picture: some View {
+        GeometryReader { box in
+            let side = box.size.width
+            Canvas { context, size in
+                context.withCGContext { PhotoScene.draw(draft, look: look, in: $0, side: size.width, part: part) }
+            }
+            .clipShape(.rect(cornerRadius: 18))
+            .highPriorityGesture(fitting(side: side))
+        }
+        .environment(\.layoutDirection, .leftToRight)  // the photo follows the finger in every language
+        .aspectRatio(1, contentMode: .fit)
+        .overlay { Corners().stroke(Color.ink, style: StrokeStyle(lineWidth: 5, lineCap: .round)).padding(-3).allowsHitTesting(false) }
+        .padding(.horizontal, 36)  // small enough that scenes and colors show below it
+        .accessibilityElement().accessibilityLabel("Your photo in the widget")
+        .accessibilityAdjustableAction { direction in
+            look.zoom *= direction == .increment ? 1.15 : 1 / 1.15
+            look = look.kept(inside: draft)
+        }
+    }
+
+    private func fitting(side: CGFloat) -> some Gesture {
+        DragGesture(minimumDistance: 1).simultaneously(with: MagnifyGesture())
+            .onChanged { value in
+                let from = start ?? look
+                start = from
+                var next = look
+                next.zoom = from.zoom * (value.second?.magnification ?? 1)
+                let move = value.first?.translation ?? .zero
+                next.offset = CGSize(width: from.offset.width + move.width / side, height: from.offset.height + move.height / side)
+                look = next.kept(inside: draft)
+            }
+            .onEnded { _ in start = nil }
+    }
+
+    private func save() {
+        guard !saving else { return }
+        saving = true
+        Task {
+            if await model.addPhoto(draft, look: look) {
+                model.started = true
+                model.path = []
+                dismiss()
+            } else {
+                failed = true
+            }
+            saving = false
+        }
+    }
+}
+
+private struct Corners: Shape {
+    func path(in box: CGRect) -> Path {
+        var path = Path()
+        let radius: CGFloat = 20, reach: CGFloat = 34
+        for (x, y, dx, dy) in [(box.minX, box.minY, 1.0, 1.0), (box.maxX, box.minY, -1, 1),
+                               (box.minX, box.maxY, 1, -1), (box.maxX, box.maxY, -1, -1)] as [(CGFloat, CGFloat, CGFloat, CGFloat)] {
+            path.move(to: CGPoint(x: x, y: y + reach * dy))
+            path.addLine(to: CGPoint(x: x, y: y + radius * dy))
+            path.addQuadCurve(to: CGPoint(x: x + radius * dx, y: y), control: CGPoint(x: x, y: y))
+            path.addLine(to: CGPoint(x: x + reach * dx, y: y))
+        }
+        return path
+    }
+}

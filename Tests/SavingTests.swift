@@ -1,0 +1,229 @@
+import XCTest
+@testable import Carglance
+
+/// What is saved on the phone, and what happens when it is damaged or full.
+@MainActor
+final class SavingTests: XCTestCase {
+    private let picture = UIGraphicsImageRenderer(size: CGSize(width: 300, height: 300)).jpegData(withCompressionQuality: 0.8) {
+        UIColor.gray.setFill(); $0.fill(CGRect(x: 0, y: 0, width: 300, height: 300))
+    }
+    private var draft: DraftPhoto { DraftPhoto(photo: UIImage(data: picture)!, cutout: nil, suggestedGlow: .pink) }
+
+    override func setUp() async throws { clear() }
+    override func tearDown() async throws { clear() }
+
+    private func clear() {
+        for file in (try? FileManager.default.contentsOfDirectory(at: Store.folder, includingPropertiesForKeys: nil)) ?? []
+        where ["jpg", "png"].contains(file.pathExtension) || file.lastPathComponent.hasPrefix("look-") { try? FileManager.default.removeItem(at: file) }
+        Store.save(Setup())
+    }
+    private func add(_ model: AppModel) async {
+        let saved = await model.addPhoto(draft, look: PhotoLook(scene: nil, glow: .sky))
+        XCTAssertTrue(saved)
+    }
+
+    func testEverythingComesBack() {
+        var setup = Setup(hasPlus: true, carName: "Midnight", photos: ["a"], glow: .mint, widgetGlow: ["name": .sky], clockStyle: .bar)
+        setup.dates = [CarDate(title: "Registration", day: Day(.now), repeats: .year)]
+        Store.save(setup)
+        XCTAssertEqual(Store.load(), setup)
+    }
+
+    func testPlusOpensByItselfOnlyWhenNobodyIsBusy() {
+        let model = AppModel(), old = (model.started, model.sawPlus)
+        defer { (model.started, model.sawPlus) = old }
+        model.sawPlus = false
+        model.started = false
+        XCTAssertFalse(model.mayShowPlusOnce, "Not during the first steps")
+        model.started = true
+        XCTAssertTrue(model.mayShowPlusOnce)
+        model.path = [.place]
+        XCTAssertFalse(model.mayShowPlusOnce, "Not while they are on another page")
+        model.path = []
+        model.draft = draft
+        XCTAssertFalse(model.mayShowPlusOnce, "Not while they fit a photo")
+        model.draft = nil
+        model.update { $0.hasPlus = true }
+        XCTAssertFalse(model.mayShowPlusOnce, "Not for people who pay")
+        model.update { $0.hasPlus = false }
+        model.sawPlus = true
+        XCTAssertFalse(model.mayShowPlusOnce, "Not twice")
+    }
+
+    func testTheRatingQuestionComesOnceAfterTheThirdThingTheyFinish() async {
+        let model = AppModel(), old = (model.started, model.sawPlus, model.finishedCount, model.askedForRating)
+        defer { (model.started, model.sawPlus, model.finishedCount, model.askedForRating) = old }
+        (model.started, model.sawPlus, model.finishedCount, model.askedForRating) = (true, true, 0, false)
+        await add(model)
+        XCTAssertFalse(model.mayAskForRating, "Not after the first photo")
+        let date = CarDate(title: "Oil change", day: Day(.now), repeats: .halfYear)
+        model.update { $0.keep(date) }
+        model.finish(date.id)
+        XCTAssertFalse(model.mayAskForRating)
+        model.finish(date.id)
+        XCTAssertTrue(model.mayAskForRating)
+        XCTAssertEqual(model.justFinished, 3)
+        model.sawPlus = false
+        XCTAssertFalse(model.mayAskForRating, "Plus may still open by itself")
+        model.sawPlus = true
+        model.openedPlus = true
+        XCTAssertFalse(model.mayAskForRating, "Not next to Plus")
+        model.openedPlus = false
+        model.draft = draft
+        XCTAssertFalse(model.mayAskForRating, "Not while they fit a photo")
+        model.draft = nil
+        model.askedForRating = true
+        XCTAssertFalse(model.mayAskForRating, "Not twice")
+    }
+
+    func testASkyThatFollowsTheClockKeepsAPictureForEachTime() async throws {
+        let model = AppModel()
+        let car = DraftPhoto(photo: UIImage(data: picture)!, cutout: Hero.sample.cutout, suggestedGlow: .pink)
+        let isSaved = await model.addPhoto(car, look: PhotoLook(scene: .sky))
+        XCTAssertTrue(isSaved)
+        let name = try XCTUnwrap(model.setup.photos.first)
+        let midnight = Calendar.here.startOfDay(for: .now)
+        let shown = [6, 12, 18, 20, 23].compactMap { hour in
+            Calendar.here.date(bySettingHour: hour, minute: 0, second: 0, of: midnight).flatMap { try? Data(contentsOf: Store.picture(of: name, at: $0)) }
+        }
+        XCTAssertEqual(Set(shown).count, 5)
+        model.removePhoto(name)
+        let left = try FileManager.default.contentsOfDirectory(atPath: Store.folder.path).filter { $0.contains(name) }
+        XCTAssertEqual(left, [], "Every picture is gone")
+    }
+
+    func testDatesAndNameCanBeSavedWithoutPlus() {
+        var setup = Setup(hasPlus: true)
+        XCTAssertEqual(setup.writtenOut, "")
+        setup.carName = "Ruby"
+        setup.keep(CarDate(title: "Road trip", day: Day(year: 2027, month: 8, day: 3)))
+        setup.keep(CarDate(title: "Registration", day: Day(year: 2027, month: 1, day: 5), repeats: .year))
+        setup.hasPlus = false
+        let lines = setup.writtenOut.split(separator: "\n")
+        let written = Day(year: 2027, month: 1, day: 5).date().formatted(date: .long, time: .omitted)  // other calendars have other years
+        XCTAssertEqual(lines.count, 3, "Also the date that only shows with Plus")
+        XCTAssertEqual(lines.first, "Ruby")
+        XCTAssertTrue(lines[1].hasPrefix("Registration: ") && lines[1].contains(written) && lines[1].contains(CarDate.Repeats.year.title))
+        XCTAssertTrue(lines[2].hasPrefix("Road trip: ") && !lines[2].contains("("))
+    }
+
+    func testAHalfWrittenFileKeepsThePhotos() throws {
+        let name = try Store.savePhoto(picture, large: picture)
+        try Data(#"{"hasPlus":true,"carNa"#.utf8).write(to: Store.setupURL)
+        XCTAssertEqual(Store.load().photos, [name])
+    }
+
+    func testFreeReplacesThePhotoAndPlusKeepsTwenty() async {
+        let model = AppModel()
+        await add(model)
+        let first = model.setup.photos
+        await add(model)
+        XCTAssertEqual(model.setup.photos.count, 1)
+        XCTAssertNotEqual(model.setup.photos, first)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: Store.photoURL(first[0]).path))
+        XCTAssertEqual(model.setup.glow, .sky)
+
+        model.update { $0.hasPlus = true }
+        for _ in 1..<Setup.maxPhotos { await add(model) }
+        XCTAssertEqual(model.setup.shownPhotos.count, 20)
+        XCTAssertEqual(Set(model.setup.photos).count, 20)
+        XCTAssertTrue(model.setup.photos.allSatisfy { FileManager.default.fileExists(atPath: Store.photoURL($0).path) })
+
+        let start = Date.now
+        XCTAssertEqual(AppModel().setup.photos.count, 20)
+        XCTAssertLessThan(Date.now.timeIntervalSince(start), 2)
+    }
+
+    func testTheSceneCanBeChangedLater() async throws {
+        let model = AppModel()
+        model.update { $0.hasPlus = true }
+        let cutout = UIGraphicsImageRenderer(size: CGSize(width: 200, height: 80)).image { UIColor.red.setFill(); $0.fill(CGRect(x: 20, y: 20, width: 160, height: 50)) }
+        let first = DraftPhoto(photo: UIImage(data: picture)!, cutout: cutout, suggestedGlow: .pink)
+        await add(model)
+        let saved = await model.addPhoto(first, look: PhotoLook(scene: .night, glow: .mint, zoom: 1.4))
+        XCTAssertTrue(saved)
+        let names = model.setup.photos
+
+        await model.change(names[0], scene: .rain)
+        let opened = try XCTUnwrap(model.draft)
+        XCTAssertEqual(opened.look, PhotoLook(scene: .rain, glow: .mint, zoom: 1.4))
+        XCTAssertNotNil(opened.cutout)
+        let changed = await model.addPhoto(opened, look: opened.look!)
+        XCTAssertTrue(changed)
+        XCTAssertEqual(model.setup.photos.count, 2, "It takes the place of the old one")
+        XCTAssertEqual(model.setup.photos[1], names[1])
+        XCTAssertFalse(FileManager.default.fileExists(atPath: Store.photoURL(names[0]).path))
+    }
+
+    func testARefundKeepsEverythingThePersonMade() {
+        let model = AppModel()
+        model.update { $0 = Setup(hasPlus: true, carName: "Midnight", photos: ["a", "b"], clockStyle: .dial) }
+        model.update { $0.hasPlus = false }
+        XCTAssertEqual(Store.load().photos, ["a", "b"])
+        XCTAssertEqual(Store.load().carName, "Midnight")
+        XCTAssertEqual(model.setup.shownPhotos, ["a"])
+        model.update { $0.hasPlus = true }
+        XCTAssertEqual(model.setup.shownPhotos, ["a", "b"])
+        XCTAssertEqual(model.setup.shownClockStyle, .dial)
+    }
+
+    /// The setup file cannot be written, like on a phone without any space left.
+    func testAFullPhoneSaysSoAndKeepsWhatWasThere() async throws {
+        let model = AppModel()
+        await add(model)
+        let before = model.setup, files = FileManager.default
+        try files.removeItem(at: Store.setupURL)
+        try files.createDirectory(at: Store.setupURL.appendingPathComponent("in the way"), withIntermediateDirectories: true)
+        defer { try? files.removeItem(at: Store.setupURL) }
+
+        let saved = await model.addPhoto(draft, look: PhotoLook(scene: nil, glow: .mint))
+        XCTAssertFalse(saved)
+        XCTAssertEqual(model.setup, before)
+        XCTAssertTrue(files.fileExists(atPath: Store.photoURL(before.photos[0]).path), "The old photo is still there")
+        XCTAssertEqual(try files.contentsOfDirectory(atPath: Store.folder.path).filter { $0.hasPrefix("photo-") }.count, 1)
+
+        XCTAssertFalse(model.couldNotSave)
+        model.update { $0.carName = "Midnight" }
+        XCTAssertTrue(model.couldNotSave)
+    }
+
+    func testLooksFromVersionOneOpen() throws {
+        func open(_ file: String) throws -> PhotoLook { try JSONDecoder().decode(PhotoLook.self, from: Data(file.utf8)) }
+        XCTAssertEqual(try open(#"{"scene":"rain","glow":"mint","zoom":1.4,"offset":[0.1,-0.2]}"#),
+                       PhotoLook(scene: .rain, glow: .mint, zoom: 1.4, offset: CGSize(width: 0.1, height: -0.2)))
+        XCTAssertNil(try open(#"{"glow":"mint","zoom":1,"offset":[0,0]}"#).scene, "Their own background")
+        XCTAssertEqual(try open(#"{"scene":"no such scene"}"#), PhotoLook())
+        let own = PhotoLook(scene: nil, glow: .sky, zoom: 2)
+        XCTAssertEqual(try JSONDecoder().decode(PhotoLook.self, from: JSONEncoder().encode(own)), own)
+    }
+
+    /// Also the photos that only show with Plus.
+    func testEveryPictureCanBeSavedWithoutPlus() async throws {
+        let model = AppModel()
+        model.update { $0.hasPlus = true }
+        await add(model)
+        await add(model)
+        model.update { $0.hasPlus = false }
+        XCTAssertEqual(model.setup.photos.count, 2)
+        for name in model.setup.photos { XCTAssertNotNil(UIImage(contentsOfFile: Store.largePhotoURL(name).path)) }
+    }
+
+    func testDeletingEverythingRemovesTheFilesAndKeepsPlus() async throws {
+        let model = AppModel()
+        await add(model)
+        model.update { $0.hasPlus = true; $0.carName = "Midnight"; $0.dates = [CarDate(title: "Registration", day: Day(.now))] }
+        XCTAssertTrue(model.hasMadeSomething)
+        model.deleteEverything()
+        XCTAssertFalse(model.hasMadeSomething)
+        XCTAssertEqual(Store.load(), Setup(hasPlus: true))
+        let left = try FileManager.default.contentsOfDirectory(atPath: Store.folder.path).filter { file in ["photo-", "large-", "source-", "cutout-", "look-"].contains { file.hasPrefix($0) } }
+        XCTAssertEqual(left, [])
+    }
+
+    /// Only for putting a finished picture in the photo library, when the person chooses that.
+    func testTheOnlyPermissionIsSavingAPicture() throws {
+        let info = try XCTUnwrap(Bundle.main.infoDictionary)
+        XCTAssertEqual(info.keys.filter { $0.hasSuffix("UsageDescription") }, ["NSPhotoLibraryAddUsageDescription"])
+        XCTAssertEqual(Bundle.main.bundleIdentifier, "com.carglance.app")
+    }
+}

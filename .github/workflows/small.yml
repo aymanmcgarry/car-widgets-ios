@@ -1,0 +1,39 @@
+name: Small
+# Small sets of tests on a Mac. Each line of ci/small-run.txt is one set and the reason for it.
+# They run one after the other and wait for the other Mac runs of this app.
+on:
+  push:
+    paths: [ci/small-run.txt]
+permissions:
+  contents: read
+concurrency:
+  group: mac
+  cancel-in-progress: false
+jobs:
+  sets:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.read.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: read
+        run: |
+          cut -d: -f1 ci/small-run.txt | jq -Rnc '[inputs | select(. != "")
+            | {set: ., mac: (if startswith("ios27") then "xcode-27" else "macos-15" end),
+               xcode: (if startswith("ios27") then "Xcode_27.2" else "Xcode_26.2" end)}] | "list=" + tojson' -r >> "$GITHUB_OUTPUT"
+  test:
+    needs: sets
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include: ${{ fromJSON(needs.sets.outputs.list) }}
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo xcode-select -s /Applications/${{ matrix.xcode }}.app
+      - run: scripts/simulator.sh ${{ matrix.set }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "out-${{ matrix.set }}", path: out, retention-days: 7 }

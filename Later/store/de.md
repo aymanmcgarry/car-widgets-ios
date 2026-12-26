@@ -1,0 +1,46 @@
+# de
+
+Draft, not live. A fluent reader checks the payment lines first.
+
+**Name:** Auto-Widgets: Carglance
+**Subtitle:** Autofoto, Uhr & Kfz-Termine
+**Keywords:** fahrzeug,display,cockpit,armaturenbrett,garage,hauptuntersuchung,ölwechsel,versicherung,design,neon
+**Plans:** Plus, jährlich · Plus, monatlich
+**Plan text:** Alle 4 Widgets und jeden Monat etwas Neues
+
+## Picture captions
+1. Dein Auto auf deinem Autodisplay
+2. Ein Foto. Für dich ausgeschnitten.
+3. Von früh bis spät, ganz von selbst
+4. Wissen, was als Nächstes ansteht
+5. Eine Uhr, die zu deinem Auto passt
+6. Dein Foto bleibt auf dem iPhone
+
+## Description
+Bring dein eigenes Auto auf dein Autodisplay.
+
+Wähle ein Foto. Carglance schneidet dein Auto auf dem iPhone aus und macht daraus ein Widget für das Autodisplay und den Home-Bildschirm. Nichts wird hochgeladen.
+
+LIVE-HIMMEL, KOSTENLOS
+Dein Auto steht unter einem Himmel, der der Tageszeit folgt: Morgen, Tag, Abendrot, Dämmerung und Nacht. Er wechselt von selbst, auch wenn die App geschlossen ist.
+
+KOSTENLOS
+• Ein Widget mit deinem eigenen Auto, in 2 Szenen und 6 Leuchtfarben
+• Eine Uhr, die sich über den Tag füllt
+• 1 Termin, zum Beispiel die Hauptuntersuchung. Zählt die Tage und zeigt, wenn er überfällig ist
+• Keine Werbung, kein Konto, kein Zeitlimit
+
+PLUS
+• 3 weitere Szenen und 7 weitere Uhrenstile
+• 20 Termine: Hauptuntersuchung, Versicherung, Ölwechsel, Kfz-Steuer, Reisen
+• 20 Fotos, die sich stündlich abwechseln
+• Ein Widget mit dem Namen deines Autos und eine Farbe für jedes Widget
+• Jeden Monat 1 neue Szene und 1 neuer Uhrenstil
+Probier Szenen, Uhren und Namen in der App aus, bevor du zahlst.
+
+Plus wird monatlich oder jährlich bezahlt. Es verlängert sich, bis du in den Einstellungen deines Apple Accounts kündigst. Wenn es endet, bleiben deine Fotos, und die kostenlosen Widgets funktionieren weiter.
+
+Benötigt iOS 26 oder neuer. Funktioniert mit CarPlay, in Autos, die es haben.
+
+Bedingungen: https://jobcatcherapp.com/terms
+Datenschutz: https://jobcatcherapp.com/privacy/carglance

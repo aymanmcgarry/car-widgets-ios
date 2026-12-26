@@ -1,0 +1,464 @@
+import Foundation
+
+/// Words people see, in their own language once the app has it. Without a translation they stay as written.
+func localized(_ english: String) -> String { Bundle.main.localizedString(forKey: english, value: nil, table: nil) }
+
+/// The same for words after a number. Arabic has other words after 2, 3 and 12.
+func localized(_ english: String, after count: Int) -> String {
+    let form = switch count % 100 {
+    case 2 where count == 2: "two"
+    case 3...10: "few"
+    case 11...99: "many"
+    default: "other"
+    }
+    return Bundle.main.localizedString(forKey: "\(english)|\(form)", value: localized(english), table: nil)
+}
+
+/// A number the way this person writes it: 7, or ٧ in Saudi Arabia.
+func digits(_ number: Int, atLeast length: Int = 1, locale: Locale = .current) -> String {
+    number.formatted(.number.grouping(.never).precision(.integerLength(length...)).locale(locale))
+}
+
+enum WidgetKindID: String, Codable, CaseIterable, Identifiable {
+    case photo, clock, dates, name
+
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .photo: localized("Photo")
+        case .clock: localized("Clock")
+        case .dates: localized("Dates")
+        case .name: localized("Name")
+        }
+    }
+    var needsPlus: Bool { self == .name }
+}
+
+enum ClockStyle: String, Codable, CaseIterable, Identifiable {
+    case ring, dial, digits, bar, date
+    // One more in every monthly update, see Drop.
+    case gauge, flip, orbit
+
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .ring: localized("Ring")
+        case .dial: localized("Dial")
+        case .digits: localized("Digits")
+        case .bar: localized("Bar")
+        case .date: localized("Date")
+        case .gauge: localized("Gauge")
+        case .flip: localized("Flip")
+        case .orbit: localized("Orbit")
+        }
+    }
+    var needsPlus: Bool { self != .ring }
+}
+
+/// What is behind the car in a photo widget.
+enum Backdrop: String, Codable, CaseIterable, Identifiable {
+    case night, sky, aurora, rain, grid
+
+    var id: String { rawValue }
+    /// Free scenes: the first one, and the sky that follows the clock (owner, December 24, 2026).
+    var needsPlus: Bool { self != .night && self != .sky }
+    var title: String {
+        switch self {
+        case .night: localized("Night glow")
+        case .sky: localized("Live sky")
+        case .aurora: localized("Northern lights")
+        case .rain: localized("City rain")
+        case .grid: localized("Neon grid")
+        }
+    }
+}
+
+/// The time of day, for the scene whose sky follows the clock.
+enum DayPart: String, CaseIterable, Identifiable {
+    case dawn, day, sunset, dusk, night
+
+    /// The hour each one starts. The night goes on until dawn.
+    private static let starts: [(hour: Int, part: DayPart)] = [(5, .dawn), (8, .day), (17, .sunset), (19, .dusk), (21, .night)]
+
+    init(at date: Date, calendar: Calendar = .here) {
+        let hour = calendar.component(.hour, from: date)
+        self = Self.starts.last { $0.hour <= hour }?.part ?? .night
+    }
+
+    /// The next moments the sky changes.
+    static func changes(after now: Date, count: Int = 5, calendar: Calendar = .here) -> [Date] {
+        let today = calendar.startOfDay(for: now)
+        let all = (0...(count / 5 + 1)).flatMap { days in
+            starts.compactMap { start in
+                calendar.date(byAdding: .day, value: days, to: today).flatMap { calendar.date(bySettingHour: start.hour, minute: 0, second: 0, of: $0) }
+            }
+        }
+        return Array(all.filter { $0 > now }.prefix(count))
+    }
+
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .dawn: localized("Dawn")
+        case .day: localized("Day")
+        case .sunset: localized("Sunset")
+        case .dusk: localized("Dusk")
+        case .night: localized("Night")
+        }
+    }
+}
+
+/// What one monthly update adds to Plus: a scene and a clock style. Only what is in this version is listed here.
+/// The next ones wait in the Later folder, which is not part of the app.
+struct Drop: Identifiable, Equatable {
+    let scene: Backdrop
+    let clock: ClockStyle
+
+    var id: String { scene.rawValue }
+
+    /// Newest first.
+    static let all = [
+        Drop(scene: .aurora, clock: .gauge),
+        Drop(scene: .rain, clock: .flip),
+        Drop(scene: .grid, clock: .orbit),
+    ]
+    static let newest = all[0]
+}
+
+/// What Apple last said about someone's plan.
+struct PlanNews: Equatable {
+    var paidUntil: Date
+    /// Goes on by itself until Apple says otherwise, also while the phone is offline.
+    var renews = true
+    /// The money went back, or it was never paid because a parent said no.
+    var isRefunded = false
+    /// The card failed. Apple keeps trying, and may give some extra days.
+    var cardFailed = false
+    var extraDaysUntil: Date?
+    /// The card failed and there are no extra days. iOS 27 then still names an end a month away, but that month was never paid.
+    var isUnpaid = false
+
+    /// The moment Plus stops. Nil when no end is known.
+    var end: Date? {
+        if isRefunded || isUnpaid { return .distantPast }
+        if let extraDaysUntil { return extraDaysUntil }
+        return renews && !cardFailed ? nil : paidUntil
+    }
+    func apply(to setup: inout Setup, now: Date = .now) {
+        setup.hasPlus = end.map { $0 > now } ?? true
+        setup.plusEnds = setup.hasPlus ? end : nil
+    }
+}
+
+/// Everything a person has set up. Saved as one small file on the phone.
+struct Setup: Codable, Equatable {
+    static let maxPhotos = 20
+    static let maxDates = 20
+    /// Goes up when the saved file changes shape. Then `init(from:)` brings older files up to date.
+    static let currentVersion = 1
+
+    var version = currentVersion
+
+    var hasPlus = false
+    /// Set once Plus is known to stop, for example after canceling.
+    var plusEnds: Date?
+    var carName = ""
+    var photos: [String] = []
+    var glow = Glow.pink
+    var widgetGlow: [String: Glow] = [:]
+    var clockStyle = ClockStyle.ring
+    var dates: [CarDate] = []
+
+    /// The setup as it counts at a moment. Plus with an end date stops by itself, also in a widget while the app is closed.
+    func counted(at date: Date) -> Setup {
+        var setup = self
+        if let plusEnds, plusEnds <= date { setup.hasPlus = false }
+        return setup
+    }
+
+    // The rules for free and Plus live here, so the app and the widgets always agree.
+
+    var shownPhotos: [String] { hasPlus ? photos : Array(photos.prefix(1)) }
+    var shownDates: [CarDate] { hasPlus ? dates : Array(dates.prefix(1)) }
+    var canAddDate: Bool { dates.count < (hasPlus ? Self.maxDates : 1) }
+    var shownClockStyle: ClockStyle { hasPlus ? clockStyle : .ring }
+
+    func glow(for kind: WidgetKindID) -> Glow {
+        guard hasPlus else { return glow }
+        if let own = widgetGlow[kind.rawValue] { return own }
+        switch kind {
+        case .dates: return .sky
+        case .name: return .violet
+        case .photo, .clock: return glow
+        }
+    }
+    /// Without Plus, one color is used everywhere.
+    mutating func setGlow(_ value: Glow, for kind: WidgetKindID) {
+        if hasPlus { widgetGlow[kind.rawValue] = value } else { glow = value }
+    }
+    func isLocked(_ kind: WidgetKindID) -> Bool { kind.needsPlus && !hasPlus }
+
+    /// Widgets with nothing to show until the person fills them in.
+    func isUnset(_ kind: WidgetKindID) -> Bool {
+        switch kind {
+        case .dates: shownDates.isEmpty
+        case .name: carName.isEmpty
+        case .photo, .clock: false
+        }
+    }
+
+    /// The date the widget shows. Something that comes back stays first until it is done. A trip makes way once it is over.
+    func nextDate(at now: Date, calendar: Calendar = .here) -> CarDate? {
+        let today = calendar.startOfDay(for: now)
+        func start(_ date: CarDate) -> Date { date.day.date(calendar: calendar) }
+        let open = shownDates.filter { $0.repeats != .never || start($0) >= today }
+        return open.min { start($0) < start($1) } ?? shownDates.max { start($0) < start($1) }
+    }
+
+    /// Adds a date, or saves a changed one in its place.
+    mutating func keep(_ date: CarDate) {
+        if let place = dates.firstIndex(where: { $0.id == date.id }) { dates[place] = date } else if canAddDate { dates.append(date) }
+    }
+    /// Moves a date to its next time, or takes it off the list when it does not come back.
+    mutating func finish(_ id: UUID, at now: Date = .now, calendar: Calendar = .here) {
+        guard let place = dates.firstIndex(where: { $0.id == id }) else { return }
+        if let next = dates[place].next(after: now, calendar: calendar) { dates[place] = next } else { dates.remove(at: place) }
+    }
+
+    /// The photo to show at a given time. Photos take turns, one an hour.
+    func photo(at date: Date) -> String? {
+        let list = shownPhotos
+        guard !list.isEmpty else { return nil }
+        let hour = Int(date.timeIntervalSinceReferenceDate / 3600)
+        return list[((hour % list.count) + list.count) % list.count]
+    }
+}
+
+extension Setup {
+    private enum CodingKeys: String, CodingKey {
+        case version, hasPlus, plusEnds, carName, photos, glow, widgetGlow, clockStyle, dates
+    }
+
+    /// Reads each part by itself, so one damaged or missing part never costs the person the rest.
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        func read<Value: Decodable>(_ key: CodingKeys) -> Value? { try? values.decodeIfPresent(Value.self, forKey: key) }
+        self.init()
+        // There is only version 1 so far, so nothing has to be changed yet.
+        hasPlus = read(.hasPlus) ?? hasPlus
+        plusEnds = read(.plusEnds)
+        carName = read(.carName) ?? carName
+        photos = read(.photos) ?? photos
+        glow = read(.glow) ?? glow
+        widgetGlow = read(.widgetGlow) ?? widgetGlow
+        clockStyle = read(.clockStyle) ?? clockStyle
+        dates = (read(.dates) as [Readable<CarDate>]?)?.compactMap(\.value) ?? dates
+    }
+}
+
+/// One item of a list. A damaged one is left out instead of taking the whole list with it.
+private struct Readable<Value: Decodable>: Decodable {
+    let value: Value?
+    init(from decoder: Decoder) throws { value = try? Value(from: decoder) }
+}
+
+/// A day to remember for the car, such as the next registration.
+struct CarDate: Codable, Equatable, Identifiable {
+    enum Repeats: String, Codable, CaseIterable, Identifiable {
+        case never, halfYear, year, twoYears
+
+        var id: String { rawValue }
+        var title: String {
+            switch self {
+            case .never: localized("Never")
+            case .halfYear: localized("Every 6 months")
+            case .year: localized("Every year")
+            case .twoYears: localized("Every 2 years")
+            }
+        }
+        var months: Int? {
+            switch self {
+            case .never: nil
+            case .halfYear: 6
+            case .year: 12
+            case .twoYears: 24
+            }
+        }
+    }
+
+    var id = UUID()
+    var title: String
+    var day: Day
+    var repeats = Repeats.never
+
+    /// The next time after this one that is still ahead. Nil when it does not come back.
+    func next(after now: Date, calendar: Calendar = .here) -> CarDate? {
+        guard let months = repeats.months else { return nil }
+        let first = day.date(calendar: calendar)
+        // Always counted from the first day, so January 31 does not slowly move to the 28th.
+        for times in 1...1200 {
+            guard let date = calendar.date(byAdding: .month, value: months * times, to: first) else { return nil }
+            if date > now {
+                var next = self
+                next.day = Day(date, calendar: calendar)
+                return next
+            }
+        }
+        return nil
+    }
+}
+
+/// A day on the calendar, such as January 5, 2027. It stays that day when the person travels to another time zone.
+struct Day: Codable, Equatable {
+    let year: Int, month: Int, day: Int
+
+    init(year: Int, month: Int, day: Int) { (self.year, self.month, self.day) = (year, month, day) }
+    init(_ date: Date, calendar: Calendar = .here) {
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        (year, month, day) = (parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+    }
+    func date(calendar: Calendar = .here) -> Date {
+        calendar.date(from: DateComponents(year: year, month: month, day: day)) ?? .now
+    }
+}
+
+extension Calendar {
+    /// Counts days the same way for everyone, also on phones set to another calendar.
+    static var here: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .current
+        return calendar
+    }
+}
+
+/// What the Dates widget says on a given day.
+struct CountdownText: Equatable {
+    let big: String
+    let small: String
+    let progress: Double
+
+    /// Whole days from one to the other, whatever the time of day. Below zero when the day has passed.
+    static func days(to target: Date, now: Date, calendar: Calendar = .here) -> Int {
+        calendar.dateComponents([.day], from: calendar.startOfDay(for: now), to: calendar.startOfDay(for: target)).day ?? 0
+    }
+
+    /// Something that has to be done is late once its day has passed. A trip is simply over.
+    init(to target: Date, now: Date, mustBeDone: Bool = false, calendar: Calendar = .here) {
+        let days = Self.days(to: target, now: now, calendar: calendar)
+        switch days {
+        case 0: (big, small) = (localized("Today"), "")
+        case 1: (big, small) = (digits(1), localized("day to"))
+        case 2...: (big, small) = (digits(days), localized("days to", after: days))
+        case -1: (big, small) = (digits(1), mustBeDone ? localized("day late") : localized("day since"))
+        default: (big, small) = (digits(-days), mustBeDone ? localized("days late", after: -days) : localized("days since", after: -days))
+        }
+        // The ring fills over the last 30 days.
+        progress = days <= 0 ? 1 : max(0.04, 1 - Double(min(days, 30)) / 30)
+    }
+}
+
+/// The time without AM or PM, in the person's own 12 or 24 hour style: 9:41, 21:41.
+func clockParts(_ date: Date, uses24Hours: Bool, calendar: Calendar = .current, locale: Locale = .current) -> (hour: String, minute: String) {
+    let parts = calendar.dateComponents([.hour, .minute], from: date)
+    let hour = parts.hour ?? 0
+    return (uses24Hours ? digits(hour, atLeast: 2, locale: locale) : digits(hour % 12 == 0 ? 12 : hour % 12, locale: locale), digits(parts.minute ?? 0, atLeast: 2, locale: locale))
+}
+
+/// True when the phone is set to 24-hour time.
+func uses24Hours(_ locale: Locale = .current) -> Bool {
+    DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: locale)?.contains("H") == true
+}
+
+/// How much of the day has passed, from 0 to 1.
+func dayProgress(_ date: Date, calendar: Calendar = .current) -> Double {
+    let parts = calendar.dateComponents([.hour, .minute], from: date)
+    return Double((parts.hour ?? 0) * 60 + (parts.minute ?? 0)) / 1440
+}
+
+/// The six colors a person can pick.
+enum Glow: String, Codable, CaseIterable, Identifiable {
+    case pink, orange, violet, sky, mint, white
+
+    var id: String { rawValue }
+    var name: String {
+        switch self {
+        case .pink: localized("Pink")
+        case .orange: localized("Orange")
+        case .violet: localized("Violet")
+        case .sky: localized("Sky")
+        case .mint: localized("Mint")
+        case .white: localized("White")
+        }
+    }
+
+    var hex: UInt32 {
+        switch self {
+        case .pink: 0xFF4FA0
+        case .orange: 0xFF9A4A
+        case .violet: 0x7A5CFF
+        case .sky: 0x38D6FF
+        case .mint: 0x33D6A6
+        case .white: 0xEEF1FF
+        }
+    }
+    /// The second color of the gradient.
+    var partner: UInt32 {
+        switch self {
+        case .pink: 0xFF9A4A
+        case .orange: 0xFF4F7B
+        case .violet: 0xF02C8C
+        case .sky: 0x7A5CFF
+        case .mint: 0x38D6FF
+        case .white: 0xA9B2D8
+        }
+    }
+    /// The two colors behind the name, dark enough for white letters.
+    var nameColors: (UInt32, UInt32) {
+        switch self {
+        case .pink: (0xF02C8C, 0xE0452B)
+        case .orange: (0xE8622A, 0xB83280)
+        case .violet: (0x6A2CF5, 0xF02C8C)
+        case .sky: (0x2F5BF0, 0x0E86C4)
+        case .mint: (0x0B7F6B, 0x1D5FBF)
+        case .white: (0x5A639C, 0x2C2766)
+        }
+    }
+}
+
+extension WidgetKindID {
+    /// When the widget has to redraw, and when iPhone should ask again. Nil means only when something changes.
+    func updates(from now: Date, setup: Setup, calendar: Calendar = .here) -> (dates: [Date], next: Date?) {
+        var (dates, next) = plainUpdates(from: now, setup: setup, calendar: calendar)
+        // The widget goes back to the free look at the moment Plus stops.
+        if setup.hasPlus, let ends = setup.plusEnds, ends > now, next.map({ ends <= $0 }) ?? true {
+            if !dates.contains(ends) { dates = (dates + [ends]).sorted() }
+            next = next ?? ends
+        }
+        return (dates, next)
+    }
+
+    private func plainUpdates(from now: Date, setup: Setup, calendar: Calendar) -> (dates: [Date], next: Date?) {
+        switch self {
+        case .clock:
+            let minute = calendar.dateInterval(of: .minute, for: now)?.start ?? now
+            let dates = [now] + (1...120).map { minute.addingTimeInterval(Double($0) * 60) }
+            return (dates, dates.last)
+        case .photo:
+            guard !setup.shownPhotos.isEmpty else { return ([now], nil) }
+            // A sky that follows the clock changes a few times a day.
+            let skies = DayPart.changes(after: now, calendar: calendar)
+            guard setup.shownPhotos.count > 1 else { return ([now] + skies, skies.last) }
+            // Same hour steps as Setup.photo(at:).
+            let hour = (now.timeIntervalSinceReferenceDate / 3600).rounded(.down)
+            let turns = (1...6).map { Date(timeIntervalSinceReferenceDate: (hour + Double($0)) * 3600) }
+            let dates = [now] + Set(turns + skies.filter { $0 < turns[5] }).sorted()
+            return (dates, dates.last)
+        case .dates:
+            guard !setup.shownDates.isEmpty else { return ([now], nil) }
+            let midnight = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now))
+            return ([now], midnight)
+        case .name:
+            return ([now], nil)
+        }
+    }
+}

@@ -1,0 +1,10 @@
+run 10: Carglance, monthly plan, fixes from run 8, iOS 26.2 then 27.2
+run 11: car dates, additions by update, save and delete, Plus opens once, rating question, yearly plan, sky that follows the time of day
+run 12: the same code plus Live sky free, because no Mac was available for runs 10 and 11
+run 13: fixes from the first build of the new code
+run 14: fixes from the runs on iOS 26 and 27
+run 15: price page detail, iPad fixes in the tests, real screens for the store pictures
+run 16: a red sample car, export of dates and names, clearer words, more of the table on a small iPhone, room around the clock after the photo picker
+run 17: room around the clock after the photo picker on iOS 26.0, right-to-left layout (languages still off), store screens at 9:41
+run 18: darker Plus column on the price page, its small pictures hidden from VoiceOver, steadier iPad steps on iOS 27
+run 19: one spoken label per new scene on the price page, the purchase test takes its purchase back
