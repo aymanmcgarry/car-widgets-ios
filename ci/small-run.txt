@@ -1,1 +1,1 @@
-ios27-changed: Back waits until a page has come to rest, and a refused Ask to Buy on iOS 27.1 and 27.2
+ios27-back: find out why a page comes back on the iPhone Duo, and try Apple's test store with Xcode 27.1

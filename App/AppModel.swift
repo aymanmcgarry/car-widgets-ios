@@ -6,11 +6,7 @@ import WidgetKit
 final class AppModel {
     private(set) var setup = Store.load()
     var path: [Screen] = [] {
-        didSet {
-            #if DEBUG
-            NSLog("PATH %@", "\(path)")
-            #endif
-        }
+        didSet { trace("path \(path)") }
     }
     var showsPlus = false
     var picksPhoto = false
@@ -123,6 +119,13 @@ final class AppModel {
 
     /// Goes back from a page. A second quick tap on a page that is already leaving does nothing.
     func leave(_ screen: Screen?) {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-still"), path.last == screen {
+            var still = Transaction()
+            still.disablesAnimations = true
+            return withTransaction(still) { _ = path.removeLast() }
+        }
+        #endif
         if path.last == screen { path.removeLast() }
     }
 
@@ -218,4 +221,13 @@ enum Screen: Hashable {
 extension EnvironmentValues {
     /// The page this is, when it was reached through `AppModel.path`.
     @Entry var screen: Screen?
+}
+
+/// What happened on the way through the pages, in a file that `scripts/simulator.sh` fetches from the simulator. Does nothing in the real app.
+func trace(_ words: @autoclosure () -> String) {
+    #if DEBUG
+    let file = URL.temporaryDirectory.appending(path: "trace.txt")
+    let old = (try? String(contentsOf: file, encoding: .utf8)) ?? ""
+    try? (old + "\(Date.now.timeIntervalSince1970) \(words())\n").write(to: file, atomically: true, encoding: .utf8)
+    #endif
 }

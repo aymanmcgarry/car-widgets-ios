@@ -80,6 +80,7 @@ struct Page<Content: View, Footer: View>: View {
 
     /// While a page still slides, iOS 27 can bring back the page that was just left. So a tap on Back waits until this page has come to rest.
     private func goBack() {
+        trace("back on \(screen.map { "\($0)" } ?? "a page on top"), at rest: \(hasArrived)")
         guard hasArrived else { wantsBack = true; return }
         // Pages that open on top of the app are not on the path.
         if screen == nil { dismiss() } else { model.leave(screen) }
@@ -136,12 +137,17 @@ private struct SwipeBack: UIViewControllerRepresentable {
 
         override func viewDidAppear(_ animated: Bool) {
             super.viewDidAppear(animated)
+            trace("appeared \(ObjectIdentifier(self).hashValue), pages: \(navigationController?.viewControllers.count ?? 0)")
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-noswipe") { Task { arrived(true) }; return }
+            #endif
             navigationController?.interactivePopGestureRecognizer?.delegate = self
             // One moment later, when Apple's own move is really over.
             Task { arrived(true) }
         }
         override func viewWillDisappear(_ animated: Bool) {
             super.viewWillDisappear(animated)
+            trace("leaving \(ObjectIdentifier(self).hashValue)")
             Task { arrived(false) }
         }
         func gestureRecognizerShouldBegin(_ gesture: UIGestureRecognizer) -> Bool {
