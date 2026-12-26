@@ -117,7 +117,7 @@ elif [ "$SET" = arabic ]; then
   export PLACE=ar_AE TEST_RUNNER_PLACE=ar_AE
   run arabic-emirates "iPhone 17" iOS-26-2 900 $MAIN || FAILED=1
 else
-  run iphone17 "iPhone 17" iOS-27-2 2400 -skip-testing:CarglanceUITests/StoreTests -skip-testing:CarglanceTests/PurchaseTests $BUY || FAILED=1
+  run iphone17 "iPhone 17" iOS-27-2 2400 -skip-testing:CarglanceUITests/StoreTests -skip-testing:CarglanceTests/PurchaseTests || FAILED=1
   run iphone18-pro-max "iPhone 18 Pro Max" iOS-27-2 900 $TOUR $BUY || FAILED=1
   run ipad "iPad (A16)" iOS-27-2 1800 $TOUR -only-testing:CarglanceUITests/RandomTapTests $BUY || FAILED=1
   duo || FAILED=1
