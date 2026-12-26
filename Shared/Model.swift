@@ -135,10 +135,12 @@ struct PlanNews: Equatable {
     /// The card failed. Apple keeps trying, and may give some extra days.
     var cardFailed = false
     var extraDaysUntil: Date?
+    /// The card failed and there are no extra days. iOS 27 then still names an end a month away, but that month was never paid.
+    var isUnpaid = false
 
     /// The moment Plus stops. Nil when no end is known.
     var end: Date? {
-        if isRefunded { return .distantPast }
+        if isRefunded || isUnpaid { return .distantPast }
         if let extraDaysUntil { return extraDaysUntil }
         return renews && !cardFailed ? nil : paidUntil
     }

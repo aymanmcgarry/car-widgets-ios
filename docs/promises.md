@@ -96,6 +96,8 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | iPhone closes the app halfway | `TourTests.testWordsSurviveClosingTheApp`, `TourTests.testATypedDateSurvivesClosingTheApp` | Typed words are kept. A photo not yet confirmed has to be picked again |
 | Photo saving is refused | `SavingTests.testTheOnlyPermissionIsSavingAPicture`. Phone: refuse it | iPhone says so. The picture stays in the app. Nothing else needs a permission |
 | The phone is full | `SavingTests.testAFullPhoneSaysSoAndKeepsWhatWasThere` | “Your last change could not be saved. Free up some space and try again.” What was there stays |
+| The card fails | `RulesTests.testPlusFollowsWhatAppleSays`, `TourTests.testAFailedCardWithoutExtraDaysTurnsPlusOff`, `TourTests.testAFailedCardKeepsPlusDuringTheExtraDays` | Plus stays on during Apple's extra days, then stops |
+| Paying again after Plus ended | `TourTests.testPayingAgainAfterPlusEnded` | Plus is on again |
 | Plus ends | `RulesTests.testWidgetsGoBackToFreeWhenPlusEnds`, `PurchaseTests.testPlusStopsAtItsEndWhileTheAppIsOpen`, `SavingTests.testEveryPictureCanBeSavedWithoutPlus` | The free look, nothing deleted, everything can be saved |
 | Low Power Mode | `RulesTests.testClockUpdatesOnTheMinute`. Phone: an hour with it on | iPhone may refresh widgets less often. The clock has two hours of times ready |
 

@@ -1,1 +1,1 @@
-ios27-changed: Back works on the first tap on an iPhone Duo, also after scrolling; purchases on iOS 27 with the app installed first
+ios27-money: a failed card without extra days turns Plus off, and paying again after Plus ended works

@@ -154,6 +154,8 @@ final class RulesTests: XCTestCase {
         XCTAssertFalse(after(PlanNews(paidUntil: over, cardFailed: true)).hasPlus)
         XCTAssertTrue(after(PlanNews(paidUntil: over, cardFailed: true, extraDaysUntil: paid)).hasPlus)
         XCTAssertFalse(after(PlanNews(paidUntil: over, cardFailed: true, extraDaysUntil: over)).hasPlus)
+        // No extra days: iOS 27 names an end a month away, but that month was never paid.
+        XCTAssertFalse(after(PlanNews(paidUntil: paid, cardFailed: true, isUnpaid: true)).hasPlus)
     }
 
     func testWidgetsGoBackToFreeWhenPlusEnds() {

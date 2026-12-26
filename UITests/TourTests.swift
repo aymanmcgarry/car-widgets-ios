@@ -306,6 +306,71 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.buttons["row-name"].label.hasSuffix(t("Plus")), "Plus is on although it was refused")
     }
 
+    /// Buys the monthly plan, with whatever this test has told Apple's test store before.
+    private func buyTheMonth(_ app: XCUIApplication) {
+        let buy = openPrices(app)
+        XCTAssertTrue(tap(app.buttons["monthly"], timeout: 10), "Apple's test store shows no price")
+        buy.tap()
+        XCTAssertTrue(app.buttons[t("Add Name to my screen")].waitForExistence(timeout: 20), "Paying turns Plus on")
+    }
+
+    /// Is Plus on, as the main screen says?
+    private func hasPlus(_ app: XCUIApplication) -> Bool {
+        app.buttons["row-name"].waitForExistence(timeout: 20) && app.buttons["row-name"].label.hasSuffix(t("On"))
+    }
+
+    /// The month after a failed card. On iOS 27 it still looks paid to the app.
+    private func failTheCard(extraDays: Bool) throws -> XCUIApplication {
+        let session = try SKTestSession(configurationFileNamed: "Plus")
+        session.resetToDefaultState()
+        session.clearTransactions()
+        session.disableDialogs = true
+        session.billingGracePeriodIsEnabled = extraDays
+        session.shouldEnterBillingRetryOnRenewal = true
+        let app = start("-demo")
+        addTeardownBlock { self.takePlusBack(session, app) }
+        buyTheMonth(app)
+        XCTAssertTrue(hasPlus(app))
+        try session.forceRenewalOfSubscription(productIdentifier: "com.carglance.app.plus.monthly")
+        sleep(5)
+        app.terminate()
+        app.launch()
+        _ = app.buttons["row-name"].waitForExistence(timeout: 20)
+        sleep(5)
+        return app
+    }
+
+    func testAFailedCardWithoutExtraDaysTurnsPlusOff() throws {
+        let app = try failTheCard(extraDays: false)
+        snap("card-failed")
+        XCTAssertFalse(hasPlus(app), "Plus stays on for a month that was not paid")
+    }
+
+    func testAFailedCardKeepsPlusDuringTheExtraDays() throws {
+        let app = try failTheCard(extraDays: true)
+        snap("card-failed-extra-days")
+        XCTAssertTrue(hasPlus(app))
+    }
+
+    /// The plan runs out by itself, with a month that lasts 30 seconds. Then the person pays again.
+    func testPayingAgainAfterPlusEnded() throws {
+        let session = try SKTestSession(configurationFileNamed: "Plus")
+        session.resetToDefaultState()
+        session.clearTransactions()
+        session.disableDialogs = true
+        session.timeRate = .oneRenewalEveryThirtySeconds
+        let app = start("-demo")
+        addTeardownBlock { self.takePlusBack(session, app) }
+        buyTheMonth(app)
+        try session.disableAutoRenewForTransaction(identifier: XCTUnwrap(session.allTransactions().last).identifier)
+        for _ in 0..<60 where hasPlus(app) { sleep(2) }
+        XCTAssertFalse(hasPlus(app), "Plus ends while the app is open")
+        snap("plan-ended")
+        buyTheMonth(app)
+        XCTAssertTrue(hasPlus(app), "Paid again, but Plus stays off")
+        snap("plan-paid-again")
+    }
+
     func testBuyingPlusFromTheName() throws {
         let session = try SKTestSession(configurationFileNamed: "Plus")
         session.resetToDefaultState()

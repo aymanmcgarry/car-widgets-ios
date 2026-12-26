@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios26-changed | ios26-ends | ios27 | ios27-changed | arabic | arabic-changed
+# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios26-changed | ios26-ends | ios27 | ios27-changed | ios27-money | arabic | arabic-changed
 # Test purchases run on iOS 26.2, because Apple's test store is broken in the 26.3 to 26.5 simulators.
 # The simulated car screen offers no widgets, so the car itself has to be checked with a real iPhone.
 set -x
@@ -62,7 +62,7 @@ CODE=$?; grep -E "error:|warning: |BUILD" "$OUT/build.log"; [ $CODE = 0 ] || exi
 MEMORY=$!
 
 TOUR=-only-testing:CarglanceUITests/TourTests
-BUY="-skip-testing:CarglanceUITests/TourTests/testBuyingPlusFromTheName -skip-testing:CarglanceUITests/TourTests/testPlusOpensByItselfOnlyOnce -skip-testing:CarglanceUITests/TourTests/testARefusedAskToBuyStaysFree"
+BUY="-skip-testing:CarglanceUITests/TourTests/testBuyingPlusFromTheName -skip-testing:CarglanceUITests/TourTests/testPlusOpensByItselfOnlyOnce -skip-testing:CarglanceUITests/TourTests/testARefusedAskToBuyStaysFree -skip-testing:CarglanceUITests/TourTests/testAFailedCardWithoutExtraDaysTurnsPlusOff -skip-testing:CarglanceUITests/TourTests/testAFailedCardKeepsPlusDuringTheExtraDays -skip-testing:CarglanceUITests/TourTests/testPayingAgainAfterPlusEnded"
 if [ "$SET" = ios26 ]; then
   run iphone17 "iPhone 17" iOS-26-2 2400 -skip-testing:CarglanceUITests/StoreTests || FAILED=1
   run iphone-se "iPhone SE (3rd generation)" iOS-26-2 900 $TOUR || FAILED=1
@@ -98,6 +98,16 @@ elif [ "$SET" = ios26-ends ]; then
 elif [ "$SET" = ios27-changed ]; then
   run back "iPhone 17" iOS-27-2 900 $TOUR/testGoingBackQuickly $TOUR/testARefusedAskToBuyStaysFree $TOUR/testBuyingPlusFromTheName || FAILED=1
   duo $TOUR/testARefusedAskToBuyStaysFree || FAILED=1
+elif [ "$SET" = ios27-money ]; then
+  MONEY="$TOUR/testAFailedCardWithoutExtraDaysTurnsPlusOff $TOUR/testAFailedCardKeepsPlusDuringTheExtraDays $TOUR/testPayingAgainAfterPlusEnded"
+  run money "iPhone 17" iOS-27-2 1200 $MONEY $TOUR/testBuyingPlusFromTheName || FAILED=1
+  # Then without the two repairs, to see that the tests notice.
+  perl -0pi -e 's/isUnpaid = status\.state == \.inBillingRetryPeriod/isUnpaid = false/; s/end <= \.now \{/end <= .distantPast {/' App/Purchases.swift
+  [ "$(git diff --numstat App/Purchases.swift | cut -f1)" = 2 ] || { echo "The repairs were not taken out"; FAILED=1; }
+  xcodebuild build-for-testing "${FLAGS[@]}" -destination "generic/platform=iOS Simulator" ARCHS=arm64 \
+    CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > "$OUT/build-planted.log" 2>&1 || { echo "Does not build without the repairs"; FAILED=1; }
+  run planted-money "iPhone 17" iOS-27-2 900 $MONEY
+  git checkout App/Purchases.swift
 elif [ "$SET" = arabic-changed ]; then
   export TEST_RUNNER_LANGUAGE=ar
   # On a busy Mac a tap or a start sometimes gets lost. A second try is allowed, and the first one stays in the log.
@@ -120,7 +130,7 @@ else
   run iphone17 "iPhone 17" iOS-27-2 2400 -skip-testing:CarglanceUITests/StoreTests -skip-testing:CarglanceTests/PurchaseTests || FAILED=1
   run iphone18-pro-max "iPhone 18 Pro Max" iOS-27-2 900 $TOUR $BUY || FAILED=1
   run ipad "iPad (A16)" iOS-27-2 1800 $TOUR -only-testing:CarglanceUITests/RandomTapTests $BUY || FAILED=1
-  duo || FAILED=1
+  duo $TOUR/testARefusedAskToBuyStaysFree || FAILED=1
   # Only to learn whether Apple's test store works again. It does not decide the result.
   run purchases-ios27 "iPhone 17" iOS-27-2 300 -only-testing:CarglanceTests/PurchaseTests
 fi

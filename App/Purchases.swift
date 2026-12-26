@@ -18,6 +18,7 @@ final class Purchases {
     private(set) var busy = false
     var message: String?
 
+    @ObservationIgnored private var asking: Task<Void, Never>?
     private let model: AppModel
     private let find: () async throws -> [Product]
     private let sync: () async throws -> Void
@@ -61,7 +62,13 @@ final class Purchases {
         busy = true
         defer { busy = false }
         do {
-            switch try await chosen.purchase() {
+            var result = try await chosen.purchase()
+            // After a plan has ended, iOS 27 can hand back the old month instead of selling a new one. Then it is asked once more.
+            if case .success(.verified(let old)) = result, let end = old.expirationDate, end <= .now {
+                await old.finish()
+                result = try await chosen.purchase()
+            }
+            switch result {
             case .success(.verified(let transaction)):
                 await transaction.finish()
                 await refresh()
@@ -94,7 +101,18 @@ final class Purchases {
     }
 
     /// Asks how the plan stands. Without an answer nothing changes, so Plus never turns off because the phone is offline.
+    /// One question after the other, so an older answer never replaces a newer one.
     func refresh() async {
+        let before = asking
+        let now = Task {
+            await before?.value
+            await ask()
+        }
+        asking = now
+        await now.value
+    }
+
+    private func ask() async {
         model.stopPlusIfOver()
         guard let transaction = await latest() else { return }
         let news = await Self.news(from: transaction)
@@ -134,8 +152,10 @@ final class Purchases {
             news.isRefunded = true
             return news
         }
+        news.isUnpaid = status.state == .inBillingRetryPeriod
+        news.cardFailed = news.isUnpaid
         guard let renewal = try? status.renewalInfo.payloadValue else { return news }
-        news.cardFailed = renewal.isInBillingRetry || renewal.expirationReason == .billingError
+        news.cardFailed = news.isUnpaid || renewal.isInBillingRetry || renewal.expirationReason == .billingError
         news.extraDaysUntil = status.state == .inGracePeriod ? renewal.gracePeriodExpirationDate : nil
         news.renews = renewal.willAutoRenew && renewal.expirationReason == nil
         if status.state == .expired, news.renews {
