@@ -115,6 +115,11 @@ final class AppModel {
         showsPlus = true
     }
 
+    /// Goes back from a page. A second quick tap on a page that is already leaving does nothing.
+    func leave(_ screen: Screen?) {
+        if path.last == screen { path.removeLast() }
+    }
+
     func plusBought() {
         justGotPlus = true
         showsPlus = false
@@ -202,4 +207,9 @@ final class AppModel {
 
 enum Screen: Hashable {
     case photos, edit(WidgetKindID, ClockStyle? = nil), dates, date(UUID?), news, place, carGuide, phoneGuide, notShowing, settings, privacy
+}
+
+extension EnvironmentValues {
+    /// The page this is, when it was reached through `AppModel.path`.
+    @Entry var screen: Screen?
 }

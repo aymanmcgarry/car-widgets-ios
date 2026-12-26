@@ -4,7 +4,7 @@ import SwiftUI
 struct EditView: View {
     let kind: WidgetKindID
     @Environment(AppModel.self) private var model
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.screen) private var screen
     @Environment(\.scenePhase) private var phase
     @State private var draft: Setup
 
@@ -52,7 +52,7 @@ struct EditView: View {
                     Button(kind == .clock ? "Use it with Plus" : "Add it with Plus") { openPlus() }
                         .buttonStyle(MainButton(fill: Glow.pink.color))
                 } else {
-                    Button("Save") { save(); dismiss() }.buttonStyle(MainButton())
+                    Button("Save") { save(); model.leave(screen) }.buttonStyle(MainButton())
                 }
             }
             .disabled(isIncomplete)

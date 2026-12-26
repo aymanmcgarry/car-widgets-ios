@@ -39,7 +39,7 @@ duo() {
   xcrun simctl list devicetypes | grep -i duo
   for runtime in $(xcrun simctl list runtimes | grep -o 'iOS-27-[0-9]*' | sort -ru); do
     if xcrun simctl create probe "iPhone Duo" "com.apple.CoreSimulator.SimRuntime.$runtime"; then
-      run iphone-duo "iPhone Duo" "$runtime" 900 $TOUR/testEveryScreen $TOUR/testFittingACarThatWasCutOut $TOUR/testNewPersonLooksAroundThenPicksAPhoto
+      run iphone-duo "iPhone Duo" "$runtime" 1200 $TOUR/testEveryScreen $TOUR/testFittingACarThatWasCutOut $TOUR/testNewPersonLooksAroundThenPicksAPhoto $TOUR/testGoingBackQuickly "$@"
       return
     fi
   done
@@ -81,7 +81,7 @@ elif [ "$SET" = ios26-changed ]; then
 elif [ "$SET" = ios26-ends ]; then
   # The end of every page comes clear of the buttons at the bottom, in normal and largest letters, on a tall and a small iPhone.
   ENDS="$TOUR/testEveryScreen $TOUR/testEveryScreenWithTheLargestText $TOUR/testFittingACarThatWasCutOut $TOUR/testDates"
-  run ends-iphone17 "iPhone 17" iOS-26-2 1500 $ENDS $TOUR/testARefusedAskToBuyStaysFree $TOUR/testBuyingPlusFromTheName -only-testing:CarglanceTests/PurchaseTests || FAILED=1
+  run ends-iphone17 "iPhone 17" iOS-26-2 1500 $ENDS $TOUR/testGoingBackQuickly $TOUR/testARefusedAskToBuyStaysFree $TOUR/testBuyingPlusFromTheName -only-testing:CarglanceTests/PurchaseTests || FAILED=1
   run ends-iphone-se "iPhone SE (3rd generation)" iOS-26-2 1200 $ENDS || FAILED=1
   # Then the same with a mistake put in on purpose: the buttons lie over the page. The tests have to notice.
   perl -0pi -e 's/(basedOnSize\)\s+)\.safeAreaInset\(edge: \.bottom, spacing: 0\)/$1.overlay(alignment: .bottom)/' App/Pieces.swift
@@ -94,9 +94,9 @@ elif [ "$SET" = ios26-ends ]; then
   done
   git checkout App/Pieces.swift
 elif [ "$SET" = ios27-changed ]; then
-  # Apple's test store does not work in tests inside the app here, but it may from the outside.
-  run refused "iPhone 17" iOS-27-2 600 $TOUR/testARefusedAskToBuyStaysFree || FAILED=1
-  duo || FAILED=1
+  # Apple's test store does not work on iOS 27.2 here. The iPhone Duo runs 27.1, where it may.
+  run back "iPhone 17" iOS-27-2 600 $TOUR/testGoingBackQuickly || FAILED=1
+  duo $TOUR/testARefusedAskToBuyStaysFree || FAILED=1
 elif [ "$SET" = arabic-changed ]; then
   export TEST_RUNNER_LANGUAGE=ar
   # On a busy Mac a tap or a start sometimes gets lost. A second try is allowed, and the first one stays in the log.

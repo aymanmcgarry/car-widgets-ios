@@ -88,7 +88,7 @@ extension CarDate {
 /// Adds or changes one date.
 struct DateView: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.screen) private var screen
     @Environment(\.scenePhase) private var phase
     @State private var draft: CarDate
     @State private var picked: Date
@@ -143,10 +143,10 @@ struct DateView: View {
         } footer: {
             HStack(spacing: 12) {
                 if isSaved {
-                    Button("Mark as done") { save(); model.finish(draft.id); dismiss() }
+                    Button("Mark as done") { save(); model.finish(draft.id); model.leave(screen) }
                         .buttonStyle(MainButton(fill: Color(hex: 0x2F2678), text: .ink))
                 }
-                Button("Save") { save(); dismiss() }.buttonStyle(MainButton())
+                Button("Save") { save(); model.leave(screen) }.buttonStyle(MainButton())
             }
             .disabled(title.isEmpty)
         }
@@ -157,7 +157,7 @@ struct DateView: View {
         .alert("Delete this date?", isPresented: $asksToDelete) {
             Button("Delete", role: .destructive) {
                 model.update { setup in setup.dates.removeAll { $0.id == draft.id } }
-                dismiss()
+                model.leave(screen)
             }
             Button("Cancel", role: .cancel) {}
         }

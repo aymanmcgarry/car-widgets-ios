@@ -53,6 +53,22 @@ final class TourTests: XCTestCase {
         checkEnd(of: "04-home", app, last: app.buttons["row-news"], above: app.buttons[t("Add to my car or phone")])
     }
 
+    /// Two quick taps on the way back lead two pages back, every time.
+    func testGoingBackQuickly() {
+        let app = start("-demo", "-nostore")
+        XCTAssertTrue(tap(app.buttons[t("Add to my car or phone")], timeout: 30))
+        let car = app.buttons[t("In my car. Needs CarPlay and iOS 26 or later")]
+        for round in 1...5 {
+            XCTAssertTrue(tap(car, timeout: 10), "Round \(round)")
+            XCTAssertTrue(tap(app.buttons[t("I don’t see it")], timeout: 10), "Round \(round)")
+            XCTAssertTrue(app.staticTexts[t("Not showing up?")].waitForExistence(timeout: 10), "Round \(round): the page did not open")
+            goBack(app)
+            goBack(app)
+            XCTAssertTrue(car.waitForExistence(timeout: 10), "Round \(round): not back where it started")
+            XCTAssertFalse(app.staticTexts[t("Not showing up?")].exists, "Round \(round): the page came back")
+        }
+    }
+
     func testFittingACarThatWasCutOut() {
         let app = start("-demo", "-fit")
         XCTAssertTrue(app.buttons[t("Night glow")].waitForExistence(timeout: 20))

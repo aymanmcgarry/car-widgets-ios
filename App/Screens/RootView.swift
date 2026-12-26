@@ -19,19 +19,22 @@ struct RootView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Screen.self) { screen in
-                switch screen {
-                case .photos: PhotosView()
-                case .edit(let kind, let style): EditView(kind: kind, setup: model.setup, style: style)
-                case .dates: DatesView()
-                case .date(let id): DateView(date: model.setup.dates.first { $0.id == id })
-                case .news: NewsView()
-                case .place: PlaceView()
-                case .carGuide: CarGuideView()
-                case .phoneGuide: PhoneGuideView()
-                case .notShowing: NotShowingView()
-                case .settings: SettingsView()
-                case .privacy: PrivacyView()
+                Group {
+                    switch screen {
+                    case .photos: PhotosView()
+                    case .edit(let kind, let style): EditView(kind: kind, setup: model.setup, style: style)
+                    case .dates: DatesView()
+                    case .date(let id): DateView(date: model.setup.dates.first { $0.id == id })
+                    case .news: NewsView()
+                    case .place: PlaceView()
+                    case .carGuide: CarGuideView()
+                    case .phoneGuide: PhoneGuideView()
+                    case .notShowing: NotShowingView()
+                    case .settings: SettingsView()
+                    case .privacy: PrivacyView()
+                    }
                 }
+                .environment(\.screen, screen)
             }
         }
         .overlay {

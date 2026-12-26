@@ -73,6 +73,8 @@ struct Page<Content: View, Footer: View>: View {
     @ViewBuilder let content: Content
     @ViewBuilder let footer: Footer
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.screen) private var screen
+    @Environment(AppModel.self) private var model
 
     var body: some View {
         ScrollView {
@@ -89,7 +91,9 @@ struct Page<Content: View, Footer: View>: View {
             ZStack {
                 Text(title).font(.sora(17, .semibold)).accessibilityAddTraits(.isHeader)
                 HStack {
-                    Button { dismiss() } label: { RoundIcon(name: "chevron.backward") }.accessibilityLabel("Back")
+                    // On iOS 27 two quick taps once brought a page back with Apple's own dismiss, so the path is changed directly.
+                    // Pages that open on top of the app are not on it.
+                    Button { if screen == nil { dismiss() } else { model.leave(screen) } } label: { RoundIcon(name: "chevron.backward") }.accessibilityLabel("Back")
                         .besideWindowButtons()
                     Spacer()
                 }

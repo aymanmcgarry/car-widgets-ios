@@ -1,2 +1,2 @@
-ios27-changed: a refused Ask to Buy stays free on iOS 27, and the iPhone Duo with the clock beside the page
-ios26-ends: the end of every page clears the strip behind the buttons, and purchases still work
+ios27-changed: two quick taps on the way back, a refused Ask to Buy on iOS 27.1, and the iPhone Duo again
+ios26-ends: the end of every page clears the strip behind the buttons, and purchases and the way back still work

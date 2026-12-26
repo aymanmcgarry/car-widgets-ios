@@ -83,7 +83,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | Everything comes back after closing the app, also words not saved yet | `SavingTests.testEverythingComesBack`, `TourTests.testWordsSurviveClosingTheApp`, `TourTests.testATypedDateSurvivesClosingTheApp` |
 | A damaged file never costs the photos or the rest | `RulesTests.testOneDamagedPartDoesNotCostTheRest`, `SavingTests.testAHalfWrittenFileKeepsThePhotos` |
 | Later versions open what version 1.0 saved. The file says which version it is | `RulesTests.testVersionOneFileOpens`, `SavingTests.testLooksFromVersionOneOpen` |
-| Every screen has a way back, and random tapping never breaks it | `TourTests.testEveryScreen`, `RandomTapTests.testFiveMinutes` |
+| Every screen has a way back, and random tapping never breaks it | `TourTests.testEveryScreen`, `TourTests.testGoingBackQuickly`, `RandomTapTests.testFiveMinutes` |
 | Apple's rating question comes once, after the third thing they finish. Never next to Plus or during a task | `SavingTests.testTheRatingQuestionComesOnceAfterTheThirdThingTheyFinish` |
 | Usable with the largest text and with VoiceOver | `TourTests.testEveryScreenWithTheLargestText`, `AuditTests.testEveryScreen`, `AuditTests.testFirstOpenAndNoPhoto`, `AuditTests.testFitAndPlus`. Phone: P11, P12 |
 | The last thing on every page comes clear of the buttons at the bottom, also with the largest text | `TourTests.testEveryScreen`, `TourTests.testEveryScreenWithTheLargestText`, `TourTests.testFittingACarThatWasCutOut` |
