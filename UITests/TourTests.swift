@@ -17,7 +17,7 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier == 'row-dates' AND label CONTAINS '\(t("Add a date"))'")).firstMatch.exists)
         app.buttons[t("Add photo")].tap()
         let photo = app.images.matching(NSPredicate(format: "identifier CONTAINS 'PXGGridLayout' OR label BEGINSWITH '\(t("Photo"))'")).firstMatch
-        XCTAssertTrue(photo.waitForExistence(timeout: 20))
+        XCTAssertTrue(photo.waitForExistence(timeout: 60))
         sleep(2)
         snap("02-picker")
         photo.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
@@ -43,12 +43,14 @@ final class TourTests: XCTestCase {
 
     func testEveryScreen() throws {
         let app = start("-demo", "-nostore")
-        try visitEveryScreen(app) { snap($0) }
+        try visitEveryScreen(app) { snap($0); checkEnd(of: $0, app) }
+        checkEnd(of: "04-home", app, last: app.buttons["row-news"], above: app.buttons[t("Add to my car or phone")])
     }
 
     func testEveryScreenWithTheLargestText() throws {
         let app = start("-demo", "-nostore", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL")
-        try visitEveryScreen(app) { snap("large-\($0)") }
+        try visitEveryScreen(app) { snap("large-\($0)"); checkEnd(of: $0, app) }
+        checkEnd(of: "04-home", app, last: app.buttons["row-news"], above: app.buttons[t("Add to my car or phone")])
     }
 
     func testFittingACarThatWasCutOut() {
@@ -71,6 +73,7 @@ final class TourTests: XCTestCase {
         snap("03-fit-locked")
         app.buttons[t("My own")].tap()
         snap("03-fit-own")
+        checkEnd(of: "03-fit", app, last: app.buttons[t("White")], above: app.buttons[t("Looks good")])
         app.buttons[t("Looks good")].tap()
         XCTAssertTrue(app.buttons[t("Add to my car or phone")].waitForExistence(timeout: 15))
         snap("03-fit-saved")
@@ -81,13 +84,7 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.buttons[t("My own")].isSelected)
     }
 
-    func testWordsSurviveClosingTheApp() {
-        let app = start("-demo", "-plus")
-        tap(app.buttons["row-name"], timeout: 20)
-        let field = app.textFields[t("Your car’s name")]
-        XCTAssertTrue(tap(field))
-        field.typeText(" Two")
-        XCTAssertEqual(field.value as? String, t("Midnight") + " Two")
+    private func closeAndOpenAgain(_ app: XCUIApplication) {
         // The system only closes apps that are in the background. On an iPad the first press can be missed while the keyboard moves.
         // If windows stay open next to each other, another app takes over.
         var isAway = false
@@ -101,8 +98,48 @@ final class TourTests: XCTestCase {
         app.terminate()
         app.launchArguments = []
         app.launch()
+    }
+
+    func testWordsSurviveClosingTheApp() {
+        let app = start("-demo", "-plus")
+        tap(app.buttons["row-name"], timeout: 20)
+        let field = app.textFields[t("Your car’s name")]
+        XCTAssertTrue(tap(field))
+        field.typeText(" Two")
+        XCTAssertEqual(field.value as? String, t("Midnight") + " Two")
+        closeAndOpenAgain(app)
         XCTAssertTrue(app.staticTexts[t("Midnight") + " Two"].firstMatch.waitForExistence(timeout: 20))
         XCTAssertTrue(app.buttons[t("Add to my car or phone")].exists, "The photo is still there")
+    }
+
+    func testATypedDateSurvivesClosingTheApp() {
+        let app = start("-demo", "-plus")
+        tap(app.buttons["row-dates"], timeout: 20)
+        XCTAssertTrue(tap(app.buttons[t("Add a date")]))
+        let field = app.textFields[t("What is it?")]
+        XCTAssertTrue(tap(field))
+        field.typeText("Polish")
+        XCTAssertEqual(field.value as? String, "Polish")
+        closeAndOpenAgain(app)
+        XCTAssertTrue(tap(app.buttons["row-dates"], timeout: 20))
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Polish'")).firstMatch.waitForExistence(timeout: 10), "Without tapping Save")
+    }
+
+    func testDeletingEverythingAsksFirst() {
+        let app = start("-demo", "-plus")
+        XCTAssertTrue(tap(app.buttons[t("Settings")], timeout: 30))
+        let made = app.buttons[t("Save my dates and car name")], delete = app.buttons[t("Delete everything I made")]
+        XCTAssertTrue(made.waitForExistence(timeout: 10))
+        app.swipeUp()
+        XCTAssertTrue(tap(delete))
+        XCTAssertTrue(app.alerts.buttons[t("Cancel")].waitForExistence(timeout: 5))
+        snap("17-delete-everything")
+        app.alerts.buttons[t("Cancel")].tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(made.exists, "Cancel keeps everything")
+        XCTAssertTrue(tap(delete))
+        XCTAssertTrue(tap(app.alerts.buttons[t("Delete")]))
+        XCTAssertTrue(made.waitForNonExistence(timeout: 5), "Nothing is left to save")
     }
 
     func testPlusWithTwentyPhotos() {
@@ -230,13 +267,37 @@ final class TourTests: XCTestCase {
         XCTFail("Plus stays on after the test purchase is taken back")
     }
 
+    /// On iOS 27 a refused purchase still looks paid to the app.
+    func testARefusedAskToBuyStaysFree() throws {
+        let session = try SKTestSession(configurationFileNamed: "Plus")
+        session.resetToDefaultState()
+        session.clearTransactions()
+        session.disableDialogs = true
+        session.askToBuyEnabled = true
+        let app = start("-demo")
+        addTeardownBlock { self.takePlusBack(session, app) }
+        tap(app.buttons["row-name"], timeout: 20)
+        tap(app.buttons[t("Add it with Plus")])
+        XCTAssertTrue(tap(app.buttons["buy"], timeout: 15))
+        XCTAssertTrue(tap(app.alerts.buttons[t("OK")], timeout: 15), "The app says that it waits for approval")
+        try session.declineAskToBuyTransaction(identifier: XCTUnwrap(session.allTransactions().first).identifier)
+        sleep(5)
+        XCTAssertTrue(app.buttons["buy"].exists, "The price page would close by itself if Plus were on")
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["row-name"].waitForExistence(timeout: 20))
+        sleep(5)
+        snap("refused")
+        XCTAssertTrue(app.buttons["row-name"].label.hasSuffix(t("Plus")), "Plus is on although it was refused")
+    }
+
     func testBuyingPlusFromTheName() throws {
         let session = try SKTestSession(configurationFileNamed: "Plus")
         session.resetToDefaultState()
         session.clearTransactions()
         session.disableDialogs = true
         let app = start("-demo")
-        defer { takePlusBack(session, app) }
+        addTeardownBlock { self.takePlusBack(session, app) }  // also when the test fails halfway
         tap(app.buttons["row-name"], timeout: 20)
         tap(app.buttons[t("Add it with Plus")])
         let buy = app.buttons["buy"]

@@ -7,7 +7,7 @@ Nothing here is submitted. The owner approves it first. Every claim is in `promi
 **Keywords:** auto,vehicle,screen,drive,theme,garage,registration,reminder,oil,display,dash,night,glow,neon (93 of 100)
 **Searches to aim for:** car widgets, car dashboard widgets, car dashboard. Small apps fill most of their top 10 (US App Store, December 24, 2026).
 
-Search them again when the fresh-eyes check passes, before the name is frozen.
+Searched again on December 25, 2026, after the fresh-eyes check passed: in all four countries, 6 to 10 of the first 10 apps for these searches have under 1,000 ratings. The App Store suggests “car widgets” and “car dashboard” in all four, and “car dashboard widgets” in the United States. Name, subtitle and keywords stay as they are.
 
 **First screenshot:** the car screen with the owner's own car on it. Caption: “Your car on your car screen”, with Live sky below it. None of the 10 apps we compared on December 24, 2026 shows such a sky.
 
@@ -58,12 +58,3 @@ One group, “Plus”, with two auto-renewable subscriptions that give the same 
 | `com.carglance.app.plus.monthly` | $4.99 a month | Plus, monthly | 2 |
 
 Both say: All 4 widgets and something new every month. Extra days for failed cards: on, 16 days.
-
-## Note to the reviewer
-- No account is needed. Choose any photo with a car, then tap Looks good.
-- What sets the app apart is Live sky, free: under Scene, tap Live sky, then Dawn, Day, Sunset, Dusk or Night.
-- To add a widget: hold an empty spot on the Home Screen, Edit, Add Widget, Carglance.
-- To see Plus: open Name, then Add it with Plus. It also opens by itself once ever, the first time someone is back on the main screen with a widget in place. The close button shows at once.
-- Plus gets one scene and one clock style every month, each time in an app update. Settings, New every month shows what this version has. Nothing is locked by date or switched on from outside.
-- Settings also has Save my picture and Delete everything I made. Apple's rating question can come once, after the third finished photo or date. Saving to the photo library is the only permission the app can ask for.
-- The app has no server. Photos are cut out on the phone with Apple's Vision framework.

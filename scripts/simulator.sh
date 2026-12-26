@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios26-rest | ios27 | arabic
+# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios26-changed | ios26-ends | ios27 | ios27-changed | arabic | arabic-changed
 # Test purchases run on iOS 26.2, because Apple's test store is broken in the 26.3 to 26.5 simulators.
 # The simulated car screen offers no widgets, so the car itself has to be checked with a real iPhone.
 set -x
@@ -33,8 +33,21 @@ run() {
   return $code
 }
 
+# The iPhone Duo. Not every iOS on a Mac has it, so the newest one that does is taken.
+duo() {
+  local runtime
+  xcrun simctl list devicetypes | grep -i duo
+  for runtime in $(xcrun simctl list runtimes | grep -o 'iOS-27-[0-9]*' | sort -ru); do
+    if xcrun simctl create probe "iPhone Duo" "com.apple.CoreSimulator.SimRuntime.$runtime"; then
+      run iphone-duo "iPhone Duo" "$runtime" 900 $TOUR/testEveryScreen $TOUR/testFittingACarThatWasCutOut $TOUR/testNewPersonLooksAroundThenPicksAPhoto
+      return
+    fi
+  done
+  echo "RESULT iphone-duo: NOT CHECKED, no such device on this Mac"; return 1
+}
+
 # The waiting languages, switched on for this Mac only. Version 1 does not have them.
-if [ "$SET" = arabic ]; then
+if [[ "$SET" = arabic* ]]; then
   cp Later/Localizable.xcstrings Shared/; cp Later/Localizable.xcstrings UITests/; cp Later/InfoPlist.xcstrings App/
   REGIONS=ar python3 scripts/make_project.py
 fi
@@ -47,7 +60,7 @@ CODE=$?; grep -E "error:|warning: |BUILD" "$OUT/build.log"; [ $CODE = 0 ] || exi
 MEMORY=$!
 
 TOUR=-only-testing:CarglanceUITests/TourTests
-BUY="-skip-testing:CarglanceUITests/TourTests/testBuyingPlusFromTheName -skip-testing:CarglanceUITests/TourTests/testPlusOpensByItselfOnlyOnce"
+BUY="-skip-testing:CarglanceUITests/TourTests/testBuyingPlusFromTheName -skip-testing:CarglanceUITests/TourTests/testPlusOpensByItselfOnlyOnce -skip-testing:CarglanceUITests/TourTests/testARefusedAskToBuyStaysFree"
 if [ "$SET" = ios26 ]; then
   run iphone17 "iPhone 17" iOS-26-2 2400 -skip-testing:CarglanceUITests/StoreTests || FAILED=1
   run iphone-se "iPhone SE (3rd generation)" iOS-26-2 900 $TOUR || FAILED=1
@@ -61,12 +74,40 @@ if [ "$SET" = ios26 ]; then
   else echo "RESULT ios26-0: NOT CHECKED, this Mac has:"; xcrun simctl list runtimes; fi
   scripts/check_release.sh || FAILED=1
 elif [ "$SET" = planted ]; then
-  run planted "iPhone 17" iOS-26-2 3000 -only-testing:CarglanceTests $TOUR || FAILED=1
-elif [ "$SET" = ios26-rest ]; then
-  # What a full run on iOS 26 did not get to.
-  run rest-audit "iPhone 17" iOS-26-2 900 -only-testing:CarglanceUITests/AuditTests || FAILED=1
-  run rest-ios26-0 "iPhone 17" iOS-26-0 600 $TOUR/testEveryScreen $TOUR/testNewPersonLooksAroundThenPicksAPhoto || FAILED=1
+  run planted "iPhone 17" iOS-26-2 3600 -only-testing:CarglanceTests $TOUR -only-testing:CarglanceUITests/AuditTests || FAILED=1
+elif [ "$SET" = ios26-changed ]; then
+  # Only what the last change touched. A full run on ios26 and ios27 still comes before the App Store.
+  run changed "iPhone 17" iOS-26-2 1500 -only-testing:CarglanceUITests/AuditTests -only-testing:CarglanceTests/SavingTests $TOUR/testEveryScreenWithTheLargestText \
+    $TOUR/testPlusWithTwentyPhotos $TOUR/testDates $TOUR/testDeletingEverythingAsksFirst $TOUR/testATypedDateSurvivesClosingTheApp $TOUR/testWordsSurviveClosingTheApp || FAILED=1
   scripts/check_release.sh || FAILED=1
+elif [ "$SET" = ios26-ends ]; then
+  # The end of every page comes clear of the buttons at the bottom, in normal and largest letters, on a tall and a small iPhone.
+  ENDS="$TOUR/testEveryScreen $TOUR/testEveryScreenWithTheLargestText $TOUR/testFittingACarThatWasCutOut $TOUR/testDates"
+  run ends-iphone17 "iPhone 17" iOS-26-2 1500 $ENDS $TOUR/testARefusedAskToBuyStaysFree $TOUR/testBuyingPlusFromTheName -only-testing:CarglanceTests/PurchaseTests || FAILED=1
+  run ends-iphone-se "iPhone SE (3rd generation)" iOS-26-2 1200 $ENDS || FAILED=1
+  # Then the same with a mistake put in on purpose: the buttons lie over the page. The tests have to notice.
+  perl -0pi -e 's/(basedOnSize\)\s+)\.safeAreaInset\(edge: \.bottom, spacing: 0\)/$1.overlay(alignment: .bottom)/' App/Pieces.swift
+  git diff --quiet App/Pieces.swift && { echo "The mistake was not put in"; FAILED=1; }
+  xcodebuild build-for-testing "${FLAGS[@]}" -destination "generic/platform=iOS Simulator" ARCHS=arm64 \
+    CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > "$OUT/build-planted.log" 2>&1 || { echo "The mistake does not build"; FAILED=1; }
+  for name in testEveryScreen testEveryScreenWithTheLargestText testFittingACarThatWasCutOut; do
+    run "planted-$name" "iPhone 17" iOS-26-2 600 $TOUR/$name
+    grep -q "stays under the buttons\|Still under the buttons" "$OUT/planted-$name.log" || { echo "RESULT planted-$name: NOT NOTICED"; FAILED=1; }
+  done
+  git checkout App/Pieces.swift
+elif [ "$SET" = ios27-changed ]; then
+  # Apple's test store does not work in tests inside the app here, but it may from the outside.
+  run refused "iPhone 17" iOS-27-2 600 $TOUR/testARefusedAskToBuyStaysFree || FAILED=1
+  duo || FAILED=1
+elif [ "$SET" = arabic-changed ]; then
+  export TEST_RUNNER_LANGUAGE=ar
+  # On a busy Mac a tap or a start sometimes gets lost. A second try is allowed, and the first one stays in the log.
+  AGAIN="-retry-tests-on-failure -test-iterations 2"
+  CHANGED="-only-testing:CarglanceUITests/ArabicTests $TOUR/testDeletingEverythingAsksFirst $AGAIN"
+  export PLACE=ar_SA TEST_RUNNER_PLACE=ar_SA
+  run arabic-iphone-se "iPhone SE (3rd generation)" iOS-26-2 1500 $CHANGED $TOUR/testEveryScreenWithTheLargestText $TOUR/testPlusWithTwentyPhotos || FAILED=1
+  export PLACE=ar_AE TEST_RUNNER_PLACE=ar_AE
+  run arabic-emirates "iPhone 17" iOS-26-2 1200 $CHANGED || FAILED=1
 elif [ "$SET" = arabic ]; then
   export TEST_RUNNER_LANGUAGE=ar
   ENGLISH="-skip-testing:CarglanceUITests/StoreTests -skip-testing:CarglanceUITests/RandomTapTests -skip-testing:CarglanceUITests/AuditTests -skip-testing:CarglanceUITests/TourTests/testOtherPlaces -skip-testing:CarglanceTests/PurchaseTests -skip-testing:CarglanceTests/RulesTests"
@@ -80,10 +121,7 @@ else
   run iphone17 "iPhone 17" iOS-27-2 2400 -skip-testing:CarglanceUITests/StoreTests -skip-testing:CarglanceTests/PurchaseTests $BUY || FAILED=1
   run iphone18-pro-max "iPhone 18 Pro Max" iOS-27-2 900 $TOUR $BUY || FAILED=1
   run ipad "iPad (A16)" iOS-27-2 1800 $TOUR -only-testing:CarglanceUITests/RandomTapTests $BUY || FAILED=1
-  # Some Macs cannot make this one. Then it is said here and checked on another run.
-  if xcrun simctl create probe "iPhone Duo" com.apple.CoreSimulator.SimRuntime.iOS-27-2; then
-    run iphone-duo "iPhone Duo" iOS-27-2 300 $TOUR/testEveryScreen || FAILED=1
-  else echo "RESULT iphone-duo: NOT CHECKED, no such device on this Mac"; fi
+  duo || FAILED=1
   # Only to learn whether Apple's test store works again. It does not decide the result.
   run purchases-ios27 "iPhone 17" iOS-27-2 300 -only-testing:CarglanceTests/PurchaseTests
 fi

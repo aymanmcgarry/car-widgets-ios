@@ -100,9 +100,10 @@ final class SavingTests: XCTestCase {
         setup.keep(CarDate(title: "Registration", day: Day(year: 2027, month: 1, day: 5), repeats: .year))
         setup.hasPlus = false
         let lines = setup.writtenOut.split(separator: "\n")
+        let written = Day(year: 2027, month: 1, day: 5).date().formatted(date: .long, time: .omitted)  // other calendars have other years
         XCTAssertEqual(lines.count, 3, "Also the date that only shows with Plus")
         XCTAssertEqual(lines.first, "Ruby")
-        XCTAssertTrue(lines[1].hasPrefix("Registration: ") && lines[1].contains("2027") && lines[1].contains("Every year"))
+        XCTAssertTrue(lines[1].hasPrefix("Registration: ") && lines[1].contains(written) && lines[1].contains(CarDate.Repeats.year.title))
         XCTAssertTrue(lines[2].hasPrefix("Road trip: ") && !lines[2].contains("("))
     }
 

@@ -154,11 +154,12 @@ struct DateView: View {
         // iPhone may close the app at any time after this, so nothing typed gets lost.
         .onChange(of: phase) { _, now in if now != .active, !title.isEmpty { save() } }
         .scrollDismissesKeyboard(.interactively)
-        .confirmationDialog("Delete this date?", isPresented: $asksToDelete, titleVisibility: .visible) {
+        .alert("Delete this date?", isPresented: $asksToDelete) {
             Button("Delete", role: .destructive) {
                 model.update { setup in setup.dates.removeAll { $0.id == draft.id } }
                 dismiss()
             }
+            Button("Cancel", role: .cancel) {}
         }
     }
 

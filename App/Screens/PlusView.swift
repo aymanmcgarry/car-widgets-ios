@@ -25,7 +25,7 @@ struct PlusView: View {
                         CarScreen(setup: preview, kinds: [.photo, .clock, .dates, .name], height: isShort ? 128 : 190).padding(.leading, isShort ? 76 : 20)
                     }
                     .clipped()
-                    .background { NightGlow().padding(.top, -140) }
+                    .background { NightGlow().padding(.top, -140).ignoresSafeArea(.container, edges: .horizontal) }
                     .padding(.top, isShort ? 8 : 44)
                 Text("Fill the whole screen").font(.sora(30, .semibold, relativeTo: .largeTitle)).tight(-1.2)
                     .minimumScaleFactor(0.7).lineLimit(2)
@@ -164,7 +164,7 @@ private struct CompareTable: View {
         HStack(spacing: 0) {
             Text(name).font(.sora(16, .semibold)).lineLimit(2)
             Spacer(minLength: 4)
-            Text(free).font(.sora(15, isHead ? .semibold : .regular)).foregroundStyle(Color.soft).frame(width: 64)
+            Text(free).font(.sora(15, isHead ? .semibold : .regular)).foregroundStyle(Color.soft).padding(.horizontal, 4).frame(width: 64)
             Text(plus).font(.sora(15, .bold)).foregroundStyle(.white).padding(.horizontal, 8).frame(width: 96)
         }
         .lineLimit(1).minimumScaleFactor(0.7).frame(minHeight: 44)
@@ -192,6 +192,7 @@ private struct NewestThings: View {
                     }
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("\(drop.scene.title) and the \(drop.clock.title) clock")
+                    .accessibilityIdentifier("newest")
                 }
             }
             .padding(.horizontal, 24)

@@ -53,7 +53,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | Two quick taps pay once | `PurchaseTests.testTwoQuickTapsPayOnce` |
 | Canceling changes nothing and says nothing | `PurchaseTests.testCancelingChangesNothing` |
 | “The purchase did not go through. Please try again.” | `PurchaseTests.testAFailedPaymentCanBeTriedAgain` |
-| “This purchase is waiting for approval. Plus turns on by itself once it is approved.” | `PurchaseTests.testAskToBuyWaitsThenTurnsOn`, `PurchaseTests.testAskToBuyRefusedStaysFree` |
+| “This purchase is waiting for approval. Plus turns on by itself once it is approved.” | `PurchaseTests.testAskToBuyWaitsThenTurnsOn`, `PurchaseTests.testAskToBuyRefusedStaysFree`, `TourTests.testARefusedAskToBuyStaysFree`, `PurchaseTests.testAStateThatIsNoneOfApplesDoesNotCount` |
 | A purchase Apple interrupts finishes later and is paid once | `PurchaseTests.testAnInterruptedPurchaseFinishesLaterAndPaysOnce` |
 | Restore works after reinstalling | `PurchaseTests.testRestoreBringsPlusBackAfterReinstalling`. Phone: P19 |
 | “No active plan was found for this Apple Account.” | `PurchaseTests.testRestoreWithNothingToRestoreSaysSo` |
@@ -67,7 +67,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 |---|---|
 | “No account, no ads, no tracking. Everything is saved on this phone.” | `check_promises.py`: no internet code, no outside packages, privacy file matches |
 | “The app only sees the photos you pick. Cutting out your car happens on your iPhone, and nothing is uploaded.” | `SavingTests.testTheOnlyPermissionIsSavingAPicture`, `check_promises.py` |
-| “Use Delete everything I made in Settings, or delete the app, and it is all gone.” | `SavingTests.testDeletingEverythingRemovesTheFilesAndKeepsPlus`. Phone: P21 |
+| “Use Delete everything I made in Settings, or delete the app, and it is all gone.” | `SavingTests.testDeletingEverythingRemovesTheFilesAndKeepsPlus`, `TourTests.testDeletingEverythingAsksFirst`. Phone: P21 |
 | “Save my pictures” is free, also after Plus ends | `SavingTests.testEveryPictureCanBeSavedWithoutPlus`, `TourTests.testEveryScreen`. Phone: save one to Photos |
 | “Save my dates and car name” gives everything typed as plain text, free, also after Plus ends | `SavingTests.testDatesAndNameCanBeSavedWithoutPlus`, `TourTests.testEveryScreen` |
 | “Sample car photo by Bill Abbott, CC BY 4.0, edited” credits the photo the app starts with. No car maker's name or badge shows | `TourTests.testEveryScreen` shows it |
@@ -80,22 +80,23 @@ Everything the app, its plan and its store page may claim, with the test that pr
 ## Works every time
 | Promise | Proof |
 |---|---|
-| Everything comes back after closing the app, also words not saved yet | `SavingTests.testEverythingComesBack`, `TourTests.testWordsSurviveClosingTheApp` |
+| Everything comes back after closing the app, also words not saved yet | `SavingTests.testEverythingComesBack`, `TourTests.testWordsSurviveClosingTheApp`, `TourTests.testATypedDateSurvivesClosingTheApp` |
 | A damaged file never costs the photos or the rest | `RulesTests.testOneDamagedPartDoesNotCostTheRest`, `SavingTests.testAHalfWrittenFileKeepsThePhotos` |
 | Later versions open what version 1.0 saved. The file says which version it is | `RulesTests.testVersionOneFileOpens`, `SavingTests.testLooksFromVersionOneOpen` |
 | Every screen has a way back, and random tapping never breaks it | `TourTests.testEveryScreen`, `RandomTapTests.testFiveMinutes` |
 | Apple's rating question comes once, after the third thing they finish. Never next to Plus or during a task | `SavingTests.testTheRatingQuestionComesOnceAfterTheThirdThingTheyFinish` |
 | Usable with the largest text and with VoiceOver | `TourTests.testEveryScreenWithTheLargestText`, `AuditTests.testEveryScreen`, `AuditTests.testFirstOpenAndNoPhoto`, `AuditTests.testFitAndPlus`. Phone: P11, P12 |
+| The last thing on every page comes clear of the buttons at the bottom, also with the largest text | `TourTests.testEveryScreen`, `TourTests.testEveryScreenWithTheLargestText`, `TourTests.testFittingACarThatWasCutOut` |
 
 ## When something gets in the way
 | What happens | Proof | What the person sees |
 |---|---|---|
 | No internet | `TourTests.testNoStore` | Everything works except buying. “The App Store could not be reached.” |
 | A phone call or another app | `TourTests.testFittingACarThatWasCutOut` | The same screen, with their changes |
-| iPhone closes the app halfway | `TourTests.testWordsSurviveClosingTheApp` | Typed words are kept. A photo not yet confirmed has to be picked again |
+| iPhone closes the app halfway | `TourTests.testWordsSurviveClosingTheApp`, `TourTests.testATypedDateSurvivesClosingTheApp` | Typed words are kept. A photo not yet confirmed has to be picked again |
 | Photo saving is refused | `SavingTests.testTheOnlyPermissionIsSavingAPicture`. Phone: refuse it | iPhone says so. The picture stays in the app. Nothing else needs a permission |
 | The phone is full | `SavingTests.testAFullPhoneSaysSoAndKeepsWhatWasThere` | “Your last change could not be saved. Free up some space and try again.” What was there stays |
-| Plus ends | `RulesTests.testWidgetsGoBackToFreeWhenPlusEnds`, `SavingTests.testEveryPictureCanBeSavedWithoutPlus` | The free look, nothing deleted, everything can be saved |
+| Plus ends | `RulesTests.testWidgetsGoBackToFreeWhenPlusEnds`, `PurchaseTests.testPlusStopsAtItsEndWhileTheAppIsOpen`, `SavingTests.testEveryPictureCanBeSavedWithoutPlus` | The free look, nothing deleted, everything can be saved |
 | Low Power Mode | `RulesTests.testClockUpdatesOnTheMinute`. Phone: an hour with it on | iPhone may refresh widgets less often. The clock has two hours of times ready |
 
 ## Limits

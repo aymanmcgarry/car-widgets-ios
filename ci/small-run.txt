@@ -1,0 +1,2 @@
+ios27-changed: a refused Ask to Buy stays free on iOS 27, and the iPhone Duo with the clock beside the page
+ios26-ends: the end of every page clears the strip behind the buttons, and purchases still work

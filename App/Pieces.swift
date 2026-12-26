@@ -79,7 +79,7 @@ struct Page<Content: View, Footer: View>: View {
             content.padding(.horizontal, 24).padding(.bottom, 20).frame(maxWidth: .infinity, alignment: .leading)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .overlay(alignment: .bottom) {
+        .safeAreaInset(edge: .bottom, spacing: 0) {
             // An empty footer would let its background fill the whole page.
             if Footer.self != EmptyView.self {
                 footer.padding(.horizontal, 24).padding(.top, 10).padding(.bottom, 8).background(Color.night)
@@ -198,7 +198,7 @@ struct StepList: View {
                         .frame(width: 40, height: 40).background(Glow.pink.color, in: .circle)
                     VStack(alignment: .leading, spacing: 3) {
                         Text(steps[index].title).font(.sora(18, .semibold))
-                        Text(steps[index].detail).font(.sora(16)).foregroundStyle(Color.soft)
+                        Text(steps[index].detail).font(.sora(16)).foregroundStyle(Color.soft).lineLimit(1)
                     }
                     .padding(.top, 7)
                 }
@@ -240,6 +240,14 @@ struct Hero: View {
                                      .init(color: .black, location: 0.72), .init(color: .clear, location: 1)],
                              startPoint: .top, endPoint: .bottom))
         .accessibilityHidden(true)
+    }
+}
+
+extension View {
+    /// Fills the width of the screen, also where the clock sits beside the page, as on the cover of an iPhone Duo.
+    /// What is laid on top of it stays clear of that clock.
+    func toTheSides(height: CGFloat) -> some View {
+        Color.clear.frame(height: height).background { ignoresSafeArea(.container, edges: .horizontal) }
     }
 }
 
