@@ -29,6 +29,8 @@ run() {
   grep -E "error:|' (passed|failed)|^AUDIT ISSUE|RANDOM|INTERRUPTED|PLAN" "$OUT/$name.log"
   echo "RESULT $name: $code"
   xcrun xcresulttool export attachments --path "$RESULTS/$name.xcresult" --output-path "$OUT/shots-$name" > /dev/null
+  # Which pages the app itself says were open, to understand a failure.
+  [ $code = 0 ] || xcrun simctl spawn "$id" log show --last 40m --style compact --predicate 'eventMessage BEGINSWITH "PATH "' > "$OUT/$name-path.log" 2>&1
   xcrun simctl shutdown "$id"
   return $code
 }
@@ -94,8 +96,7 @@ elif [ "$SET" = ios26-ends ]; then
   done
   git checkout App/Pieces.swift
 elif [ "$SET" = ios27-changed ]; then
-  # Apple's test store does not work on iOS 27.2 here. The iPhone Duo runs 27.1, where it may.
-  run back "iPhone 17" iOS-27-2 600 $TOUR/testGoingBackQuickly || FAILED=1
+  run back "iPhone 17" iOS-27-2 900 $TOUR/testGoingBackQuickly $TOUR/testARefusedAskToBuyStaysFree || FAILED=1
   duo $TOUR/testARefusedAskToBuyStaysFree || FAILED=1
 elif [ "$SET" = arabic-changed ]; then
   export TEST_RUNNER_LANGUAGE=ar

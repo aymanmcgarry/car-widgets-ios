@@ -62,6 +62,7 @@ final class TourTests: XCTestCase {
             XCTAssertTrue(tap(car, timeout: 10), "Round \(round)")
             XCTAssertTrue(tap(app.buttons[t("I don’t see it")], timeout: 10), "Round \(round)")
             XCTAssertTrue(app.staticTexts[t("Not showing up?")].waitForExistence(timeout: 10), "Round \(round): the page did not open")
+            app.swipeUp()
             goBack(app)
             goBack(app)
             XCTAssertTrue(car.waitForExistence(timeout: 10), "Round \(round): not back where it started")
@@ -292,9 +293,7 @@ final class TourTests: XCTestCase {
         session.askToBuyEnabled = true
         let app = start("-demo")
         addTeardownBlock { self.takePlusBack(session, app) }
-        tap(app.buttons["row-name"], timeout: 20)
-        tap(app.buttons[t("Add it with Plus")])
-        XCTAssertTrue(tap(app.buttons["buy"], timeout: 15))
+        XCTAssertTrue(tap(openPrices(app)), "Apple's test store shows no price")
         XCTAssertTrue(tap(app.alerts.buttons[t("OK")], timeout: 15), "The app says that it waits for approval")
         try session.declineAskToBuyTransaction(identifier: XCTUnwrap(session.allTransactions().first).identifier)
         sleep(5)
@@ -314,10 +313,8 @@ final class TourTests: XCTestCase {
         session.disableDialogs = true
         let app = start("-demo")
         addTeardownBlock { self.takePlusBack(session, app) }  // also when the test fails halfway
-        tap(app.buttons["row-name"], timeout: 20)
-        tap(app.buttons[t("Add it with Plus")])
-        let buy = app.buttons["buy"]
-        let isReady = buy.waitForExistence(timeout: 15)
+        let buy = openPrices(app)
+        let isReady = buy.exists
         snap("13-plus-price")
         XCTAssertTrue(isReady)
         XCTAssertTrue(Words.bundle != nil || buy.label.contains("$19.99 a year"))

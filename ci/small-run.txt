@@ -1,2 +1,1 @@
-ios27-changed: two quick taps on the way back, a refused Ask to Buy on iOS 27.1, and the iPhone Duo again
-ios26-ends: the end of every page clears the strip behind the buttons, and purchases and the way back still work
+ios27-changed: Back waits until a page has come to rest, and a refused Ask to Buy on iOS 27.1 and 27.2

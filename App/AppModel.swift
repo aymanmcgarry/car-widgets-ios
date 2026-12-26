@@ -5,7 +5,13 @@ import WidgetKit
 @MainActor @Observable
 final class AppModel {
     private(set) var setup = Store.load()
-    var path: [Screen] = []
+    var path: [Screen] = [] {
+        didSet {
+            #if DEBUG
+            NSLog("PATH %@", "\(path)")
+            #endif
+        }
+    }
     var showsPlus = false
     var picksPhoto = false
     /// Set right after a purchase, so the main screen can say so.

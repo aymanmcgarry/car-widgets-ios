@@ -129,6 +129,18 @@ extension XCTestCase {
         (backs.allElementsBoundByIndex.last { $0.isHittable } ?? backs.firstMatch).tap()
     }
 
+    /// From the main screen to the price page. On a short screen the row starts under the button at the bottom,
+    /// and Apple's test store sometimes needs a second try.
+    func openPrices(_ app: XCUIApplication) -> XCUIElement {
+        let row = app.buttons["row-name"], buy = app.buttons["buy"]
+        XCTAssertTrue(row.waitForExistence(timeout: 30))
+        reveal(row, above: app.buttons[t("Add to my car or phone")], from: app)
+        row.tap()
+        XCTAssertTrue(tap(app.buttons[t("Add it with Plus")], timeout: 10), "No way to the price page")
+        for _ in 0..<4 where !buy.waitForExistence(timeout: 10) { tap(app.buttons[t("Try again")], timeout: 1) }
+        return buy
+    }
+
     /// Goes to every screen a person can reach with a photo added, and hands each one over.
     func visitEveryScreen(_ app: XCUIApplication, look: (String) throws -> Void) throws {
         func open(_ button: XCUIElement, _ screen: String, shows element: XCUIElement) throws {

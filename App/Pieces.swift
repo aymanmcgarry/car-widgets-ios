@@ -75,6 +75,15 @@ struct Page<Content: View, Footer: View>: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.screen) private var screen
     @Environment(AppModel.self) private var model
+    @State private var hasArrived = false
+    @State private var wantsBack = false
+
+    /// While a page still slides, iOS 27 can bring back the page that was just left. So a tap on Back waits until this page has come to rest.
+    private func goBack() {
+        guard hasArrived else { wantsBack = true; return }
+        // Pages that open on top of the app are not on the path.
+        if screen == nil { dismiss() } else { model.leave(screen) }
+    }
 
     var body: some View {
         ScrollView {
@@ -91,9 +100,7 @@ struct Page<Content: View, Footer: View>: View {
             ZStack {
                 Text(title).font(.sora(17, .semibold)).accessibilityAddTraits(.isHeader)
                 HStack {
-                    // On iOS 27 two quick taps once brought a page back with Apple's own dismiss, so the path is changed directly.
-                    // Pages that open on top of the app are not on it.
-                    Button { if screen == nil { dismiss() } else { model.leave(screen) } } label: { RoundIcon(name: "chevron.backward") }.accessibilityLabel("Back")
+                    Button { goBack() } label: { RoundIcon(name: "chevron.backward") }.accessibilityLabel("Back")
                         .besideWindowButtons()
                     Spacer()
                 }
@@ -108,19 +115,34 @@ struct Page<Content: View, Footer: View>: View {
         .background(Color.night.ignoresSafeArea())
         .foregroundStyle(Color.ink)
         .toolbar(.hidden, for: .navigationBar)
-        .background(SwipeBack())
+        .background(SwipeBack(hasArrived: $hasArrived))
+        .onChange(of: hasArrived) {
+            guard hasArrived, wantsBack else { return }
+            wantsBack = false
+            goBack()
+        }
     }
 }
 
-/// Hiding Apple's top bar also turns off swiping back. This turns it on again.
+/// Hiding Apple's top bar also turns off swiping back. This turns it on again. It also tells when the page has come to rest.
 private struct SwipeBack: UIViewControllerRepresentable {
+    @Binding var hasArrived: Bool
+
     func makeUIViewController(context: Context) -> Controller { Controller() }
-    func updateUIViewController(_ controller: Controller, context: Context) {}
+    func updateUIViewController(_ controller: Controller, context: Context) { controller.arrived = { hasArrived = $0 } }
 
     final class Controller: UIViewController, UIGestureRecognizerDelegate {
+        var arrived: (Bool) -> Void = { _ in }
+
         override func viewDidAppear(_ animated: Bool) {
             super.viewDidAppear(animated)
             navigationController?.interactivePopGestureRecognizer?.delegate = self
+            // One moment later, when Apple's own move is really over.
+            Task { arrived(true) }
+        }
+        override func viewWillDisappear(_ animated: Bool) {
+            super.viewWillDisappear(animated)
+            Task { arrived(false) }
         }
         func gestureRecognizerShouldBegin(_ gesture: UIGestureRecognizer) -> Bool {
             (navigationController?.viewControllers.count ?? 0) > 1
