@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios26-changed | ios26-ends | ios27 | ios27-changed | ios27-money | arabic | arabic-changed
+# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios26-changed | ios26-ends | ios27 | ios27-changed | ios27-money | ios27-again | arabic | arabic-changed
 # Test purchases run on iOS 26.2, because Apple's test store is broken in the 26.3 to 26.5 simulators.
 # The simulated car screen offers no widgets, so the car itself has to be checked with a real iPhone.
 set -x
@@ -98,6 +98,15 @@ elif [ "$SET" = ios26-ends ]; then
 elif [ "$SET" = ios27-changed ]; then
   run back "iPhone 17" iOS-27-2 900 $TOUR/testGoingBackQuickly $TOUR/testARefusedAskToBuyStaysFree $TOUR/testBuyingPlusFromTheName || FAILED=1
   duo $TOUR/testARefusedAskToBuyStaysFree || FAILED=1
+elif [ "$SET" = ios27-again ]; then
+  # Only paying again. Then without the repair in buy(), to see that the test notices.
+  run again "iPhone 17" iOS-27-2 600 $TOUR/testPayingAgainAfterPlusEnded || FAILED=1
+  perl -0pi -e 's/end <= \.now \{/end <= .distantPast {/' App/Purchases.swift
+  git diff --quiet App/Purchases.swift && { echo "The repair was not taken out"; FAILED=1; }
+  xcodebuild build-for-testing "${FLAGS[@]}" -destination "generic/platform=iOS Simulator" ARCHS=arm64 \
+    CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > "$OUT/build-planted.log" 2>&1 || { echo "Does not build without the repair"; FAILED=1; }
+  run planted-again "iPhone 17" iOS-27-2 600 $TOUR/testPayingAgainAfterPlusEnded
+  git checkout App/Purchases.swift
 elif [ "$SET" = ios27-money ]; then
   MONEY="$TOUR/testAFailedCardWithoutExtraDaysTurnsPlusOff $TOUR/testAFailedCardKeepsPlusDuringTheExtraDays $TOUR/testPayingAgainAfterPlusEnded"
   run money "iPhone 17" iOS-27-2 1200 $MONEY $TOUR/testBuyingPlusFromTheName || FAILED=1

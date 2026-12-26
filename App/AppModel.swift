@@ -86,6 +86,7 @@ final class AppModel {
         guard next != setup else { return true }
         let photosChanged = next.shownPhotos != setup.shownPhotos
         setup = next
+        if !next.hasPlus { justGotPlus = false }  // "Plus is on" must not stay after it ended
         let isSaved = Store.save(next)
         if !isSaved { couldNotSave = true }
         if photosChanged { loadHero() }

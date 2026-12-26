@@ -365,6 +365,7 @@ final class TourTests: XCTestCase {
         try session.disableAutoRenewForTransaction(identifier: XCTUnwrap(session.allTransactions().last).identifier)
         for _ in 0..<60 where hasPlus(app) { sleep(2) }
         XCTAssertFalse(hasPlus(app), "Plus ends while the app is open")
+        XCTAssertFalse(app.staticTexts[t("Plus is on")].exists, "The title still says that Plus is on")
         snap("plan-ended")
         buyTheMonth(app)
         XCTAssertTrue(hasPlus(app), "Paid again, but Plus stays off")

@@ -1,1 +1,1 @@
-ios27-money: a failed card without extra days turns Plus off, and paying again after Plus ended works
+ios27-again: paying again after Plus ended, and the title no longer says that Plus is on
