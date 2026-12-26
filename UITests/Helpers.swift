@@ -52,7 +52,7 @@ extension XCTestCase {
 
     func start(_ arguments: String...) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = arguments + (ProcessInfo.processInfo.environment["TRY"].map { [$0] } ?? [])
+        app.launchArguments = arguments
         app.launch()
         return app
     }

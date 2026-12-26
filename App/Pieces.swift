@@ -75,20 +75,11 @@ struct Page<Content: View, Footer: View>: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.screen) private var screen
     @Environment(AppModel.self) private var model
-    @State private var hasArrived = false
-    @State private var wantsBack = false
-
-    /// While a page still slides, iOS 27 can bring back the page that was just left. So a tap on Back waits until this page has come to rest.
-    private func goBack() {
-        trace("back on \(screen.map { "\($0)" } ?? "a page on top"), at rest: \(hasArrived)")
-        guard hasArrived else { wantsBack = true; return }
-        // Pages that open on top of the app are not on the path.
-        if screen == nil { dismiss() } else { model.leave(screen) }
-    }
 
     var body: some View {
         ScrollView {
             content.padding(.horizontal, 24).padding(.bottom, 20).frame(maxWidth: .infinity, alignment: .leading)
+                .background(TopStaysTappable())
         }
         .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -101,7 +92,9 @@ struct Page<Content: View, Footer: View>: View {
             ZStack {
                 Text(title).font(.sora(17, .semibold)).accessibilityAddTraits(.isHeader)
                 HStack {
-                    Button { goBack() } label: { RoundIcon(name: "chevron.backward") }.accessibilityLabel("Back")
+                    // The path is changed directly, so a second quick tap on a page that is already leaving does nothing.
+                    // Pages that open on top of the app are not on it.
+                    Button { if screen == nil { dismiss() } else { model.leave(screen) } } label: { RoundIcon(name: "chevron.backward") }.accessibilityLabel("Back")
                         .besideWindowButtons()
                     Spacer()
                 }
@@ -116,42 +109,42 @@ struct Page<Content: View, Footer: View>: View {
         .background(Color.night.ignoresSafeArea())
         .foregroundStyle(Color.ink)
         .toolbar(.hidden, for: .navigationBar)
-        .background(SwipeBack(hasArrived: $hasArrived))
-        .onChange(of: hasArrived) {
-            guard hasArrived, wantsBack else { return }
-            wantsBack = false
-            goBack()
+        .background(SwipeBack())
+    }
+}
+
+/// Hiding Apple's top bar also turns off swiping back. This turns it on again.
+private struct SwipeBack: UIViewControllerRepresentable {
+    func makeUIViewController(context: Context) -> Controller { Controller() }
+    func updateUIViewController(_ controller: Controller, context: Context) {}
+
+    final class Controller: UIViewController, UIGestureRecognizerDelegate {
+        override func viewDidAppear(_ animated: Bool) {
+            super.viewDidAppear(animated)
+            navigationController?.interactivePopGestureRecognizer?.delegate = self
+        }
+        func gestureRecognizerShouldBegin(_ gesture: UIGestureRecognizer) -> Bool {
+            (navigationController?.viewControllers.count ?? 0) > 1
         }
     }
 }
 
-/// Hiding Apple's top bar also turns off swiping back. This turns it on again. It also tells when the page has come to rest.
-private struct SwipeBack: UIViewControllerRepresentable {
-    @Binding var hasArrived: Bool
+/// A tap at the very top of the screen scrolls a page up. On the outer screen of an iPhone Duo the clock stands at the side,
+/// so our own buttons are at the very top, and a tap on Back only scrolled the page. There the buttons go first.
+struct TopStaysTappable: UIViewRepresentable {
+    func makeUIView(context: Context) -> Finder { Finder() }
+    func updateUIView(_ finder: Finder, context: Context) { finder.decide() }
 
-    func makeUIViewController(context: Context) -> Controller { Controller() }
-    func updateUIViewController(_ controller: Controller, context: Context) { controller.arrived = { hasArrived = $0 } }
+    final class Finder: UIView {
+        override func didMoveToWindow() { super.didMoveToWindow(); decide() }
+        override func layoutSubviews() { super.layoutSubviews(); decide() }
+        override func safeAreaInsetsDidChange() { super.safeAreaInsetsDidChange(); decide() }
 
-    final class Controller: UIViewController, UIGestureRecognizerDelegate {
-        var arrived: (Bool) -> Void = { _ in }
-
-        override func viewDidAppear(_ animated: Bool) {
-            super.viewDidAppear(animated)
-            trace("appeared \(ObjectIdentifier(self).hashValue), pages: \(navigationController?.viewControllers.count ?? 0)")
-            #if DEBUG
-            if ProcessInfo.processInfo.arguments.contains("-noswipe") { Task { arrived(true) }; return }
-            #endif
-            navigationController?.interactivePopGestureRecognizer?.delegate = self
-            // One moment later, when Apple's own move is really over.
-            Task { arrived(true) }
-        }
-        override func viewWillDisappear(_ animated: Bool) {
-            super.viewWillDisappear(animated)
-            trace("leaving \(ObjectIdentifier(self).hashValue)")
-            Task { arrived(false) }
-        }
-        func gestureRecognizerShouldBegin(_ gesture: UIGestureRecognizer) -> Bool {
-            (navigationController?.viewControllers.count ?? 0) > 1
+        func decide() {
+            guard let window else { return }
+            var above = superview
+            while let view = above, !(view is UIScrollView) { above = view.superview }
+            (above as? UIScrollView)?.scrollsToTop = window.safeAreaInsets.top > 0
         }
     }
 }

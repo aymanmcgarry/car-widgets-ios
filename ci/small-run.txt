@@ -1,1 +1,1 @@
-ios27-back: find out why a page comes back on the iPhone Duo, and try Apple's test store with Xcode 27.1
+ios27-changed: Back works on the first tap on an iPhone Duo, also after scrolling; purchases on iOS 27 with the app installed first

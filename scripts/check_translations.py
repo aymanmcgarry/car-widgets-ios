@@ -41,7 +41,6 @@ def texts():
     for path in sorted(glob.glob("App/**/*.swift", recursive=True) + glob.glob("Widgets/*.swift") + glob.glob("Shared/*.swift")):
         if path == "App/Demo.swift": continue
         code = re.sub(r"#if DEBUG.*?#endif", "", open(path, encoding="utf-8").read(), flags=re.S)
-        code = re.sub(r"\btrace\(.*", "", code)  # notes for the tests
         for words, _ in literals(code):
             if words in WORDS or not re.fullmatch(HIDDEN, words): found.setdefault(words, path)
     return found

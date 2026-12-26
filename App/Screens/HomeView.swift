@@ -38,6 +38,7 @@ struct HomeView: View {
                 }
                 .padding(.horizontal, 24).padding(.top, -14)
             }
+            .background(TopStaysTappable())
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             buttons.padding(.horizontal, 24).padding(.top, 10).padding(.bottom, 8).background(Color.night)

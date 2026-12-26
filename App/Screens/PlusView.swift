@@ -38,6 +38,7 @@ struct PlusView: View {
                 .padding(.horizontal, 24).padding(.top, 34)
                 NewestThings().padding(.top, 14).padding(.bottom, 20)
             }
+            .background(TopStaysTappable())
         }
         .scrollBounceBehavior(.basedOnSize)
         .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 20 } action: { _, now in isScrolled = now }

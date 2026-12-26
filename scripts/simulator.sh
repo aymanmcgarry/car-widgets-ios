@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios26-changed | ios26-ends | ios27 | ios27-changed | ios27-back | arabic | arabic-changed
+# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios26-changed | ios26-ends | ios27 | ios27-changed | arabic | arabic-changed
 # Test purchases run on iOS 26.2, because Apple's test store is broken in the 26.3 to 26.5 simulators.
 # The simulated car screen offers no widgets, so the car itself has to be checked with a real iPhone.
 set -x
@@ -23,14 +23,14 @@ run() {
   fi
   # The clock widget shows the real time, so the bar above it does too.
   xcrun simctl status_bar "$id" override --batteryState discharging --batteryLevel 100 --cellularMode active --cellularBars 4 ${BAR_TIME:+--time "$BAR_TIME"}
+  # On iOS 27 Apple's test store only knows an app that is already on the iPhone.
+  xcrun simctl install "$id" dd/Build/Products/Debug-iphonesimulator/Carglance.app
   perl -e 'alarm shift; exec @ARGV' "$limit" xcodebuild test-without-building "${FLAGS[@]}" -destination "id=$id" \
     -parallel-testing-enabled NO -resultBundlePath "$RESULTS/$name.xcresult" "$@" > "$OUT/$name.log" 2>&1
   code=$?
   grep -E "error:|' (passed|failed)|^AUDIT ISSUE|RANDOM|INTERRUPTED|PLAN" "$OUT/$name.log"
   echo "RESULT $name: $code"
   xcrun xcresulttool export attachments --path "$RESULTS/$name.xcresult" --output-path "$OUT/shots-$name" > /dev/null
-  # What the app itself says about the way through its pages, to understand a failure.
-  cp "$(xcrun simctl get_app_container "$id" com.carglance.app data)/tmp/trace.txt" "$OUT/$name-trace.txt"
   xcrun simctl shutdown "$id"
   return $code
 }
@@ -41,14 +41,6 @@ duo() {
   xcrun simctl list devicetypes | grep -i duo
   for runtime in $(xcrun simctl list runtimes | grep -o 'iOS-27-[0-9]*' | sort -ru); do
     if xcrun simctl create probe "iPhone Duo" "com.apple.CoreSimulator.SimRuntime.$runtime"; then
-      if [ "$SET" = ios27-back ]; then
-        run duo-back "iPhone Duo" "$runtime" 500 $TOUR/testGoingBackQuickly
-        TEST_RUNNER_TRY=-noswipe run duo-noswipe "iPhone Duo" "$runtime" 500 $TOUR/testGoingBackQuickly
-        TEST_RUNNER_TRY=-still run duo-still "iPhone Duo" "$runtime" 500 $TOUR/testGoingBackQuickly
-        # The same iOS on an ordinary iPhone: is it the iOS or the device?
-        run iphone17-same-ios "iPhone 17" "$runtime" 500 $TOUR/testGoingBackQuickly
-        return
-      fi
       run iphone-duo "iPhone Duo" "$runtime" 1200 $TOUR/testEveryScreen $TOUR/testFittingACarThatWasCutOut $TOUR/testNewPersonLooksAroundThenPicksAPhoto $TOUR/testGoingBackQuickly "$@"
       return
     fi
@@ -104,19 +96,8 @@ elif [ "$SET" = ios26-ends ]; then
   done
   git checkout App/Pieces.swift
 elif [ "$SET" = ios27-changed ]; then
-  run back "iPhone 17" iOS-27-2 900 $TOUR/testGoingBackQuickly $TOUR/testARefusedAskToBuyStaysFree || FAILED=1
+  run back "iPhone 17" iOS-27-2 900 $TOUR/testGoingBackQuickly $TOUR/testARefusedAskToBuyStaysFree $TOUR/testBuyingPlusFromTheName || FAILED=1
   duo $TOUR/testARefusedAskToBuyStaysFree || FAILED=1
-elif [ "$SET" = ios27-back ]; then
-  duo  # to find out why a page comes back on the iPhone Duo
-  # Apple's test store gave no prices with Xcode 27.2. Another app buys on iOS 27.2 with Xcode 27.1.
-  ls -d /Applications/Xcode*
-  if [ -d /Applications/Xcode_27.1.app ]; then
-    export DEVELOPER_DIR=/Applications/Xcode_27.1.app/Contents/Developer; FLAGS[5]=dd271
-    xcodebuild build-for-testing "${FLAGS[@]}" -destination "generic/platform=iOS Simulator" ARCHS=arm64 \
-      CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > "$OUT/build-271.log" 2>&1
-    run store-271 "iPhone 17" iOS-27-2 900 $TOUR/testARefusedAskToBuyStaysFree $TOUR/testBuyingPlusFromTheName || FAILED=1
-    run duo-back-271 "iPhone Duo" iOS-27-1 500 $TOUR/testGoingBackQuickly
-  else FAILED=1; fi
 elif [ "$SET" = arabic-changed ]; then
   export TEST_RUNNER_LANGUAGE=ar
   # On a busy Mac a tap or a start sometimes gets lost. A second try is allowed, and the first one stays in the log.

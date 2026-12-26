@@ -62,12 +62,9 @@ final class TourTests: XCTestCase {
             XCTAssertTrue(tap(car, timeout: 10), "Round \(round)")
             XCTAssertTrue(tap(app.buttons[t("I don’t see it")], timeout: 10), "Round \(round)")
             XCTAssertTrue(app.staticTexts[t("Not showing up?")].waitForExistence(timeout: 10), "Round \(round): the page did not open")
-            app.swipeUp()
-            if round == 1 { snap("back-1-scrolled") }
+            app.swipeUp()  // a tap on Back must not only scroll the page up again
             goBack(app)
-            if round == 1 { snap("back-2-first-tap") }
             goBack(app)
-            if round == 1 { snap("back-3-second-tap") }
             XCTAssertTrue(car.waitForExistence(timeout: 10), "Round \(round): not back where it started")
             XCTAssertFalse(app.staticTexts[t("Not showing up?")].exists, "Round \(round): the page came back")
         }
