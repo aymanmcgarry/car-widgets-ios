@@ -19,7 +19,7 @@ jobs:
       - id: read
         run: |
           cut -d: -f1 ci/small-run.txt | jq -Rnc '[inputs | select(. != "")
-            | {set: ., mac: (if startswith("ios27") then "xcode-27" else "macos-15" end),
+            | {set: ., mac: (if startswith("ios27") then "xcode-27" else "macos-26" end),
                xcode: (if startswith("ios27") then "Xcode_27.2" else "Xcode_26.2" end)}] | "list=" + tojson' -r >> "$GITHUB_OUTPUT"
   test:
     needs: sets
