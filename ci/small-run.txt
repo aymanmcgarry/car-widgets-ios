@@ -1,1 +1,1 @@
-ios26-again: two of eight rounds failed; the app now notes what it did. On macos-26, because macos-15 is overfull
+ios26-again: two of eight rounds failed; the app now notes what it did. A dropped job is asked for again by itself

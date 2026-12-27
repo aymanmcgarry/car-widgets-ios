@@ -30,10 +30,33 @@ jobs:
         include: ${{ fromJSON(needs.sets.outputs.list) }}
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 120
-    steps:
+    steps: &steps
       - uses: actions/checkout@v4
       - run: sudo xcode-select -s /Applications/${{ matrix.xcode }}.app
       - run: scripts/simulator.sh ${{ matrix.set }}
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "out-${{ matrix.set }}", path: out, retention-days: 7 }
+  # GitHub drops a job that waits too long for a free Mac. It is asked for twice more, only then, never after a failed test.
+  second:
+    needs: [sets, test]
+    if: always() && needs.test.result == 'cancelled'
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include: ${{ fromJSON(needs.sets.outputs.list) }}
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 120
+    steps: *steps
+  third:
+    needs: [sets, second]
+    if: always() && needs.second.result == 'cancelled'
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include: ${{ fromJSON(needs.sets.outputs.list) }}
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 120
+    steps: *steps
