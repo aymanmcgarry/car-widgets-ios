@@ -1,1 +1,1 @@
-ios27-again: paying again after Plus ended, and the title no longer says that Plus is on
+ios26-again: did the app ignore a tap right after Plus ended, or was it the Mac
