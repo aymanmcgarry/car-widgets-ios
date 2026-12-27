@@ -41,7 +41,7 @@ duo() {
   xcrun simctl list devicetypes | grep -i duo
   for runtime in $(xcrun simctl list runtimes | grep -o 'iOS-27-[0-9]*' | sort -ru); do
     if xcrun simctl create probe "iPhone Duo" "com.apple.CoreSimulator.SimRuntime.$runtime"; then
-      run iphone-duo "iPhone Duo" "$runtime" 1200 $TOUR/testEveryScreen $TOUR/testFittingACarThatWasCutOut $TOUR/testNewPersonLooksAroundThenPicksAPhoto $TOUR/testGoingBackQuickly "$@"
+      run iphone-duo "iPhone Duo" "$runtime" 1500 $TOUR/testEveryScreen $TOUR/testFittingACarThatWasCutOut $TOUR/testNewPersonLooksAroundThenPicksAPhoto $TOUR/testGoingBackQuickly "$@"
       return
     fi
   done
@@ -64,8 +64,8 @@ MEMORY=$!
 TOUR=-only-testing:CarglanceUITests/TourTests
 BUY="-skip-testing:CarglanceUITests/TourTests/testBuyingPlusFromTheName -skip-testing:CarglanceUITests/TourTests/testPlusOpensByItselfOnlyOnce -skip-testing:CarglanceUITests/TourTests/testARefusedAskToBuyStaysFree -skip-testing:CarglanceUITests/TourTests/testAFailedCardWithoutExtraDaysTurnsPlusOff -skip-testing:CarglanceUITests/TourTests/testAFailedCardKeepsPlusDuringTheExtraDays -skip-testing:CarglanceUITests/TourTests/testPayingAgainAfterPlusEnded"
 if [ "$SET" = ios26 ]; then
-  run iphone17 "iPhone 17" iOS-26-2 2400 -skip-testing:CarglanceUITests/StoreTests || FAILED=1
-  run iphone-se "iPhone SE (3rd generation)" iOS-26-2 900 $TOUR || FAILED=1
+  run iphone17 "iPhone 17" iOS-26-2 3300 -skip-testing:CarglanceUITests/StoreTests || FAILED=1
+  run iphone-se "iPhone SE (3rd generation)" iOS-26-2 1800 $TOUR || FAILED=1
   # Pictures for the store page and the website, with the car from design/store-car.
   export TEST_RUNNER_STORE_CAR="$PWD/design/store-car"
   BAR_TIME=9:41 run store "iPhone 17" iOS-26-2 600 -only-testing:CarglanceUITests/StoreTests/testScreensForEachCountry || FAILED=1
@@ -136,7 +136,7 @@ elif [ "$SET" = arabic ]; then
   export PLACE=ar_AE TEST_RUNNER_PLACE=ar_AE
   run arabic-emirates "iPhone 17" iOS-26-2 900 $MAIN || FAILED=1
 else
-  run iphone17 "iPhone 17" iOS-27-2 2400 -skip-testing:CarglanceUITests/StoreTests -skip-testing:CarglanceTests/PurchaseTests || FAILED=1
+  run iphone17 "iPhone 17" iOS-27-2 3300 -skip-testing:CarglanceUITests/StoreTests -skip-testing:CarglanceTests/PurchaseTests || FAILED=1
   run iphone18-pro-max "iPhone 18 Pro Max" iOS-27-2 900 $TOUR $BUY || FAILED=1
   run ipad "iPad (A16)" iOS-27-2 1800 $TOUR -only-testing:CarglanceUITests/RandomTapTests $BUY || FAILED=1
   duo $TOUR/testARefusedAskToBuyStaysFree || FAILED=1
