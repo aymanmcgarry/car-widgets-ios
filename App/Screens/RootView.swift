@@ -37,6 +37,7 @@ struct RootView: View {
                 .environment(\.screen, screen)
             }
         }
+        .onGeometryChange(for: Bool.self) { $0.safeAreaInsets.top == 0 } action: { model.buttonsAreAtTheTop = $0 }
         .overlay {
             if preparing {
                 VStack(spacing: 14) {

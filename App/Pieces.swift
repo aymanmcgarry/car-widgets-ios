@@ -131,20 +131,26 @@ private struct SwipeBack: UIViewControllerRepresentable {
 
 /// A tap at the very top of the screen scrolls a page up. On the outer screen of an iPhone Duo the clock stands at the side,
 /// so our own buttons are at the very top, and a tap on Back only scrolled the page. There the buttons go first.
-struct TopStaysTappable: UIViewRepresentable {
+struct TopStaysTappable: View {
+    @Environment(AppModel.self) private var model
+    var body: some View { ScrollsToTop(isOn: !model.buttonsAreAtTheTop) }
+}
+
+/// Tells the page around it whether a tap at the very top scrolls it up.
+private struct ScrollsToTop: UIViewRepresentable {
+    let isOn: Bool
+
     func makeUIView(context: Context) -> Finder { Finder() }
-    func updateUIView(_ finder: Finder, context: Context) { finder.decide() }
+    func updateUIView(_ finder: Finder, context: Context) { finder.isOn = isOn }
 
     final class Finder: UIView {
-        override func didMoveToWindow() { super.didMoveToWindow(); decide() }
-        override func layoutSubviews() { super.layoutSubviews(); decide() }
-        override func safeAreaInsetsDidChange() { super.safeAreaInsetsDidChange(); decide() }
+        var isOn = true { didSet { apply() } }
+        override func didMoveToWindow() { super.didMoveToWindow(); apply() }
 
-        func decide() {
-            guard let window else { return }
+        private func apply() {
             var above = superview
             while let view = above, !(view is UIScrollView) { above = view.superview }
-            (above as? UIScrollView)?.scrollsToTop = window.safeAreaInsets.top > 0
+            (above as? UIScrollView)?.scrollsToTop = isOn
         }
     }
 }

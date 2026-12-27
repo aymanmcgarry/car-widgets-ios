@@ -1,1 +1,2 @@
-ios26-again: did the app ignore a tap right after Plus ended, or was it the Mac
+ios27-rest: a tap at the top scrolls up again, and the rest of the iPhone 18 Pro Max
+ios26-top: the same tap on iOS 26

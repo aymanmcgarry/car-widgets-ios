@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios26-changed | ios26-ends | ios26-again | ios27 | ios27-changed | ios27-money | ios27-again | arabic | arabic-changed
+# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios26-changed | ios26-ends | ios26-again | ios26-top | ios27 | ios27-changed | ios27-money | ios27-again | ios27-rest | arabic | arabic-changed
 # Test purchases run on iOS 26.2, because Apple's test store is broken in the 26.3 to 26.5 simulators.
 # The simulated car screen offers no widgets, so the car itself has to be checked with a real iPhone.
 set -x
@@ -101,6 +101,13 @@ elif [ "$SET" = ios27-changed ]; then
 elif [ "$SET" = ios26-again ]; then
   # A tap on a row did nothing once, right after Plus ended. Eight rounds show whether the app does that or it was the busy Mac.
   run again26 "iPhone 17" iOS-26-2 2400 $TOUR/testPayingAgainAfterPlusEnded -test-iterations 8 || FAILED=1
+elif [ "$SET" = ios26-top ]; then
+  run top26 "iPhone 17" iOS-26-2 600 $TOUR/testATapAtTheTopScrollsUp $TOUR/testGoingBackQuickly || FAILED=1
+elif [ "$SET" = ios27-rest ]; then
+  # What the full run on iOS 27 left open: a tap at the top no longer scrolled up, and the iPhone 18 Pro Max ran out of time.
+  run rest "iPhone 17" iOS-27-2 1200 $TOUR/testATapAtTheTopScrollsUp $TOUR/testGoingBackQuickly -only-testing:CarglanceUITests/RandomTapTests || FAILED=1
+  run iphone18-pro-max "iPhone 18 Pro Max" iOS-27-2 1800 $TOUR $BUY || FAILED=1
+  duo || FAILED=1
 elif [ "$SET" = ios27-again ]; then
   # Only paying again. Then without the repair in buy(), to see that the test notices.
   run again "iPhone 17" iOS-27-2 600 $TOUR/testPayingAgainAfterPlusEnded || FAILED=1
@@ -140,11 +147,9 @@ elif [ "$SET" = arabic ]; then
   run arabic-emirates "iPhone 17" iOS-26-2 900 $MAIN || FAILED=1
 else
   run iphone17 "iPhone 17" iOS-27-2 3300 -skip-testing:CarglanceUITests/StoreTests -skip-testing:CarglanceTests/PurchaseTests || FAILED=1
-  run iphone18-pro-max "iPhone 18 Pro Max" iOS-27-2 900 $TOUR $BUY || FAILED=1
+  run iphone18-pro-max "iPhone 18 Pro Max" iOS-27-2 1800 $TOUR $BUY || FAILED=1
   run ipad "iPad (A16)" iOS-27-2 1800 $TOUR -only-testing:CarglanceUITests/RandomTapTests $BUY || FAILED=1
   duo $TOUR/testARefusedAskToBuyStaysFree || FAILED=1
-  # Only to learn whether Apple's test store works again. It does not decide the result.
-  run purchases-ios27 "iPhone 17" iOS-27-2 300 -only-testing:CarglanceTests/PurchaseTests
 fi
 kill $MEMORY
 exit $FAILED

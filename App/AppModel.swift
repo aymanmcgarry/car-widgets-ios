@@ -7,6 +7,8 @@ final class AppModel {
     private(set) var setup = Store.load()
     var path: [Screen] = []
     var showsPlus = false
+    /// True where no clock stands above the app, as on the outer screen of an iPhone Duo. Kept up to date by `RootView`.
+    var buttonsAreAtTheTop = false
     var picksPhoto = false
     /// Set right after a purchase, so the main screen can say so.
     var justGotPlus = false

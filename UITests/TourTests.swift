@@ -70,6 +70,20 @@ final class TourTests: XCTestCase {
         }
     }
 
+    /// A tap on the clock scrolls a page up, as in every iPhone app.
+    func testATapAtTheTopScrollsUp() throws {
+        let app = start("-demo", "-nostore")
+        let settings = app.buttons[t("Settings")], window = app.windows.firstMatch
+        XCTAssertTrue(settings.waitForExistence(timeout: 30))
+        try XCTSkipIf(settings.frame.minY < 20 || window.frame.minY > 0, "No clock above the app here")
+        let start = settings.frame.minY
+        app.swipeUp()
+        XCTAssertLessThan(settings.frame.minY, start - 20, "The page did not move")
+        window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: window.frame.width / 2, dy: 10)).tap()
+        sleep(2)
+        XCTAssertEqual(settings.frame.minY, start, accuracy: 1)
+    }
+
     func testFittingACarThatWasCutOut() {
         let app = start("-demo", "-fit")
         XCTAssertTrue(app.buttons[t("Night glow")].waitForExistence(timeout: 20))
