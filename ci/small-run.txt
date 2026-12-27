@@ -1,1 +1,2 @@
+ios27-top: does a tap at the top scroll up, also on the island and with the first Duo repair
 ios26-again: two of eight rounds failed; the app now notes what it did

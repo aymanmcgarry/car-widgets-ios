@@ -40,8 +40,8 @@ final class RandomTapTests: XCTestCase {
                 let buttons = app.buttons.matching(NSPredicate(format: "label == %@", way)).allElementsBoundByIndex
                 if let top = buttons.last(where: { $0.isHittable }) { top.tap(); found = true; break }
             }
-            // An open calendar or menu closes with a tap beside it.
-            if !found { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.04)).tap() }
+            // An open calendar or menu closes with a tap beside it, and a page scrolls up. Above the black island, which may keep the tap.
+            if !found { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0)).withOffset(CGVector(dx: 0, dy: 10)).tap() }
             sleep(1)
         }
         snap("random-home")

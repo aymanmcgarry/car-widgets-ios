@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios26-changed | ios26-ends | ios26-again | ios26-top | ios27 | ios27-changed | ios27-money | ios27-again | ios27-rest | arabic | arabic-changed
+# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios26-changed | ios26-ends | ios26-again | ios26-top | ios27 | ios27-changed | ios27-money | ios27-again | ios27-rest | ios27-top | arabic | arabic-changed
 # Test purchases run on iOS 26.2, because Apple's test store is broken in the 26.3 to 26.5 simulators.
 # The simulated car screen offers no widgets, so the car itself has to be checked with a real iPhone.
 set -x
@@ -109,6 +109,16 @@ elif [ "$SET" = ios27-rest ]; then
   run rest "iPhone 17" iOS-27-2 1200 $TOUR/testATapAtTheTopScrollsUp $TOUR/testGoingBackQuickly -only-testing:CarglanceUITests/RandomTapTests || FAILED=1
   run iphone18-pro-max "iPhone 18 Pro Max" iOS-27-2 1800 $TOUR $BUY || FAILED=1
   duo || FAILED=1
+elif [ "$SET" = ios27-top ]; then
+  run top27 "iPhone 17" iOS-27-2 900 $TOUR/testATapAtTheTopScrollsUp -only-testing:CarglanceUITests/RandomTapTests || FAILED=1
+  run top27-max "iPhone 18 Pro Max" iOS-27-2 400 $TOUR/testATapAtTheTopScrollsUp || FAILED=1
+  # Then with the first version of the repair for the iPhone Duo: did it really switch this off on other iPhones?
+  git fetch -q --depth 1 origin 8552ebdee327077e7bc37eae89dfab89660bc8f9 && git show FETCH_HEAD:App/Pieces.swift > App/Pieces.swift
+  git diff --quiet App/Pieces.swift && { echo "The first version was not put in"; FAILED=1; }
+  xcodebuild build-for-testing "${FLAGS[@]}" -destination "generic/platform=iOS Simulator" ARCHS=arm64 \
+    CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > "$OUT/build-first.log" 2>&1 || { echo "The first version does not build"; FAILED=1; }
+  run first-version "iPhone 17" iOS-27-2 400 $TOUR/testATapAtTheTopScrollsUp
+  git checkout App/Pieces.swift
 elif [ "$SET" = ios27-again ]; then
   # Only paying again. Then without the repair in buy(), to see that the test notices.
   run again "iPhone 17" iOS-27-2 600 $TOUR/testPayingAgainAfterPlusEnded || FAILED=1

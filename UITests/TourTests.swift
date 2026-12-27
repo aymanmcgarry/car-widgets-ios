@@ -77,11 +77,18 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(settings.waitForExistence(timeout: 30))
         try XCTSkipIf(settings.frame.minY < 20 || window.frame.minY > 0, "No clock above the app here")
         let start = settings.frame.minY
-        app.swipeUp()
-        XCTAssertLessThan(settings.frame.minY, start - 20, "The page did not move")
-        window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: window.frame.width / 2, dy: 10)).tap()
-        sleep(2)
+        func tapTheTop(_ height: CGFloat) {
+            app.swipeUp()
+            sleep(1)
+            XCTAssertLessThan(settings.frame.minY, start - 3, "The page did not move")  // on a tall iPhone it moves only a little
+            window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: window.frame.width / 2, dy: height)).tap()
+            sleep(2)
+        }
+        tapTheTop(10)
         XCTAssertEqual(settings.frame.minY, start, accuracy: 1)
+        // On the black island in the middle it is up to iOS. Only noted.
+        tapTheTop(35)
+        print("PLAN a tap on the island scrolls up: \(abs(settings.frame.minY - start) < 2)")
     }
 
     func testFittingACarThatWasCutOut() {
