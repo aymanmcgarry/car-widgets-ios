@@ -52,15 +52,16 @@ struct PlusView: View {
             .opacity(isScrolled ? 1 : 0).animation(.easeOut(duration: 0.2), value: isScrolled)
             .allowsHitTesting(false).accessibilityHidden(true)
         }
-        .overlay(alignment: .topLeading) {
-            Button { dismiss() } label: { RoundIcon(name: "xmark", fill: .ink, tint: .night) }
-                .accessibilityLabel("Close").besideWindowButtons().padding(.leading, 20).padding(.top, 8)
-        }
         .background(Color.night.ignoresSafeArea())
         .onGeometryChange(for: Bool.self) { $0.size.height < 700 } action: { isShort = $0 }
         .foregroundStyle(Color.ink)
         .disabled(purchases.busy)
         .overlay { if purchases.busy { ProgressView().controlSize(.large).tint(Color.ink) } }
+        // Close works while Apple is asked too. If no answer ever comes, nobody is stuck here.
+        .overlay(alignment: .topLeading) {
+            Button { dismiss() } label: { RoundIcon(name: "xmark", fill: .ink, tint: .night) }
+                .accessibilityLabel("Close").besideWindowButtons().padding(.leading, 20).padding(.top, 8)
+        }
         .task { await purchases.load() }
         .onAppear { model.openedPlus = true }
         .onChange(of: !purchases.plans.isEmpty, initial: true) { _, hasPrice in if hasPrice { model.sawPlus = true } }

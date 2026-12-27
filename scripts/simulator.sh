@@ -31,6 +31,7 @@ run() {
   grep -E "error:|' (passed|failed)|^AUDIT ISSUE|RANDOM|INTERRUPTED|PLAN" "$OUT/$name.log"
   echo "RESULT $name: $code"
   xcrun xcresulttool export attachments --path "$RESULTS/$name.xcresult" --output-path "$OUT/shots-$name" > /dev/null
+  cp "$(xcrun simctl get_app_container "$id" com.carglance.app data)/tmp/trace.txt" "$OUT/$name-trace.txt"  # what the app itself did
   xcrun simctl shutdown "$id"
   return $code
 }
@@ -99,8 +100,8 @@ elif [ "$SET" = ios27-changed ]; then
   run back "iPhone 17" iOS-27-2 900 $TOUR/testGoingBackQuickly $TOUR/testARefusedAskToBuyStaysFree $TOUR/testBuyingPlusFromTheName || FAILED=1
   duo $TOUR/testARefusedAskToBuyStaysFree || FAILED=1
 elif [ "$SET" = ios26-again ]; then
-  # A tap on a row did nothing once, right after Plus ended. Eight rounds show whether the app does that or it was the busy Mac.
-  run again26 "iPhone 17" iOS-26-2 2400 $TOUR/testPayingAgainAfterPlusEnded -test-iterations 8 || FAILED=1
+  # Now and then a tap on a row does nothing after Plus ended, or a purchase gets no answer. The app notes what it did.
+  run again26 "iPhone 17" iOS-26-2 3300 $TOUR/testPayingAgainAfterPlusEnded -test-iterations 12 || FAILED=1
 elif [ "$SET" = ios26-top ]; then
   run top26 "iPhone 17" iOS-26-2 600 $TOUR/testATapAtTheTopScrollsUp $TOUR/testGoingBackQuickly || FAILED=1
 elif [ "$SET" = ios27-rest ]; then

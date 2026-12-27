@@ -5,8 +5,8 @@ import WidgetKit
 @MainActor @Observable
 final class AppModel {
     private(set) var setup = Store.load()
-    var path: [Screen] = []
-    var showsPlus = false
+    var path: [Screen] = [] { didSet { trace("path \(path)") } }
+    var showsPlus = false { didSet { trace("showsPlus \(showsPlus)") } }
     /// True where no clock stands above the app, as on the outer screen of an iPhone Duo. Kept up to date by `RootView`.
     var buttonsAreAtTheTop = false
     var picksPhoto = false
@@ -86,6 +86,7 @@ final class AppModel {
         var next = setup
         change(&next)
         guard next != setup else { return true }
+        if next.hasPlus != setup.hasPlus || next.plusEnds != setup.plusEnds { trace("Plus \(next.hasPlus), ends \(String(describing: next.plusEnds))") }
         let photosChanged = next.shownPhotos != setup.shownPhotos
         setup = next
         if !next.hasPlus { justGotPlus = false }  // "Plus is on" must not stay after it ended
@@ -106,6 +107,7 @@ final class AppModel {
 
     /// Where the person changes a widget.
     func open(_ kind: WidgetKindID) {
+        trace("open \(kind), path was \(path)")
         switch kind {
         case .photo: if setup.shownPhotos.isEmpty { picksPhoto = true } else { path = [.photos] }
         case .dates: path = setup.dates.isEmpty ? [.date(nil)] : [.dates]
@@ -215,4 +217,13 @@ enum Screen: Hashable {
 extension EnvironmentValues {
     /// The page this is, when it was reached through `AppModel.path`.
     @Entry var screen: Screen?
+}
+
+/// What the app did, in a file that `scripts/simulator.sh` fetches from the simulator. Does nothing in the real app.
+func trace(_ words: @autoclosure () -> String) {
+    #if DEBUG
+    let file = URL.temporaryDirectory.appending(path: "trace.txt")
+    let old = (try? String(contentsOf: file, encoding: .utf8)) ?? ""
+    try? (old + "\(Date.now.formatted(.iso8601.time(includingFractionalSeconds: true))) \(words())\n").write(to: file, atomically: true, encoding: .utf8)
+    #endif
 }

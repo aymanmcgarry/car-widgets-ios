@@ -61,8 +61,11 @@ final class Purchases {
         guard let chosen, !busy else { return }
         busy = true
         defer { busy = false }
+        trace("buy starts")
+        defer { trace("buy is over, message \(message ?? "none")") }
         do {
             var result = try await chosen.purchase()
+            trace("Apple answered the purchase")
             // After a plan has ended, iOS 27 can hand back the old month instead of selling a new one. Then it is asked once more.
             if case .success(.verified(let old)) = result, let end = old.expirationDate, end <= .now {
                 await old.finish()
@@ -113,8 +116,11 @@ final class Purchases {
     }
 
     private func ask() async {
+        trace("ask starts")
+        defer { trace("ask is over") }
         model.stopPlusIfOver()
         guard let transaction = await latest() else { return }
+        trace("ask has the latest purchase")
         let news = await Self.news(from: transaction)
         self.news = news
         model.update { news.apply(to: &$0) }
