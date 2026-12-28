@@ -1,2 +1,2 @@
-ios26-road: four new widgets, Drive, Parking, Service and Car facts; GitHub had no free Mac the first time
-ios27-road: the same on iOS 27 and on the iPhone Duo
+ios26: the full test of the version with eight widgets; asked for here because these sets are asked for again when GitHub has no free Mac
+ios27: the same on iOS 27

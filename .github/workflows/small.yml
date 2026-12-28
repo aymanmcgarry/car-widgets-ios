@@ -29,7 +29,7 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.sets.outputs.list) }}
     runs-on: ${{ matrix.mac }}
-    timeout-minutes: 120
+    timeout-minutes: 200
     steps: &steps
       - uses: actions/checkout@v4
       - run: sudo xcode-select -s /Applications/${{ matrix.xcode }}.app
@@ -64,7 +64,7 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.dropped.outputs.list) }}
     runs-on: ${{ matrix.mac }}
-    timeout-minutes: 120
+    timeout-minutes: 200
     steps: *steps
   dropped-again:
     needs: [sets, second]
@@ -83,5 +83,5 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.dropped-again.outputs.list) }}
     runs-on: ${{ matrix.mac }}
-    timeout-minutes: 120
+    timeout-minutes: 200
     steps: *steps

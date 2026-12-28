@@ -20,6 +20,7 @@ struct DriveView: View {
                         .frame(maxWidth: .infinity).padding(.top, 26)
                     Text("Tap the widget when you set off. After two hours it says that it is time for a break.")
                         .font(.sora(17)).lineSpacing(4).foregroundStyle(Color.soft)
+                        .padding(.top, 14) // clear of the glow, which makes words harder to read
                     VStack(alignment: .leading, spacing: 16) {
                         Text("Let it start by itself").font(.sora(20, .semibold)).accessibilityAddTraits(.isHeader)
                         StepList(steps: [
