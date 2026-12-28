@@ -18070,6 +18070,71 @@
     }
    }
   },
+  "What you type stays on your phone": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lo que escribes se queda en tu teléfono"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lo que escribes se queda en tu móvil"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O que você digita fica no seu celular"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "入力した内容もiPhoneの中だけに"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Was du eingibst, bleibt auf dem iPhone"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce que vous saisissez reste sur votre téléphone"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ciò che scrivi resta sul telefono"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "입력한 내용도 내 휴대폰에만 있습니다"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你輸入的內容留在手機上"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ما تكتبه يبقى على هاتفك"
+     }
+    }
+   }
+  },
   "When your next one is due": {
    "extractionState": "manual",
    "localizations": {
@@ -19106,6 +19171,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "اسم سيارتك."
+     }
+    }
+   }
+  },
+  "Your dates, drives, parking spot, service and car facts are saved only on your iPhone. The app never asks for your location.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tus fechas, viajes, lugar de estacionamiento, servicio y datos del auto se guardan solo en tu iPhone. La app nunca pide tu ubicación."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tus fechas, viajes, plaza de aparcamiento, revisión y datos del coche se guardan solo en tu iPhone. La app nunca pide tu ubicación."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Suas datas, viagens, vaga, revisão e dados do carro ficam salvos só no seu iPhone. O app nunca pede sua localização."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "日付、運転、駐車場所、点検、車のデータは、お使いのiPhoneだけに保存されます。アプリが位置情報を求めることはありません。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Deine Termine, Fahrten, der Parkplatz, die Inspektion und die Autodaten werden nur auf deinem iPhone gespeichert. Die App fragt nie nach deinem Standort."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vos dates, vos trajets, votre place de stationnement, l’entretien et les infos de votre voiture sont enregistrés uniquement sur votre iPhone. L’app ne demande jamais votre position."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le tue date, i viaggi, il posto auto, il tagliando e i dati dell’auto sono salvati solo sul tuo iPhone. L’app non chiede mai la tua posizione."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "날짜, 운전, 주차 위치, 정비, 차 정보는 내 iPhone에만 저장됩니다. 앱은 위치를 절대 요청하지 않습니다."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的日期、行程、停車位置、保養和車輛資料只儲存在你的 iPhone 上。App 絕不會要求取得你的位置。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تُحفظ تواريخك ورحلاتك ومكان وقوفك وموعد الصيانة وبيانات سيارتك على ⁨iPhone⁩ فقط. لا يطلب التطبيق موقعك أبدًا."
      }
     }
    }
