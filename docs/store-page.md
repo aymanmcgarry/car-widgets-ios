@@ -11,6 +11,8 @@ Searched again on December 25, 2026, after the fresh-eyes check passed: in all f
 
 **First screenshot:** the car screen with the owner's own car on it. Caption: “Your car on your car screen”, with Live sky below it. None of the 10 apps we compared on December 24, 2026 shows such a sky.
 
+**All seven:** 1 Your car on your car screen, 2 One photo. Cut out for you., 3 Dawn to night, by itself, 4 Know what is due next, 5 For every drive, at a glance (Drive, Parking, Service, Car facts), 6 Pick a clock that fits your car, 7 Your photo stays on your phone. Whatever belongs to Plus says so in the picture.
+
 ## United Kingdom, Australia and Canada
 Same name. Every one of these searches leads with small apps there too (December 24, 2026). “Color” becomes “colour” in all three descriptions.
 
