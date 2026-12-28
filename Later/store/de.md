@@ -6,7 +6,7 @@ Draft, not live. A fluent reader checks the payment lines first.
 **Subtitle:** Autofoto, Uhr & Kfz-Termine
 **Keywords:** fahrzeug,display,cockpit,armaturenbrett,garage,hauptuntersuchung,ölwechsel,versicherung,design,neon
 **Plans:** Plus, jährlich · Plus, monatlich
-**Plan text:** Alle 4 Widgets und jeden Monat etwas Neues
+**Plan text:** Alle 8 Widgets und jeden Monat etwas Neues
 
 ## Picture captions
 1. Dein Auto auf deinem Autodisplay
@@ -28,6 +28,8 @@ KOSTENLOS
 • Ein Widget mit deinem eigenen Auto, in 2 Szenen und 6 Leuchtfarben
 • Eine Uhr, die sich über den Tag füllt
 • 1 Termin, zum Beispiel die Hauptuntersuchung. Zählt die Tage und zeigt, wenn er überfällig ist
+• Fahrt: Ein Tipp zeigt, wie lange du schon fährst und wann es Zeit für eine Pause ist
+• Parken: dein Parkplatz und die restliche Parkzeit
 • Keine Werbung, kein Konto, kein Zeitlimit
 
 PLUS
@@ -35,6 +37,7 @@ PLUS
 • 20 Termine: Hauptuntersuchung, Versicherung, Ölwechsel, Kfz-Steuer, Reisen
 • 20 Fotos, die sich stündlich abwechseln
 • Ein Widget mit dem Namen deines Autos und eine Farbe für jedes Widget
+• Der Kilometerstand für die nächste Inspektion, dazu Reifendruck, Kraftstoff und Höhe deines Autos
 • Jeden Monat 1 neue Szene und 1 neuer Uhrenstil
 Probier Szenen, Uhren und Namen in der App aus, bevor du zahlst.
 

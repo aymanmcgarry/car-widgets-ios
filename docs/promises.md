@@ -26,6 +26,11 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | Dates counts whole days, says Today, then counts how late something is, or the days since a trip | `RulesTests.testCountdownCountsWholeDays`, `RulesTests.testCountdownUpdatesAtMidnight`, `RulesTests.testTheRingFillsOverTheLastThirtyDays` |
 | The date stays the same when traveling, and on phones with another calendar | `RulesTests.testTheDayStaysTheSameWhenTraveling`, `TourTests.testOtherPlaces` |
 | Dates shows what is due next. Something that comes back stays until “Mark as done”, then moves to its next time. A trip makes way once it is over | `RulesTests.testTheWidgetShowsWhatIsDueNext`, `RulesTests.testDoneMovesADateToItsNextTime`, `TourTests.testDates` |
+| Drive: one tap starts it, the next one stops it. It shows how long the drive has lasted, “Break at” two hours after the start, then “Time for a break” | `RulesTests.testADriveCountsUpToTheBreak`, `WidgetTests.testTheDriveWidgetStartsWithOneTap`, `TourTests.testADriveAndAParkedCar`. Phone: a tap on the car screen, also with the iPhone locked |
+| “Let it start by itself”: Apple's Shortcuts can start a drive when the iPhone connects to the car | `RoadTests.testTheButtonsOnTheWidgetsChangeWhatTheAppShows`. Phone: follow the three steps |
+| Parking: the spot and the minutes left. “The widget counts down. There is no alarm. Starting a drive clears it.” | `RulesTests.testTheMeterCountsDown`, `RoadTests.testTheButtonsOnTheWidgetsChangeWhatTheAppShows`, `TourTests.testADriveAndAParkedCar` |
+| A tap on a widget and a change in the app never undo each other | `RoadTests.testATapOnAWidgetIsNotLostInTheApp` |
+| Service: the mileage and the day of the next one. Car facts: tire pressure, fuel and height, only what was filled in | `RulesTests.testServiceAndFactsShowWhatWasTyped`, `TourTests.testServiceAndCarFacts` |
 | Any name or title fits in its widget | `FaceTests.testOddWordsStayInside` |
 | The four car steps and four phone steps are right | `TourTests.testEveryScreen` shows them. Phone: follow them |
 
@@ -38,7 +43,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | Free: 1 date. Plus: “All 20 dates added” | `RulesTests.testOneDateIsFreeAndPlusKeepsTwenty` |
 | Plus: “Add more and they take turns, one an hour.” | `RulesTests.testPhotosTakeTurnsAndMatchTheWidgetUpdates` |
 | Plus: 20 photos, then “All 20 photos added” | `SavingTests.testFreeReplacesThePhotoAndPlusKeepsTwenty`, `TourTests.testPlusWithTwentyPhotos` |
-| Plus: 7 more clock styles, all 4 widgets, a color for each | `RulesTests.testFreeKeepsOnePhotoRingAndOneColor`, `TourTests.testPlusWithTwentyPhotos` |
+| Plus: 7 more clock styles, all 8 widgets, a color for each. Free has 5 widgets | `RulesTests.testFreeKeepsOnePhotoRingAndOneColor`, `TourTests.testPlusWithTwentyPhotos` |
 | “Try it as long as you like. Plus lets you add it to your car or phone.” | `TourTests.testEveryScreen` |
 | “Plus gets a new scene for your car and a new clock style every month, in an app update.” | `FaceTests.testEveryScene`. The next ones are drawn in `Later/`; `check_promises.py` warns when fewer than two are ready |
 | “New in this version” and “Already here” show exactly what is in the app. Nothing is announced or locked by date | `RulesTests.testTheListOfNewThingsIsWhatIsInTheApp`, `TourTests.testEveryScreen` |
@@ -69,7 +74,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | “The app only sees the photos you pick. Cutting out your car happens on your iPhone, and nothing is uploaded.” | `SavingTests.testTheOnlyPermissionIsSavingAPicture`, `check_promises.py` |
 | “Use Delete everything I made in Settings, or delete the app, and it is all gone.” | `SavingTests.testDeletingEverythingRemovesTheFilesAndKeepsPlus`, `TourTests.testDeletingEverythingAsksFirst`. Phone: P21 |
 | “Save my pictures” is free, also after Plus ends | `SavingTests.testEveryPictureCanBeSavedWithoutPlus`, `TourTests.testEveryScreen`. Phone: save one to Photos |
-| “Save my dates and car name” gives everything typed as plain text, free, also after Plus ends | `SavingTests.testDatesAndNameCanBeSavedWithoutPlus`, `TourTests.testEveryScreen` |
+| “Save what I typed” gives everything typed as plain text, free, also after Plus ends | `SavingTests.testDatesAndNameCanBeSavedWithoutPlus`, `TourTests.testEveryScreen` |
 | “Sample car photo by Bill Abbott, CC BY 4.0, edited” credits the photo the app starts with. No car maker's name or badge shows | `TourTests.testEveryScreen` shows it |
 | Without a date, Dates says “Add a date” and shows no made-up deadline | `TourTests.testNewPersonLooksAroundThenPicksAPhoto` |
 | Works offline, except buying | `check_promises.py`, `TourTests.testNoStore`. Phone: P9 |
@@ -82,7 +87,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 |---|---|
 | Everything comes back after closing the app, also words not saved yet | `SavingTests.testEverythingComesBack`, `TourTests.testWordsSurviveClosingTheApp`, `TourTests.testATypedDateSurvivesClosingTheApp` |
 | A damaged file never costs the photos or the rest | `RulesTests.testOneDamagedPartDoesNotCostTheRest`, `SavingTests.testAHalfWrittenFileKeepsThePhotos` |
-| Later versions open what version 1.0 saved. The file says which version it is | `RulesTests.testVersionOneFileOpens`, `SavingTests.testLooksFromVersionOneOpen` |
+| Later versions open what version 1.0 saved. The file says which version it is | `RulesTests.testVersionOneFileOpens`, `RulesTests.testVersionTwoFileOpens`, `SavingTests.testLooksFromVersionOneOpen` |
 | Every screen has a way back, and random tapping never breaks it | `TourTests.testEveryScreen`, `TourTests.testGoingBackQuickly`, `TourTests.testATapAtTheTopScrollsUp`, `RandomTapTests.testFiveMinutes` |
 | Apple's rating question comes once, after the third thing they finish. Never next to Plus or during a task | `SavingTests.testTheRatingQuestionComesOnceAfterTheThirdThingTheyFinish` |
 | Usable with the largest text and with VoiceOver | `TourTests.testEveryScreenWithTheLargestText`, `AuditTests.testEveryScreen`, `AuditTests.testFirstOpenAndNoPhoto`, `AuditTests.testFitAndPlus`. Phone: P11, P12 |

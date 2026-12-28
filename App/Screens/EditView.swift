@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Changes the clock or the name. The big preview is exactly what the widget will show.
+/// Changes the clock, the name, the next service or the facts. The big preview is exactly what the widget will show.
 struct EditView: View {
     let kind: WidgetKindID
     @Environment(AppModel.self) private var model
@@ -21,7 +21,22 @@ struct EditView: View {
     private var needsPlus: Bool {
         !model.setup.hasPlus && (kind.needsPlus || (kind == .clock && draft.clockStyle.needsPlus))
     }
-    private var isIncomplete: Bool { kind == .name && trimmed(draft.carName).isEmpty }
+    /// Something that was saved before may be emptied again, except the name.
+    private var isIncomplete: Bool {
+        switch kind {
+        case .name: trimmed(draft.carName).isEmpty
+        case .service: service.wrappedValue.isEmpty && model.setup.service == nil
+        case .facts: facts.isEmpty && model.setup.facts.isEmpty
+        default: false
+        }
+    }
+    private var service: Binding<ServiceNote> {
+        Binding { draft.service ?? ServiceNote(inKilometers: ServiceNote.usesKilometers) } set: { draft.service = $0 }
+    }
+    private var facts: CarFacts {
+        let typed = draft.facts
+        return CarFacts(front: trimmed(typed.front), rear: trimmed(typed.rear), fuel: trimmed(typed.fuel), height: trimmed(typed.height))
+    }
     private var glow: Binding<Glow> {
         Binding { draft.glow(for: kind) } set: { draft.setGlow($0, for: kind) }
     }
@@ -33,15 +48,11 @@ struct EditView: View {
                 switch kind {
                 case .clock: styles
                 case .name: WordField("Your car’s name", text: $draft.carName, limit: 18, prompt: "Midnight")
-                case .photo, .dates: EmptyView()
+                case .service: serviceFields
+                case .facts: factFields
+                case .photo, .dates, .drive, .parking: EmptyView()
                 }
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Color").font(.sora(20, .semibold)).accessibilityAddTraits(.isHeader)
-                    GlowPicker(glow: glow)
-                    if !model.setup.hasPlus, !kind.needsPlus {
-                        Text("One color for all your widgets. Plus gives each its own.").font(.sora(15)).foregroundStyle(Color.soft)
-                    }
-                }
+                ColorPart(glow: glow, isForAll: !model.setup.hasPlus && !kind.needsPlus)
             }
         } footer: {
             VStack(spacing: 12) {
@@ -104,6 +115,41 @@ struct EditView: View {
         }
     }
 
+    private var serviceFields: some View {
+        VStack(spacing: 12) {
+            WordField("What is due?", text: service.title, limit: 20, prompt: "Oil change")
+            WordField("At what mileage?", text: Binding { service.wrappedValue.mileage.map { digits($0) } ?? "" }
+                      set: { service.wrappedValue.mileage = ServiceNote.mileage(from: $0) }, limit: 7, prompt: "62500", keyboard: .numberPad)
+            Picker("Unit", selection: service.inKilometers) {
+                Text("Miles").tag(false)
+                Text("Kilometers").tag(true)
+            }
+            .pickerStyle(.segmented)
+            Toggle(isOn: Binding { service.wrappedValue.day != nil }
+                   set: { service.wrappedValue.day = $0 ? Day(Calendar.here.date(byAdding: .month, value: 6, to: .now) ?? .now) : nil }) {
+                Text("Also by a date").font(.sora(17, .semibold))
+            }
+            .tint(Glow.pink.color).formLine()
+            if let day = service.wrappedValue.day {
+                DatePicker(selection: Binding { day.date() } set: { service.wrappedValue.day = Day($0) }, displayedComponents: .date) {
+                    Text("Date").font(.sora(17, .semibold))
+                }
+                .formLine()
+            }
+        }
+    }
+
+    private var factFields: some View {
+        VStack(spacing: 12) {
+            WordField("Front tires", text: $draft.facts.front, limit: 12, prompt: "35 psi")
+            WordField("Rear tires", text: $draft.facts.rear, limit: 12, prompt: "33 psi")
+            WordField("Fuel", text: $draft.facts.fuel, limit: 12, prompt: "Unleaded")
+            WordField("Height", text: $draft.facts.height, limit: 12, prompt: "6 ft 8 in")
+            Text("The right tire pressure is on the sticker inside the driver’s door.").font(.sora(15)).foregroundStyle(Color.soft)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
     private func trimmed(_ text: String) -> String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     private func save() {
@@ -115,7 +161,15 @@ struct EditView: View {
             case .name:
                 setup.carName = trimmed(draft.carName)
                 setup.widgetGlow["name"] = draft.glow(for: .name)
-            case .photo, .dates: break
+            case .service:
+                var note = service.wrappedValue
+                note.title = trimmed(note.title)
+                setup.service = note.isEmpty ? nil : note
+                setup.widgetGlow["service"] = draft.glow(for: .service)
+            case .facts:
+                setup.facts = facts
+                setup.widgetGlow["facts"] = draft.glow(for: .facts)
+            case .photo, .dates, .drive, .parking: break
             }
         }
     }

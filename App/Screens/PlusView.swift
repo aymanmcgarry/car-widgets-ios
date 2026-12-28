@@ -22,7 +22,7 @@ struct PlusView: View {
             VStack(alignment: .leading, spacing: 0) {
                 Color.clear.frame(height: isShort ? 150 : 216)
                     .overlay(alignment: .leading) {
-                        CarScreen(setup: preview, kinds: [.photo, .clock, .dates, .name], height: isShort ? 128 : 190).padding(.leading, isShort ? 76 : 20)
+                        CarScreen(setup: preview, kinds: [.photo, .clock, .service, .name], height: isShort ? 128 : 190).padding(.leading, isShort ? 76 : 20)
                     }
                     .clipped()
                     .background { NightGlow().padding(.top, -140).ignoresSafeArea(.container, edges: .horizontal) }
@@ -145,7 +145,7 @@ private struct NightGlow: View {
 }
 
 private struct CompareTable: View {
-    private let rows = [(String(localized: "Widgets"), digits(3), String(localized: "All 4")), (String(localized: "Your photos"), digits(1), digits(Setup.maxPhotos)), (String(localized: "Dates to remember"), digits(1), digits(Setup.maxDates)),
+    private let rows: [(String, String, String)] = [(String(localized: "Widgets"), digits(WidgetKindID.allCases.filter { !$0.needsPlus }.count), String(localized: "All \(WidgetKindID.allCases.count)")), (String(localized: "Your photos"), digits(1), digits(Setup.maxPhotos)), (String(localized: "Dates to remember"), digits(1), digits(Setup.maxDates)),
                         (String(localized: "Scenes"), digits(Backdrop.allCases.filter { !$0.needsPlus }.count), digits(Backdrop.allCases.count)),
                         (String(localized: "Clock styles"), digits(1), digits(ClockStyle.allCases.count)), (String(localized: "Colors at once"), digits(1), String(localized: "One each")),
                         (String(localized: "New scene and clock"), String(localized: "None"), String(localized: "Monthly"))]

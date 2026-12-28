@@ -111,13 +111,83 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(setup.shownClockStyle, .ring)
         XCTAssertEqual(setup.glow(for: .clock), .orange)
         XCTAssertTrue(setup.isLocked(.name))
-        XCTAssertFalse(setup.isLocked(.photo) || setup.isLocked(.clock) || setup.isLocked(.dates))
+        XCTAssertEqual(WidgetKindID.allCases.filter { !setup.isLocked($0) }, [.photo, .clock, .dates, .drive, .parking])
 
         setup.hasPlus = true
         XCTAssertEqual(setup.shownPhotos, ["a", "b"])
         XCTAssertEqual(setup.shownClockStyle, .dial)
         XCTAssertEqual(setup.glow(for: .clock), .mint)
-        XCTAssertFalse(setup.isLocked(.name))
+        XCTAssertFalse(WidgetKindID.allCases.contains(where: setup.isLocked))
+    }
+
+    // MARK: On the road
+
+    func testADriveCountsUpToTheBreak() {
+        let start = date(2026, 12, 28, 9, 40).addingTimeInterval(20)
+        var setup = Setup()
+        XCTAssertNil(setup.live.driven(at: start))
+        XCTAssertEqual(WidgetKindID.drive.updates(from: start, setup: setup, calendar: calendar).dates, [start], "Nothing to count yet")
+        setup.live.park(at: "C12", from: start, until: start.addingTimeInterval(600))
+        setup.live.startDrive(at: start)
+        XCTAssertFalse(setup.live.isParked(at: start), "Driving off ends the parking")
+        XCTAssertEqual(setup.live.driven(at: start.addingTimeInterval(65 * 60)), 65 * 60)
+        XCTAssertNil(setup.live.driven(at: start.addingTimeInterval(-60)), "The clock was set back")
+        // It changes on its own minutes, so 2 hours show exactly 2 hours after the start.
+        let now = start.addingTimeInterval(90)
+        let (dates, next) = WidgetKindID.drive.updates(from: now, setup: setup, calendar: calendar)
+        XCTAssertEqual(dates[0], now)
+        XCTAssertEqual(dates[1], start.addingTimeInterval(120))
+        XCTAssertTrue(dates.contains(start.addingTimeInterval(Live.untilBreak)))
+        XCTAssertEqual(dates.count, 121)
+        XCTAssertEqual(next, dates.last)
+        // Someone forgot to stop it: after 12 hours it is ready for the next drive.
+        let late = start.addingTimeInterval(Live.forgotten - 90)
+        XCTAssertEqual(WidgetKindID.drive.updates(from: late, setup: setup, calendar: calendar).dates.last, start.addingTimeInterval(Live.forgotten))
+        XCTAssertNil(setup.live.driven(at: start.addingTimeInterval(Live.forgotten)))
+        setup.live.stopDrive()
+        XCTAssertEqual(setup.live, Live())
+    }
+
+    func testTheMeterCountsDown() {
+        let start = date(2026, 12, 28, 9, 40).addingTimeInterval(20), ends = start.addingTimeInterval(3600)
+        var setup = Setup()
+        setup.live.startDrive(at: start)
+        setup.live.park(at: "C12", from: start, until: ends)
+        XCTAssertNil(setup.live.driven(at: start), "Parking ends the drive")
+        func left(_ seconds: TimeInterval) -> Int? { setup.live.minutesLeft(at: start.addingTimeInterval(seconds)) }
+        XCTAssertEqual([left(0), left(1), left(60), left(3599), left(3600), left(7200)], [60, 60, 59, 1, 0, 0])
+        XCTAssertEqual(setup.live.meterLeft(at: start.addingTimeInterval(900)), 0.75, accuracy: 0.001)
+        XCTAssertEqual(setup.live.meterLeft(at: ends.addingTimeInterval(60)), 0)
+        let now = start.addingTimeInterval(30)
+        let (dates, next) = WidgetKindID.parking.updates(from: now, setup: setup, calendar: calendar)
+        XCTAssertEqual(dates.dropFirst().compactMap(setup.live.minutesLeft(at:)), Array((0...59).reversed()), "Every minute shows once")
+        XCTAssertEqual(next, ends)
+        XCTAssertEqual(WidgetKindID.parking.updates(from: ends, setup: setup, calendar: calendar).next, ends.addingTimeInterval(Live.forgotten))
+        // Long after it ran out only the spot is left, until they drive off.
+        let later = ends.addingTimeInterval(Live.forgotten)
+        XCTAssertNil(setup.live.minutesLeft(at: later))
+        XCTAssertTrue(setup.live.isParked(at: later))
+        setup.live.park(at: "", from: start, until: ends)
+        XCTAssertFalse(setup.live.isParked(at: later))
+        setup.live.park(at: "C12", from: start, until: nil)
+        XCTAssertNil(setup.live.minutesLeft(at: start))
+        XCTAssertTrue(setup.live.isParked(at: later))
+        setup.live.leaveSpot()
+        XCTAssertEqual(setup.live, Live())
+    }
+
+    func testServiceAndFactsShowWhatWasTyped() {
+        XCTAssertEqual(ServiceNote.mileage(from: "62,500 mi"), 62_500)
+        XCTAssertEqual(ServiceNote.mileage(from: "٦٢٥٠٠"), 62_500, "Arabic numerals")
+        XCTAssertEqual(ServiceNote.mileage(from: "123456789"), 1_234_567)
+        XCTAssertNil(ServiceNote.mileage(from: "soon"))
+        XCTAssertTrue(ServiceNote(title: "Oil").isEmpty, "A title alone says nothing")
+        XCTAssertFalse(ServiceNote(day: Day(year: 2027, month: 3, day: 5)).isEmpty)
+        var setup = Setup(hasPlus: true)
+        XCTAssertEqual(WidgetKindID.allCases.filter(setup.isUnset), [.dates, .service, .facts, .name])
+        setup.facts = CarFacts(front: "35 psi", height: "6 ft 8 in")
+        XCTAssertEqual(setup.facts.rows.map(\.name), ["Front", "Height"])
+        XCTAssertFalse(setup.isUnset(.facts))
     }
 
     func testPhotosTakeTurnsAndMatchTheWidgetUpdates() {
@@ -252,8 +322,20 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(setup.shownClockStyle, .bar)
         XCTAssertEqual(setup.dates.map(\.title), ["Registration"], "A damaged date does not take the others with it")
         XCTAssertEqual(setup.dates.first?.day, Day(year: 2027, month: 1, day: 5))
+        XCTAssertNil(setup.service, "Version 1 had none")
+        XCTAssertTrue(setup.facts.isEmpty)
         let again = try JSONSerialization.jsonObject(with: JSONEncoder().encode(setup)) as? [String: Any]
         XCTAssertEqual(again?["version"] as? Int, Setup.currentVersion, "Later versions have to know what they are reading")
+    }
+
+    /// The file as version 2 writes it, the first one with a service and facts.
+    func testVersionTwoFileOpens() throws {
+        let file = #"{"version":2,"hasPlus":true,"carName":"","photos":[],"glow":"pink","widgetGlow":{"facts":"mint"},"clockStyle":"ring","dates":[],"service":{"title":"Oil change","mileage":62500,"inKilometers":false,"day":{"year":2027,"month":3,"day":5}},"facts":{"front":"35 psi","rear":"33 psi","fuel":"Diesel","height":""}}"#
+        let setup = try JSONDecoder().decode(Setup.self, from: Data(file.utf8))
+        XCTAssertEqual(setup.service, ServiceNote(title: "Oil change", mileage: 62_500, day: Day(year: 2027, month: 3, day: 5)))
+        XCTAssertEqual(setup.facts, CarFacts(front: "35 psi", rear: "33 psi", fuel: "Diesel"))
+        XCTAssertEqual(setup.glow(for: .facts), .mint)
+        XCTAssertEqual(try JSONDecoder().decode(Setup.self, from: JSONEncoder().encode(setup)), setup)
     }
 
     func testOneDamagedPartDoesNotCostTheRest() throws {
@@ -263,5 +345,7 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(setup.photos, ["a"])
         XCTAssertEqual(setup.glow, .pink)
         XCTAssertEqual(setup.clockStyle, .ring)
+        let live = try JSONDecoder().decode(Live.self, from: Data(#"{"spot":"C12","meterEnds":"soon"}"#.utf8))
+        XCTAssertEqual(live, Live(spot: "C12"))
     }
 }

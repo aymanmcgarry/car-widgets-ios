@@ -116,7 +116,7 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.buttons[t("Add to my car or phone")].waitForExistence(timeout: 15))
         snap("03-fit-saved")
         // The scene can be changed later, without picking the photo again.
-        app.buttons["row-photo"].tap()
+        openRow("photo", app)
         tap(app.buttons[t("Change the scene or fit")])
         XCTAssertTrue(app.buttons[t("My own")].waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons[t("My own")].isSelected)
@@ -140,7 +140,7 @@ final class TourTests: XCTestCase {
 
     func testWordsSurviveClosingTheApp() {
         let app = start("-demo", "-plus")
-        tap(app.buttons["row-name"], timeout: 20)
+        openRow("name", app)
         let field = app.textFields[t("Your car’s name")]
         XCTAssertTrue(tap(field))
         field.typeText(" Two")
@@ -152,21 +152,21 @@ final class TourTests: XCTestCase {
 
     func testATypedDateSurvivesClosingTheApp() {
         let app = start("-demo", "-plus")
-        tap(app.buttons["row-dates"], timeout: 20)
+        openRow("dates", app)
         XCTAssertTrue(tap(app.buttons[t("Add a date")]))
         let field = app.textFields[t("What is it?")]
         XCTAssertTrue(tap(field))
         field.typeText("Polish")
         XCTAssertEqual(field.value as? String, "Polish")
         closeAndOpenAgain(app)
-        XCTAssertTrue(tap(app.buttons["row-dates"], timeout: 20))
+        XCTAssertTrue(openRow("dates", app))
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Polish'")).firstMatch.waitForExistence(timeout: 10), "Without tapping Save")
     }
 
     func testDeletingEverythingAsksFirst() {
         let app = start("-demo", "-plus")
         XCTAssertTrue(tap(app.buttons[t("Settings")], timeout: 30))
-        let made = app.buttons[t("Save my dates and car name")], delete = app.buttons[t("Delete everything I made")]
+        let made = app.buttons[t("Save what I typed")], delete = app.buttons[t("Delete everything I made")]
         XCTAssertTrue(made.waitForExistence(timeout: 10))
         app.swipeUp()
         XCTAssertTrue(tap(delete))
@@ -182,7 +182,7 @@ final class TourTests: XCTestCase {
 
     func testPlusWithTwentyPhotos() {
         let app = start("-demo", "-plus", "-many")
-        tap(app.buttons["row-photo"], timeout: 30)
+        openRow("photo", app, timeout: 30)
         let full = app.buttons[t("All 20 photos added")]
         XCTAssertTrue(full.waitForExistence(timeout: 10))
         XCTAssertFalse(full.isEnabled)
@@ -196,7 +196,7 @@ final class TourTests: XCTestCase {
         app.buttons.matching(NSPredicate(format: "label == '\(t("Remove photo"))' AND identifier != 'xmark'")).firstMatch.tap()
         XCTAssertTrue(app.buttons[t("Add a photo")].waitForExistence(timeout: 5))
         goBack(app)
-        tap(app.buttons["row-clock"])
+        openRow("clock", app)
         XCTAssertTrue(app.buttons[t("Dial")].waitForExistence(timeout: 5))
         for style in ["Dial", "Digits", "Bar", "Gauge", "Flip", "Orbit", "Date"] {
             bringIn(app.buttons[t(style)], app)
@@ -212,7 +212,7 @@ final class TourTests: XCTestCase {
     func testDates() {
         let app = start("-demo", "-plus", "-many")
         XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '\(t("3 days late"))'")).firstMatch.waitForExistence(timeout: 30))
-        tap(app.buttons["row-dates"])
+        openRow("dates", app)
         XCTAssertTrue(app.buttons[t("Oil change, done")].waitForExistence(timeout: 5))
         snap("dates-late")
         app.buttons[t("Oil change, done")].tap()
@@ -233,22 +233,75 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(row.waitForNonExistence(timeout: 5))
     }
 
+    /// A drive from start to stop in the app, then a parked car. Both show on the main screen and are still there after closing the app.
+    func testADriveAndAParkedCar() {
+        let app = start("-demo")
+        XCTAssertTrue(openRow("drive", app, timeout: 30))
+        XCTAssertTrue(tap(app.buttons[t("Start drive")]))
+        XCTAssertTrue(app.buttons[t("Stop drive")].waitForExistence(timeout: 5))
+        let driving = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Driving for'")).firstMatch
+        XCTAssertTrue(driving.exists, "The widget counts")
+        snap("20-drive-on")
+        closeAndOpenAgain(app)
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier == 'row-drive' AND label CONTAINS 'Driving since'")).firstMatch.waitForExistence(timeout: 20))
+        XCTAssertTrue(openRow("parking", app))
+        let field = app.textFields[t("Where is your car?")]
+        XCTAssertTrue(tap(field))
+        field.typeText("Level 2, B7\n")
+        XCTAssertTrue(tap(app.buttons.matching(NSPredicate(format: "label BEGINSWITH '1 hr'")).firstMatch))
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Level 2, B7. 1 hour'")).firstMatch.waitForExistence(timeout: 5))
+        snap("21-parking-on")
+        tap(app.buttons[t("Save")])
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier == 'row-parking' AND label CONTAINS 'Level 2, B7'")).firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["row-drive"].label.contains("Driving since"), "Parking ends the drive")
+        snap("21-parking-home")
+        openRow("parking", app)
+        XCTAssertTrue(tap(app.buttons[t("End parking")].firstMatch))
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier == 'row-parking' AND label CONTAINS 'Your spot and the meter'")).firstMatch.waitForExistence(timeout: 5))
+    }
+
+    /// Both can be filled in with Plus, show what was typed, and can be emptied again.
+    func testServiceAndCarFacts() {
+        let app = start("-demo", "-plus")
+        XCTAssertTrue(openRow("service", app, timeout: 30))
+        let mileage = app.textFields[t("At what mileage?")]
+        XCTAssertTrue(tap(mileage))
+        mileage.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 8) + "71250")
+        XCTAssertTrue(app.descendants(matching: .any)["Oil change, 71,250 mi"].firstMatch.waitForExistence(timeout: 5))
+        snap("22-service-typed")
+        tap(app.buttons[t("Save")])
+        XCTAssertTrue(openRow("facts", app))
+        let front = app.textFields[t("Front tires")]
+        XCTAssertTrue(tap(front))
+        front.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 12) + "38 psi")
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Front 38 psi, Rear 33 psi'")).firstMatch.waitForExistence(timeout: 5))
+        snap("23-facts-typed")
+        tap(app.buttons[t("Save")])
+        XCTAssertTrue(openRow("service", app))
+        XCTAssertEqual(mileage.value as? String, "71250", "It was saved")
+        XCTAssertTrue(tap(mileage))
+        mileage.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 8))
+        tap(app.buttons[t("Save")])
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier == 'row-service' AND label CONTAINS 'When your next one is due'")).firstMatch.waitForExistence(timeout: 5), "Emptied again")
+        snap("22-service-empty")
+    }
+
     /// Thailand counts years differently, and Germany uses 24 hours.
     func testOtherPlaces() {
         var app = start("-demo", "-plus", "-AppleLocale", "th_TH@calendar=buddhist")
-        tap(app.buttons["row-dates"], timeout: 20)
+        openRow("dates", app)
         XCTAssertTrue(app.descendants(matching: .any)[t("12 days to Registration")].firstMatch.waitForExistence(timeout: 10))
         snap("place-thailand")
         app.terminate()
         app = start("-demo", "-plus", "-AppleLocale", "de_DE")
-        tap(app.buttons["row-clock"], timeout: 20)
+        openRow("clock", app)
         XCTAssertTrue(app.buttons[t("Save")].waitForExistence(timeout: 10))
         snap("place-germany")
     }
 
     func testNoStore() {
         let app = start("-demo", "-nostore")
-        tap(app.buttons["row-name"], timeout: 20)
+        openRow("name", app)
         tap(app.buttons[t("Add it with Plus")])
         XCTAssertTrue(app.buttons[t("Try again")].waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["buy"].exists)

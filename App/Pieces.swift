@@ -169,17 +169,18 @@ struct WordField: View {
     @Binding var text: String
     let limit: Int
     let prompt: LocalizedStringResource
+    var keyboard = UIKeyboardType.default
     @FocusState private var typing: Bool
 
-    init(_ label: LocalizedStringResource, text: Binding<String>, limit: Int, prompt: LocalizedStringResource) {
-        (self.label, _text, self.limit, self.prompt) = (label, text, limit, prompt)
+    init(_ label: LocalizedStringResource, text: Binding<String>, limit: Int, prompt: LocalizedStringResource, keyboard: UIKeyboardType = .default) {
+        (self.label, _text, self.limit, self.prompt, self.keyboard) = (label, text, limit, prompt, keyboard)
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label).font(.sora(15)).foregroundStyle(Color.soft)
             TextField(String(localized: label), text: $text, prompt: Text(prompt).foregroundStyle(Color.soft.opacity(0.6)))
-                .font(.sora(20, .semibold)).submitLabel(.done).focused($typing).accessibilityLabel(Text(label))
+                .font(.sora(20, .semibold)).submitLabel(.done).keyboardType(keyboard).focused($typing).accessibilityLabel(Text(label))
                 .onChange(of: text) { _, new in
                     if new.count > limit { text = String(new.prefix(limit)) }
                 }
@@ -216,6 +217,43 @@ struct GlowPicker: View {
         }
         .buttonStyle(.plain)
         .sensoryFeedback(.selection, trigger: glow)
+    }
+}
+
+/// The color of one widget. Without Plus, one color is used everywhere.
+struct ColorPart: View {
+    @Binding var glow: Glow
+    let isForAll: Bool
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Color").font(.sora(20, .semibold)).accessibilityAddTraits(.isHeader)
+            GlowPicker(glow: $glow)
+            if isForAll {
+                Text("One color for all your widgets. Plus gives each its own.").font(.sora(15)).foregroundStyle(Color.soft)
+            }
+        }
+    }
+}
+
+/// A button that is one of a few choices.
+struct Chip: View {
+    let title: String
+    let isChosen: Bool
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            Text(title).font(.sora(16, .semibold)).foregroundStyle(isChosen ? Color.night : Color.ink)
+                .padding(.horizontal, 17).frame(minHeight: 46)
+                .background(isChosen ? Color.ink : Color.chip, in: .rect(cornerRadius: 14))
+        }
+        .buttonStyle(.plain).accessibilityAddTraits(isChosen ? .isSelected : [])
+    }
+}
+
+/// A line in a form, as large as a box to type in.
+extension View {
+    func formLine() -> some View {
+        padding(.horizontal, 18).frame(minHeight: 64).background(Color.card, in: .rect(cornerRadius: 20))
     }
 }
 

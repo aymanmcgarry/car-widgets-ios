@@ -97,6 +97,24 @@ final class AppModel {
         return isSaved
     }
 
+    /// Starts or ends a drive or a parking spot. A widget may have changed it a moment ago, so it is read again first.
+    @discardableResult
+    func updateLive(_ change: (inout Live) -> Void) -> Bool {
+        var live = Store.loadLive()
+        change(&live)
+        setup.live = live
+        let isSaved = Store.save(live)
+        if !isSaved { couldNotSave = true }
+        WidgetCenter.shared.reloadAllTimelines()
+        return isSaved
+    }
+
+    /// Someone may have tapped a widget while the app was away.
+    func readLive() {
+        let live = Store.loadLive()
+        if live != setup.live { setup.live = live }
+    }
+
     /// Plus with an end date stops on that date, also without a connection.
     func stopPlusIfOver() {
         update { setup in
@@ -111,7 +129,9 @@ final class AppModel {
         switch kind {
         case .photo: if setup.shownPhotos.isEmpty { picksPhoto = true } else { path = [.photos] }
         case .dates: path = setup.dates.isEmpty ? [.date(nil)] : [.dates]
-        case .clock, .name: path = [.edit(kind)]
+        case .drive: path = [.drive]
+        case .parking: path = [.parking]
+        case .clock, .service, .facts, .name: path = [.edit(kind)]
         }
     }
 
@@ -201,17 +221,20 @@ final class AppModel {
         update { $0.photos.removeAll { $0 == name } }
     }
 
-    var hasMadeSomething: Bool { !setup.photos.isEmpty || !setup.carName.isEmpty || !setup.dates.isEmpty }
+    var hasMadeSomething: Bool {
+        !setup.photos.isEmpty || !setup.carName.isEmpty || !setup.dates.isEmpty || setup.service != nil || !setup.facts.isEmpty || setup.live != Live()
+    }
 
     /// Everything the person made. Plus stays on for people who pay.
     func deleteEverything() {
         setup.photos.forEach(Store.deletePhoto)
         update { $0 = Setup(hasPlus: $0.hasPlus, plusEnds: $0.plusEnds) }
+        updateLive { $0 = Live() }
     }
 }
 
 enum Screen: Hashable {
-    case photos, edit(WidgetKindID, ClockStyle? = nil), dates, date(UUID?), news, place, carGuide, phoneGuide, notShowing, settings, privacy
+    case photos, edit(WidgetKindID, ClockStyle? = nil), dates, date(UUID?), drive, parking, news, place, carGuide, phoneGuide, notShowing, settings, privacy
 }
 
 extension EnvironmentValues {

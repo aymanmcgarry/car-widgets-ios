@@ -131,6 +131,71 @@
     }
    }
   },
+  "%@ left": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quedan %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quedan %@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Faltam %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "残り%@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Noch %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Reste %@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Restano %@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ 남음"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "剩 %@"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "متبقٍ %@"
+     }
+    }
+   }
+  },
   "%@ style": {
    "extractionState": "manual",
    "localizations": {
@@ -889,6 +954,201 @@
     }
    }
   },
+  "33 psi": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "33 psi"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2,3 bar"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "33 psi"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "230 kPa"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2,3 bar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2,3 bar"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2,3 bar"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "33 psi"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "33 psi"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "33 psi"
+     }
+    }
+   }
+  },
+  "35 psi": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "35 psi"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2,4 bar"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "35 psi"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "240 kPa"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2,4 bar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2,4 bar"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2,4 bar"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "35 psi"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "35 psi"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "35 psi"
+     }
+    }
+   }
+  },
+  "6 ft 8 in": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2.03 m"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2,03 m"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2,03 m"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2.03 m"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2,03 m"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2,03 m"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2,03 m"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2.03 m"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2.03 公尺"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2.03 م"
+     }
+    }
+   }
+  },
   "A clock in your glow color.": {
    "extractionState": "manual",
    "localizations": {
@@ -1015,6 +1275,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "إضافة %@ إلى شاشتي"
+     }
+    }
+   }
+  },
+  "Add Start drive": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Agrega Iniciar viaje"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Añade Iniciar viaje"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adicione Iniciar viagem"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "「運転を開始」を追加"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Füge „Fahrt starten“ hinzu"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajoutez Démarrer le trajet"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aggiungi Inizia viaggio"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "운전 시작 추가"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "加入「開始行程」"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أضف «بدء القيادة»"
      }
     }
    }
@@ -1640,6 +1965,107 @@
     }
    }
   },
+  "All %lld": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Los %lld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Los %lld"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Todos os %lld"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lldつすべて"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alle %lld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les %lld"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tutti e %lld"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld개 모두"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "全部 %lld 個"
+     }
+    },
+    "ar": {
+     "variations": {
+      "plural": {
+       "zero": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "لا شيء"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "واحدة"
+        }
+       },
+       "two": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "كلتاهما"
+        }
+       },
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "الـ%lld كلها"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "الـ%lld كلها"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "الـ%lld كلها"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "All %lld dates added": {
    "extractionState": "manual",
    "localizations": {
@@ -1842,71 +2268,6 @@
     }
    }
   },
-  "All 4": {
-   "extractionState": "manual",
-   "localizations": {
-    "es-419": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Los 4"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Los 4"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Todos os 4"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "4つすべて"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Alle 4"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Les 4"
-     }
-    },
-    "it": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tutti e 4"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "4개 모두"
-     }
-    },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "全部 4 個"
-     }
-    },
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "الأربع كلها"
-     }
-    }
-   }
-  },
   "Already here": {
    "extractionState": "manual",
    "localizations": {
@@ -1968,6 +2329,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "موجود بالفعل"
+     }
+    }
+   }
+  },
+  "Also by a date": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "También por fecha"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "También por fecha"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Também por data"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "日付でも知らせる"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Auch bis zu einem Datum"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aussi avant une date"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anche entro una data"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "날짜로도 정하기"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "也依日期"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بتاريخ أيضًا"
      }
     }
    }
@@ -2232,6 +2658,71 @@
     }
    }
   },
+  "At what mileage?": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿A qué kilometraje?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿A qué kilometraje?"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Com qual quilometragem?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "走行距離はいくつのとき？"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bei welchem Kilometerstand?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "À quel kilométrage ?"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A quale chilometraggio?"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "주행거리 얼마일 때인가요?"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "里程數到多少？"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عند أي قراءة للعداد؟"
+     }
+    }
+   }
+  },
   "Back": {
    "extractionState": "manual",
    "localizations": {
@@ -2362,6 +2853,71 @@
     }
    }
   },
+  "Break at %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pausa a las %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pausa a las %@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pausa às %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@に休憩"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pause um %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pause à %@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pausa alle %@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@에 휴식"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ 休息"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الاستراحة عند %@"
+     }
+    }
+   }
+  },
   "Cable or wireless, either works.": {
    "extractionState": "manual",
    "localizations": {
@@ -2488,6 +3044,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "إلغاء"
+     }
+    }
+   }
+  },
+  "Car facts": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Datos del auto"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Datos del coche"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dados do carro"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "車のデータ"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Autodaten"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Infos voiture"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dati auto"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "차 정보"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "車輛資料"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بيانات السيارة"
      }
     }
    }
@@ -2817,6 +3438,71 @@
     }
    }
   },
+  "Choose Connects and Run Immediately.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elige Se conecta y Ejecutar inmediatamente."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elige Se conecta y Ejecutar inmediatamente."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escolha Conecta e Executar Imediatamente."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "「接続」と「すぐに実行」を選びます。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wähle „Wird verbunden“ und „Sofort ausführen“."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choisissez Se connecte et Exécuter immédiatement."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Scegli Si connette ed Esegui subito."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "연결됨과 즉시 실행을 선택하세요."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "選擇「連接」與「立即執行」。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اختر «يتصل» ثم «تشغيل فورًا»."
+     }
+    }
+   }
+  },
   "Choose Save Image. The first time, iPhone asks if Carglance may add pictures to Photos.": {
    "extractionState": "manual",
    "localizations": {
@@ -3008,6 +3694,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "مطر المدينة"
+     }
+    }
+   }
+  },
+  "Clears the Parking widget.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Borra el widget Estacionamiento."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Borra el widget Aparcamiento."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Limpa o widget Estacionamento."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "「駐車」ウィジェットを消去します。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Leert das Widget „Parken“."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vide le widget Stationnement."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Svuota il widget Parcheggio."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "주차 위젯을 비웁니다."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "清除「停車」小工具的內容。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يمسح أداة الموقف."
      }
     }
    }
@@ -4052,6 +4803,71 @@
     }
    }
   },
+  "Delete everything you made?": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Eliminar todo lo que creaste?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Eliminar todo lo que has creado?"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apagar tudo o que você criou?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "作成したものをすべて削除しますか？"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alles löschen, was du erstellt hast?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Supprimer tout ce que vous avez créé ?"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eliminare tutto quello che hai creato?"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "만든 것을 모두 삭제할까요?"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "要刪除你建立的所有內容嗎？"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هل تريد حذف كل ما أنشأته؟"
+     }
+    }
+   }
+  },
   "Delete this date": {
    "extractionState": "manual",
    "localizations": {
@@ -4178,71 +4994,6 @@
      "stringUnit": {
       "state": "translated",
       "value": "هل تريد حذف هذا الموعد؟"
-     }
-    }
-   }
-  },
-  "Delete your photos, car name and dates?": {
-   "extractionState": "manual",
-   "localizations": {
-    "es-419": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "¿Eliminar tus fotos, el nombre del auto y las fechas?"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "¿Eliminar tus fotos, el nombre del coche y las fechas?"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Apagar suas fotos, o nome do carro e as datas?"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "写真、車の名前、日付を削除しますか？"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Fotos, Autonamen und Termine löschen?"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Supprimer vos photos, le nom de la voiture et les dates ?"
-     }
-    },
-    "it": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Eliminare foto, nome dell’auto e date?"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "사진, 차 이름, 날짜를 삭제할까요?"
-     }
-    },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "要刪除你的照片、車名和日期嗎？"
-     }
-    },
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "هل تريد حذف صورك واسم سيارتك ومواعيدك؟"
      }
     }
    }
@@ -4767,6 +5518,201 @@
     }
    }
   },
+  "Drive": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Viaje"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Viaje"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Viagem"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "運転"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fahrt"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trajet"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Viaggio"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "운전"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "行程"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "القيادة"
+     }
+    }
+   }
+  },
+  "Driving for %@. %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Al volante: %@. %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Al volante: %@. %@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dirigindo há %@. %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "運転時間%@。%@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seit %@ unterwegs. %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En route depuis %@. %@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alla guida da %@. %@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ 동안 운전 중. %@"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已開車 %@。%@"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تقود منذ %@. %@"
+     }
+    }
+   }
+  },
+  "Driving since %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Al volante desde las %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Al volante desde las %@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dirigindo desde %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@から運転中"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Unterwegs seit %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En route depuis %@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alla guida dalle %@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@부터 운전 중"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "從 %@ 開始開車"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تقود منذ %@"
+     }
+    }
+   }
+  },
   "Dusk": {
    "extractionState": "manual",
    "localizations": {
@@ -4893,6 +5839,136 @@
      "stringUnit": {
       "state": "translated",
       "value": "زر «تعديل» في أعلى اليمين."
+     }
+    }
+   }
+  },
+  "End parking": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Terminar estacionamiento"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Terminar aparcamiento"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Encerrar estacionamento"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "駐車を終了"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Parken beenden"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Terminer le stationnement"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Termina sosta"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "주차 종료"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "結束停車"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إنهاء الوقوف"
+     }
+    }
+   }
+  },
+  "Ends at": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Termina a las"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Termina a las"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Termina às"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "終了時刻"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Endet um"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se termine à"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Finisce alle"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "끝나는 시간"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "結束時間"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ينتهي عند"
      }
     }
    }
@@ -5612,6 +6688,201 @@
     }
    }
   },
+  "Front": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Delante"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Delante"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diant."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "前輪"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vorn"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Avant"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ant."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "앞"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "前輪"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الأمام"
+     }
+    }
+   }
+  },
+  "Front tires": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Llantas delanteras"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neumáticos delanteros"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pneus dianteiros"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "前輪のタイヤ"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Reifen vorn"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pneus avant"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gomme anteriori"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "앞 타이어"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "前輪"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الإطارات الأمامية"
+     }
+    }
+   }
+  },
+  "Fuel": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gasolina"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Combustible"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Combustível"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "燃料"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kraftstoff"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carburant"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carburante"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "연료"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "燃料"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الوقود"
+     }
+    }
+   }
+  },
   "Gauge": {
    "extractionState": "manual",
    "localizations": {
@@ -5807,6 +7078,71 @@
     }
    }
   },
+  "Height": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Altura"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Altura"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Altura"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "高さ"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Höhe"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hauteur"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Altezza"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "높이"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "高度"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الارتفاع"
+     }
+    }
+   }
+  },
   "Help with car setup": {
    "extractionState": "manual",
    "localizations": {
@@ -5933,6 +7269,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "المس منطقة فارغة مع الاستمرار"
+     }
+    }
+   }
+  },
+  "How long you have been driving, and when to take a break.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuánto llevas al volante y cuándo hacer una pausa."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuánto llevas al volante y cuándo hacer una pausa."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Há quanto tempo você dirige e quando fazer uma pausa."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "運転した時間と、休憩の時間がわかります。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wie lange du schon fährst und wann es Zeit für eine Pause ist."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Depuis combien de temps vous roulez et quand faire une pause."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Da quanto tempo guidi e quando fare una pausa."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "운전한 시간과 쉴 때를 보여 줍니다."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "顯示你開了多久，以及何時該休息。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مدة قيادتك ووقت الاستراحة."
      }
     }
    }
@@ -6363,6 +7764,71 @@
     }
    }
   },
+  "It is Apple’s own app. Tap Automation, then the plus.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Es una app de Apple. Toca Automatización y luego el signo más."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Es una app de Apple. Toca Automatización y luego el signo más."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "É um app da Apple. Toque em Automação e depois no sinal de mais."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Appleのアプリです。「オートメーション」、次に「＋」をタップします。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Das ist eine App von Apple. Tippe auf Automation und dann auf das Plus."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "C’est une app d’Apple. Touchez Automatisation, puis le plus."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "È un’app di Apple. Tocca Automazione, poi il più."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple의 앱입니다. 자동화를 탭한 다음 더하기를 탭하세요."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "這是 Apple 的 App。點一下「自動化」，再點加號。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "وهو تطبيق من ⁨Apple⁩. اضغط على «الأتمتة» ثم على علامة الزائد."
+     }
+    }
+   }
+  },
   "It must have CarPlay. If maps and music from your phone show on the screen, it does.": {
    "extractionState": "manual",
    "localizations": {
@@ -6489,6 +7955,201 @@
      "stringUnit": {
       "state": "translated",
       "value": "نجح الأمر"
+     }
+    }
+   }
+  },
+  "Kilometers": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kilómetros"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kilómetros"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quilômetros"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "キロメートル"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kilometer"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kilomètres"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chilometri"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "킬로미터"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "公里"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كيلومترات"
+     }
+    }
+   }
+  },
+  "Let it start by itself": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Haz que empiece solo"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Haz que empiece solo"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Deixe começar sozinho"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "自動で始める"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Von selbst starten lassen"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le laisser démarrer tout seul"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fallo partire da solo"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "저절로 시작하게 하기"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "讓它自動開始"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اجعلها تبدأ من تلقاء نفسها"
+     }
+    }
+   }
+  },
+  "Level 3, C12": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nivel 3, C12"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Planta 3, C12"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Piso 3, C12"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3階 C12"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ebene 3, C12"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Niveau 3, C12"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Piano 3, C12"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3층 C12"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3 樓 C12"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الطابق 3، 12"
      }
     }
    }
@@ -7013,6 +8674,71 @@
     }
    }
   },
+  "Miles": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Millas"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Millas"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Milhas"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "マイル"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Meilen"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Miles"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Miglia"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "마일"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "英里"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أميال"
+     }
+    }
+   }
+  },
   "Mint": {
    "extractionState": "manual",
    "localizations": {
@@ -7074,6 +8800,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "نعناعي"
+     }
+    }
+   }
+  },
+  "Minutes": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Minutos"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Minutos"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Minutos"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "分"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Minuten"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Minutes"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Minuti"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "분"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "分鐘"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الدقائق"
      }
     }
    }
@@ -8768,6 +10559,71 @@
     }
    }
   },
+  "Open Shortcuts": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abre Atajos"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abre Atajos"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abra o Atalhos"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "「ショートカット」を開く"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Öffne Kurzbefehle"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ouvrez Raccourcis"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apri Comandi Rapidi"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "단축어 열기"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "打開「捷徑」"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "افتح تطبيق الاختصارات"
+     }
+    }
+   }
+  },
   "Open iPhone Settings": {
    "extractionState": "manual",
    "localizations": {
@@ -9028,6 +10884,201 @@
     }
    }
   },
+  "Park": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Estacionar"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aparcar"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Estacionar"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "駐車する"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Parken"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se garer"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Parcheggia"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "주차하기"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "停車"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إيقاف السيارة"
+     }
+    }
+   }
+  },
+  "Parked": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Estacionado"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aparcado"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Estacionado"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "駐車中"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Geparkt"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Garée"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Parcheggiata"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "주차됨"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已停車"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "السيارة متوقفة"
+     }
+    }
+   }
+  },
+  "Parking": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Estacionamiento"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aparcamiento"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Estacionamento"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "駐車"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Parken"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Stationnement"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Parcheggio"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "주차"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "停車"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الموقف"
+     }
+    }
+   }
+  },
   "Photo": {
    "extractionState": "manual",
    "localizations": {
@@ -9154,6 +11205,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "صورة سيارتك"
+     }
+    }
+   }
+  },
+  "Pick CarPlay": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elige CarPlay"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elige CarPlay"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escolha CarPlay"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "CarPlayを選ぶ"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wähle CarPlay"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choisissez CarPlay"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Scegli CarPlay"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "CarPlay 선택"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "選擇 CarPlay"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اختر ⁨CarPlay⁩"
      }
     }
    }
@@ -10100,6 +12216,136 @@
      "stringUnit": {
       "state": "translated",
       "value": "قراءة السياسة كاملة"
+     }
+    }
+   }
+  },
+  "Rear": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Atrás"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Detrás"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tras."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "後輪"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hinten"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Arrière"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Post."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "뒤"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "後輪"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الخلف"
+     }
+    }
+   }
+  },
+  "Rear tires": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Llantas traseras"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neumáticos traseros"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pneus traseiros"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "後輪のタイヤ"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Reifen hinten"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pneus arrière"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gomme posteriori"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "뒤 타이어"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "後輪"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الإطارات الخلفية"
      }
     }
    }
@@ -11079,71 +13325,6 @@
     }
    }
   },
-  "Save my dates and car name": {
-   "extractionState": "manual",
-   "localizations": {
-    "es-419": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Guardar mis fechas y el nombre del auto"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Guardar mis fechas y el nombre del coche"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Salvar minhas datas e o nome do carro"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "日付と車の名前を保存"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Meine Termine und den Autonamen sichern"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Enregistrer mes dates et le nom de ma voiture"
-     }
-    },
-    "it": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Salva le mie date e il nome dell’auto"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "내 날짜와 차 이름 저장"
-     }
-    },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "儲存我的日期和車名"
-     }
-    },
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "حفظ مواعيدي واسم سيارتي"
-     }
-    }
-   }
-  },
   "Save my picture": {
    "extractionState": "manual",
    "localizations": {
@@ -11274,6 +13455,71 @@
     }
    }
   },
+  "Save what I typed": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Guardar lo que escribí"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Guardar lo que he escrito"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Salvar o que digitei"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "入力した内容を保存"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Meine Eingaben sichern"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enregistrer ce que j’ai saisi"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Salva quello che ho scritto"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "입력한 내용 저장"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "儲存我輸入的內容"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حفظ ما كتبته"
+     }
+    }
+   }
+  },
   "Saving": {
    "extractionState": "manual",
    "localizations": {
@@ -11335,6 +13581,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "جارٍ الحفظ"
+     }
+    }
+   }
+  },
+  "Says when to take a break": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Avisa cuándo hacer una pausa"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Te dice cuándo hacer una pausa"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostra a hora de fazer uma pausa"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "休憩の時間がわかります"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zeigt, wann es Zeit für eine Pause ist"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Indique quand faire une pause"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dice quando fare una pausa"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "쉬어 갈 때를 보여 줍니다"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "顯示何時該休息"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تخبرك بوقت الاستراحة"
      }
     }
    }
@@ -11530,6 +13841,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "ابحث عن ⁨Carglance⁩"
+     }
+    }
+   }
+  },
+  "Search for Carglance to find it.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Busca Carglance para encontrarlo."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Busca Carglance para encontrarlo."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Procure Carglance para encontrar."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "「Carglance」で検索すると見つかります。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Du findest es, wenn du nach Carglance suchst."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cherchez Carglance pour la trouver."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cerca Carglance per trovarlo."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carglance를 검색하면 나옵니다."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "搜尋 Carglance 即可找到。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ابحث عن ⁨Carglance⁩ لتجده."
      }
     }
    }
@@ -11855,6 +14231,331 @@
      "stringUnit": {
       "state": "translated",
       "value": "سماوي"
+     }
+    }
+   }
+  },
+  "Start drive": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Iniciar viaje"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Iniciar viaje"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Iniciar viagem"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "運転を開始"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fahrt starten"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Démarrer le trajet"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Inizia viaggio"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "운전 시작"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "開始行程"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بدء القيادة"
+     }
+    }
+   }
+  },
+  "Starts the meter on the Parking widget.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Inicia el tiempo del widget Estacionamiento."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Inicia el tiempo del widget Aparcamiento."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Inicia o tempo do widget Estacionamento."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "「駐車」ウィジェットの残り時間を開始します。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Startet die Parkzeit im Widget „Parken“."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lance le temps du widget Stationnement."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Avvia il tempo del widget Parcheggio."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "주차 위젯의 남은 시간을 시작합니다."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "開始「停車」小工具的倒數。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يبدأ العد التنازلي في أداة الموقف."
+     }
+    }
+   }
+  },
+  "Starts the time on the Drive widget.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Inicia el tiempo del widget Viaje."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Inicia el tiempo del widget Viaje."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Inicia o tempo do widget Viagem."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "「運転」ウィジェットの時間を開始します。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Startet die Zeit im Widget „Fahrt“."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lance le temps du widget Trajet."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Avvia il tempo del widget Viaggio."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "운전 위젯의 시간을 시작합니다."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "開始「行程」小工具的計時。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يبدأ الوقت في أداة القيادة."
+     }
+    }
+   }
+  },
+  "Stop drive": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Terminar viaje"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Terminar viaje"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Encerrar viagem"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "運転を終了"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fahrt beenden"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Terminer le trajet"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Termina viaggio"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "운전 종료"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "結束行程"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إنهاء القيادة"
+     }
+    }
+   }
+  },
+  "Stops the time on the Drive widget.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Detiene el tiempo del widget Viaje."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Detiene el tiempo del widget Viaje."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Para o tempo do widget Viagem."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "「運転」ウィジェットの時間を止めます。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Stoppt die Zeit im Widget „Fahrt“."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Arrête le temps du widget Trajet."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ferma il tempo del widget Viaggio."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "운전 위젯의 시간을 멈춥니다."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "停止「行程」小工具的計時。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يوقف الوقت في أداة القيادة."
      }
     }
    }
@@ -12444,6 +15145,71 @@
     }
    }
   },
+  "Tap the widget when you set off. After two hours it says that it is time for a break.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Toca el widget al salir. Después de dos horas te dice que es hora de una pausa."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Toca el widget al salir. A las dos horas te dice que es hora de una pausa."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Toque no widget ao sair. Depois de duas horas, ele diz que é hora de uma pausa."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "出発するときにウィジェットをタップします。2時間たつと、休憩の時間だとお知らせします。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tippe beim Losfahren auf das Widget. Nach zwei Stunden sagt es, dass es Zeit für eine Pause ist."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Touchez le widget en partant. Au bout de deux heures, il indique qu’il est temps de faire une pause."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tocca il widget quando parti. Dopo due ore dice che è ora di una pausa."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "출발할 때 위젯을 탭하세요. 두 시간이 지나면 쉴 때라고 알려 줍니다."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "出發時點一下小工具。兩小時後，它會顯示該休息了。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اضغط على الأداة عند الانطلاق. بعد ساعتين تخبرك بأن وقت الاستراحة قد حان."
+     }
+    }
+   }
+  },
   "Tap your car, then Widgets": {
    "extractionState": "manual",
    "localizations": {
@@ -12769,6 +15535,71 @@
     }
    }
   },
+  "The mileage of your next service.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El kilometraje de tu próximo servicio."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El kilometraje de tu próxima revisión."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A quilometragem da próxima revisão."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "次の点検の走行距離。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Der Kilometerstand für die nächste Inspektion."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le kilométrage du prochain entretien."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il chilometraggio del prossimo tagliando."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "다음 정비 때의 주행거리."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "下次保養的里程數。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قراءة العداد عند الصيانة القادمة."
+     }
+    }
+   }
+  },
   "The one in your photo library stays.": {
    "extractionState": "manual",
    "localizations": {
@@ -12964,6 +15795,71 @@
     }
    }
   },
+  "The right tire pressure is on the sticker inside the driver’s door.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La presión correcta está en la etiqueta de la puerta del conductor."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La presión correcta está en la pegatina de la puerta del conductor."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A pressão certa está na etiqueta da porta do motorista."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "適正な空気圧は、運転席のドアの内側のラベルに書いてあります。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Der richtige Reifendruck steht auf dem Aufkleber in der Fahrertür."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La bonne pression est indiquée sur l’étiquette de la portière du conducteur."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La pressione giusta è sull’etichetta all’interno della portiera del conducente."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "알맞은 타이어 공기압은 운전석 문 안쪽 스티커에 있습니다."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "正確胎壓標示在駕駛座車門內側的貼紙上。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ضغط الإطارات الصحيح مكتوب على الملصق داخل باب السائق."
+     }
+    }
+   }
+  },
   "The sky over your car follows the time of day.": {
    "extractionState": "manual",
    "localizations": {
@@ -13025,6 +15921,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "السماء فوق سيارتك تتبع وقت اليوم."
+     }
+    }
+   }
+  },
+  "The widget counts down. There is no alarm. Starting a drive clears it.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El widget cuenta hacia atrás. No hay alarma. Al iniciar un viaje se borra."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El widget cuenta hacia atrás. No hay alarma. Al iniciar un viaje se borra."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O widget faz a contagem regressiva. Não há alarme. Iniciar uma viagem limpa tudo."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ウィジェットが残り時間を表示します。アラームは鳴りません。運転を始めると消えます。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Das Widget zählt herunter. Es gibt keinen Alarm. Eine neue Fahrt löscht es."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le widget fait le compte à rebours. Il n’y a pas d’alarme. Un nouveau trajet l’efface."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il widget fa il conto alla rovescia. Non c’è un allarme. Iniziando un viaggio si cancella."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "위젯이 남은 시간을 보여 줍니다. 알람은 울리지 않습니다. 운전을 시작하면 지워집니다."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "小工具會倒數計時，但沒有鬧鐘。開始行程時會清除。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعرض الأداة الوقت المتبقي ولا يوجد تنبيه. ويُمسح ذلك عند بدء القيادة."
      }
     }
    }
@@ -13480,6 +16441,331 @@
      "stringUnit": {
       "state": "translated",
       "value": "هذا النمط ضمن ⁨Plus⁩. نمط «الحلقة» مجاني."
+     }
+    }
+   }
+  },
+  "Time for a break": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hora de una pausa"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hora de una pausa"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hora de uma pausa"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "休憩の時間です"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zeit für eine Pause"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "C’est l’heure de la pause"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "È ora di una pausa"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "쉬어 갈 시간"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "該休息了"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حان وقت الاستراحة"
+     }
+    }
+   }
+  },
+  "Time is up": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se acabó el tiempo"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se acabó el tiempo"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tempo esgotado"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "時間切れ"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zeit abgelaufen"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Temps écoulé"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tempo scaduto"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "시간 종료"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "時間到"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "انتهى الوقت"
+     }
+    }
+   }
+  },
+  "Time on the meter": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tiempo en el parquímetro"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tiempo en el parquímetro"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tempo no parquímetro"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "駐車できる時間"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bezahlte Parkzeit"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Temps payé"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tempo pagato"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "주차 시간"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "停車時間"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "وقت الموقف المدفوع"
+     }
+    }
+   }
+  },
+  "Tire pressure, fuel and height": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Presión de llantas, gasolina y altura"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Presión, combustible y altura"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pressão dos pneus, combustível e altura"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "空気圧、燃料、高さ"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Reifendruck, Kraftstoff und Höhe"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pression, carburant et hauteur"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pressione gomme, carburante e altezza"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "타이어 공기압, 연료, 높이"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "胎壓、燃料與高度"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ضغط الإطارات والوقود والارتفاع"
+     }
+    }
+   }
+  },
+  "Tire pressure, fuel and height of your car.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Presión de llantas, gasolina y altura de tu auto."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Presión, combustible y altura de tu coche."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pressão dos pneus, combustível e altura do carro."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "車の空気圧、燃料、高さ。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Reifendruck, Kraftstoff und Höhe deines Autos."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pression, carburant et hauteur de votre voiture."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pressione gomme, carburante e altezza della tua auto."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "차의 타이어 공기압, 연료, 높이."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的車的胎壓、燃料與高度。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ضغط إطارات سيارتك ووقودها وارتفاعها."
      }
     }
    }
@@ -14004,6 +17290,136 @@
     }
    }
   },
+  "Unit": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Unidad"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Unidad"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Unidade"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "単位"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Einheit"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Unité"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Unità"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "단위"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "單位"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الوحدة"
+     }
+    }
+   }
+  },
+  "Unleaded": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Regular"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gasolina 95"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gasolina"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "レギュラー"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Super E10"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "SP95-E10"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Benzina"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "휘발유"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "95 無鉛"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بنزين 95"
+     }
+    }
+   }
+  },
   "Unplug the phone, wait ten seconds and connect again.": {
    "extractionState": "manual",
    "localizations": {
@@ -14065,6 +17481,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "افصل الهاتف، وانتظر عشر ثوانٍ، ثم وصّله من جديد."
+     }
+    }
+   }
+  },
+  "Until %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hasta las %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hasta las %@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Até %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@まで"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bis %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jusqu’à %@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fino alle %@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@까지"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "到 %@"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حتى %@"
      }
     }
    }
@@ -14459,6 +17940,71 @@
     }
    }
   },
+  "What is due?": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Qué toca?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Qué toca?"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O que está chegando?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "何の予定ですか？"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Was steht an?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Que faut-il faire ?"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cosa c’è da fare?"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "무엇을 할 때인가요?"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "該做什麼？"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ما المطلوب؟"
+     }
+    }
+   }
+  },
   "What is it?": {
    "extractionState": "manual",
    "localizations": {
@@ -14524,6 +18070,71 @@
     }
    }
   },
+  "When your next one is due": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuándo toca el próximo"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuándo toca la próxima"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quando será a próxima"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "次の時期がわかります"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wann die nächste fällig ist"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quand faire le prochain"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quando fare il prossimo"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "다음 정비 시기"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "下次保養的時間"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "موعد الصيانة القادمة"
+     }
+    }
+   }
+  },
   "Where do you want it?": {
    "extractionState": "manual",
    "localizations": {
@@ -14585,6 +18196,136 @@
      "stringUnit": {
       "state": "translated",
       "value": "أين تريدها؟"
+     }
+    }
+   }
+  },
+  "Where is your car?": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Dónde está tu auto?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Dónde está tu coche?"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Onde está seu carro?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "車はどこですか？"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wo steht dein Auto?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Où est votre voiture ?"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dov’è la tua auto?"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "차가 어디에 있나요?"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的車停在哪裡？"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أين سيارتك؟"
+     }
+    }
+   }
+  },
+  "Where you parked and the time left on the meter.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dónde estacionaste y el tiempo que queda."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dónde has aparcado y el tiempo que queda."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Onde você estacionou e o tempo que resta."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "駐車した場所と残り時間。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wo du geparkt hast und wie viel Parkzeit bleibt."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Où vous êtes garé et le temps qu’il reste."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dove hai parcheggiato e il tempo rimasto."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "주차한 곳과 남은 시간."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "停車位置與剩餘時間。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مكان وقوف سيارتك والوقت المتبقي."
      }
     }
    }
@@ -15824,6 +19565,71 @@
     }
    }
   },
+  "Your spot and the meter": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu lugar y el parquímetro"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu plaza y el parquímetro"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sua vaga e o parquímetro"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "駐車場所と残り時間"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Parkplatz und die Parkzeit"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Votre place et le temps payé"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il tuo posto e il parchimetro"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "주차 위치와 남은 시간"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "停車位置與剩餘時間"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "موقفك والوقت المدفوع"
+     }
+    }
+   }
+  },
   "Your version": {
    "extractionState": "manual",
    "localizations": {
@@ -16569,6 +20375,201 @@
      "stringUnit": {
       "state": "translated",
       "value": "من الأيام حتى"
+     }
+    }
+   }
+  },
+  "km": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "km"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "km"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "km"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "km"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "km"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "km"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "km"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "km"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "公里"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كم"
+     }
+    }
+   }
+  },
+  "mi": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "mi"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "mi"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "mi"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "マイル"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "mi"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "mi"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "mi"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "mi"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "英里"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ميل"
+     }
+    }
+   }
+  },
+  "or %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "o el %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "o el %@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ou %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "または%@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "oder %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ou le %@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "o il %@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "또는 %@"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "或 %@"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أو %@"
      }
     }
    }

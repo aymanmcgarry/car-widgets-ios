@@ -21,7 +21,23 @@ enum Store {
     }
     private static func skyURL(_ name: String, _ part: DayPart, large: Bool) -> URL { file("\(large ? "largesky" : "sky")-\(part.rawValue)", name, "jpg") }
 
+    /// The setup with the drive or parking spot of this moment.
     static func load() -> Setup {
+        var setup = loadSetup()
+        setup.live = loadLive()
+        return setup
+    }
+
+    private static let liveURL = folder.appendingPathComponent("live.json")
+
+    static func loadLive() -> Live {
+        (try? Data(contentsOf: liveURL)).flatMap { try? JSONDecoder().decode(Live.self, from: $0) } ?? Live()
+    }
+    /// A tap on a widget changes only this file, so it never gets in the way of what the app saves.
+    @discardableResult
+    static func save(_ live: Live) -> Bool { write(live, to: liveURL) }
+
+    private static func loadSetup() -> Setup {
         guard let data = try? Data(contentsOf: setupURL) else { return Setup() }
         if let setup = try? JSONDecoder().decode(Setup.self, from: data) { return setup }
         // The file is damaged. The photos are separate files, so they can be found again.
@@ -33,10 +49,12 @@ enum Store {
 
     /// False when the phone is full. What was saved before is still there then.
     @discardableResult
-    static func save(_ setup: Setup) -> Bool {
+    static func save(_ setup: Setup) -> Bool { write(setup, to: setupURL) }
+
+    private static func write(_ value: some Encodable, to url: URL) -> Bool {
         do {
             // Widgets also update while the phone is locked in a pocket, so the file must stay readable then.
-            try JSONEncoder().encode(setup).write(to: setupURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+            try JSONEncoder().encode(value).write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
             return true
         } catch { return false }
     }

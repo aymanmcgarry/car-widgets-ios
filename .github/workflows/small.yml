@@ -30,17 +30,22 @@ jobs:
         include: ${{ fromJSON(needs.sets.outputs.list) }}
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 120
+    outputs: &started
+      started: ${{ steps.start.outputs.started }}
     steps: &steps
+      - id: start
+        run: echo started=yes >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
       - run: sudo xcode-select -s /Applications/${{ matrix.xcode }}.app
       - run: scripts/simulator.sh ${{ matrix.set }}
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "out-${{ matrix.set }}", path: out, retention-days: 7 }
-  # GitHub drops a job that waits too long for a free Mac. It is asked for twice more, only then, never after a failed test.
+  # GitHub drops a job that waits too long for a free Mac, before its first step. It is asked for twice more, only when
+  # none of the sets got a Mac, never after a failed test.
   second:
     needs: [sets, test]
-    if: always() && needs.test.result == 'cancelled'
+    if: always() && needs.sets.result == 'success' && needs.test.outputs.started != 'yes'
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -48,10 +53,11 @@ jobs:
         include: ${{ fromJSON(needs.sets.outputs.list) }}
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 120
+    outputs: *started
     steps: *steps
   third:
     needs: [sets, second]
-    if: always() && needs.second.result == 'cancelled'
+    if: always() && needs.second.result != 'skipped' && needs.second.outputs.started != 'yes'
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -59,4 +65,5 @@ jobs:
         include: ${{ fromJSON(needs.sets.outputs.list) }}
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 120
+    outputs: *started
     steps: *steps

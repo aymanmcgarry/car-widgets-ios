@@ -32,15 +32,19 @@ FREE
 • A widget with your own car, in 2 scenes and 6 glow colors
 • A clock that fills through the day
 • 1 date to remember, such as your registration. It counts the days and says when it is late
+• Drive: one tap shows how long you have been driving and when to take a break
+• Parking: your spot and the time left on the meter
 • No ads, no account, no time limit
 
 PLUS
 • 3 more scenes and 7 more clock styles
 • 20 dates: registration, insurance, oil change, inspection, trips
 • 20 photos that take turns, one an hour
+• The mileage of your next service, like the sticker on your windshield
+• Tire pressure, fuel and height of your car, at a glance
 • A widget with your car's name, and a color for each widget
 • 1 new scene and 1 new clock style every month
-Try the scenes, clocks and name in the app before you pay.
+Try all of it in the app before you pay.
 
 Plus is paid by the month or by the year. It renews until you cancel in your Apple Account settings. When it ends, your photos stay and the free widgets keep working.
 
@@ -57,4 +61,4 @@ One group, “Plus”, with two auto-renewable subscriptions that give the same 
 | `com.carglance.app.plus.yearly` | $19.99 a year | Plus, yearly | 1 |
 | `com.carglance.app.plus.monthly` | $4.99 a month | Plus, monthly | 2 |
 
-Both say: All 4 widgets and something new every month. Extra days for failed cards: on, 16 days.
+Both say: All 8 widgets and something new every month. Extra days for failed cards: on, 16 days.

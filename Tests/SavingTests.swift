@@ -16,6 +16,7 @@ final class SavingTests: XCTestCase {
         for file in (try? FileManager.default.contentsOfDirectory(at: Store.folder, includingPropertiesForKeys: nil)) ?? []
         where ["jpg", "png"].contains(file.pathExtension) || file.lastPathComponent.hasPrefix("look-") { try? FileManager.default.removeItem(at: file) }
         Store.save(Setup())
+        Store.save(Live())
     }
     private func add(_ model: AppModel) async {
         let saved = await model.addPhoto(draft, look: PhotoLook(scene: nil, glow: .sky))
@@ -25,7 +26,11 @@ final class SavingTests: XCTestCase {
     func testEverythingComesBack() {
         var setup = Setup(hasPlus: true, carName: "Midnight", photos: ["a"], glow: .mint, widgetGlow: ["name": .sky], clockStyle: .bar)
         setup.dates = [CarDate(title: "Registration", day: Day(.now), repeats: .year)]
+        setup.service = ServiceNote(title: "Tires", mileage: 62_500, day: Day(year: 2027, month: 3, day: 5))
+        setup.facts = CarFacts(front: "35 psi", fuel: "Diesel")
+        setup.live.park(at: "Level 3", from: .now, until: .now.addingTimeInterval(3600))
         Store.save(setup)
+        Store.save(setup.live)
         XCTAssertEqual(Store.load(), setup)
     }
 
@@ -98,13 +103,17 @@ final class SavingTests: XCTestCase {
         setup.carName = "Ruby"
         setup.keep(CarDate(title: "Road trip", day: Day(year: 2027, month: 8, day: 3)))
         setup.keep(CarDate(title: "Registration", day: Day(year: 2027, month: 1, day: 5), repeats: .year))
+        setup.service = ServiceNote(mileage: 62_500)
+        setup.facts = CarFacts(front: "35 psi", height: "6 ft")
+        setup.live.spot = "Level 3"
         setup.hasPlus = false
         let lines = setup.writtenOut.split(separator: "\n")
         let written = Day(year: 2027, month: 1, day: 5).date().formatted(date: .long, time: .omitted)  // other calendars have other years
-        XCTAssertEqual(lines.count, 3, "Also the date that only shows with Plus")
+        XCTAssertEqual(lines.count, 7, "Also what only shows with Plus")
         XCTAssertEqual(lines.first, "Ruby")
         XCTAssertTrue(lines[1].hasPrefix("Registration: ") && lines[1].contains(written) && lines[1].contains(CarDate.Repeats.year.title))
         XCTAssertTrue(lines[2].hasPrefix("Road trip: ") && !lines[2].contains("("))
+        XCTAssertEqual(lines[3...].map(String.init), ["Oil change: \(62_500.formatted()) mi", "Front: 35 psi", "Height: 6 ft", "Level 3"])
     }
 
     func testAHalfWrittenFileKeepsThePhotos() throws {

@@ -13,6 +13,7 @@ enum Demo {
             UserDefaults.standard.removeObject(forKey: "started")
             UserDefaults.standard.removeObject(forKey: "sawPlus")
             Store.save(Setup())
+            Store.save(Live())
         }
         if arguments.contains("-demo") {
             UserDefaults.standard.set(true, forKey: "started")
@@ -30,6 +31,12 @@ enum Demo {
             if arguments.contains("-many") {
                 setup.dates += [CarDate(title: localized("Oil change"), day: day(-3), repeats: .halfYear), CarDate(title: localized("Road trip"), day: day(40))]
             }
+            (setup.service, setup.facts) = (.example, .example)
+            var live = Live()
+            if arguments.contains("-drive") { live.startDrive(at: .now.addingTimeInterval(-65 * 60 - 20)) }
+            if arguments.contains("-break") { live.startDrive(at: .now.addingTimeInterval(-125 * 60 - 20)) }
+            if arguments.contains("-park") { live.park(at: localized("Level 3, C12"), from: .now.addingTimeInterval(-78 * 60 + 20), until: Date.now.addingTimeInterval(42 * 60 + 20)) }
+            Store.save(live)
             // For the store pictures: "MOT|12;Service|48"
             if let list = value(after: "-dates") {
                 setup.dates = list.split(separator: ";").compactMap { item in

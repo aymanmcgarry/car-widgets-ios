@@ -7,6 +7,10 @@ struct CarglanceWidgets: WidgetBundle {
         PhotoWidget()
         ClockWidget()
         DatesWidget()
+        DriveWidget()
+        ParkingWidget()
+        ServiceWidget()
+        FactsWidget()
         NameWidget()
     }
 }
@@ -52,7 +56,7 @@ struct FaceView: View {
         if setup.isLocked(kind) || (!entry.isPreview && setup.isUnset(kind)) {
             PromptFace(kind: kind)
         } else {
-            WidgetFace(kind: kind, setup: setup, date: entry.date)
+            WidgetFace(kind: kind, setup: setup, date: entry.date, taps: !entry.isPreview)
         }
     }
 }
@@ -73,6 +77,18 @@ struct ClockWidget: Widget {
 }
 struct DatesWidget: Widget {
     var body: some WidgetConfiguration { faceConfiguration(.dates, "What is due next for your car.") }
+}
+struct DriveWidget: Widget {
+    var body: some WidgetConfiguration { faceConfiguration(.drive, "How long you have been driving, and when to take a break.") }
+}
+struct ParkingWidget: Widget {
+    var body: some WidgetConfiguration { faceConfiguration(.parking, "Where you parked and the time left on the meter.") }
+}
+struct ServiceWidget: Widget {
+    var body: some WidgetConfiguration { faceConfiguration(.service, "The mileage of your next service.") }
+}
+struct FactsWidget: Widget {
+    var body: some WidgetConfiguration { faceConfiguration(.facts, "Tire pressure, fuel and height of your car.") }
 }
 struct NameWidget: Widget {
     var body: some WidgetConfiguration { faceConfiguration(.name, "Your car’s name.") }

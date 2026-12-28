@@ -23,13 +23,7 @@ struct DatesView: View {
                     }
                 }
                 .padding(.horizontal, 18).background(Color.card, in: .rect(cornerRadius: 24))
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Color").font(.sora(20, .semibold)).accessibilityAddTraits(.isHeader)
-                    GlowPicker(glow: glow)
-                    if !setup.hasPlus {
-                        Text("One color for all your widgets. Plus gives each its own.").font(.sora(15)).foregroundStyle(Color.soft)
-                    }
-                }
+                ColorPart(glow: glow, isForAll: !setup.hasPlus)
             }
         } footer: {
             if setup.canAddDate {
@@ -125,7 +119,7 @@ struct DateView: View {
                 VStack(spacing: 12) {
                     WordField("What is it?", text: $draft.title, limit: 20, prompt: "Registration")
                     DatePicker(selection: $picked, displayedComponents: .date) { Text("Date").font(.sora(17, .semibold)) }
-                        .padding(.horizontal, 18).frame(minHeight: 64).background(Color.card, in: .rect(cornerRadius: 20))
+                        .formLine()
                     HStack {
                         Text("Repeats").font(.sora(17, .semibold)).lineLimit(1).minimumScaleFactor(0.7)
                         Spacer(minLength: 4)
@@ -134,7 +128,7 @@ struct DateView: View {
                         }
                         .tint(Color.ink).fixedSize()
                     }
-                    .padding(.horizontal, 18).frame(minHeight: 64).background(Color.card, in: .rect(cornerRadius: 20))
+                    .formLine()
                 }
                 if isSaved {
                     Button("Delete this date") { asksToDelete = true }.buttonStyle(QuietButton())
@@ -167,13 +161,8 @@ struct DateView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 10) {
                 ForEach(Self.ideas.indices, id: \.self) { index in
-                    let idea = Self.ideas[index], name = String(localized: idea.title), chosen = title == name
-                    Button { (draft.title, draft.repeats) = (name, idea.repeats) } label: {
-                        Text(name).font(.sora(16, .semibold)).foregroundStyle(chosen ? Color.night : Color.ink)
-                            .padding(.horizontal, 17).frame(minHeight: 46)
-                            .background(chosen ? Color.ink : Color.chip, in: .rect(cornerRadius: 14))
-                    }
-                    .buttonStyle(.plain).accessibilityAddTraits(chosen ? .isSelected : [])
+                    let idea = Self.ideas[index], name = String(localized: idea.title)
+                    Chip(title: name, isChosen: title == name) { (draft.title, draft.repeats) = (name, idea.repeats) }
                 }
             }
             .padding(.horizontal, 24)

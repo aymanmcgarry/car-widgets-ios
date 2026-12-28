@@ -76,11 +76,26 @@ extension XCTestCase {
 
     /// Scrolls until the element is clear of the buttons that stay at the bottom, as a person would. The finger starts on `from`.
     func reveal(_ element: XCUIElement, above footer: XCUIElement, from: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        for _ in 0..<5 where element.exists && element.frame.maxY > edge(of: footer) {
+        for _ in 0..<14 where element.exists && element.frame.maxY > edge(of: footer) {
             let finger = from.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
             finger.press(forDuration: 0.05, thenDragTo: finger.withOffset(CGVector(dx: 0, dy: -160)))
         }
         XCTAssertLessThanOrEqual(element.frame.maxY, edge(of: footer), "Still under the buttons at the bottom: \(element.label)", file: file, line: line)
+    }
+
+    /// Opens a widget's page from the main screen. The list is longer than the screen, so the row may first have to come into view.
+    @discardableResult
+    func openRow(_ kind: String, _ app: XCUIApplication, timeout: TimeInterval = 20) -> Bool {
+        let row = app.buttons["row-\(kind)"], window = app.windows.firstMatch
+        guard row.waitForExistence(timeout: timeout) else { return false }
+        // Clear of the clock at the top and of the button that stays at the bottom.
+        let top = window.frame.minY + 70, bottom = window.frame.maxY - 125
+        for _ in 0..<14 where row.frame.minY < top || row.frame.maxY > bottom {
+            let finger = window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            finger.press(forDuration: 0.05, thenDragTo: finger.withOffset(CGVector(dx: 0, dy: row.frame.minY < top ? 160 : -160)))
+        }
+        row.tap()
+        return true
     }
 
     /// Scrolls to the end of a page. The last thing on it has to come clear of the buttons that stay at the bottom.
@@ -88,7 +103,7 @@ extension XCTestCase {
         XCTAssertTrue(last.waitForExistence(timeout: 10), "\(screen): the last thing on the page is not there", file: file, line: line)
         XCTAssertTrue(footer.exists, "\(screen): no buttons at the bottom", file: file, line: line)
         let window = app.windows.firstMatch
-        for _ in 0..<8 where last.frame.maxY > edge(of: footer) {
+        for _ in 0..<12 where last.frame.maxY > edge(of: footer) {
             let finger = window.coordinate(withNormalizedOffset: .zero)
                 .withOffset(CGVector(dx: window.frame.width / 2, dy: footer.frame.minY - window.frame.minY - 30))
             finger.press(forDuration: 0.05, thenDragTo: finger.withOffset(CGVector(dx: 0, dy: -220)))
@@ -107,7 +122,9 @@ extension XCTestCase {
         case "06-clock-dial", "18-news-clock": checkEnd(of: screen, app, last: color, above: text("This style is part of Plus. Ring is free."))
         case "12-dates": checkEnd(of: screen, app, last: color, above: text("Plus keeps up to 20 dates and shows the next one."))
         case "12-date": checkEnd(of: screen, app, last: app.buttons[t("Delete this date")], above: app.buttons[t("Mark as done")])
-        case "12-name": checkEnd(of: screen, app, last: app.buttons[t("White")], above: text("Try it as long as you like. Plus lets you add it to your car or phone."))
+        case "20-drive": checkEnd(of: screen, app, last: color, above: app.buttons[t("Start drive")])
+        case "21-parking": checkEnd(of: screen, app, last: color, above: app.buttons[t("Save")])
+        case "12-name", "22-service", "23-facts": checkEnd(of: screen, app, last: app.buttons[t("White")], above: text("Try it as long as you like. Plus lets you add it to your car or phone."))
         case "13-plus-more": checkEnd(of: screen, app, last: app.descendants(matching: .any)["newest"].firstMatch, above: text("The App Store could not be reached."))
         case "03-photo":
             let more = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", t("Add up to 20 photos"))).firstMatch
@@ -132,10 +149,8 @@ extension XCTestCase {
     /// From the main screen to the price page. On a short screen the row starts under the button at the bottom,
     /// and Apple's test store sometimes needs a second try.
     func openPrices(_ app: XCUIApplication) -> XCUIElement {
-        let row = app.buttons["row-name"], buy = app.buttons["buy"]
-        XCTAssertTrue(row.waitForExistence(timeout: 30))
-        reveal(row, above: app.buttons[t("Add to my car or phone")], from: app)
-        row.tap()
+        let buy = app.buttons["buy"]
+        XCTAssertTrue(openRow("name", app, timeout: 30))
         XCTAssertTrue(tap(app.buttons[t("Add it with Plus")], timeout: 10), "No way to the price page")
         for _ in 0..<4 where !buy.waitForExistence(timeout: 10) { tap(app.buttons[t("Try again")], timeout: 1) }
         return buy
@@ -144,10 +159,8 @@ extension XCTestCase {
     /// Goes to every screen a person can reach with a photo added, and hands each one over.
     func visitEveryScreen(_ app: XCUIApplication, look: (String) throws -> Void) throws {
         func open(_ button: XCUIElement, _ screen: String, shows element: XCUIElement) throws {
-            // With large letters the lower rows start under the button that stays at the bottom.
-            let footer = app.buttons[t("Add to my car or phone")]
-            if button.waitForExistence(timeout: 20), button.identifier.hasPrefix("row-"), footer.exists { reveal(button, above: footer, from: app) }
-            XCTAssertTrue(tap(button, timeout: 20), "No way to \(screen)")
+            let isRow = button.waitForExistence(timeout: 20) && button.identifier.hasPrefix("row-")
+            XCTAssertTrue(isRow ? openRow(String(button.identifier.dropFirst(4)), app) : tap(button, timeout: 20), "No way to \(screen)")
             XCTAssertTrue(element.waitForExistence(timeout: 10), screen)
             try look(screen)
         }
@@ -162,6 +175,14 @@ extension XCTestCase {
         XCTAssertTrue(app.buttons[t("Mark as done")].exists, "Next to Save, the button says what it does")
         goBack(app)
         goBack(app)
+        try open(app.buttons["row-drive"], "20-drive", shows: app.buttons[t("Start drive")])
+        goBack(app)
+        try open(app.buttons["row-parking"], "21-parking", shows: app.buttons[t("Save")])
+        goBack(app)
+        try open(app.buttons["row-service"], "22-service", shows: app.textFields[t("At what mileage?")])
+        goBack(app)
+        try open(app.buttons["row-facts"], "23-facts", shows: app.textFields[t("Front tires")])
+        goBack(app)
         try open(app.buttons["row-name"], "12-name", shows: app.buttons[t("Add it with Plus")])
         try open(app.buttons[t("Add it with Plus")], "13-plus", shows: app.buttons[t("Restore")])
         app.swipeUp()
@@ -174,7 +195,6 @@ extension XCTestCase {
         goBack(app)
         try open(app.buttons["row-photo"], "03-photo", shows: app.buttons[t("Change photo")])
         goBack(app)
-        reveal(app.buttons["row-news"], above: app.buttons[t("Add to my car or phone")], from: app.buttons["row-dates"])
         try open(app.buttons["row-news"], "18-news", shows: app.staticTexts[t("New every month")])
         try open(app.buttons[t("Try Flip clock")], "18-news-clock", shows: app.buttons[t("Use it with Plus")])
         goBack(app)
@@ -189,7 +209,7 @@ extension XCTestCase {
         try open(app.buttons[t("On my phone. Shows on your Home Screen")], "10-phone-guide", shows: app.staticTexts[t("Put it on your phone")])
         tap(app.buttons[t("Done")])
         try open(app.buttons[t("Settings")], "17-settings", shows: app.buttons[t("Restore purchase")])
-        XCTAssertTrue(app.buttons[t("Send feedback")].exists && app.buttons[t("Save my picture")].exists && app.buttons[t("Save my dates and car name")].exists && app.buttons[t("Delete everything I made")].exists)
+        XCTAssertTrue(app.buttons[t("Send feedback")].exists && app.buttons[t("Save my picture")].exists && app.buttons[t("Save what I typed")].exists && app.buttons[t("Delete everything I made")].exists)
         try open(app.buttons[t("Privacy")], "17-privacy", shows: app.staticTexts[t("We collect nothing")])
         goBack(app)
         goBack(app)

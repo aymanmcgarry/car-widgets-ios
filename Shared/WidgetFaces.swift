@@ -41,7 +41,7 @@ struct Face<Content: View>: View {
 }
 
 /// The part of a ring or bar that is not filled yet.
-private struct Track<Outline: Shape>: View {
+struct Track<Outline: Shape>: View {
     let shape: Outline
     var width: CGFloat?
     @Environment(\.widgetRenderingMode) private var mode

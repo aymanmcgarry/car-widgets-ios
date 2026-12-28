@@ -34,7 +34,7 @@ def literals(code):
 
 # Names of pictures, files, settings and links. Nobody reads these.
 HIDDEN = r"[a-z0-9.\-]+|[a-z]+[A-Z]\w*|Sora-\w+|SampleCar|GB|AU|CA|https?://.*|%@|%lld|%@:%@|%02d|H|US|DE|FR|IT|JP|KR|row-.*|carglance://.*|look-.*|[^A-Za-z]*|.*\.(jpg|png|json)|group\..*"
-WORDS = {"price", "them"} | {"day to", "days to", "day late", "days late", "day since", "days since", "a month", "a year"}
+WORDS = {"price", "them"} | {"day to", "days to", "day late", "days late", "day since", "days since", "a month", "a year", "mi", "km"}
 
 def texts():
     found = {}

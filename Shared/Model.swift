@@ -20,7 +20,7 @@ func digits(_ number: Int, atLeast length: Int = 1, locale: Locale = .current) -
 }
 
 enum WidgetKindID: String, Codable, CaseIterable, Identifiable {
-    case photo, clock, dates, name
+    case photo, clock, dates, drive, parking, service, facts, name
 
     var id: String { rawValue }
     var title: String {
@@ -28,10 +28,14 @@ enum WidgetKindID: String, Codable, CaseIterable, Identifiable {
         case .photo: localized("Photo")
         case .clock: localized("Clock")
         case .dates: localized("Dates")
+        case .drive: localized("Drive")
+        case .parking: localized("Parking")
+        case .service: localized("Service")
+        case .facts: localized("Car facts")
         case .name: localized("Name")
         }
     }
-    var needsPlus: Bool { self == .name }
+    var needsPlus: Bool { self == .service || self == .facts || self == .name }
 }
 
 enum ClockStyle: String, Codable, CaseIterable, Identifiable {
@@ -155,7 +159,8 @@ struct Setup: Codable, Equatable {
     static let maxPhotos = 20
     static let maxDates = 20
     /// Goes up when the saved file changes shape. Then `init(from:)` brings older files up to date.
-    static let currentVersion = 1
+    /// 2: the next service and the facts about the car.
+    static let currentVersion = 2
 
     var version = currentVersion
 
@@ -168,6 +173,10 @@ struct Setup: Codable, Equatable {
     var widgetGlow: [String: Glow] = [:]
     var clockStyle = ClockStyle.ring
     var dates: [CarDate] = []
+    var service: ServiceNote?
+    var facts = CarFacts()
+    /// The drive or the parking spot of this moment. Kept in a file of its own, because widgets change it too.
+    var live = Live()
 
     /// The setup as it counts at a moment. Plus with an end date stops by itself, also in a widget while the app is closed.
     func counted(at date: Date) -> Setup {
@@ -187,7 +196,9 @@ struct Setup: Codable, Equatable {
         guard hasPlus else { return glow }
         if let own = widgetGlow[kind.rawValue] { return own }
         switch kind {
-        case .dates: return .sky
+        case .dates, .facts: return .sky
+        case .drive: return .mint
+        case .parking, .service: return .orange
         case .name: return .violet
         case .photo, .clock: return glow
         }
@@ -202,8 +213,10 @@ struct Setup: Codable, Equatable {
     func isUnset(_ kind: WidgetKindID) -> Bool {
         switch kind {
         case .dates: shownDates.isEmpty
+        case .service: service == nil
+        case .facts: facts.isEmpty
         case .name: carName.isEmpty
-        case .photo, .clock: false
+        case .photo, .clock, .drive, .parking: false
         }
     }
 
@@ -236,7 +249,7 @@ struct Setup: Codable, Equatable {
 
 extension Setup {
     private enum CodingKeys: String, CodingKey {
-        case version, hasPlus, plusEnds, carName, photos, glow, widgetGlow, clockStyle, dates
+        case version, hasPlus, plusEnds, carName, photos, glow, widgetGlow, clockStyle, dates, service, facts
     }
 
     /// Reads each part by itself, so one damaged or missing part never costs the person the rest.
@@ -244,7 +257,7 @@ extension Setup {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         func read<Value: Decodable>(_ key: CodingKeys) -> Value? { try? values.decodeIfPresent(Value.self, forKey: key) }
         self.init()
-        // There is only version 1 so far, so nothing has to be changed yet.
+        // Version 1 had no service and no facts. They start empty.
         hasPlus = read(.hasPlus) ?? hasPlus
         plusEnds = read(.plusEnds)
         carName = read(.carName) ?? carName
@@ -253,6 +266,8 @@ extension Setup {
         widgetGlow = read(.widgetGlow) ?? widgetGlow
         clockStyle = read(.clockStyle) ?? clockStyle
         dates = (read(.dates) as [Readable<CarDate>]?)?.compactMap(\.value) ?? dates
+        service = read(.service)
+        facts = read(.facts) ?? facts
     }
 }
 
@@ -260,6 +275,95 @@ extension Setup {
 private struct Readable<Value: Decodable>: Decodable {
     let value: Value?
     init(from decoder: Decoder) throws { value = try? Value(from: decoder) }
+}
+
+/// The next service, like the sticker a garage leaves on the windshield.
+struct ServiceNote: Codable, Equatable {
+    var title = ""
+    var mileage: Int?
+    var inKilometers = false
+    var day: Day?
+
+    var isEmpty: Bool { mileage == nil && day == nil }
+    var unit: String { inKilometers ? localized("km") : localized("mi") }
+
+    /// What someone typed, in whatever numerals their keyboard has. Seven digits are enough for any car.
+    static func mileage(from text: String) -> Int? {
+        let numbers = text.compactMap(\.wholeNumberValue).prefix(7)
+        return numbers.isEmpty ? nil : numbers.reduce(0) { $0 * 10 + $1 }
+    }
+}
+
+/// What people look up at a gas pump or in front of a low garage.
+struct CarFacts: Codable, Equatable {
+    var front = "", rear = "", fuel = "", height = ""
+
+    var isEmpty: Bool { rows.isEmpty }
+    /// Only what was filled in.
+    var rows: [(name: String, value: String)] {
+        let all: [(name: String, value: String)] = [
+            (localized("Front"), front), (localized("Rear"), rear), (localized("Fuel"), fuel), (localized("Height"), height),
+        ]
+        return all.filter { !$0.value.isEmpty }
+    }
+}
+
+/// What is going on right now: a drive or a parked car, never both.
+struct Live: Codable, Equatable {
+    /// Drivers are told to rest after two hours.
+    static let untilBreak: TimeInterval = 2 * 3600
+    /// After this someone forgot to stop it, or to take the ticket out.
+    static let forgotten: TimeInterval = 12 * 3600
+
+    var driveStart: Date?
+    var spot = ""
+    var meterStart: Date?
+    var meterEnds: Date?
+
+    mutating func startDrive(at now: Date) { self = Live(driveStart: now) }
+    mutating func stopDrive() { driveStart = nil }
+    mutating func park(at spot: String, from now: Date, until ends: Date?) {
+        self = Live(spot: spot, meterStart: ends == nil ? nil : now, meterEnds: ends)
+    }
+    mutating func leaveSpot() { (spot, meterStart, meterEnds) = ("", nil, nil) }
+
+    /// How long the drive has lasted. Nil when nobody is driving.
+    func driven(at now: Date) -> TimeInterval? {
+        guard let driveStart else { return nil }
+        let time = now.timeIntervalSince(driveStart)
+        return (0..<Self.forgotten).contains(time) ? time : nil
+    }
+    /// The end of the time on the meter. Nil without a meter, and long after it ran out.
+    func meter(at now: Date) -> Date? { meterEnds.flatMap { now.timeIntervalSince($0) < Self.forgotten ? $0 : nil } }
+    /// Whole minutes left on the meter, never too many shown as gone. 0 once the time is up.
+    func minutesLeft(at now: Date) -> Int? { meter(at: now).map { max(0, Int(($0.timeIntervalSince(now) / 60).rounded(.up))) } }
+    /// How much of the paid time is left, from 1 down to 0.
+    func meterLeft(at now: Date) -> Double {
+        guard let meterStart, let ends = meter(at: now), ends > meterStart else { return 0 }
+        return max(0, min(1, ends.timeIntervalSince(now) / ends.timeIntervalSince(meterStart)))
+    }
+    func isParked(at now: Date) -> Bool { !spot.isEmpty || meter(at: now) != nil }
+
+    /// When a widget that counts minutes has to change: every minute for two hours, and at the moment it is over.
+    fileprivate func minutes(from now: Date, start: Date, until end: Date) -> [Date] {
+        let past = (now.timeIntervalSince(start) / 60).rounded(.down)
+        let steps = (1...120).map { start.addingTimeInterval((past + Double($0)) * 60) }.filter { $0 < end }
+        return [now] + steps + (steps.count < 120 ? [end] : [])
+    }
+}
+
+extension Live {
+    private enum CodingKeys: String, CodingKey { case driveStart, spot, meterStart, meterEnds }
+
+    /// Reads each part by itself, like `Setup`.
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        self.init()
+        driveStart = try? values.decodeIfPresent(Date.self, forKey: .driveStart)
+        spot = (try? values.decodeIfPresent(String.self, forKey: .spot)) ?? ""
+        meterStart = try? values.decodeIfPresent(Date.self, forKey: .meterStart)
+        meterEnds = try? values.decodeIfPresent(Date.self, forKey: .meterEnds)
+    }
 }
 
 /// A day to remember for the car, such as the next registration.
@@ -457,7 +561,17 @@ extension WidgetKindID {
             guard !setup.shownDates.isEmpty else { return ([now], nil) }
             let midnight = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now))
             return ([now], midnight)
-        case .name:
+        case .drive:
+            guard let start = setup.live.driveStart, setup.live.driven(at: now) != nil else { return ([now], nil) }
+            let dates = setup.live.minutes(from: now, start: start, until: start.addingTimeInterval(Live.forgotten))
+            return (dates, dates.last)
+        case .parking:
+            guard let ends = setup.live.meter(at: now) else { return ([now], nil) }
+            let forgotten = ends.addingTimeInterval(Live.forgotten)
+            guard ends > now else { return ([now, forgotten], forgotten) }
+            let dates = setup.live.minutes(from: now, start: ends.addingTimeInterval(-24 * 3600 * 7), until: ends)
+            return (dates, dates.last)
+        case .service, .facts, .name:
             return ([now], nil)
         }
     }

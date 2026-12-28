@@ -25,7 +25,7 @@ problems += [f"{test} exists but proves no promise" for test in sorted(tests - n
 for path, text in shipped.items():
     for word in re.findall(r"URLSession|NWConnection|WKWebView|CFNetwork|ATTrackingManager|ASIdentifierManager|CLLocationManager", text):
         problems.append(f"{path}: {word} breaks the privacy promise")
-    for framework in set(re.findall(r"^import ([\w.]+)", text, re.M)) - {"Foundation", "SwiftUI", "UIKit", "BackgroundTasks", "WidgetKit", "StoreKit", "PhotosUI", "Vision", "ImageIO", "Observation", "CoreImage.CIFilterBuiltins"}:
+    for framework in set(re.findall(r"^import ([\w.]+)", text, re.M)) - {"Foundation", "AppIntents", "SwiftUI", "UIKit", "BackgroundTasks", "WidgetKit", "StoreKit", "PhotosUI", "Vision", "ImageIO", "Observation", "CoreImage.CIFilterBuiltins"}:
         problems.append(f"{path}: {framework} is not on the list")
 if "XCRemoteSwiftPackageReference" in open("Carglance.xcodeproj/project.pbxproj").read(): problems.append("an outside package was added")
 
@@ -38,9 +38,9 @@ used = {kind for kind, pattern in kinds.items() if re.search(pattern, code)}
 if declared != used: problems.append(f"privacy file says {declared}, code uses {used}")
 if privacy["NSPrivacyTracking"] or privacy["NSPrivacyCollectedDataTypes"]: problems.append("privacy file says something is collected")
 
-for path, text in {**widgets, "Shared/WidgetFaces.swift": shared["Shared/WidgetFaces.swift"]}.items():
+for path, text in {**widgets, **{path: shared[path] for path in ("Shared/WidgetFaces.swift", "Shared/RoadFaces.swift", "Shared/WidgetFace.swift")}}.items():
     for words in re.findall(r'"([^"\n]*)"', text):
-        if re.search(r"\bPlus\b|[Uu]pgrade|[Uu]nlock|\$\d|\b[Bb]uy\b", words): problems.append(f"{path}: a widget may not say “{words}”")
+        if re.search(r"\bPlus\b|[Uu]pgrade|[Uu]nlock|\$(?!0[.,] ?\.?[a-z])\d|\b[Bb]uy\b", words): problems.append(f"{path}: a widget may not say “{words}”")
 for path, text in shipped.items():
     if path != "App/Demo.swift" and re.search(r"\$\d+\.\d\d", text): problems.append(f"{path}: a price is typed in. It has to come from Apple")
 

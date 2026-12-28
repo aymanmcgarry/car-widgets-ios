@@ -6,7 +6,7 @@ final class AuditTests: XCTestCase {
 
     /// Pictures of widgets. Their words are drawn to the widget's size, as on the Home Screen, so they do not grow
     /// with the text size. VoiceOver reads each one as a single sentence.
-    private let pictures = ["Clock, ", "Picture of ", "Photo of your car", "Your photo in the widget", "My car, ", "Add your car", "12 days to ", "30 days to "]
+    private let pictures = ["Clock, ", "Picture of ", "Photo of your car", "Your photo in the widget", "My car, ", "Add your car", "12 days to ", "30 days to ", "Start drive", "Parking", "Oil change, ", "Front 35 psi"]
 
     /// Buttons that are a small picture with a name below it. The check measures the picture as if it were text.
     private let scenes = ["My own", "Night glow", "Live sky", "Northern lights", "City rain", "Neon grid"]
@@ -75,7 +75,7 @@ final class AuditTests: XCTestCase {
         try audit(app, "03-fit")
         app.terminate()
         app = start("-demo", "-plus", "-many")
-        tap(app.buttons["row-photo"], timeout: 30)
+        openRow("photo", app, timeout: 30)
         XCTAssertTrue(app.buttons["All 20 photos added"].waitForExistence(timeout: 10))
         try audit(app, "plus-photos")
     }

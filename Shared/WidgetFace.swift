@@ -5,6 +5,8 @@ struct WidgetFace: View {
     let kind: WidgetKindID
     let setup: Setup
     var date = WidgetFace.now
+    /// True in a real widget, where the buttons on it work.
+    var taps = false
 
     /// The time in the previews. The store pictures ask for 9:41, like the clock above them.
     static var now: Date {
@@ -25,8 +27,28 @@ struct WidgetFace: View {
             CountdownFace(title: next?.title ?? String(localized: "Registration"),
                           text: CountdownText(to: next?.day.date() ?? date.addingTimeInterval(12 * 86400), now: date, mustBeDone: next?.repeats != .never),
                           glow: setup.glow(for: .dates))
+        case .drive:
+            DriveFace(live: setup.live, date: date, glow: setup.glow(for: .drive), taps: taps)
+        case .parking:
+            ParkingFace(live: setup.live, date: date, glow: setup.glow(for: .parking), taps: taps)
+        case .service:
+            ServiceFace(note: setup.service ?? .example, glow: setup.glow(for: .service))
+        case .facts:
+            FactsFace(facts: setup.facts.isEmpty ? .example : setup.facts, glow: setup.glow(for: .facts))
         case .name:
             NameFace(name: setup.carName.isEmpty ? String(localized: "My ride") : setup.carName, glow: setup.glow(for: .name))
         }
+    }
+}
+
+/// Shown before the person has filled in their own, in the app and in Apple's list of widgets.
+extension ServiceNote {
+    static var example: ServiceNote { ServiceNote(mileage: 62_500, inKilometers: usesKilometers) }
+    /// Miles in the United States and the United Kingdom.
+    static var usesKilometers: Bool { Locale.current.measurementSystem == .metric }
+}
+extension CarFacts {
+    static var example: CarFacts {
+        CarFacts(front: String(localized: "35 psi"), rear: String(localized: "33 psi"), fuel: String(localized: "Unleaded"), height: String(localized: "6 ft 8 in"))
     }
 }

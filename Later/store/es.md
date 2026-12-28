@@ -6,7 +6,7 @@ Draft, not live. A fluent reader checks the payment lines first.
 **Subtitle:** Foto, reloj y fechas del coche
 **Keywords:** auto,vehiculo,pantalla,salpicadero,fondo,tema,garaje,itv,seguro,mantenimiento,aceite,noche,brillo
 **Plans:** Plus, anual · Plus, mensual
-**Plan text:** Los 4 widgets y algo nuevo cada mes
+**Plan text:** Los 8 widgets y algo nuevo cada mes
 
 ## Picture captions
 1. Tu coche en la pantalla de tu coche
@@ -28,6 +28,8 @@ GRATIS
 • Un widget con tu propio coche, en 2 escenas y 6 colores de brillo
 • Un reloj que se llena durante el día
 • 1 fecha para recordar, como la ITV. Cuenta los días y muestra si ya ha vencido
+• Viaje: un toque y ves cuánto llevas al volante y cuándo hacer una pausa
+• Aparcamiento: tu plaza y el tiempo que queda en el parquímetro
 • Sin publicidad, sin cuenta, sin límite de tiempo
 
 PLUS
@@ -35,6 +37,7 @@ PLUS
 • 20 fechas: ITV, seguro, cambio de aceite, impuesto de circulación, viajes
 • 20 fotos que se turnan, una por hora
 • Un widget con el nombre de tu coche y un color para cada widget
+• El kilometraje de tu próxima revisión, y la presión, el combustible y la altura de tu coche
 • 1 escena nueva y 1 estilo de reloj nuevo cada mes
 Prueba las escenas, los relojes y el nombre en la app antes de pagar.
 

@@ -6,7 +6,7 @@ Draft, not live. A fluent reader checks the payment lines first.
 **Subtitle:** Photo, horloge et dates
 **Keywords:** auto,vehicule,ecran,tableau,bord,fond,theme,garage,controle,technique,entretien,assurance,nuit,neon
 **Plans:** Plus, annuel · Plus, mensuel
-**Plan text:** Les 4 widgets et du nouveau chaque mois
+**Plan text:** Les 8 widgets et du nouveau chaque mois
 
 ## Picture captions
 1. Votre voiture sur son écran
@@ -28,6 +28,8 @@ GRATUIT
 • Un widget avec votre propre voiture, dans 2 décors et 6 couleurs de lueur
 • Une horloge qui se remplit au fil de la journée
 • 1 date à retenir, comme le contrôle technique. L’app compte les jours et montre tout retard
+• Trajet : en un geste, depuis combien de temps vous roulez et quand faire une pause
+• Stationnement : votre place et le temps qu’il reste
 • Pas de pub, pas de compte, pas de limite de temps
 
 PLUS
@@ -35,6 +37,7 @@ PLUS
 • 20 dates : contrôle technique, assurance, vidange, entretien, voyages
 • 20 photos à tour de rôle, une par heure
 • Un widget avec le nom de votre voiture, et une couleur pour chaque widget
+• Le kilométrage du prochain entretien, et la pression, le carburant et la hauteur de votre voiture
 • 1 nouveau décor et 1 nouveau style d’horloge chaque mois
 Essayez les décors, les horloges et le nom dans l’app avant de payer.
 

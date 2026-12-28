@@ -8,12 +8,30 @@ import XCTest
 final class FaceTests: XCTestCase {
     private let morning = Calendar.here.date(from: DateComponents(year: 2026, month: 12, day: 30, hour: 9, minute: 41))!
 
+    private func parked(_ spot: String, _ minutes: Double) -> Live {
+        Live(spot: spot, meterStart: morning.addingTimeInterval(-78 * 60), meterEnds: morning.addingTimeInterval(minutes * 60))
+    }
+
     private var faces: [(name: String, view: AnyView)] {
-        ClockStyle.allCases.map { ("clock-\($0.rawValue)", AnyView(ClockFace(date: morning, style: $0, glow: .pink))) } + [
+        let others: [(name: String, view: AnyView)] = [
             ("countdown", AnyView(CountdownFace(title: "Road trip", text: CountdownText(to: morning.addingTimeInterval(12 * 86400), now: morning), glow: .sky))),
             ("name", AnyView(NameFace(name: "Midnight", glow: .violet))),
+            ("drive-ready", AnyView(DriveFace(live: Live(), date: morning, glow: .mint))),
+            ("drive", AnyView(DriveFace(live: Live(driveStart: morning.addingTimeInterval(-65 * 60)), date: morning, glow: .mint))),
+            ("drive-break", AnyView(DriveFace(live: Live(driveStart: morning.addingTimeInterval(-155 * 60)), date: morning, glow: .mint))),
+            ("parking-empty", AnyView(ParkingFace(live: Live(), date: morning, glow: .orange))),
+            ("parking", AnyView(ParkingFace(live: parked("Level 3, C12", 42), date: morning, glow: .orange))),
+            ("parking-meter", AnyView(ParkingFace(live: parked("", 95), date: morning, glow: .orange))),
+            ("parking-over", AnyView(ParkingFace(live: parked("Level 3, C12", -4), date: morning, glow: .orange))),
+            ("parking-spot", AnyView(ParkingFace(live: Live(spot: "Level 3, C12"), date: morning, glow: .orange))),
+            ("service", AnyView(ServiceFace(note: ServiceNote(mileage: 62_500), glow: .orange))),
+            ("service-both", AnyView(ServiceFace(note: ServiceNote(title: "Tire rotation", mileage: 62_500, day: Day(year: 2027, month: 3, day: 5)), glow: .pink))),
+            ("service-day", AnyView(ServiceFace(note: ServiceNote(title: "Inspection", day: Day(year: 2027, month: 3, day: 5)), glow: .sky))),
+            ("facts", AnyView(FactsFace(facts: .example, glow: .sky))),
+            ("facts-two", AnyView(FactsFace(facts: CarFacts(front: "2.4 bar", rear: "2.6 bar"), glow: .sky))),
             ("prompt", AnyView(PromptFace(kind: .name))),
         ]
+        return ClockStyle.allCases.map { ("clock-\($0.rawValue)", AnyView(ClockFace(date: morning, style: $0, glow: .pink))) } + others
     }
 
     /// The picture as red, green, blue and see-through values.
@@ -83,8 +101,13 @@ final class FaceTests: XCTestCase {
     func testOddWordsStayInside() throws {
         let words = ["", "W", "WWWWWWWWWWWWWWWWWW", "🚗🏁🚗🏁🚗🏁", "سيارتي السريعة جدا", "愛車の名前はとても長い", "Two  words", "'\"<&>\\"]
         for (index, word) in words.enumerated() {
-            for (kind, view) in [("name", AnyView(NameFace(name: word, glow: .pink))),
-                                 ("countdown", AnyView(CountdownFace(title: word, text: CountdownText(to: morning.addingTimeInterval(9999 * 86400), now: morning), glow: .pink)))] {
+            let views: [(String, AnyView)] = [("name", AnyView(NameFace(name: word, glow: .pink))),
+                                 ("countdown", AnyView(CountdownFace(title: word, text: CountdownText(to: morning.addingTimeInterval(9999 * 86400), now: morning), glow: .pink))),
+                                 ("parking", AnyView(ParkingFace(live: parked(word, 1439), date: morning, glow: .pink))),
+                                 ("spot", AnyView(ParkingFace(live: Live(spot: word), date: morning, glow: .pink))),
+                                 ("service", AnyView(ServiceFace(note: ServiceNote(title: word, mileage: 9_999_999, inKilometers: true, day: Day(year: 2027, month: 12, day: 28)), glow: .pink))),
+                                 ("facts", AnyView(FactsFace(facts: CarFacts(front: word, rear: word, fuel: word, height: word), glow: .pink)))]
+            for (kind, view) in views {
                 let side = 170
                 let pixels = try draw(view, "words-\(kind)-\(index)", mode: .accented, side: side)
                 let edge = pixels.indices.filter { $0 % side < 4 || $0 % side >= side - 4 || $0 < side * 4 || $0 >= side * (side - 4) }

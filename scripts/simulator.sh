@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios26-changed | ios26-ends | ios26-again | ios26-top | ios27 | ios27-changed | ios27-money | ios27-again | ios27-rest | ios27-top | arabic | arabic-changed
+# Builds the app, runs the tests on simulated devices and takes pictures.  Usage: simulator.sh ios26 | ios26-changed | ios26-ends | ios26-again | ios26-top | ios26-road | ios27 | ios27-changed | ios27-money | ios27-again | ios27-rest | ios27-top | ios27-road | arabic | arabic-changed
 # Test purchases run on iOS 26.2, because Apple's test store is broken in the 26.3 to 26.5 simulators.
 # The simulated car screen offers no widgets, so the car itself has to be checked with a real iPhone.
 set -x
@@ -102,6 +102,19 @@ elif [ "$SET" = ios27-changed ]; then
 elif [ "$SET" = ios26-again ]; then
   # Now and then a tap on a row does nothing after Plus ended, or a purchase gets no answer. The app notes what it did.
   run again26 "iPhone 17" iOS-26-2 3300 $TOUR/testPayingAgainAfterPlusEnded -test-iterations 12 || FAILED=1
+elif [ "$SET" = ios26-road ] || [ "$SET" = ios27-road ]; then
+  # The widgets for the road: Drive, Parking, Service and Car facts, and every page and test that lists the widgets.
+  ROAD="$TOUR/testEveryScreen $TOUR/testADriveAndAParkedCar $TOUR/testServiceAndCarFacts"
+  RULES="-only-testing:CarglanceTests/RoadTests -only-testing:CarglanceTests/FaceTests -only-testing:CarglanceTests/SavingTests"
+  if [ "$SET" = ios26-road ]; then
+    run road "iPhone 17" iOS-26-2 2700 $RULES -only-testing:CarglanceTests/RulesTests -only-testing:CarglanceUITests/WidgetTests -only-testing:CarglanceUITests/AuditTests \
+      $ROAD $TOUR/testDates $TOUR/testPlusWithTwentyPhotos $TOUR/testWordsSurviveClosingTheApp $TOUR/testDeletingEverythingAsksFirst $TOUR/testBuyingPlusFromTheName || FAILED=1
+    run road-se "iPhone SE (3rd generation)" iOS-26-2 1500 $ROAD $TOUR/testEveryScreenWithTheLargestText $TOUR/testBuyingPlusFromTheName || FAILED=1
+    scripts/check_release.sh || FAILED=1
+  else
+    run road "iPhone 17" iOS-27-2 1800 $RULES -only-testing:CarglanceUITests/WidgetTests $ROAD || FAILED=1
+    duo $TOUR/testADriveAndAParkedCar $TOUR/testServiceAndCarFacts || FAILED=1
+  fi
 elif [ "$SET" = ios26-top ]; then
   run top26 "iPhone 17" iOS-26-2 600 $TOUR/testATapAtTheTopScrollsUp $TOUR/testGoingBackQuickly || FAILED=1
 elif [ "$SET" = ios27-rest ]; then

@@ -25,6 +25,8 @@ struct RootView: View {
                     case .edit(let kind, let style): EditView(kind: kind, setup: model.setup, style: style)
                     case .dates: DatesView()
                     case .date(let id): DateView(date: model.setup.dates.first { $0.id == id })
+                    case .drive: DriveView()
+                    case .parking: ParkingView(live: model.setup.live)
                     case .news: NewsView()
                     case .place: PlaceView()
                     case .carGuide: CarGuideView()
@@ -66,7 +68,7 @@ struct RootView: View {
         } message: {
             Text("Your last change could not be saved. Free up some space and try again.")
         }
-        .onChange(of: phase, initial: true) { _, now in if now == .active { model.loadHero(); Task { await showPlusOnce() } } }
+        .onChange(of: phase, initial: true) { _, now in if now == .active { model.readLive(); model.loadHero(); Task { await showPlusOnce() } } }
         .onChange(of: model.path.isEmpty) { _, isHome in if isHome { Task { await showPlusOnce() } } }
         .onChange(of: model.justFinished) { Task { await askForRatingOnce() } }
         #if DEBUG

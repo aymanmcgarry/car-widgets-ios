@@ -52,7 +52,7 @@ struct SettingsView: View {
                             divider
                         }
                         if !model.setup.writtenOut.isEmpty {
-                            ShareLink(item: model.setup.writtenOut) { label("Save my dates and car name") }
+                            ShareLink(item: model.setup.writtenOut) { label("Save what I typed") }
                             divider
                         }
                         Button { asksToDelete = true } label: {
@@ -72,7 +72,7 @@ struct SettingsView: View {
         .onChange(of: managesPlan) { _, isOpen in if !isOpen { Task { await purchases.refresh() } } }
         .disabled(purchases.busy)
         .overlay { if purchases.busy { ProgressView().controlSize(.large).tint(Color.ink) } }
-        .alert("Delete your photos, car name and dates?", isPresented: $asksToDelete) {
+        .alert("Delete everything you made?", isPresented: $asksToDelete) {
             Button("Delete", role: .destructive) { model.deleteEverything() }
             Button("Cancel", role: .cancel) {}
         } message: {
@@ -105,12 +105,21 @@ struct SettingsView: View {
 }
 
 extension Setup {
-    /// The name and every date as plain text, to keep outside the app. Free, also for dates that only show with Plus.
+    /// Everything typed as plain text, to keep outside the app. Free, also for what only shows with Plus.
     var writtenOut: String {
         let list = dates.sorted { $0.day.date() < $1.day.date() }.map { date in
             "\(date.title): \(date.day.date().formatted(date: .long, time: .omitted))" + (date.repeats == .never ? "" : " (\(date.repeats.title))")
         }
-        return ((carName.isEmpty ? [] : [carName]) + list).joined(separator: "\n")
+        let next = service.map { note in
+            let title = note.title.isEmpty ? String(localized: "Oil change") : note.title
+            let due = [note.mileage.map { "\($0.formatted()) \(note.unit)" }, note.day?.date().formatted(date: .long, time: .omitted)]
+            return "\(title): \(due.compactMap(\.self).joined(separator: ", "))"
+        }
+        var lines: [String] = [carName] + list
+        lines.append(next ?? "")
+        lines += facts.rows.map { "\($0.name): \($0.value)" }
+        lines.append(live.spot)
+        return lines.filter { !$0.isEmpty }.joined(separator: "\n")
     }
 }
 

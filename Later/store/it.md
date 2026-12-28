@@ -6,7 +6,7 @@ Draft, not live. A fluent reader checks the payment lines first.
 **Subtitle:** Foto, orologio e scadenze
 **Keywords:** macchina,veicolo,schermo,cruscotto,sfondo,tema,garage,bollo,revisione,assicurazione,tagliando,neon
 **Plans:** Plus, annuale · Plus, mensile
-**Plan text:** Tutti e 4 i widget e novità ogni mese
+**Plan text:** Tutti e 8 i widget e novità ogni mese
 
 ## Picture captions
 1. La tua auto sullo schermo dell’auto
@@ -28,6 +28,8 @@ GRATIS
 • Un widget con la tua auto, in 2 scene e 6 colori del bagliore
 • Un orologio che si riempie durante il giorno
 • 1 data da ricordare, come il bollo. Conta i giorni e segnala il ritardo
+• Viaggio: un tocco mostra da quanto tempo guidi e quando fare una pausa
+• Parcheggio: il tuo posto e il tempo rimasto
 • Niente pubblicità, niente account, nessun limite di tempo
 
 PLUS
@@ -35,6 +37,7 @@ PLUS
 • 20 date: bollo, assicurazione, revisione, cambio olio, viaggi
 • 20 foto che si alternano, una ogni ora
 • Un widget con il nome della tua auto e un colore per ogni widget
+• Il chilometraggio del prossimo tagliando, e pressione gomme, carburante e altezza della tua auto
 • 1 nuova scena e 1 nuovo stile di orologio ogni mese
 Prova scene, orologi e nome nell’app prima di pagare.
 
