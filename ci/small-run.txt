@@ -1,2 +1,1 @@
-ios26-last: only what the full test on iOS 26 left open: the words on the Drive page, a tap at the top on a small iPhone
-ios27-last: the same on iOS 27: the words on the Drive page, a tap at the top on an iPad
+ios26-last: the two checks left on iOS 26, asked for again: GitHub had no free Mac three times on December 28
