@@ -63,10 +63,9 @@ struct EditView: View {
                     Button(kind == .clock ? "Use it with Plus" : "Add it with Plus") { openPlus() }
                         .buttonStyle(MainButton(fill: Glow.pink.color))
                 } else {
-                    Button("Save") { save(); model.leave(screen) }.buttonStyle(MainButton())
+                    Button("Save") { save(); model.leave(screen) }.buttonStyle(MainButton()).disabled(isIncomplete)
                 }
             }
-            .disabled(isIncomplete)
         }
         // iPhone may close the app at any time after this, so nothing typed gets lost.
         .onChange(of: phase) { _, now in if now != .active, !isIncomplete { save() } }
@@ -159,7 +158,7 @@ struct EditView: View {
                 setup.clockStyle = draft.clockStyle
                 if setup.hasPlus { setup.widgetGlow["clock"] = draft.glow(for: .clock) } else { setup.glow = draft.glow }
             case .name:
-                setup.carName = trimmed(draft.carName)
+                if !isIncomplete { setup.carName = trimmed(draft.carName) }
                 setup.widgetGlow["name"] = draft.glow(for: .name)
             case .service:
                 var note = service.wrappedValue
@@ -174,7 +173,7 @@ struct EditView: View {
         }
     }
 
-    /// What they set up is kept, so it is ready the moment Plus is on.
+    /// What they set up is kept, so it is ready the moment Plus is on. Nothing has to be filled in first.
     private func openPlus() {
         save()
         model.openPlus(for: kind)

@@ -27,7 +27,7 @@ struct StopDrive: AppIntent {
     static let description = IntentDescription("Stops the time on the Drive widget.")
 
     func perform() async throws -> some IntentResult {
-        change { $0.stopDrive() }
+        change { $0.stopDrive(at: .now) }
         return .result()
     }
 }

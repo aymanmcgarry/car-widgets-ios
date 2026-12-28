@@ -148,7 +148,8 @@ final class AppModel {
     func plusBought() {
         justGotPlus = true
         showsPlus = false
-        path = []
+        // A widget that is still empty can be filled in right away.
+        if let wanted, wanted.needsPlus, setup.isUnset(wanted) { path = [.edit(wanted)] } else { path = [] }
     }
 
     /// Also when the app comes back, because the sky may have changed.

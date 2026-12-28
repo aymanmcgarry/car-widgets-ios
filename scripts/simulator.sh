@@ -122,6 +122,16 @@ elif [ "$SET" = ios26-last ]; then
 elif [ "$SET" = ios27-last ]; then
   run audit27 "iPhone 17" iOS-27-2 1200 -only-testing:CarglanceUITests/AuditTests || FAILED=1
   run ipad-top "iPad (A16)" iOS-27-2 600 $TOUR/testATapAtTheTopScrollsUp || FAILED=1
+elif [ "$SET" = ios26-looks ] || [ "$SET" = ios27-looks ]; then
+  # Drives that stop by themselves, Plus before anything is typed, and the buttons in Apple's Shortcuts app.
+  R=iOS-26-2; [ "$SET" = ios27-looks ] && R=iOS-27-2
+  run shortcuts "iPhone 17" $R 900 -only-testing:CarglanceUITests/ShortcutsTests || FAILED=1
+  run looks "iPhone 17" $R 2700 -only-testing:CarglanceTests/RoadTests -only-testing:CarglanceTests/RulesTests -only-testing:CarglanceTests/SavingTests \
+    -only-testing:CarglanceUITests/AuditTests $TOUR/testEveryScreen $TOUR/testADriveAndAParkedCar $TOUR/testServiceAndCarFacts \
+    $TOUR/testNothingHasToBeTypedBeforePlus $TOUR/testBuyingPlusFromTheName $TOUR/testDeletingEverythingAsksFirst || FAILED=1
+  if [ $R = iOS-26-2 ]; then
+    run looks-se "iPhone SE (3rd generation)" $R 1500 $TOUR/testNothingHasToBeTypedBeforePlus $TOUR/testADriveAndAParkedCar $TOUR/testEveryScreenWithTheLargestText $TOUR/testATapAtTheTopScrollsUp || FAILED=1
+  fi
 elif [ "$SET" = ios26-top ]; then
   run top26 "iPhone 17" iOS-26-2 600 $TOUR/testATapAtTheTopScrollsUp $TOUR/testGoingBackQuickly || FAILED=1
 elif [ "$SET" = ios27-rest ]; then

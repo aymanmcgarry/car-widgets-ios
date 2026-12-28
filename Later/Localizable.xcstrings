@@ -1214,6 +1214,71 @@
     }
    }
   },
+  "A stop of less than 10 minutes counts as the same drive.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Una parada de menos de 10 minutos cuenta como el mismo viaje."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Una parada de menos de 10 minutos cuenta como el mismo viaje."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Uma parada de menos de 10 minutos conta como a mesma viagem."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "10分未満の停車は、同じ運転として数えます。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ein Halt von weniger als 10 Minuten zählt zur selben Fahrt."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un arrêt de moins de 10 minutes fait partie du même trajet."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Una sosta di meno di 10 minuti conta come lo stesso viaggio."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "10분 미만으로 멈춘 경우는 같은 주행으로 계산합니다."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "停車不到 10 分鐘，仍算同一趟行程。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التوقف لأقل من 10 دقائق يُحسب ضمن الرحلة نفسها."
+     }
+    }
+   }
+  },
   "Add %@ to my screen": {
    "extractionState": "manual",
    "localizations": {
@@ -5193,6 +5258,71 @@
     }
    }
   },
+  "Do it again for the end": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hazlo otra vez para el final"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hazlo otra vez para el final"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Faça de novo para o fim"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "終わりの分も同じように"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Noch einmal für das Ende"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recommencez pour la fin"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rifallo per la fine"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "끝낼 때도 똑같이 하기"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "結束時也設定一次"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كرّر ذلك للنهاية"
+     }
+    }
+   }
+  },
   "Do this on your Home Screen.": {
    "extractionState": "manual",
    "localizations": {
@@ -8024,67 +8154,67 @@
     }
    }
   },
-  "Let it start by itself": {
+  "Let it start and stop by itself": {
    "extractionState": "manual",
    "localizations": {
     "es-419": {
      "stringUnit": {
       "state": "translated",
-      "value": "Haz que empiece solo"
+      "value": "Haz que empiece y termine solo"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Haz que empiece solo"
+      "value": "Haz que empiece y termine solo"
      }
     },
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Deixe começar sozinho"
+      "value": "Deixe começar e parar sozinho"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "自動で始める"
+      "value": "自動で始めて、自動で終える"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Von selbst starten lassen"
+      "value": "Von selbst starten und enden lassen"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Le laisser démarrer tout seul"
+      "value": "Le laisser démarrer et s’arrêter tout seul"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Fallo partire da solo"
+      "value": "Fallo partire e finire da solo"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "저절로 시작하게 하기"
+      "value": "저절로 시작하고 끝나게 하기"
      }
     },
     "zh-Hant": {
      "stringUnit": {
       "state": "translated",
-      "value": "讓它自動開始"
+      "value": "讓它自動開始和結束"
      }
     },
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "اجعلها تبدأ من تلقاء نفسها"
+      "value": "اجعلها تبدأ وتنتهي من تلقاء نفسها"
      }
     }
    }
@@ -16441,6 +16571,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "هذا النمط ضمن ⁨Plus⁩. نمط «الحلقة» مجاني."
+     }
+    }
+   }
+  },
+  "This time choose Disconnects, and add Stop drive.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta vez elige Se desconecta y agrega Terminar viaje."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta vez elige Se desconecta y añade Terminar viaje."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Desta vez, escolha Desconecta e adicione Encerrar viagem."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今度は「接続解除」を選び、「運転を終了」を追加します。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wähle diesmal „Wird getrennt“ und füge „Fahrt beenden“ hinzu."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cette fois, choisissez Se déconnecte et ajoutez Terminer le trajet."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Questa volta scegli Si disconnette e aggiungi Termina viaggio."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이번에는 연결 해제됨을 선택하고 운전 종료를 추가하세요."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "這次選擇「中斷連接」，並加入「結束行程」。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اختر هذه المرة «ينقطع الاتصال» وأضف «إنهاء القيادة»."
      }
     }
    }

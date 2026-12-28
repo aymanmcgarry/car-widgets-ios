@@ -32,6 +32,7 @@ enum Demo {
                 setup.dates += [CarDate(title: localized("Oil change"), day: day(-3), repeats: .halfYear), CarDate(title: localized("Road trip"), day: day(40))]
             }
             (setup.service, setup.facts) = (.example, .example)
+            if arguments.contains("-empty") { (setup.carName, setup.service, setup.facts) = ("", nil, CarFacts()) }
             var live = Live()
             if arguments.contains("-drive") { live.startDrive(at: .now.addingTimeInterval(-65 * 60 - 20)) }
             if arguments.contains("-break") { live.startDrive(at: .now.addingTimeInterval(-125 * 60 - 20)) }

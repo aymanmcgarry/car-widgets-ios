@@ -32,7 +32,7 @@ struct WidgetFace: View {
         case .parking:
             ParkingFace(live: setup.live, date: date, glow: setup.glow(for: .parking), taps: taps)
         case .service:
-            ServiceFace(note: setup.service ?? .example, glow: setup.glow(for: .service))
+            ServiceFace(note: setup.service.map(\.orExample) ?? .example, glow: setup.glow(for: .service))
         case .facts:
             FactsFace(facts: setup.facts.isEmpty ? .example : setup.facts, glow: setup.glow(for: .facts))
         case .name:
@@ -44,6 +44,12 @@ struct WidgetFace: View {
 /// Shown before the person has filled in their own, in the app and in Apple's list of widgets.
 extension ServiceNote {
     static var example: ServiceNote { ServiceNote(mileage: 62_500, inKilometers: usesKilometers) }
+    /// Until there is a mileage or a day, the preview keeps the one from the example.
+    var orExample: ServiceNote {
+        var note = self
+        if isEmpty { note.mileage = Self.example.mileage }
+        return note
+    }
     /// Miles in the United States and the United Kingdom.
     static var usesKilometers: Bool { Locale.current.measurementSystem == .metric }
 }

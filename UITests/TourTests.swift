@@ -291,6 +291,30 @@ final class TourTests: XCTestCase {
         snap("22-service-empty")
     }
 
+    /// Without Plus every widget can be tried, and the way to Plus is open before anything is typed.
+    func testNothingHasToBeTypedBeforePlus() {
+        let app = start("-demo", "-empty", "-nostore")
+        XCTAssertTrue(openRow("service", app, timeout: 30))
+        let title = app.textFields[t("What is due?")]
+        XCTAssertTrue(tap(title))
+        title.typeText("Brakes\n")
+        XCTAssertTrue(app.descendants(matching: .any)["Brakes, 62,500 mi"].firstMatch.waitForExistence(timeout: 5), "The example stays until there is a mileage")
+        app.buttons[t("Kilometers")].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["Brakes, 62,500 km"].firstMatch.waitForExistence(timeout: 5))
+        snap("22-service-first")
+        goBack(app)
+        for kind in ["service", "facts", "name"] {
+            XCTAssertTrue(openRow(kind, app))
+            snap("empty-\(kind)")
+            let plus = app.buttons[t("Add it with Plus")]
+            XCTAssertTrue(plus.waitForExistence(timeout: 5) && plus.isEnabled, kind)
+            plus.tap()
+            XCTAssertTrue(app.buttons[t("Restore")].waitForExistence(timeout: 10), kind)
+            app.buttons[t("Close")].tap()
+            goBack(app)
+        }
+    }
+
     /// Thailand counts years differently, and Germany uses 24 hours.
     func testOtherPlaces() {
         var app = start("-demo", "-plus", "-AppleLocale", "th_TH@calendar=buddhist")

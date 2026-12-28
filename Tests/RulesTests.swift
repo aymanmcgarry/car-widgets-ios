@@ -144,8 +144,44 @@ final class RulesTests: XCTestCase {
         let late = start.addingTimeInterval(Live.forgotten - 90)
         XCTAssertEqual(WidgetKindID.drive.updates(from: late, setup: setup, calendar: calendar).dates.last, start.addingTimeInterval(Live.forgotten))
         XCTAssertNil(setup.live.driven(at: start.addingTimeInterval(Live.forgotten)))
-        setup.live.stopDrive()
-        XCTAssertEqual(setup.live, Live())
+        setup.live.stopDrive(at: start.addingTimeInterval(600))
+        XCTAssertNil(setup.live.driven(at: start.addingTimeInterval(600)))
+        XCTAssertEqual(WidgetKindID.drive.updates(from: start.addingTimeInterval(600), setup: setup, calendar: calendar).dates.count, 1, "Nothing counts any more")
+    }
+
+    /// CarPlay can lose the iPhone for a moment. A driver after 1 hour 55 minutes still has to hear of the break.
+    func testAShortStopIsPartOfTheSameDrive() {
+        let start = date(2026, 12, 28, 9, 40)
+        func after(_ minutes: Double) -> Date { start.addingTimeInterval(minutes * 60) }
+        var live = Live()
+        live.startDrive(at: start)
+        live.startDrive(at: after(30))
+        XCTAssertEqual(live.driven(at: after(30)), 30 * 60, "Started twice")
+        live.stopDrive(at: after(115))
+        live.stopDrive(at: after(120))
+        live.startDrive(at: after(124))
+        XCTAssertEqual(live.driven(at: after(124)), 124 * 60, "Nine minutes later it goes on")
+        live.stopDrive(at: after(130))
+        live.startDrive(at: after(140))
+        XCTAssertEqual(live.driven(at: after(140)), 0, "Ten minutes later it is a new one")
+        live.startDrive(at: after(140 + 119))
+        XCTAssertEqual(live.driven(at: after(140 + 119)), 119 * 60)
+        live.startDrive(at: after(140 + 120))
+        XCTAssertEqual(live.driven(at: after(140 + 120)), 0, "The last one was never stopped")
+        live.stopDrive(at: after(270))
+        live.park(at: "", from: after(271), until: after(300))
+        live.startDrive(at: after(272))
+        XCTAssertEqual(live.driven(at: after(272)), 0, "Parking is a real stop")
+        live.stopDrive(at: after(280))
+        live.startDrive(at: after(275))
+        XCTAssertEqual(live.driven(at: after(275)), 0, "The clock was set back")
+        var idle = Live()
+        idle.stopDrive(at: start)
+        XCTAssertEqual(idle, Live(), "Nothing to stop")
+        // What is saved keeps the stop, and a file from before it is still read.
+        live.stopDrive(at: after(285))
+        XCTAssertEqual(try JSONDecoder().decode(Live.self, from: JSONEncoder().encode(live)), live)
+        XCTAssertNotNil(try JSONDecoder().decode(Live.self, from: Data(#"{"driveStart":800000000}"#.utf8)).driveStart)
     }
 
     func testTheMeterCountsDown() {

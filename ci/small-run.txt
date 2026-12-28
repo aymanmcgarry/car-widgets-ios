@@ -1,1 +1,2 @@
-ios26-last: the two checks left on iOS 26, asked for again: GitHub had no free Mac three times on December 28
+ios27-looks: drives that also stop by themselves, short gaps, Plus before anything is typed, and Apple's buttons in Shortcuts
+ios26-looks: the same on iOS 26 and a small iPhone, with the two checks that were still open

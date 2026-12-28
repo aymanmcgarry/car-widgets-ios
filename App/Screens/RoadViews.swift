@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The Drive widget: starts and stops a drive, and explains how a drive can start by itself.
+/// The Drive widget: starts and stops a drive, and explains how a drive can start and stop by itself.
 struct DriveView: View {
     @Environment(AppModel.self) private var model
 
@@ -18,15 +18,19 @@ struct DriveView: View {
                         .clipShape(.rect(cornerRadius: 45, style: .continuous))
                         .shadow(color: glow.wrappedValue.color.opacity(0.45), radius: 22)
                         .frame(maxWidth: .infinity).padding(.top, 26)
-                    Text("Tap the widget when you set off. After two hours it says that it is time for a break.")
-                        .font(.sora(17)).lineSpacing(4)
-                        .padding(.top, 14) // clear of the glow, which makes words harder to read
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("Tap the widget when you set off. After two hours it says that it is time for a break.")
+                        Text("A stop of less than 10 minutes counts as the same drive.")
+                    }
+                    .font(.sora(17)).lineSpacing(4)
+                    .padding(.top, 14) // clear of the glow, which makes words harder to read
                     VStack(alignment: .leading, spacing: 16) {
-                        Text("Let it start by itself").font(.sora(20, .semibold)).accessibilityAddTraits(.isHeader)
+                        Text("Let it start and stop by itself").font(.sora(20, .semibold)).accessibilityAddTraits(.isHeader)
                         StepList(steps: [
                             ("Open Shortcuts", "It is Apple’s own app. Tap Automation, then the plus."),
                             ("Pick CarPlay", "Choose Connects and Run Immediately."),
                             ("Add Start drive", "Search for Carglance to find it."),
+                            ("Do it again for the end", "This time choose Disconnects, and add Stop drive."),
                         ])
                     }
                     ColorPart(glow: glow, isForAll: !setup.hasPlus)
@@ -35,7 +39,7 @@ struct DriveView: View {
                 if setup.live.driven(at: .now) == nil {
                     Button("Start drive") { model.updateLive { $0.startDrive(at: .now) } }.buttonStyle(MainButton())
                 } else {
-                    Button("Stop drive") { model.updateLive { $0.stopDrive() } }.buttonStyle(MainButton())
+                    Button("Stop drive") { model.updateLive { $0.stopDrive(at: .now) } }.buttonStyle(MainButton())
                 }
             }
         }

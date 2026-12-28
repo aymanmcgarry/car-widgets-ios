@@ -315,13 +315,29 @@ struct Live: Codable, Equatable {
     /// After this someone forgot to stop it, or to take the ticket out.
     static let forgotten: TimeInterval = 12 * 3600
 
+    /// A stop shorter than this is part of the same drive. CarPlay sometimes loses the iPhone for a moment.
+    static let sameDrive: TimeInterval = 10 * 60
+
     var driveStart: Date?
+    /// Set once the drive is over. The start stays, in case it goes on.
+    var driveEnd: Date?
     var spot = ""
     var meterStart: Date?
     var meterEnds: Date?
 
-    mutating func startDrive(at now: Date) { self = Live(driveStart: now) }
-    mutating func stopDrive() { driveStart = nil }
+    /// Starts a drive, or goes on with the one from a moment ago, so a short gap does not hide that it is time for a break.
+    mutating func startDrive(at now: Date) {
+        self = Live(driveStart: goesOn(at: now) ? driveStart : now)
+    }
+    mutating func stopDrive(at now: Date) {
+        if driven(at: now) != nil { driveEnd = now }
+    }
+    private func goesOn(at now: Date) -> Bool {
+        guard let driveStart, (0..<Self.forgotten).contains(now.timeIntervalSince(driveStart)) else { return false }
+        if let driveEnd { return (0..<Self.sameDrive).contains(now.timeIntervalSince(driveEnd)) }
+        // Started twice without a stop. After more than two hours someone forgot to stop the last one.
+        return now.timeIntervalSince(driveStart) < Self.untilBreak
+    }
     mutating func park(at spot: String, from now: Date, until ends: Date?) {
         self = Live(spot: spot, meterStart: ends == nil ? nil : now, meterEnds: ends)
     }
@@ -329,7 +345,7 @@ struct Live: Codable, Equatable {
 
     /// How long the drive has lasted. Nil when nobody is driving.
     func driven(at now: Date) -> TimeInterval? {
-        guard let driveStart else { return nil }
+        guard let driveStart, driveEnd == nil else { return nil }
         let time = now.timeIntervalSince(driveStart)
         return (0..<Self.forgotten).contains(time) ? time : nil
     }
@@ -353,13 +369,14 @@ struct Live: Codable, Equatable {
 }
 
 extension Live {
-    private enum CodingKeys: String, CodingKey { case driveStart, spot, meterStart, meterEnds }
+    private enum CodingKeys: String, CodingKey { case driveStart, driveEnd, spot, meterStart, meterEnds }
 
     /// Reads each part by itself, like `Setup`.
     init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         self.init()
         driveStart = try? values.decodeIfPresent(Date.self, forKey: .driveStart)
+        driveEnd = try? values.decodeIfPresent(Date.self, forKey: .driveEnd)
         spot = (try? values.decodeIfPresent(String.self, forKey: .spot)) ?? ""
         meterStart = try? values.decodeIfPresent(Date.self, forKey: .meterStart)
         meterEnds = try? values.decodeIfPresent(Date.self, forKey: .meterEnds)

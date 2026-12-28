@@ -27,10 +27,12 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | The date stays the same when traveling, and on phones with another calendar | `RulesTests.testTheDayStaysTheSameWhenTraveling`, `TourTests.testOtherPlaces` |
 | Dates shows what is due next. Something that comes back stays until “Mark as done”, then moves to its next time. A trip makes way once it is over | `RulesTests.testTheWidgetShowsWhatIsDueNext`, `RulesTests.testDoneMovesADateToItsNextTime`, `TourTests.testDates` |
 | Drive: one tap starts it, the next one stops it. It shows how long the drive has lasted, “Break at” two hours after the start, then “Time for a break” | `RulesTests.testADriveCountsUpToTheBreak`, `WidgetTests.testTheDriveWidgetStartsWithOneTap`, `TourTests.testADriveAndAParkedCar`. Phone: a tap on the car screen, also with the iPhone locked |
-| “Let it start by itself”: Apple's Shortcuts can start a drive when the iPhone connects to the car | `RoadTests.testTheButtonsOnTheWidgetsChangeWhatTheAppShows`. Phone: follow the three steps |
+| “Let it start and stop by itself”: Apple's Shortcuts can start a drive when the iPhone connects to the car, and stop it when the connection ends | `RoadTests.testTheButtonsOnTheWidgetsChangeWhatTheAppShows`, `ShortcutsTests.testTheStepsForAnAutomation` shows Apple's buttons. Phone: follow the steps in a car |
+| “A stop of less than 10 minutes counts as the same drive.” Parking ends it | `RulesTests.testAShortStopIsPartOfTheSameDrive`, `RoadTests.testTheButtonsOnTheWidgetsChangeWhatTheAppShows` |
 | Parking: the spot and the minutes left. “The widget counts down. There is no alarm. Starting a drive clears it.” | `RulesTests.testTheMeterCountsDown`, `RoadTests.testTheButtonsOnTheWidgetsChangeWhatTheAppShows`, `TourTests.testADriveAndAParkedCar` |
 | A tap on a widget and a change in the app never undo each other | `RoadTests.testATapOnAWidgetIsNotLostInTheApp` |
 | Service: the mileage and the day of the next one. Car facts: tire pressure, fuel and height, only what was filled in | `RulesTests.testServiceAndFactsShowWhatWasTyped`, `TourTests.testServiceAndCarFacts` |
+| Plus widgets can be tried before anything is typed, and filled in after paying | `TourTests.testNothingHasToBeTypedBeforePlus`, `RoadTests.testBuyingPlusForAnEmptyWidgetOpensIt`, `RoadTests.testTheServicePreviewKeepsTheExample` |
 | Any name or title fits in its widget | `FaceTests.testOddWordsStayInside` |
 | The four car steps and four phone steps are right | `TourTests.testEveryScreen` shows them. Phone: follow them |
 
