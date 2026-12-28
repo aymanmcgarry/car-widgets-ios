@@ -16,10 +16,10 @@ struct DriveView: View {
                 VStack(alignment: .leading, spacing: 26) {
                     WidgetFace(kind: .drive, setup: setup, date: .now).frame(width: 200, height: 200)
                         .clipShape(.rect(cornerRadius: 45, style: .continuous))
-                        .shadow(color: glow.wrappedValue.color.opacity(0.45), radius: 34)
+                        .shadow(color: glow.wrappedValue.color.opacity(0.45), radius: 22)
                         .frame(maxWidth: .infinity).padding(.top, 26)
                     Text("Tap the widget when you set off. After two hours it says that it is time for a break.")
-                        .font(.sora(17)).lineSpacing(4).foregroundStyle(Color.soft)
+                        .font(.sora(17)).lineSpacing(4)
                         .padding(.top, 14) // clear of the glow, which makes words harder to read
                     VStack(alignment: .leading, spacing: 16) {
                         Text("Let it start by itself").font(.sora(20, .semibold)).accessibilityAddTraits(.isHeader)

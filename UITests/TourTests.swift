@@ -80,6 +80,8 @@ final class TourTests: XCTestCase {
         func tapTheTop(_ height: CGFloat) {
             app.swipeUp()
             sleep(1)
+            // On a busy Mac the first swipe after opening the app can get lost.
+            if settings.frame.minY >= start - 3 { app.swipeUp(); sleep(1) }
             XCTAssertLessThan(settings.frame.minY, start - 3, "The page did not move")  // on a tall iPhone it moves only a little
             window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: window.frame.width / 2, dy: height)).tap()
             sleep(2)

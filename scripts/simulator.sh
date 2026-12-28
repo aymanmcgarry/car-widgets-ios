@@ -115,6 +115,12 @@ elif [ "$SET" = ios26-road ] || [ "$SET" = ios27-road ]; then
     run road "iPhone 17" iOS-27-2 1800 $RULES -only-testing:CarglanceUITests/WidgetTests $ROAD || FAILED=1
     duo $TOUR/testADriveAndAParkedCar $TOUR/testServiceAndCarFacts || FAILED=1
   fi
+elif [ "$SET" = ios26-last ]; then
+  # What the full test of the version with eight widgets left open.
+  run audit26 "iPhone 17" iOS-26-2 1200 -only-testing:CarglanceUITests/AuditTests || FAILED=1
+elif [ "$SET" = ios27-last ]; then
+  run audit27 "iPhone 17" iOS-27-2 1200 -only-testing:CarglanceUITests/AuditTests || FAILED=1
+  run ipad-top "iPad (A16)" iOS-27-2 600 $TOUR/testATapAtTheTopScrollsUp || FAILED=1
 elif [ "$SET" = ios26-top ]; then
   run top26 "iPhone 17" iOS-26-2 600 $TOUR/testATapAtTheTopScrollsUp $TOUR/testGoingBackQuickly || FAILED=1
 elif [ "$SET" = ios27-rest ]; then
