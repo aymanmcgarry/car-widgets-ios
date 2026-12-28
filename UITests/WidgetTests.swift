@@ -52,7 +52,9 @@ final class WidgetTests: XCTestCase {
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier == 'row-drive' AND label CONTAINS 'Driving since'")).firstMatch.waitForExistence(timeout: 20), "The app knows")
         XCUIDevice.shared.press(.home)
         sleep(2)
-        XCTAssertTrue(tap(widget("Driving for"), timeout: 10))
+        // iPhone returns to the page with the app's icon. The widget can be on the page before it.
+        if !widget("Driving for").waitForExistence(timeout: 5) { home.swipeRight(); sleep(2) }
+        XCTAssertTrue(tap(widget("Driving for"), timeout: 10), "The running drive is still on the widget")
         XCTAssertTrue(widget("Start drive").waitForExistence(timeout: 15), "The next tap stops it")
         app.activate()
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier == 'row-drive' AND label CONTAINS 'Says when to take a break'")).firstMatch.waitForExistence(timeout: 20), "An open app hears of it too")

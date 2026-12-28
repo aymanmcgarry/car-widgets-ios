@@ -107,7 +107,8 @@ final class FaceTests: XCTestCase {
                                  ("spot", AnyView(ParkingFace(live: Live(spot: word), date: morning, glow: .pink))),
                                  ("service", AnyView(ServiceFace(note: ServiceNote(title: word, mileage: 9_999_999, inKilometers: true, day: Day(year: 2027, month: 12, day: 28)), glow: .pink))),
                                  ("facts", AnyView(FactsFace(facts: CarFacts(front: word, rear: word, fuel: word, height: word), glow: .pink)))]
-            for (kind, view) in views {
+            // Without any facts the widget shows its example, so there is nothing of its own to draw.
+            for (kind, view) in views where !(kind == "facts" && word.isEmpty) {
                 let side = 170
                 let pixels = try draw(view, "words-\(kind)-\(index)", mode: .accented, side: side)
                 let edge = pixels.indices.filter { $0 % side < 4 || $0 % side >= side - 4 || $0 < side * 4 || $0 >= side * (side - 4) }

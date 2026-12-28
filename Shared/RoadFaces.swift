@@ -138,7 +138,7 @@ struct ParkingFace: View {
                 Text("Until \(hour(ends))").font(.soraFixed(side * 0.1, .regular)).foregroundStyle(Color.soft).lineLimit(1).minimumScaleFactor(0.6)
             }
         } else {
-            Text(live.spot).font(.soraFixed(side * 0.2, .bold)).lineLimit(3).minimumScaleFactor(0.4)
+            Text(live.spot).font(.soraFixed(side * 0.2, .bold)).lineLimit(3).minimumScaleFactor(0.4).padding(.top, side * 0.04)
         }
     }
 }
