@@ -1,3 +1,2 @@
-ios26-road: four new widgets, Drive, Parking, Service and Car facts
+ios26-road: four new widgets, Drive, Parking, Service and Car facts; GitHub had no free Mac the first time
 ios27-road: the same on iOS 27 and on the iPhone Duo
-ios26-again: two of eight rounds failed; the app now notes what it did
