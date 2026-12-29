@@ -14,7 +14,7 @@ To add one:
 `Localizable.xcstrings` (every text) and `InfoPlist.xcstrings` (the photo question) hold Spanish for Mexico and for Spain, Portuguese for Brazil, Japanese, German, French, Italian, Korean, Traditional Chinese and Arabic. They are not part of version 1. `scripts/check_translations.py` runs on every push, so a new or changed text can't be forgotten.
 
 To switch them on, in the first update after four weeks:
-1. Move the first file to `Shared/` and the second to `App/`, change `CATALOG` in the check, and leave both out of `Package.swift`.
+1. Move the first file to `Shared/`, the second and `AppShortcuts.xcstrings` (what people say to Siri) to `App/`, change `CATALOG` and `SPOKEN` in the check, and leave all of them out of `Package.swift`.
 2. Add the languages to `knownRegions` in `scripts/make_project.py`.
 3. Give each language its own `clockWords` for the Words clock, or leave that clock out there.
 4. Run `TourTests` in each language and look at every picture for cut-off words.

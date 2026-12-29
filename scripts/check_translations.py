@@ -6,6 +6,7 @@ LANGUAGES = ["es-419", "es", "pt-BR", "ja", "de", "fr", "it", "ko", "zh-Hant", "
 PLURALS = {"ar": {"zero", "one", "two", "few", "many", "other"}}  # texts with a number need every form
 AFTER_NUMBER = r"(days (?:to|late|since))\|(two|few|many)"  # see `localized(_:after:)` in Shared/Model.swift
 CATALOG = "Later/Localizable.xcstrings"  # outside the app until the languages go live
+SPOKEN = "Later/AppShortcuts.xcstrings"  # what people say to Siri. Apple wants those in a file of their own
 WHOLE = r"Setup\.max\w+|-?days|.*\.count"  # these stand for a number, everything else in \( ) for words
 
 def literals(code):
@@ -42,6 +43,7 @@ def texts():
         if path == "App/Demo.swift": continue
         code = re.sub(r"#if DEBUG.*?#endif", "", open(path, encoding="utf-8").read(), flags=re.S)
         code = re.sub(r"\btrace\(.*", "", code)  # notes for the tests
+        code = code.replace(r"\(.applicationName)", "${applicationName}")
         for words, _ in literals(code):
             if words in WORDS or not re.fullmatch(HIDDEN, words): found.setdefault(words, path)
     return found
@@ -49,7 +51,7 @@ def texts():
 if __name__ == "__main__":
     needed = texts()
     if "--list" in sys.argv: print(json.dumps(needed, ensure_ascii=False, indent=0)); sys.exit()
-    catalog = json.load(open(CATALOG, encoding="utf-8"))["strings"]
+    catalog = {words: entry for path in (CATALOG, SPOKEN) for words, entry in json.load(open(path, encoding="utf-8"))["strings"].items()}
     marks = lambda words: sorted(re.sub(r"\d\$", "", mark) for mark in re.findall(r"%(?:\d\$)?(?:@|lld)", words))
     problems = [f"not translated: “{words}” ({path})" for words, path in needed.items() if words not in catalog]
     problems += [f"no longer used: “{words}”" for words in catalog if words not in needed and not re.fullmatch(AFTER_NUMBER, words)]
@@ -64,7 +66,7 @@ if __name__ == "__main__":
                 continue
             value = text.get("stringUnit", {}).get("value", "")
             if not value: problems.append(f"{language}: missing “{words}”")
-            elif marks(value) != marks(words): problems.append(f"{language}: other numbers or names in “{value}”")
+            elif marks(value) != marks(words) or value.count("${applicationName}") != words.count("${applicationName}"): problems.append(f"{language}: other numbers or names in “{value}”")
             elif value.count("\n") != words.count("\n"): problems.append(f"{language}: other lines in “{value}”")
     for language in LANGUAGES:
         page = open(f"Later/store/{language}.md", encoding="utf-8").read()

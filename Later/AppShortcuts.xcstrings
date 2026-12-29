@@ -1,0 +1,136 @@
+{
+ "sourceLanguage": "en",
+ "strings": {
+  "Start drive in ${applicationName}": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Iniciar viaje en ${applicationName}"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Iniciar viaje en ${applicationName}"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Iniciar viagem no ${applicationName}"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "${applicationName}で運転を開始"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fahrt starten in ${applicationName}"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Démarrer le trajet dans ${applicationName}"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Inizia viaggio in ${applicationName}"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "${applicationName}에서 운전 시작"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "在 ${applicationName} 開始行程"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بدء القيادة في ${applicationName}"
+     }
+    }
+   }
+  },
+  "Stop drive in ${applicationName}": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Terminar viaje en ${applicationName}"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Terminar viaje en ${applicationName}"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Encerrar viagem no ${applicationName}"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "${applicationName}で運転を終了"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fahrt beenden in ${applicationName}"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Terminer le trajet dans ${applicationName}"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Termina viaggio in ${applicationName}"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "${applicationName}에서 운전 종료"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "在 ${applicationName} 結束行程"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إنهاء القيادة في ${applicationName}"
+     }
+    }
+   }
+  }
+ },
+ "version": "1.0"
+}

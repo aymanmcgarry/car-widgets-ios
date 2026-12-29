@@ -31,12 +31,15 @@ final class ShortcutsTests: XCTestCase {
     func testTheStepsForAnAutomation() throws {
         if Words.bundle != nil { throw XCTSkip("Apple's app is in English here") }
         continueAfterFailure = true
+        // The app has to have been open once before Shortcuts knows its actions.
+        XCTAssertTrue(start("-demo").buttons["Add to my car or phone"].waitForExistence(timeout: 30))
+        sleep(5)
         shortcuts.launch()
         XCTAssertTrue(shortcuts.wait(for: .runningForeground, timeout: 30))
         for _ in 0..<3 { tapAny("Continue", "Get Started", "Not Now", timeout: 0); sleep(2) }
         look("1-open")
+        XCTAssertTrue(shortcuts.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Carglance'")).firstMatch.exists, "The app has no place in the list of shortcuts")
         // A simulated iPhone has never met a car, so Apple leaves CarPlay out. Airplane Mode is set up the same way.
-        // Apps' own actions are missing on simulated iPhones too, so finding Start drive takes a real iPhone.
         if #available(iOS 27, *) {
             XCTAssertTrue(tapAny("Create Shortcut", "New Shortcut"), "No plus")
             look("2-new")
@@ -48,6 +51,8 @@ final class ShortcutsTests: XCTestCase {
             let state = shortcuts.buttons["State"].firstMatch
             if state.exists { state.coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 0.5)).withOffset(CGVector(dx: 20, dy: 0)).tap() }
             look("4-more")
+            findStartDrive()
+            tapAny("Cancel", timeout: 0)
             XCTAssertTrue(tapAny("info"), "No info button")
             look("5-info")
             XCTAssertTrue(tapAny("Privacy"), "No Privacy")
@@ -64,7 +69,18 @@ final class ShortcutsTests: XCTestCase {
             XCTAssertTrue(tapAny("Run Immediately"), "No Run Immediately")
             XCTAssertTrue(tapAny("Next"), "No way on")
             look("5-next")
+            findStartDrive()
         }
+    }
+
+    /// The way the Drive page tells it: search for Carglance, then add Start drive.
+    private func findStartDrive() {
+        let search = shortcuts.searchFields.firstMatch
+        XCTAssertTrue(tap(search), "No search for actions")
+        tapAny("Continue", timeout: 0)
+        search.typeText("Carglance")
+        look("7-carglance")
+        XCTAssertTrue(shortcuts.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Start drive'")).firstMatch.waitForExistence(timeout: 10), "Start drive is not there")
     }
 
     private func pickAirplaneMode() {
