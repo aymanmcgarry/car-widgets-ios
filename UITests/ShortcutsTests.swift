@@ -19,7 +19,7 @@ final class ShortcutsTests: XCTestCase {
     @discardableResult
     private func tapAny(_ names: String..., timeout: TimeInterval = 4) -> Bool {
         for name in names {
-            let found = shortcuts.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] %@ OR label BEGINSWITH[c] %@", name, name + ",")).allElementsBoundByIndex
+            let found = shortcuts.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] %@ OR label BEGINSWITH[c] %@ OR label ENDSWITH[c] %@", name, name + ",", ", " + name)).allElementsBoundByIndex
             if let button = found.last(where: \.isHittable) { button.tap(); return true }
         }
         guard timeout > 0 else { return false }
@@ -45,24 +45,35 @@ final class ShortcutsTests: XCTestCase {
             tapAny("New Automation", "Create Personal Automation", "Add")
         }
         look("3-new")
-        if #available(iOS 27, *) { tapAny("Automation", "Automations"); look("4-triggers") }
+        if #available(iOS 27, *) { tapAny("Automation"); look("4-triggers") }
+        // A simulated iPhone has never met a car, so Apple leaves CarPlay out. Airplane Mode is set up the same way.
+        for _ in 0..<6 where !shortcuts.cells["CarPlay"].exists && !shortcuts.cells["Airplane Mode"].exists { shortcuts.swipeUp() }
+        XCTAssertTrue(tapAny("CarPlay", timeout: 0) || tapAny("Airplane Mode"), "Nothing to choose")
+        look("5-chosen")
+        if #available(iOS 27, *) {
+            tapAny("turned on", "is turned on", "Turned On")
+            look("6-when")
+            tapAny("Done", "Close", timeout: 0)
+        } else {
+            tapAny("Is Turned Off")
+            tapAny("Run Immediately")
+            look("6-when")
+            tapAny("Next")
+            look("7-next")
+            tapAny("New Blank Automation", "Create New Shortcut")
+            tapAny("Add Action", "Search Actions", timeout: 2)
+        }
         let search = shortcuts.searchFields.firstMatch
-        if search.waitForExistence(timeout: 4) { search.tap(); search.typeText("CarPlay") }
-        look("5-search")
-        let carPlay = tapAny("CarPlay")
-        look("6-carplay")
-        XCTAssertTrue(carPlay, "No CarPlay to choose")
-        tapAny("Disconnects")
-        look("7-disconnects")
-        tapAny("Run Immediately")
-        tapAny("Next", "Done", "Add")
-        look("8-next")
-        tapAny("New Blank Automation", "Create New Shortcut")
-        look("9-actions")
-        if search.waitForExistence(timeout: 4) { search.tap(); search.typeText("Carglance"); look("10-carglance") }
-        tapAny("Start drive")
-        look("11-added")
-        tapAny("Info", "Details", "Shortcut Details")
+        look("8-actions")
+        XCTAssertTrue(tap(search), "No search for actions")
+        tapAny("Continue", timeout: 0)
+        search.typeText("Carglance")
+        look("9-carglance")
+        XCTAssertTrue(tapAny("Start drive"), "Carglance's actions are not there")
+        look("10-added")
+        tapAny("Actions Menu", "Info", "More Info", "Details")
+        look("11-menu")
+        tapAny("Info", "Get Info", "Details", "Privacy")
         look("12-info")
         tapAny("Privacy")
         look("13-privacy")

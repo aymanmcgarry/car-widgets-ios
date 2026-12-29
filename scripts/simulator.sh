@@ -132,6 +132,9 @@ elif [ "$SET" = ios26-looks ] || [ "$SET" = ios27-looks ]; then
   if [ $R = iOS-26-2 ]; then
     run looks-se "iPhone SE (3rd generation)" $R 1500 $TOUR/testNothingHasToBeTypedBeforePlus $TOUR/testADriveAndAParkedCar $TOUR/testEveryScreenWithTheLargestText $TOUR/testATapAtTheTopScrollsUp || FAILED=1
   fi
+elif [ "$SET" = ios26-shortcuts ] || [ "$SET" = ios27-shortcuts ]; then
+  R=iOS-26-2; [ "$SET" = ios27-shortcuts ] && R=iOS-27-2
+  run shortcuts "iPhone 17" $R 900 -only-testing:CarglanceUITests/ShortcutsTests || FAILED=1
 elif [ "$SET" = ios26-top ]; then
   run top26 "iPhone 17" iOS-26-2 600 $TOUR/testATapAtTheTopScrollsUp $TOUR/testGoingBackQuickly || FAILED=1
 elif [ "$SET" = ios27-rest ]; then

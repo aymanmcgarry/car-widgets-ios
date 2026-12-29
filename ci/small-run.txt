@@ -1,2 +1,2 @@
-ios27-looks: drives that also stop by themselves, short gaps, Plus before anything is typed, and Apple's buttons in Shortcuts
-ios26-looks: the same on iOS 26 and a small iPhone, with the two checks that were still open
+ios27-shortcuts: Apple leaves CarPlay out of Shortcuts on a simulated iPhone, so the walk takes Airplane Mode
+ios26-shortcuts: the same on iOS 26
