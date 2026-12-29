@@ -44,7 +44,10 @@ final class ShortcutsTests: XCTestCase {
             look("3-triggers")
             pickAirplaneMode()
             look("4-chosen")
-            if tapAny("Expand") { look("4-more") }
+            // The arrow behind "On" opens the options. Its own frame lies off the screen, so it is tapped by its place.
+            let state = shortcuts.buttons["State"].firstMatch
+            if state.exists { state.coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 0.5)).withOffset(CGVector(dx: 20, dy: 0)).tap() }
+            look("4-more")
             XCTAssertTrue(tapAny("info"), "No info button")
             look("5-info")
             XCTAssertTrue(tapAny("Privacy"), "No Privacy")

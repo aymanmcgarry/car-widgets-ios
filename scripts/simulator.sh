@@ -132,11 +132,12 @@ elif [ "$SET" = ios26-looks ] || [ "$SET" = ios27-looks ]; then
   if [ $R = iOS-26-2 ]; then
     run looks-se "iPhone SE (3rd generation)" $R 1500 $TOUR/testNothingHasToBeTypedBeforePlus $TOUR/testADriveAndAParkedCar $TOUR/testEveryScreenWithTheLargestText $TOUR/testATapAtTheTopScrollsUp || FAILED=1
   fi
-elif [ "$SET" = ios26-shortcuts ] || [ "$SET" = ios27-shortcuts ]; then
-  R=iOS-26-2; [ "$SET" = ios27-shortcuts ] && R=iOS-27-2
+elif [ "$SET" = ios26-shortcuts ] || [ "$SET" = ios27-shortcuts ] || [ "$SET" = ios27-walk ]; then
+  R=iOS-26-2; [[ "$SET" = ios27* ]] && R=iOS-27-2; [ "$SET" = ios27-walk ] && ONLY_WALK=1
   # Apple's buttons in Shortcuts, and the Drive page that names them.
   run shortcuts "iPhone 17" $R 1800 -only-testing:CarglanceUITests/ShortcutsTests || FAILED=1
-  run drive-page "iPhone 17" $R 1800 $TOUR/testEveryScreen -only-testing:CarglanceUITests/AuditTests/testEveryScreen || FAILED=1
+  # The page itself passed on both versions, so a repeat of the walk leaves it out.
+  [ "$ONLY_WALK" ] || run drive-page "iPhone 17" $R 1800 $TOUR/testEveryScreen -only-testing:CarglanceUITests/AuditTests/testEveryScreen || FAILED=1
   [ $R = iOS-27-2 ] || run shortcuts-se "iPhone SE (3rd generation)" $R 900 $TOUR/testEveryScreenWithTheLargestText || FAILED=1
 elif [ "$SET" = ios26-top ]; then
   run top26 "iPhone 17" iOS-26-2 600 $TOUR/testATapAtTheTopScrollsUp $TOUR/testGoingBackQuickly || FAILED=1

@@ -1,1 +1,1 @@
-ios27-shortcuts: one step less on the Drive page, and the options of an automation on iOS 27
+ios27-walk: the options of an automation on iOS 27, which the last walk could not open
