@@ -16,7 +16,6 @@ struct DriveView: View {
                 ("Open Shortcuts", "It is Apple’s own app. Tap the plus, then Automation."),
                 ("Pick CarPlay", "It should say that it runs when CarPlay connects."),
                 ("Add Start drive", "Search for Carglance to find it."),
-                ("Let it run on its own", "Tap the info button, then Privacy. Turn on Allow Running When Locked."),
                 ("Do it again for the end", "This time let it run when CarPlay disconnects, and add Stop drive."),
             ]
         } else {

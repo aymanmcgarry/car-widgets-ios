@@ -1,2 +1,1 @@
-ios27-shortcuts: the steps on the Drive page now follow what iOS 27 really shows
-ios26-shortcuts: the same on iOS 26
+ios27-shortcuts: one step less on the Drive page, and the options of an automation on iOS 27

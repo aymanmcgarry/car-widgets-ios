@@ -44,11 +44,13 @@ final class ShortcutsTests: XCTestCase {
             look("3-triggers")
             pickAirplaneMode()
             look("4-chosen")
+            if tapAny("Expand") { look("4-more") }
             XCTAssertTrue(tapAny("info"), "No info button")
             look("5-info")
             XCTAssertTrue(tapAny("Privacy"), "No Privacy")
             look("6-privacy")
-            XCTAssertTrue(shortcuts.descendants(matching: .any)["Allow Running When Locked"].firstMatch.exists)
+            // It is on from the start. If Apple changes that, the Drive page needs a step for it: the iPhone is locked in the car.
+            XCTAssertEqual(shortcuts.switches["Allow Running When Locked"].firstMatch.value as? String, "1")
         } else {
             XCTAssertTrue(tapAny("Automation"), "No Automation")
             look("2-automation")
