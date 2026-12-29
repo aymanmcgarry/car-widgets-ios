@@ -1,2 +1,2 @@
-ios27-shortcuts: Apple leaves CarPlay out of Shortcuts on a simulated iPhone, so the walk takes Airplane Mode
+ios27-shortcuts: the steps on the Drive page now follow what iOS 27 really shows
 ios26-shortcuts: the same on iOS 26

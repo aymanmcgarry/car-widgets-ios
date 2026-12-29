@@ -31,51 +31,43 @@ final class ShortcutsTests: XCTestCase {
     func testTheStepsForAnAutomation() throws {
         if Words.bundle != nil { throw XCTSkip("Apple's app is in English here") }
         continueAfterFailure = true
-        // The app has to have been open once before Shortcuts knows its actions.
-        XCTAssertTrue(start("-demo").buttons["Add to my car or phone"].waitForExistence(timeout: 30))
         shortcuts.launch()
         XCTAssertTrue(shortcuts.wait(for: .runningForeground, timeout: 30))
         for _ in 0..<3 { tapAny("Continue", "Get Started", "Not Now", timeout: 0); sleep(2) }
         look("1-open")
-        if #available(iOS 27, *) {
-            tapAny("Create Shortcut", "New Shortcut", "Add", "plus")
-        } else {
-            tapAny("Automation")
-            look("2-automation")
-            tapAny("New Automation", "Create Personal Automation", "Add")
-        }
-        look("3-new")
-        if #available(iOS 27, *) { tapAny("Automation"); look("4-triggers") }
         // A simulated iPhone has never met a car, so Apple leaves CarPlay out. Airplane Mode is set up the same way.
-        for _ in 0..<6 where !shortcuts.cells["CarPlay"].exists && !shortcuts.cells["Airplane Mode"].exists { shortcuts.swipeUp() }
-        XCTAssertTrue(tapAny("CarPlay", timeout: 0) || tapAny("Airplane Mode"), "Nothing to choose")
-        look("5-chosen")
+        // Apps' own actions are missing on simulated iPhones too, so finding Start drive takes a real iPhone.
         if #available(iOS 27, *) {
-            tapAny("turned on", "is turned on", "Turned On")
-            look("6-when")
-            tapAny("Done", "Close", timeout: 0)
+            XCTAssertTrue(tapAny("Create Shortcut", "New Shortcut"), "No plus")
+            look("2-new")
+            XCTAssertTrue(tapAny("Automation"), "No Automation")
+            look("3-triggers")
+            pickAirplaneMode()
+            look("4-chosen")
+            XCTAssertTrue(tapAny("info"), "No info button")
+            look("5-info")
+            XCTAssertTrue(tapAny("Privacy"), "No Privacy")
+            look("6-privacy")
+            XCTAssertTrue(shortcuts.descendants(matching: .any)["Allow Running When Locked"].firstMatch.exists)
         } else {
-            tapAny("Is Turned Off")
-            tapAny("Run Immediately")
-            look("6-when")
-            tapAny("Next")
-            look("7-next")
-            tapAny("New Blank Automation", "Create New Shortcut")
-            tapAny("Add Action", "Search Actions", timeout: 2)
+            XCTAssertTrue(tapAny("Automation"), "No Automation")
+            look("2-automation")
+            XCTAssertTrue(tapAny("New Automation"), "No New Automation")
+            look("3-triggers")
+            pickAirplaneMode()
+            look("4-chosen")
+            XCTAssertTrue(tapAny("Run Immediately"), "No Run Immediately")
+            XCTAssertTrue(tapAny("Next"), "No way on")
+            look("5-next")
         }
-        let search = shortcuts.searchFields.firstMatch
-        look("8-actions")
-        XCTAssertTrue(tap(search), "No search for actions")
-        tapAny("Continue", timeout: 0)
-        search.typeText("Carglance")
-        look("9-carglance")
-        XCTAssertTrue(tapAny("Start drive"), "Carglance's actions are not there")
-        look("10-added")
-        tapAny("Actions Menu", "Info", "More Info", "Details")
-        look("11-menu")
-        tapAny("Info", "Get Info", "Details", "Privacy")
-        look("12-info")
-        tapAny("Privacy")
-        look("13-privacy")
+    }
+
+    private func pickAirplaneMode() {
+        let row = shortcuts.staticTexts["Airplane Mode"].firstMatch
+        for _ in 0..<4 where !row.exists || row.frame.maxY > shortcuts.frame.maxY - 140 {
+            let finger = shortcuts.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
+            finger.press(forDuration: 0.05, thenDragTo: finger.withOffset(CGVector(dx: 0, dy: -200)))
+        }
+        XCTAssertTrue(tap(row), "Nothing to choose")
     }
 }

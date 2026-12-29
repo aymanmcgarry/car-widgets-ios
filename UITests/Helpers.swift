@@ -193,6 +193,7 @@ extension XCTestCase {
         tap(app.buttons[t("Close")])
         XCTAssertTrue(app.buttons[t("Add it with Plus")].waitForExistence(timeout: 5), "Closing Plus returns to the name")
         goBack(app)
+        snap("04-home-lower")
         try open(app.buttons["row-photo"], "03-photo", shows: app.buttons[t("Change photo")])
         goBack(app)
         try open(app.buttons["row-news"], "18-news", shows: app.staticTexts[t("New every month")])

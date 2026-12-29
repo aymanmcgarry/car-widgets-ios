@@ -20,6 +20,7 @@ To switch them on, in the first update after four weeks:
 4. Run `TourTests` in each language and look at every picture for cut-off words.
 5. Arabic reads from the right. `scripts/simulator.sh arabic` switches the languages on for that Mac only and walks through every screen. Clocks, rings and the car photo stay as they are, everything around them turns.
 6. Let a fluent reader check the price page.
-7. The store pages wait in `store/`, one file per language, with their length limits checked. Read the search words again first. Store page, pictures and price names go live in the same update.
+7. The Drive page names buttons in Apple's Shortcuts app (Automation, New Automation, Connects, Disconnects, Run Immediately, Privacy, Allow Running When Locked). Read Apple's own words for them on an iPhone in each language and copy them exactly.
+8. The store pages wait in `store/`, one file per language, with their length limits checked. Read the search words again first. Store page, pictures and price names go live in the same update.
 
 Arabic names of the waiting updates: Desert dusk غسق الصحراء, Words الكلمات, Moonlit coast ساحل مقمر, Dots النقاط, Light tunnel نفق الضوء, Horizon الأفق. The Words clock in Arabic is in `ArabicClockWords.swift`.

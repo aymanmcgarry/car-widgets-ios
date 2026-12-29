@@ -9,6 +9,26 @@ struct DriveView: View {
         Binding { setup.glow(for: .drive) } set: { new in model.update { $0.setGlow(new, for: .drive) } }
     }
 
+    /// Apple moved automations around in iOS 27. `ShortcutsTests` walks through both versions.
+    private var steps: [(title: LocalizedStringResource, detail: LocalizedStringResource)] {
+        if #available(iOS 27, *) {
+            [
+                ("Open Shortcuts", "It is Apple’s own app. Tap the plus, then Automation."),
+                ("Pick CarPlay", "It should say that it runs when CarPlay connects."),
+                ("Add Start drive", "Search for Carglance to find it."),
+                ("Let it run on its own", "Tap the info button, then Privacy. Turn on Allow Running When Locked."),
+                ("Do it again for the end", "This time let it run when CarPlay disconnects, and add Stop drive."),
+            ]
+        } else {
+            [
+                ("Open Shortcuts", "It is Apple’s own app. Tap Automation, then New Automation or the plus."),
+                ("Pick CarPlay", "Choose Connects and Run Immediately."),
+                ("Add Start drive", "Search for Carglance to find it."),
+                ("Do it again for the end", "This time choose Disconnects, and add Stop drive."),
+            ]
+        }
+    }
+
     var body: some View {
         // Counts on while the page is open.
         TimelineView(.everyMinute) { _ in
@@ -26,12 +46,7 @@ struct DriveView: View {
                     .padding(.top, 14) // clear of the glow, which makes words harder to read
                     VStack(alignment: .leading, spacing: 16) {
                         Text("Let it start and stop by itself").font(.sora(20, .semibold)).accessibilityAddTraits(.isHeader)
-                        StepList(steps: [
-                            ("Open Shortcuts", "It is Apple’s own app. Tap Automation, then the plus."),
-                            ("Pick CarPlay", "Choose Connects and Run Immediately."),
-                            ("Add Start drive", "Search for Carglance to find it."),
-                            ("Do it again for the end", "This time choose Disconnects, and add Stop drive."),
-                        ])
+                        StepList(steps: steps)
                     }
                     ColorPart(glow: glow, isForAll: !setup.hasPlus)
                 }
