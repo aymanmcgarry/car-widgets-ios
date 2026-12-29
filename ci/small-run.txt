@@ -1,2 +1,1 @@
-ios27: the full test of the final version with eight widgets
-ios26: the same on iOS 26
+ios27-last: the three tests that the full test of the final version left open

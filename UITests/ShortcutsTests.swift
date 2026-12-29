@@ -42,7 +42,15 @@ final class ShortcutsTests: XCTestCase {
         if #available(iOS 27, *) {
             XCTAssertTrue(tapAny("Create Shortcut", "New Shortcut"), "No plus")
             look("2-new")
-            XCTAssertTrue(tapAny("Automation"), "No Automation")
+            // On a new iPhone this page can still say "Preparing support for describe a shortcut". Opening it again shows the choices.
+            var isOpen = tapAny("Automation")
+            for _ in 0..<5 where !isOpen {
+                tapAny("Back")
+                sleep(10)
+                tapAny("Create Shortcut", "New Shortcut")
+                isOpen = tapAny("Automation")
+            }
+            XCTAssertTrue(isOpen, "No Automation")
             look("3-triggers")
             pickAirplaneMode()
             look("4-chosen")

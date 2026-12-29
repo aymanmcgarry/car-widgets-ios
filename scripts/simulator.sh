@@ -42,7 +42,7 @@ duo() {
   xcrun simctl list devicetypes | grep -i duo
   for runtime in $(xcrun simctl list runtimes | grep -o 'iOS-27-[0-9]*' | sort -ru); do
     if xcrun simctl create probe "iPhone Duo" "com.apple.CoreSimulator.SimRuntime.$runtime"; then
-      run iphone-duo "iPhone Duo" "$runtime" 1500 $TOUR/testEveryScreen $TOUR/testFittingACarThatWasCutOut $TOUR/testNewPersonLooksAroundThenPicksAPhoto $TOUR/testGoingBackQuickly "$@"
+      run iphone-duo "iPhone Duo" "$runtime" 1500 ${DUO_ONLY:-$TOUR/testEveryScreen $TOUR/testFittingACarThatWasCutOut $TOUR/testNewPersonLooksAroundThenPicksAPhoto $TOUR/testGoingBackQuickly} "$@"
       return
     fi
   done
@@ -123,8 +123,10 @@ elif [ "$SET" = ios26-last ]; then
   run audit26 "iPhone 17" iOS-26-2 1200 -only-testing:CarglanceUITests/AuditTests || FAILED=1
   run se-top "iPhone SE (3rd generation)" iOS-26-2 600 $TOUR/testATapAtTheTopScrollsUp || FAILED=1
 elif [ "$SET" = ios27-last ]; then
-  run audit27 "iPhone 17" iOS-27-2 1200 -only-testing:CarglanceUITests/AuditTests || FAILED=1
+  # What the full test of the final version left open.
+  run shortcuts "iPhone 17" iOS-27-2 1200 -only-testing:CarglanceUITests/ShortcutsTests || FAILED=1
   run ipad-top "iPad (A16)" iOS-27-2 600 $TOUR/testATapAtTheTopScrollsUp || FAILED=1
+  DUO_ONLY=$TOUR/testARefusedAskToBuyStaysFree duo || FAILED=1
 elif [ "$SET" = ios26-looks ] || [ "$SET" = ios27-looks ]; then
   # Drives that stop by themselves, Plus before anything is typed, and the buttons in Apple's Shortcuts app.
   R=iOS-26-2; [ "$SET" = ios27-looks ] && R=iOS-27-2

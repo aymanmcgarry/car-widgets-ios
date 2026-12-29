@@ -80,11 +80,13 @@ final class TourTests: XCTestCase {
         // On a small iPhone the button leaves the screen altogether.
         func hasMoved() -> Bool { !settings.exists || settings.frame.minY < start - 3 }  // on a tall iPhone it moves only a little
         func tapTheTop(_ height: CGFloat) {
-            app.swipeUp()
-            sleep(1)
-            // On a busy Mac the first swipe after opening the app can get lost.
-            if !hasMoved() { app.swipeUp(); sleep(1) }
-            XCTAssertTrue(hasMoved(), "The page did not move")
+            // On a busy Mac a quick swipe can get lost, so the finger drags the page, as everywhere else in these tests.
+            for _ in 0..<4 where !hasMoved() {
+                let finger = window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
+                finger.press(forDuration: 0.05, thenDragTo: finger.withOffset(CGVector(dx: 0, dy: -200)))
+                sleep(1)
+            }
+            XCTAssertTrue(hasMoved(), "The page did not move: Settings at \(settings.exists ? settings.frame : .null), was at \(start), window \(window.frame)")
             window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: window.frame.width / 2, dy: height)).tap()
             sleep(2)
         }
