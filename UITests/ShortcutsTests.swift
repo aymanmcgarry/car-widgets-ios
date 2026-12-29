@@ -46,10 +46,16 @@ final class ShortcutsTests: XCTestCase {
             look("3-triggers")
             pickAirplaneMode()
             look("4-chosen")
-            // The arrow behind "On" opens the options. Its own frame lies off the screen, so it is tapped by its place.
-            let state = shortcuts.buttons["State"].firstMatch
-            if state.exists { state.coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 0.5)).withOffset(CGVector(dx: 20, dy: 0)).tap() }
+            // The arrow behind "On" shows and hides the options. Its own frame can lie off the screen, so it is tapped by its place.
+            let notify = shortcuts.switches["Notify"].firstMatch
+            if !notify.exists {
+                shortcuts.buttons["State"].firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 0.5)).withOffset(CGVector(dx: 20, dy: 0)).tap()
+            }
+            XCTAssertTrue(notify.waitForExistence(timeout: 5), "No options")
             look("4-more")
+            // It runs without asking from the start. If Apple changes that, the Drive page needs a step for it.
+            XCTAssertEqual(notify.value as? String, "0")
+            XCTAssertEqual(shortcuts.switches["Automation"].firstMatch.value as? String, "1")
             XCTAssertTrue(tapAny("info"), "No info button")
             look("5-info")
             XCTAssertTrue(tapAny("Privacy"), "No Privacy")

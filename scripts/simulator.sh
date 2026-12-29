@@ -68,7 +68,7 @@ MEMORY=$!
 TOUR=-only-testing:CarglanceUITests/TourTests
 BUY="-skip-testing:CarglanceUITests/TourTests/testBuyingPlusFromTheName -skip-testing:CarglanceUITests/TourTests/testPlusOpensByItselfOnlyOnce -skip-testing:CarglanceUITests/TourTests/testARefusedAskToBuyStaysFree -skip-testing:CarglanceUITests/TourTests/testAFailedCardWithoutExtraDaysTurnsPlusOff -skip-testing:CarglanceUITests/TourTests/testAFailedCardKeepsPlusDuringTheExtraDays -skip-testing:CarglanceUITests/TourTests/testPayingAgainAfterPlusEnded"
 if [ "$SET" = ios26 ]; then
-  run iphone17 "iPhone 17" iOS-26-2 3300 -skip-testing:CarglanceUITests/StoreTests || FAILED=1
+  run iphone17 "iPhone 17" iOS-26-2 3900 -skip-testing:CarglanceUITests/StoreTests || FAILED=1
   run iphone-se "iPhone SE (3rd generation)" iOS-26-2 1800 $TOUR || FAILED=1
   # Pictures for the store page and the website, with the car from design/store-car.
   export TEST_RUNNER_STORE_CAR="$PWD/design/store-car"
