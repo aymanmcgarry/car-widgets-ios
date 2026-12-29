@@ -57,6 +57,9 @@ fi
 xcodebuild build-for-testing "${FLAGS[@]}" -destination "generic/platform=iOS Simulator" ARCHS=arm64 \
   CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > "$OUT/build.log" 2>&1
 CODE=$?; grep -E "error:|warning: |BUILD" "$OUT/build.log"; [ $CODE = 0 ] || exit 1
+for ACTION in "Start drive" "Stop drive"; do
+  grep -q "Training '$ACTION in" "$OUT/build.log" || { echo "error: Apple's build tool did not find $ACTION for Shortcuts"; exit 1; }
+done
 
 # How much memory the app uses, every 15 seconds.
 ( while sleep 15; do ps axo rss,command | awk -v t="$(date +%T)" '/Carglance.app\/Carglance/ && !/awk/ {print t, int($1/1024) " MB"}'; done > "$OUT/memory.txt" ) &

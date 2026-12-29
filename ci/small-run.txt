@@ -1,2 +1,1 @@
-ios26-walk: Start drive and Stop drive now stand under the app's name in Shortcuts
-ios27-walk: the same on iOS 27, with the options of an automation
+ios27-walk: the options of an automation on iOS 27
