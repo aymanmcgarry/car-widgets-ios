@@ -43,7 +43,7 @@ Teste as cenas, os relógios e o nome no app antes de pagar.
 
 O Plus é pago por mês ou por ano. Renova até você cancelar nos ajustes da sua conta Apple. Quando termina, suas fotos ficam e os widgets grátis continuam funcionando.
 
-Precisa do iOS 26 ou posterior. Funciona com o CarPlay, em carros que o têm.
+Precisa do iOS 26.2 ou posterior. Funciona com o CarPlay, em carros que o têm.
 
 Termos: https://jobcatcherapp.com/terms
 Privacidade: https://jobcatcherapp.com/privacy/carglance

@@ -43,7 +43,7 @@ PLUS
 
 Plus는 월간 또는 연간으로 결제합니다. Apple 계정 설정에서 취소할 때까지 갱신됩니다. 끝나도 사진은 남고 무료 위젯은 계속 작동합니다.
 
-iOS 26 이상이 필요합니다. CarPlay가 있는 차에서 작동합니다.
+iOS 26.2 이상이 필요합니다. CarPlay가 있는 차에서 작동합니다.
 
 이용 약관: https://jobcatcherapp.com/terms
 개인정보 보호: https://jobcatcherapp.com/privacy/carglance

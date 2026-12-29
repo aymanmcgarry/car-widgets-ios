@@ -1,1 +1,1 @@
-ios27-last: the three tests that the full test of the final version left open
+ios26-lowest: the lowest iOS is now 26.2, because older ones can no longer be tested

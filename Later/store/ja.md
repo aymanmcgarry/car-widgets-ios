@@ -43,7 +43,7 @@ PLUS
 
 Plusは月額または年額です。Apple Accountの設定でキャンセルするまで自動更新されます。終了しても写真は残り、無料のウィジェットは引き続き使えます。
 
-iOS 26以降が必要です。CarPlay対応の車で使えます。
+iOS 26.2以降が必要です。CarPlay対応の車で使えます。
 
 利用規約：https://jobcatcherapp.com/terms
 プライバシー：https://jobcatcherapp.com/privacy/carglance

@@ -4,7 +4,7 @@ import os
 ROOT = os.path.join(os.path.dirname(__file__), "..", "Carglance.xcodeproj")
 def i(n): return f"DA5A{n:020X}"
 
-BASE = {"SDKROOT": "iphoneos", "IPHONEOS_DEPLOYMENT_TARGET": "26.0", "SWIFT_VERSION": "5.0",
+BASE = {"SDKROOT": "iphoneos", "IPHONEOS_DEPLOYMENT_TARGET": "26.2", "SWIFT_VERSION": "5.0",
         "TARGETED_DEVICE_FAMILY": "1", "MARKETING_VERSION": "1.0", "CURRENT_PROJECT_VERSION": "1",
         "CODE_SIGN_STYLE": "Automatic", "GENERATE_INFOPLIST_FILE": "YES", "ENABLE_USER_SCRIPT_SANDBOXING": "YES",
         "CLANG_ENABLE_MODULES": "YES", "ALWAYS_SEARCH_USER_PATHS": "NO", "SWIFT_EMIT_LOC_STRINGS": "NO"}

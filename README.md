@@ -1,7 +1,7 @@
 # Car widgets
 
 An iPhone app that turns a photo of your car into widgets for the car screen and the Home Screen.
-Name: Carglance (the owner picked it on Dec 24, 2026). Needs iOS 26.
+Name: Carglance (the owner picked it on Dec 24, 2026). Needs iOS 26.2, the lowest version our Macs can test.
 
 - `App/` the app. `Widgets/` the eight widgets. `Shared/` the settings, rules and widget pictures both use.
 - `Tests/` the rules, photos and purchases. `UITests/` a walk through the app and the real widgets.

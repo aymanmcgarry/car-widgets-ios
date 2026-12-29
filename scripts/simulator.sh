@@ -74,10 +74,7 @@ if [ "$SET" = ios26 ]; then
   export TEST_RUNNER_STORE_CAR="$PWD/design/store-car"
   BAR_TIME=9:41 run store "iPhone 17" iOS-26-2 600 -only-testing:CarglanceUITests/StoreTests/testScreensForEachCountry || FAILED=1
   run store-home "iPhone 17" iOS-26-2 300 -only-testing:CarglanceUITests/StoreTests/testHomeScreenForTheStore || FAILED=1
-  # The first iOS the app runs on, when this Mac has it.
-  if xcrun simctl create oldest "iPhone 17" com.apple.CoreSimulator.SimRuntime.iOS-26-0; then
-    run ios26-0 "iPhone 17" iOS-26-0 600 $TOUR/testEveryScreen $TOUR/testNewPersonLooksAroundThenPicksAPhoto || FAILED=1
-  else echo "RESULT ios26-0: NOT CHECKED, this Mac has:"; xcrun simctl list runtimes; fi
+  # iOS 26.2 is also the first iOS the app runs on. GitHub no longer has an older one to test with.
   scripts/check_release.sh || FAILED=1
 elif [ "$SET" = ios26-changed ]; then
   # Only what the last change touched. A full run on ios26 and ios27 still comes before the App Store.
@@ -118,6 +115,10 @@ elif [ "$SET" = ios26-road ] || [ "$SET" = ios27-road ]; then
     run road "iPhone 17" iOS-27-2 1800 $RULES -only-testing:CarglanceUITests/WidgetTests $ROAD || FAILED=1
     duo $TOUR/testADriveAndAParkedCar $TOUR/testServiceAndCarFacts || FAILED=1
   fi
+elif [ "$SET" = ios26-lowest ]; then
+  # After the lowest iOS changed: the app still builds, opens and passes the release check.
+  run lowest "iPhone 17" iOS-26-2 1200 $TOUR/testEveryScreen $TOUR/testNewPersonLooksAroundThenPicksAPhoto || FAILED=1
+  scripts/check_release.sh || FAILED=1
 elif [ "$SET" = ios26-last ]; then
   # What the full test of the version with eight widgets left open.
   run audit26 "iPhone 17" iOS-26-2 1200 -only-testing:CarglanceUITests/AuditTests || FAILED=1
