@@ -24,12 +24,29 @@ def token():
     return f"{head}.{body}.{packed(numbers)}"
 
 def ask(method, path, data=None):
+    """Apple sometimes gives no answer. Asking again is safe, except for POST: that would make a second one, so `again` starts that page over."""
+    for left in ([0] if method == "POST" else [2, 1, 0]):
+        try: return once(method, path, data)
+        except (TimeoutError, ConnectionError, urllib.error.URLError):
+            if not left: raise
+            time.sleep(5)
+
+def again(work):
+    for left in [2, 1, 0]:
+        try: return work()
+        except (TimeoutError, ConnectionError, urllib.error.URLError) as error:
+            if not left: raise
+            print("no answer, starting this page over:", error); time.sleep(10)
+
+def once(method, path, data):
     request = urllib.request.Request(path if path.startswith("https") else HOST + path, method=method,
         data=json.dumps({"data": data}).encode() if data else None,
         headers={"Authorization": "Bearer " + token(), "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(request, timeout=60) as answer: return json.loads(answer.read() or b"{}")
     except urllib.error.HTTPError as error:
+        if method == "DELETE" and error.code == 404: return {}  # an earlier try did it
+        if error.code >= 500: raise ConnectionError(f"{method}: {error.code}")
         details = [e.get("detail") for e in json.loads(error.read() or b"{}").get("errors", [])]
         sys.exit(f"{method} {path.split('?')[0]}: {error.code} {details}")
 
@@ -56,7 +73,7 @@ if __name__ == "__main__":
     versions = ask("GET", f"apps/{APP}/appStoreVersions?filter[appStoreState]=PREPARE_FOR_SUBMISSION")["data"]
     if len(versions) != 1: sys.exit(f"{len(versions)} versions are being prepared, not one")
     pages = {p["attributes"]["locale"]: p["id"] for p in ask("GET", f"appStoreVersions/{versions[0]['id']}/appStoreVersionLocalizations")["data"]}
-    for folder in sorted(glob.glob("store/??-??")):
+    def fill(folder):
         page, files = pages[os.path.basename(folder)], sorted(glob.glob(folder + "/*.jpg"))
         sets = {s["attributes"]["screenshotDisplayType"]: s["id"] for s in ask("GET", f"appStoreVersionLocalizations/{page}/appScreenshotSets")["data"]}
         group = sets.get("APP_IPHONE_67") or ask("POST", "appScreenshotSets", {"type": "appScreenshotSets",
@@ -64,8 +81,12 @@ if __name__ == "__main__":
             "relationships": link("appStoreVersionLocalizations", "appStoreVersionLocalization", page)})["data"]["id"]
         for old in ask("GET", f"appScreenshotSets/{group}/appScreenshots")["data"]: ask("DELETE", f"appScreenshots/{old['id']}")
         for file in files: send("appScreenshots", file, link("appScreenshotSets", "appScreenshotSet", group))
-    for name, plan in PLANS.items():
-        if not os.path.exists(f"store/{name}.jpg"): continue
+        there = len(ask("GET", f"appScreenshotSets/{group}/appScreenshots")["data"])
+        if there != len(files): sys.exit(f"{folder}: {there} pictures at Apple, not {len(files)}")
+    def show(name, plan):
         old = ask("GET", f"subscriptions/{plan}?include=appStoreReviewScreenshot").get("included", [])
         for picture in old: ask("DELETE", f"subscriptionAppStoreReviewScreenshots/{picture['id']}")
         send("subscriptionAppStoreReviewScreenshots", f"store/{name}.jpg", link("subscriptions", "subscription", plan))
+    for folder in sorted(glob.glob("store/??-??")): again(lambda: fill(folder))
+    for name, plan in PLANS.items():
+        if os.path.exists(f"store/{name}.jpg"): again(lambda: show(name, plan))
