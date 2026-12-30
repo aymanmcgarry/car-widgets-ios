@@ -1,2 +1,1 @@
-ios27-places: photo scenes, words on the photo, weather and the car card
-ios26-places: the same on a second kind of Mac
+ios26-full-store: the real screens for the store pictures; no Mac came free for this part before
