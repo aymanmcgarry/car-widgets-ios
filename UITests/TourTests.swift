@@ -321,6 +321,8 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.buttons[t("Show my weather")].waitForExistence(timeout: 10))
         XCTAssertFalse(home.alerts.firstMatch.waitForExistence(timeout: 3), "Nobody asked for it yet")
         snap("24-weather")
+        // On a small iPhone the button starts under the one that stays at the bottom.
+        reveal(app.buttons[t("Show my weather")], above: app.staticTexts[t("Try it as long as you like. Plus lets you add it to your car or phone.")], from: app.windows.firstMatch)
         app.buttons[t("Show my weather")].tap()
         XCTAssertTrue(home.alerts.firstMatch.waitForExistence(timeout: 10), "Apple asks for the location")
         snap("24-weather-question")
@@ -374,8 +376,7 @@ final class TourTests: XCTestCase {
 
     func testNoStore() {
         let app = start("-demo", "-nostore")
-        openRow("photo", app)
-        tap(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", t("Time, date and name"))).firstMatch)
+        openRow("service", app)
         tap(app.buttons[t("Add it with Plus")])
         XCTAssertTrue(app.buttons[t("Try again")].waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["buy"].exists)
