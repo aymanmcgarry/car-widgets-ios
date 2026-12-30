@@ -237,7 +237,8 @@ final class SavingTests: XCTestCase {
         defer { WeatherCheck.ask = ask }
         let now = Date.now, home = CLLocation(latitude: 41.87654321, longitude: -87.62345678)
         var asked = 0
-        WeatherCheck.ask = { _ in asked += 1; return [Forecast.Hour(start: now, celsius: -2, sky: .snow)] }
+        var sent: CLLocation?
+        WeatherCheck.ask = { place in (asked, sent) = (asked + 1, place); return [Forecast.Hour(start: now, celsius: -2, sky: .snow)] }
         let model = AppModel()
         XCTAssertTrue(model.setup.isUnset(.weather))
         await model.refreshWeather(at: nil)
@@ -247,6 +248,8 @@ final class SavingTests: XCTestCase {
         XCTAssertFalse(model.weatherFailed)
         XCTAssertEqual(model.setup.weather?.hours.first?.sky, .snow)
         XCTAssertEqual(model.setup.weather?.latitude, 41.88, "About a kilometer, not the front door")
+        XCTAssertEqual(sent?.coordinate.latitude, 41.88, "Apple gets no more than that either")
+        XCTAssertEqual(sent?.coordinate.longitude, -87.62)
         XCTAssertTrue(model.hasMadeSomething)
         await model.refreshWeather(at: home)
         XCTAssertEqual(asked, 1, "Still fresh")

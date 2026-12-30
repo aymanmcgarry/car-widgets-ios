@@ -24,7 +24,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | “Your car in the weather outside: how warm it is and what changes next. When it rains or snows, it does so on your widget too.” | `RulesTests.testTheWeatherSaysWhatChangesNext`, `FaceTests.testWordsAndWeatherOnThePhoto`, `TourTests.testWeather`. Phone: real weather, because Apple gives none to a simulator |
 | Old weather is never shown as new: “No weather right now” | `RulesTests.testOldWeatherIsNeverShown` |
 | “It is checked again every 3 hours.” | `RulesTests.testAppleIsAskedOnlyNowAndThen`, `SavingTests.testTheWeatherIsKeptAndDeleted` |
-| “The app asks for it only when you tap Show my weather.” Saying no leaves the rest working | `TourTests.testWeather`, `SavingTests.testTheAppAsksForTwoThingsOnly` |
+| “The app asks for it only when you tap Show my weather.” Saying no leaves the rest working. Apple gets a place rounded to about a kilometer | `SavingTests.testTheWeatherIsKeptAndDeleted`, `TourTests.testWeather`, `SavingTests.testTheAppAsksForTwoThingsOnly` |
 | Tapping a widget opens the app | `WidgetTests.testHomeScreenWidgets` |
 | British, Australian and Canadian spelling in the app | `SavingTests.testColourAndTyresInOtherEnglishCountries`, `check_translations.py` |
 | Arabic, once the languages are switched on: every screen reads from the right and no English is left | `ArabicTests.testEveryScreenIsArabicAndMirrored`, on a Mac with `scripts/simulator.sh arabic`. Version 1 has no Arabic: `check_release.sh` |

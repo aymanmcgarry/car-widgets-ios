@@ -28,10 +28,11 @@ enum WeatherCheck {
             let away = place.distance(from: CLLocation(latitude: last.latitude, longitude: last.longitude))
             if !last.isOld(at: now, metersAway: away) { return true }
         }
-        guard let hours = try? await ask(place), !hours.isEmpty else { return false }
-        // About a kilometer is close enough for the weather.
+        // About a kilometer is close enough for the weather. Apple gets no more than that, also when someone allows the exact place.
         func rough(_ degrees: Double) -> Double { (degrees * 100).rounded() / 100 }
-        Store.save(Forecast(checked: now, latitude: rough(place.coordinate.latitude), longitude: rough(place.coordinate.longitude), hours: hours))
+        let about = CLLocation(latitude: rough(place.coordinate.latitude), longitude: rough(place.coordinate.longitude))
+        guard let hours = try? await ask(about), !hours.isEmpty else { return false }
+        Store.save(Forecast(checked: now, latitude: about.coordinate.latitude, longitude: about.coordinate.longitude, hours: hours))
         return true
     }
 
