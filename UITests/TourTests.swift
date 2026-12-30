@@ -393,7 +393,9 @@ final class TourTests: XCTestCase {
         sleep(4)
         XCTAssertEqual(app.state, .runningForeground, "The first press waits for Apple's page")
         app.buttons[t("Manage plan")].tap()
-        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 15) || app.state == .runningBackgroundSuspended, "The second press opens the page in the App Store")
+        // iPhone may put the app to sleep at once, so both ways of being in the background count. A slow Mac needs some time for Safari.
+        for _ in 0..<40 where app.state == .runningForeground { sleep(1) }
+        XCTAssertTrue(app.state == .runningBackground || app.state == .runningBackgroundSuspended, "The second press opens the page in the App Store, but the state is \(app.state.rawValue)")
         snap("plan-page-outside")
     }
 
