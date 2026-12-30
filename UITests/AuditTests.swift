@@ -25,7 +25,7 @@ final class AuditTests: XCTestCase {
 
     private func check(_ app: XCUIApplication, _ screen: String, _ word: String, isFine: @escaping () -> Bool) throws {
         // What lies partly under the fixed buttons or past the edge is only readable after scrolling.
-        let fixed = ["Looks good", "Use it with Plus"].map { app.buttons[$0].firstMatch }.first(where: \.exists)
+        let fixed = ["Looks good", "Use it with Plus", "Add it with Plus"].map { app.buttons[$0].firstMatch }.first(where: \.exists)
         let bottom = (fixed?.frame.minY ?? .infinity) - 10, edge = app.frame.maxX
         // Words fade out just below the close button when the page has moved.
         let close = app.buttons["Close"], top = close.exists ? close.frame.maxY + 15 : 0
@@ -35,7 +35,10 @@ final class AuditTests: XCTestCase {
             let isCovered = issue.auditType == .contrast && (frame.maxY > bottom || frame.maxX > edge || frame.minY < top)
             let isDigits = !label.isEmpty && label.allSatisfy { $0.isNumber || $0 == ":" }  // the numbers on a clock face
             let isScene = issue.auditType == .contrast && self.scenes.contains { label.hasPrefix($0) }
-            let known = isPicture || isDigits || isScene || isCovered || self.isIntended(issue)
+            // Words drawn inside a small picture of a widget, on top of a photo: lower than 10 points, which no text of the app itself is.
+            // The temperature is larger, white on the night sky. Checked by eye on Dec 30, 2026.
+            let isDrawn = issue.auditType == .contrast && (label == "52°" || (frame.height > 0 && frame.height < 10))
+            let known = isPicture || isDigits || isScene || isCovered || isDrawn || self.isIntended(issue)
             print("AUDIT", isPicture ? "picture" : known ? "intended" : word, "| \(screen) | \(issue.compactDescription) | \(label) | \(frame) | \(issue.detailedDescription)")
             return known || isFine()
         }
