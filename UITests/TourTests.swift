@@ -384,6 +384,18 @@ final class TourTests: XCTestCase {
         app.alerts.buttons[t("OK")].tap()
     }
 
+    /// On iOS 27, Apple's page to cancel sometimes does not come and gives no error. Pressing again has to lead there anyway.
+    func testCancelingWorksWhenApplesPageDoesNotCome() {
+        let app = start("-demo", "-plus", "-noplanpage")
+        tap(app.buttons[t("Settings")], timeout: 30)
+        XCTAssertTrue(tap(app.buttons[t("Manage plan")]))
+        sleep(4)
+        XCTAssertEqual(app.state, .runningForeground, "The first press waits for Apple's page")
+        app.buttons[t("Manage plan")].tap()
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 15) || app.state == .runningBackgroundSuspended, "The second press opens the page in the App Store")
+        snap("plan-page-outside")
+    }
+
     private func sayItWorkedInTheCar(_ app: XCUIApplication) {
         tap(app.buttons[t("Add to my car or phone")], timeout: 20)
         tap(app.buttons[t("In my car. Needs CarPlay and iOS 26 or later")])

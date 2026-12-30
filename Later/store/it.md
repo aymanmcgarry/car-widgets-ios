@@ -13,13 +13,14 @@ Draft, not live. A fluent reader checks the payment lines first.
 2. Una foto. Ritagliata per te.
 3. Dall’alba alla notte, da solo
 4. La prossima scadenza, subito
-5. Un orologio adatto alla tua auto
-6. La tua foto resta sul telefono
+5. Per ogni viaggio, a colpo d’occhio
+6. Un orologio adatto alla tua auto
+7. La tua foto resta sul telefono
 
 ## Description
 Metti la tua auto sullo schermo della tua auto.
 
-Scegli una foto. Carglance ritaglia la tua auto sull’iPhone e la trasforma in un widget per lo schermo dell’auto e la schermata Home. Nulla viene caricato.
+Scegli una foto. Carglance ritaglia la tua auto sull’iPhone e la trasforma in un widget per lo schermo dell’auto e la schermata Home. La tua foto non viene mai caricata.
 
 CIELO VIVO, GRATIS
 La tua auto sta sotto un cielo che segue l’ora del giorno: alba, giorno, tramonto, sera e notte. Cambia da solo, anche ad app chiusa.
@@ -40,7 +41,7 @@ PLUS
 • Il chilometraggio del prossimo tagliando, e pressione gomme, carburante e altezza della tua auto
 • Un colore per ogni widget
 • 1 nuova scena e 1 nuovo stile di orologio ogni mese
-Prova scene, orologi e nome nell’app prima di pagare.
+Prova tutto nell’app prima di pagare.
 
 Plus si paga ogni mese o ogni anno. Si rinnova finché non annulli nelle impostazioni del tuo account Apple. Quando finisce, le tue foto restano e i widget gratuiti continuano a funzionare.
 

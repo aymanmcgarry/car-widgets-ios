@@ -3,6 +3,6 @@
 import PackageDescription
 
 let package = Package(name: "Carglance", targets: [
-    .target(name: "Carglance", path: "Shared", exclude: ["Fonts"], sources: ["Model.swift"]),
+    .target(name: "Carglance", path: "Shared", exclude: ["Fonts", "Localizable.xcstrings"], sources: ["Model.swift"]),
     .testTarget(name: "CarglanceTests", dependencies: ["Carglance"], path: "Tests", sources: ["RulesTests.swift"]),
 ])

@@ -26,6 +26,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | “It is checked again every 3 hours.” | `RulesTests.testAppleIsAskedOnlyNowAndThen`, `SavingTests.testTheWeatherIsKeptAndDeleted` |
 | “The app asks for it only when you tap Show my weather.” Saying no leaves the rest working | `TourTests.testWeather`, `SavingTests.testTheAppAsksForTwoThingsOnly` |
 | Tapping a widget opens the app | `WidgetTests.testHomeScreenWidgets` |
+| British, Australian and Canadian spelling in the app | `SavingTests.testColourAndTyresInOtherEnglishCountries`, `check_translations.py` |
 | Arabic, once the languages are switched on: every screen reads from the right and no English is left | `ArabicTests.testEveryScreenIsArabicAndMirrored`, on a Mac with `scripts/simulator.sh arabic`. Version 1 has no Arabic: `check_release.sh` |
 | Numbers are written the way the person writes them | `RulesTests.testNumbersFollowThePlace` |
 | The clock is right, in the phone's 12 or 24 hour style | `RulesTests.testClockFollowsTheTimeStyle`, `RulesTests.testClockUpdatesOnTheMinute`. Phone: over a day |
@@ -59,7 +60,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | The prices come from Apple: $4.99 a month or $19.99 a year, with no trial | `PurchaseTests.testPrices`, `TourTests.testBuyingPlusFromTheCarCard` |
 | The yearly plan gives the same Plus for a year. Going from the month to the year keeps Plus on | `PurchaseTests.testTheYearlyPlanTurnsPlusOnForAYear`, `PurchaseTests.testSwitchingFromTheMonthToTheYearKeepsPlusOn` |
 | “Renews every month until you cancel.”, “Renews every year until you cancel.” | `PurchaseTests.testRenewingKeepsPlusOn`, `PurchaseTests.testCanceledPlusStaysUntilThePaidMonthEnds` |
-| “Manage plan” opens Apple's own page to cancel | `TourTests.testBuyingPlusFromTheCarCard` shows it. Phone: cancel there |
+| “Manage plan” opens Apple's own page to cancel | `TourTests.testBuyingPlusFromTheCarCard` shows it, `TourTests.testCancelingWorksWhenApplesPageDoesNotCome`. Phone: cancel there |
 | After canceling, Plus stays until the paid month ends | `PurchaseTests.testCanceledPlusStaysUntilThePaidMonthEnds`, `RulesTests.testPlusFollowsWhatAppleSays` |
 | “Apple could not charge your card. Update it in your Apple Account to keep Plus.” | `PurchaseTests.testAFailedCardGetsTheExtraDaysAndThenEnds`, `PurchaseTests.testAFailedCardWithoutExtraDaysEndsPlus` |
 | When Plus ends, widgets go back to the free look by themselves and nothing is deleted | `RulesTests.testWidgetsGoBackToFreeWhenPlusEnds`. Phone: with the app closed |
@@ -80,7 +81,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | Promise | Proof |
 |---|---|
 | “No account, no ads, no tracking. Everything is saved on this phone.” | `check_promises.py`: no internet code, no outside packages, privacy file matches |
-| “The app only sees the photos you pick. Cutting out your car happens on your iPhone, and nothing is uploaded.” | `SavingTests.testTheAppAsksForTwoThingsOnly`, `check_promises.py` |
+| “The app only sees the photos you pick. Cutting out your car happens on your iPhone, and no photo is uploaded.” | `SavingTests.testTheAppAsksForTwoThingsOnly`, `check_promises.py` |
 | “Use Delete everything I made in Settings, or delete the app, and it is all gone.” | `SavingTests.testDeletingEverythingRemovesTheFilesAndKeepsPlus`, `TourTests.testDeletingEverythingAsksFirst`. Phone: P21 |
 | “Save my pictures” is free, also after Plus ends | `SavingTests.testEveryPictureCanBeSavedWithoutPlus`, `TourTests.testEveryScreen`. Phone: save one to Photos |
 | “Save what I typed” gives everything typed as plain text, free, also after Plus ends | `SavingTests.testDatesAndNameCanBeSavedWithoutPlus`, `TourTests.testEveryScreen` |

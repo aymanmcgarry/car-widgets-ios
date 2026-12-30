@@ -13,13 +13,14 @@ Draft, not live. A fluent reader checks the payment lines first.
 2. Une photo. Détourée pour vous.
 3. De l’aube à la nuit, tout seul
 4. La prochaine échéance, d’un coup d’œil
-5. Une horloge qui va à votre voiture
-6. Votre photo reste sur votre téléphone
+5. Utile à chaque trajet
+6. Une horloge qui va à votre voiture
+7. Votre photo reste sur votre téléphone
 
 ## Description
 Mettez votre propre voiture sur l’écran de votre voiture.
 
-Choisissez une photo. Carglance détoure votre voiture sur votre iPhone et en fait un widget pour l’écran de la voiture et l’écran d’accueil. Rien n’est envoyé.
+Choisissez une photo. Carglance détoure votre voiture sur votre iPhone et en fait un widget pour l’écran de la voiture et l’écran d’accueil. Votre photo n’est jamais envoyée.
 
 CIEL VIVANT, GRATUIT
 Votre voiture se tient sous un ciel qui suit l’heure du jour : aube, jour, coucher du soleil, soir et nuit. Il change tout seul, même quand l’app est fermée.
@@ -40,7 +41,7 @@ PLUS
 • Le kilométrage du prochain entretien, et la pression, le carburant et la hauteur de votre voiture
 • Une couleur pour chaque widget
 • 1 nouveau décor et 1 nouveau style d’horloge chaque mois
-Essayez les décors, les horloges et le nom dans l’app avant de payer.
+Essayez tout dans l’app avant de payer.
 
 Plus se paie au mois ou à l’année. Il se renouvelle jusqu’à ce que vous annuliez dans les réglages de votre compte Apple. Quand il prend fin, vos photos restent et les widgets gratuits continuent de fonctionner.
 

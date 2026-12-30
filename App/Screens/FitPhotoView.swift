@@ -20,27 +20,22 @@ struct FitPhotoView: View {
     private var needsPlus: Bool { !model.setup.hasPlus && look.scene?.needsPlus == true }
 
     var body: some View {
-        Page(title: String(localized: "Fit your photo")) {
-            VStack(spacing: 14) {
-                picture
-                Text("Drag or pinch to fit").font(.sora(17)).foregroundStyle(Color.soft)
-                VStack(alignment: .leading, spacing: 16) {
-                    if draft.cutout == nil {
-                        Text("No car was found in this photo, so your background stays. A photo of the whole car works best.")
-                            .font(.sora(15)).foregroundStyle(Color.soft)
-                    } else {
-                        Text("Scene").font(.sora(17, .semibold)).accessibilityAddTraits(.isHeader)
-                        scenes
-                        if look.scene == .sky { times }
-                        if look.scene?.hasTwoViews == true { views }
-                    }
-                    Color.line.frame(height: 1)
-                    Text("Glow color").font(.sora(17, .semibold))
-                    GlowPicker(glow: $look.glow)
+        Page(title: String(localized: "Fit your photo"), pinned: AnyView(pinnedPicture)) {
+            VStack(alignment: .leading, spacing: 16) {
+                if draft.cutout == nil {
+                    Text("No car was found in this photo, so your background stays. A photo of the whole car works best.")
+                        .font(.sora(15)).foregroundStyle(Color.soft)
+                } else {
+                    Text("Scene").font(.sora(17, .semibold)).accessibilityAddTraits(.isHeader)
+                    scenes
+                    if look.scene == .sky { times }
+                    if look.scene?.hasTwoViews == true { views }
                 }
-                .padding(18).background(Color.card, in: .rect(cornerRadius: 24))
+                Color.line.frame(height: 1)
+                Text("Glow color").font(.sora(17, .semibold))
+                GlowPicker(glow: $look.glow)
             }
-            .padding(.top, 8)
+            .padding(18).background(Color.card, in: .rect(cornerRadius: 24))
         } footer: {
             VStack(spacing: 12) {
                 if needsPlus {
@@ -131,18 +126,32 @@ struct FitPhotoView: View {
             VStack(spacing: 8) {
                 Color.clear.frame(width: 84, height: 84).overlay { picture() }.clipShape(.rect(cornerRadius: 20, style: .continuous))
                     .overlay { RoundedRectangle(cornerRadius: 23, style: .continuous).stroke(Color.ink, lineWidth: 2.5).padding(-4).opacity(chosen ? 1 : 0) }
-                HStack(spacing: 4) {
-                    if locked { Image(systemName: "lock").font(.system(size: 11, weight: .semibold)) }
-                    Text(name).font(.sora(14, .semibold)).multilineTextAlignment(.center)
-                }
+                    .overlay(alignment: .bottomTrailing) {
+                        if locked {
+                            Image(systemName: "lock.fill").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.ink)
+                                .frame(width: 24, height: 24).background(Color.night, in: .circle).padding(5)
+                        }
+                    }
+                // A name of one word gets smaller instead of breaking in the middle.
+                Text(name).font(.sora(14, .semibold)).multilineTextAlignment(.center)
+                    .lineLimit(name.contains(" ") ? 3 : 1).minimumScaleFactor(0.6)
             }
-            .frame(width: 92).contentShape(.rect)
+            .frame(width: 96).contentShape(.rect)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(locked ? String(localized: "\(name), part of Plus") : name)
         }
         .buttonStyle(.plain)
         .id(scene?.id ?? "own")
         .accessibilityAddTraits(chosen ? .isSelected : [])
+    }
+
+    /// Stays in view, so every scene and color shows on the car the moment it is chosen. Smaller on a short screen.
+    private var pinnedPicture: some View {
+        VStack(spacing: 12) {
+            picture.frame(width: min(240, (UIApplication.shared.window?.bounds.height ?? 852) * 0.26))
+            Text("Drag or pinch to fit").font(.sora(15)).foregroundStyle(Color.soft)
+        }
+        .frame(maxWidth: .infinity)
     }
 
     private var picture: some View {
@@ -157,7 +166,6 @@ struct FitPhotoView: View {
         .environment(\.layoutDirection, .leftToRight)  // the photo follows the finger in every language
         .aspectRatio(1, contentMode: .fit)
         .overlay { Corners().stroke(Color.ink, style: StrokeStyle(lineWidth: 5, lineCap: .round)).padding(-3).allowsHitTesting(false) }
-        .padding(.horizontal, 36)  // small enough that scenes and colors show below it
         .accessibilityElement().accessibilityLabel("Your photo in the widget")
         .accessibilityAdjustableAction { direction in
             look.zoom *= direction == .increment ? 1.15 : 1 / 1.15

@@ -70,6 +70,8 @@ struct RoundIcon: View {
 /// A dark page with a round back button.
 struct Page<Content: View, Footer: View>: View {
     var title = ""
+    /// Stays in view under the title while the page scrolls.
+    var pinned: AnyView?
     @ViewBuilder let content: Content
     @ViewBuilder let footer: Footer
     @Environment(\.dismiss) private var dismiss
@@ -89,20 +91,23 @@ struct Page<Content: View, Footer: View>: View {
             }
         }
         .safeAreaInset(edge: .top, spacing: 0) {
-            ZStack {
-                Text(title).font(.sora(17, .semibold)).accessibilityAddTraits(.isHeader)
-                HStack {
-                    // The path is changed directly, so a second quick tap on a page that is already leaving does nothing.
-                    // Pages that open on top of the app are not on it.
-                    Button { if screen == nil { dismiss() } else { model.leave(screen) } } label: { RoundIcon(name: "chevron.backward") }.accessibilityLabel("Back")
-                        .besideWindowButtons()
-                    Spacer()
+            VStack(spacing: 0) {
+                ZStack {
+                    Text(title).font(.sora(17, .semibold)).accessibilityAddTraits(.isHeader)
+                    HStack {
+                        // The path is changed directly, so a second quick tap on a page that is already leaving does nothing.
+                        // Pages that open on top of the app are not on it.
+                        Button { if screen == nil { dismiss() } else { model.leave(screen) } } label: { RoundIcon(name: "chevron.backward") }.accessibilityLabel("Back")
+                            .besideWindowButtons()
+                        Spacer()
+                    }
                 }
+                .padding(.horizontal, 20).padding(.vertical, 8)
+                if let pinned { pinned.padding(.top, 6).padding(.bottom, 14) }
             }
-            .padding(.horizontal, 20).padding(.vertical, 8)
             .background {
                 // Solid behind the title, so what scrolls below never mixes with it.
-                LinearGradient(stops: [.init(color: .night, location: 0.85), .init(color: .night.opacity(0), location: 1)],
+                LinearGradient(stops: [.init(color: .night, location: pinned == nil ? 0.85 : 0.96), .init(color: .night.opacity(0), location: 1)],
                                startPoint: .top, endPoint: .bottom).ignoresSafeArea()
             }
         }

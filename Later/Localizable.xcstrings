@@ -15405,67 +15405,67 @@
     }
    }
   },
-  "The app only sees the photos you pick. Cutting out your car happens on your iPhone, and nothing is uploaded.": {
+  "The app only sees the photos you pick. Cutting out your car happens on your iPhone, and no photo is uploaded.": {
    "extractionState": "manual",
    "localizations": {
     "es-419": {
      "stringUnit": {
       "state": "translated",
-      "value": "La app solo ve las fotos que eliges. Tu auto se recorta en tu iPhone y no se sube nada."
+      "value": "La app solo ve las fotos que eliges. Tu auto se recorta en tu iPhone y no se sube ninguna foto."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "La app solo ve las fotos que eliges. Tu coche se recorta en tu iPhone y no se sube nada."
+      "value": "La app solo ve las fotos que eliges. Tu coche se recorta en tu iPhone y no se sube ninguna foto."
      }
     },
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "O app só vê as fotos que você escolhe. O recorte do carro é feito no iPhone, e nada é enviado."
+      "value": "O app só vê as fotos que você escolhe. O recorte do carro é feito no iPhone, e nenhuma foto é enviada."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "アプリが見るのは、選んだ写真だけです。車の切り抜きはiPhone上で行われ、アップロードされるものはありません。"
+      "value": "アプリが見るのは、選んだ写真だけです。車の切り抜きはiPhone上で行われ、写真がアップロードされることはありません。"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Die App sieht nur die Fotos, die du auswählst. Dein Auto wird auf dem iPhone ausgeschnitten, und nichts wird hochgeladen."
+      "value": "Die App sieht nur die Fotos, die du auswählst. Dein Auto wird auf dem iPhone ausgeschnitten, und kein Foto wird hochgeladen."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "L’app ne voit que les photos que vous choisissez. Votre voiture est détourée sur votre iPhone, et rien n’est envoyé."
+      "value": "L’app ne voit que les photos que vous choisissez. Votre voiture est détourée sur votre iPhone, et aucune photo n’est envoyée."
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "L’app vede solo le foto che scegli. L’auto viene ritagliata sull’iPhone e nulla viene caricato."
+      "value": "L’app vede solo le foto che scegli. L’auto viene ritagliata sull’iPhone e nessuna foto viene caricata."
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "앱은 내가 고른 사진만 볼 수 있습니다. 차를 오려 내는 작업은 iPhone에서 이루어지며 아무것도 업로드되지 않습니다."
+      "value": "앱은 내가 고른 사진만 볼 수 있습니다. 차를 오려 내는 작업은 iPhone에서 이루어지며 사진은 업로드되지 않습니다."
      }
     },
     "zh-Hant": {
      "stringUnit": {
       "state": "translated",
-      "value": "App 只會看到你選擇的照片。去背在你的 iPhone 上進行，不會上傳任何內容。"
+      "value": "App 只會看到你選擇的照片。去背在你的 iPhone 上進行，不會上傳任何照片。"
      }
     },
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "لا يرى التطبيق إلا الصور التي تختارها. يتم قص سيارتك من الصورة على ⁨iPhone⁩، ولا يُرفع أي شيء."
+      "value": "لا يرى التطبيق إلا الصور التي تختارها. يتم قص سيارتك من الصورة على ⁨iPhone⁩، ولا تُرفع أي صورة."
      }
     }
    }
@@ -21189,7 +21189,7 @@
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Deine Termine, Fahrten, der Parkplatz und die Autokarte werden nur auf deinem iPhone gespeichert."
+      "value": "Deine Termine, Fahrten, der Parkplatz und die Autodaten werden nur auf deinem iPhone gespeichert."
      }
     },
     "fr": {
@@ -21904,7 +21904,7 @@
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Autokarte"
+      "value": "Autodaten"
      }
     },
     "fr": {
@@ -22607,7 +22607,7 @@
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Terraço ao anoitecer"
+      "value": "Cobertura ao anoitecer"
      }
     },
     "ja": {
@@ -22619,7 +22619,7 @@
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Dachdeck am Abend"
+      "value": "Dachterrasse am Abend"
      }
     },
     "fr": {
@@ -23328,7 +23328,7 @@
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "嵐"
+      "value": "雷雨"
      }
     },
     "de": {
@@ -23352,7 +23352,7 @@
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "폭풍우"
+      "value": "뇌우"
      }
     },
     "zh-Hant": {
@@ -23364,7 +23364,7 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "عاصفة"
+      "value": "عاصفة رعدية"
      }
     }
    }

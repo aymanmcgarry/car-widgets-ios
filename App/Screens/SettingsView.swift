@@ -6,7 +6,8 @@ struct SettingsView: View {
     @Environment(Purchases.self) private var purchases
     @Environment(\.openURL) private var openURL
     @State private var asksToDelete = false
-    @State private var managesPlan = false
+    /// When Apple's page for the plan was asked for and has not come and gone yet.
+    @State private var askedForPlan: Date?
 
     private var photos: [String] { model.setup.photos }
 
@@ -26,7 +27,7 @@ struct SettingsView: View {
                         Text(line).font(.sora(15)).foregroundStyle(Color.soft).frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 14)
                     }
                     divider
-                    if model.setup.hasPlus { row("Manage plan") { managesPlan = true } } else { row("Get Plus") { model.openPlus() } }
+                    if model.setup.hasPlus { row("Manage plan") { managePlan() } } else { row("Get Plus") { model.openPlus() } }
                     divider
                     row("New every month") { model.path.append(.news) }
                     divider
@@ -68,8 +69,6 @@ struct SettingsView: View {
                     .frame(minHeight: 44, alignment: .leading).padding(.horizontal, 6)
             }
         } footer: { EmptyView() }
-        .manageSubscriptionsSheet(isPresented: $managesPlan)
-        .onChange(of: managesPlan) { _, isOpen in if !isOpen { Task { await purchases.refresh() } } }
         .disabled(purchases.busy)
         .overlay { if purchases.busy { ProgressView().controlSize(.large).tint(Color.ink) } }
         .alert("Delete everything you made?", isPresented: $asksToDelete) {
@@ -80,6 +79,35 @@ struct SettingsView: View {
         }
         .alert(purchases.message ?? "", isPresented: Binding(get: { purchases.message != nil && !model.showsPlus }, set: { if !$0 { purchases.message = nil } })) {
             Button("OK") {}
+        }
+    }
+
+    /// Apple's own page to change or cancel the plan. On iOS 27 it sometimes does not come and gives no error,
+    /// so a second press, or an error, opens the same page in the App Store instead.
+    private func managePlan() {
+        if let asked = askedForPlan, Date.now.timeIntervalSince(asked) > 3 {
+            askedForPlan = nil
+            return openURL(Links.plans)
+        }
+        guard askedForPlan == nil else { return }
+        guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first(where: { $0.activationState == .foregroundActive })
+        else { return openURL(Links.plans) }
+        let asked = Date.now
+        askedForPlan = asked
+        Task {
+            do {
+                #if DEBUG
+                if !ProcessInfo.processInfo.arguments.contains("-noplanpage") { try await AppStore.showManageSubscriptions(in: scene) }
+                #else
+                try await AppStore.showManageSubscriptions(in: scene)
+                #endif
+                // Back within a second: nobody closes a page that fast, so it never came. The next press takes the other way.
+                if Date.now.timeIntervalSince(asked) > 1, askedForPlan == asked { askedForPlan = nil }
+            } catch {
+                if askedForPlan == asked { askedForPlan = nil }
+                if case StoreKitError.userCancelled = error {} else { openURL(Links.plans) }
+            }
+            await purchases.refresh()
         }
     }
 
@@ -128,7 +156,7 @@ struct PrivacyView: View {
         Page {
             VStack(alignment: .leading, spacing: 18) {
                 Heading(text: "Privacy")
-                part("Your photos stay on your phone", "The app only sees the photos you pick. Cutting out your car happens on your iPhone, and nothing is uploaded.")
+                part("Your photos stay on your phone", "The app only sees the photos you pick. Cutting out your car happens on your iPhone, and no photo is uploaded.")
                 part("What you type stays on your phone", "Your dates, drives, parking spot and car card are saved only on your iPhone.")
                 part("Your location is only for the weather", "The app asks for it only when you tap Show my weather. Your rough location goes to Apple Weather, which does not know who you are. We never see it.")
                 part("We collect nothing", "There is no account, no ads and no tracking. We do not know who you are or how you use the app.")

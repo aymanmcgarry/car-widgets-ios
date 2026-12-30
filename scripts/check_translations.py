@@ -68,6 +68,15 @@ if __name__ == "__main__":
             if not value: problems.append(f"{language}: missing “{words}”")
             elif marks(value) != marks(words) or value.count("${applicationName}") != words.count("${applicationName}"): problems.append(f"{language}: other numbers or names in “{value}”")
             elif value.count("\n") != words.count("\n"): problems.append(f"{language}: other lines in “{value}”")
+    # Colour and tyre: the App Store version speaks British and Canadian English too. Australia gets the British words.
+    english = json.load(open("Shared/Localizable.xcstrings", encoding="utf-8"))["strings"]
+    for words in needed:
+        for language, swaps in (("en-GB", (("olor", "olour"), ("tire", "tyre"))), ("en-CA", (("olor", "olour"),))):
+            right = words
+            for ours, theirs in swaps: right = re.sub(rf"\b([Cc]|t){ours[1:] if ours == 'tire' else ours}", lambda m: m[0].replace(ours, theirs), right)
+            shown = english.get(words, {}).get("localizations", {}).get(language, {}).get("stringUnit", {}).get("value", words)
+            if shown != right: problems.append(f"{language}: “{shown}” should be “{right}”")
+    problems += [f"no longer used in English: “{words}”" for words in english if words not in needed]
     for language in LANGUAGES:
         page = open(f"Later/store/{language}.md", encoding="utf-8").read()
         plans = re.search(r"\*\*Plans:\*\* (.*) · (.*)", page).groups()

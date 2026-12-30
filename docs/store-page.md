@@ -14,7 +14,7 @@ Searched again on December 25, 2026, after the fresh-eyes check passed: in all f
 **All seven:** 1 Your car on your car screen, 2 One photo. Cut out for you., 3 Dawn to night, by itself, 4 Know what is due next, 5 For every drive, at a glance (Weather, Drive, Parking, Car card), 6 Pick a clock that fits your car, 7 Your photo stays on your phone. Whatever belongs to Plus says so in the picture.
 
 ## United Kingdom, Australia and Canada
-Same name. Every one of these searches leads with small apps there too (December 24, 2026). “Color” becomes “colour” in all three descriptions.
+Same name. Every one of these searches leads with small apps there too (December 24, 2026). “Color” becomes “colour” in all three descriptions, and “tire” becomes “tyre” in the UK and Australia. The app itself does the same (`Shared/Localizable.xcstrings`).
 
 | Country | Subtitle | Keywords | First dates in the description |
 |---|---|---|---|

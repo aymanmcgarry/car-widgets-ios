@@ -261,6 +261,18 @@ final class SavingTests: XCTestCase {
     }
 
     /// Putting a finished picture in the photo library, and a rough place for the weather. Both only after a tap.
+    /// British, Australian and Canadian spelling in the app itself, not only on its store page.
+    func testColourAndTyresInOtherEnglishCountries() throws {
+        for (language, tires, color) in [("en-GB", "Rear tyres", "Glow colour"), ("en-CA", "Rear tires", "Glow colour")] {
+            let words = try XCTUnwrap(Bundle.main.path(forResource: language, ofType: "lproj").flatMap(Bundle.init(path:)), language)
+            XCTAssertEqual(words.localizedString(forKey: "Rear tires", value: nil, table: nil), tires)
+            XCTAssertEqual(words.localizedString(forKey: "Glow color", value: nil, table: nil), color)
+            XCTAssertEqual(words.localizedString(forKey: "Settings", value: nil, table: nil), "Settings", "Everything else stays as it is")
+        }
+        XCTAssertEqual(Bundle.preferredLocalizations(from: Bundle.main.localizations, forPreferences: ["en-AU"]).first, "en-GB")
+        XCTAssertEqual(Bundle.preferredLocalizations(from: Bundle.main.localizations, forPreferences: ["en-US"]).first, "en")
+    }
+
     func testTheAppAsksForTwoThingsOnly() throws {
         let info = try XCTUnwrap(Bundle.main.infoDictionary)
         XCTAssertEqual(info.keys.filter { $0.hasSuffix("UsageDescription") }.sorted(), ["NSLocationWhenInUseUsageDescription", "NSPhotoLibraryAddUsageDescription"])

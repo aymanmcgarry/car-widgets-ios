@@ -67,6 +67,15 @@ extension XCTestCase {
     /// Scrolls a row of buttons sideways until this one is on the screen. On an iPad the app is a window in the middle of the screen.
     func bringIn(_ element: XCUIElement, _ app: XCUIApplication) {
         let window = app.windows.firstMatch
+        // The photo stays on top while the scenes scroll away under it.
+        let photo = app.descendants(matching: .any)[t("Your photo in the widget")].firstMatch
+        if photo.exists {
+            for _ in 0..<6 where element.exists && element.frame.minY < photo.frame.maxY + 40 {
+                let finger = window.coordinate(withNormalizedOffset: .zero)
+                    .withOffset(CGVector(dx: window.frame.width / 2, dy: photo.frame.maxY - window.frame.minY + 70))
+                finger.press(forDuration: 0.05, thenDragTo: finger.withOffset(CGVector(dx: 0, dy: 90)))
+            }
+        }
         for _ in 0..<14 where element.exists && (element.frame.maxX > window.frame.maxX || element.frame.minX < window.frame.minX) {
             let height = element.frame.midY - window.frame.minY, isRight = element.frame.maxX > window.frame.maxX
             let finger = window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: window.frame.width / 2, dy: height))

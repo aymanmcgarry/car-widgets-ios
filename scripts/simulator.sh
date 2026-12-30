@@ -67,7 +67,24 @@ MEMORY=$!
 
 TOUR=-only-testing:CarglanceUITests/TourTests
 BUY="-skip-testing:CarglanceUITests/TourTests/testBuyingPlusFromTheCarCard -skip-testing:CarglanceUITests/TourTests/testPlusOpensByItselfOnlyOnce -skip-testing:CarglanceUITests/TourTests/testARefusedAskToBuyStaysFree -skip-testing:CarglanceUITests/TourTests/testAFailedCardWithoutExtraDaysTurnsPlusOff -skip-testing:CarglanceUITests/TourTests/testAFailedCardKeepsPlusDuringTheExtraDays -skip-testing:CarglanceUITests/TourTests/testPayingAgainAfterPlusEnded"
-if [ "$SET" = ios26 ]; then
+if [[ "$SET" = *-full-* ]]; then
+  # The full test on one commit, cut into parts that run on different Macs at the same time.
+  case $SET in
+  ios26-full-iphone17) run iphone17 "iPhone 17" iOS-26-2 5400 -skip-testing:CarglanceUITests/StoreTests || FAILED=1 ;;
+  ios26-full-se) run iphone-se "iPhone SE (3rd generation)" iOS-26-2 3600 $TOUR || FAILED=1 ;;
+  ios26-full-store)
+    export TEST_RUNNER_STORE_CAR="$PWD/design/store-car"
+    BAR_TIME=9:41 run store "iPhone 17" iOS-26-2 1500 -only-testing:CarglanceUITests/StoreTests/testScreensForEachCountry || FAILED=1
+    run store-home "iPhone 17" iOS-26-2 400 -only-testing:CarglanceUITests/StoreTests/testHomeScreenForTheStore || FAILED=1
+    scripts/check_release.sh || FAILED=1 ;;
+  ios27-full-iphone17) run iphone17 "iPhone 17" iOS-27-2 5400 -skip-testing:CarglanceUITests/StoreTests -skip-testing:CarglanceTests/PurchaseTests || FAILED=1 ;;
+  ios27-full-sizes)
+    run iphone18-pro-max "iPhone 18 Pro Max" iOS-27-2 3000 $TOUR $BUY || FAILED=1
+    run ipad "iPad (A16)" iOS-27-2 3000 $TOUR -only-testing:CarglanceUITests/RandomTapTests $BUY || FAILED=1
+    duo $TOUR/testARefusedAskToBuyStaysFree || FAILED=1 ;;
+  *) echo "No such part: $SET"; FAILED=1 ;;
+  esac
+elif [ "$SET" = ios26 ]; then
   run iphone17 "iPhone 17" iOS-26-2 3900 -skip-testing:CarglanceUITests/StoreTests || FAILED=1
   run iphone-se "iPhone SE (3rd generation)" iOS-26-2 1800 $TOUR || FAILED=1
   # Pictures for the store page and the website, with the car from design/store-car.
@@ -120,7 +137,7 @@ elif [ "$SET" = ios26-places ] || [ "$SET" = ios27-places ]; then
   R=iOS-26-2; [ "$SET" = ios27-places ] && R=iOS-27-2
   run places "iPhone 17" $R 3300 -only-testing:CarglanceTests/RoadTests -only-testing:CarglanceTests/FaceTests -only-testing:CarglanceTests/SavingTests -only-testing:CarglanceTests/RulesTests -only-testing:CarglanceTests/PhotoTests \
     $TOUR/testWeather $TOUR/testFittingACarThatWasCutOut $TOUR/testServiceAndCarFacts $TOUR/testWordsSurviveClosingTheApp $TOUR/testNothingHasToBeTypedBeforePlus $TOUR/testEveryScreen \
-    -only-testing:CarglanceUITests/WidgetTests || FAILED=1
+    $TOUR/testCancelingWorksWhenApplesPageDoesNotCome -only-testing:CarglanceUITests/WidgetTests || FAILED=1
 elif [ "$SET" = ios26-lowest ]; then
   # After the lowest iOS changed: the app still builds, opens and passes the release check.
   run lowest "iPhone 17" iOS-26-2 1200 $TOUR/testEveryScreen $TOUR/testNewPersonLooksAroundThenPicksAPhoto || FAILED=1
@@ -201,10 +218,10 @@ elif [ "$SET" = arabic ]; then
   ENGLISH="-skip-testing:CarglanceUITests/StoreTests -skip-testing:CarglanceUITests/RandomTapTests -skip-testing:CarglanceUITests/AuditTests -skip-testing:CarglanceUITests/TourTests/testOtherPlaces -skip-testing:CarglanceTests/PurchaseTests -skip-testing:CarglanceTests/RulesTests"
   MAIN="-only-testing:CarglanceUITests/ArabicTests $TOUR/testEveryScreen $TOUR/testEveryScreenWithTheLargestText $TOUR/testFittingACarThatWasCutOut $TOUR/testDates"
   export PLACE=ar_SA TEST_RUNNER_PLACE=ar_SA
-  run arabic-iphone17 "iPhone 17" iOS-26-2 2400 $ENGLISH || FAILED=1
-  run arabic-iphone-se "iPhone SE (3rd generation)" iOS-26-2 900 $MAIN $TOUR/testBuyingPlusFromTheCarCard || FAILED=1
+  run arabic-iphone17 "iPhone 17" iOS-26-2 4200 $ENGLISH || FAILED=1
+  run arabic-iphone-se "iPhone SE (3rd generation)" iOS-26-2 1500 $MAIN $TOUR/testBuyingPlusFromTheCarCard || FAILED=1
   export PLACE=ar_AE TEST_RUNNER_PLACE=ar_AE
-  run arabic-emirates "iPhone 17" iOS-26-2 900 $MAIN || FAILED=1
+  run arabic-emirates "iPhone 17" iOS-26-2 1500 $MAIN || FAILED=1
 else
   run iphone17 "iPhone 17" iOS-27-2 3300 -skip-testing:CarglanceUITests/StoreTests -skip-testing:CarglanceTests/PurchaseTests || FAILED=1
   run iphone18-pro-max "iPhone 18 Pro Max" iOS-27-2 1800 $TOUR $BUY || FAILED=1

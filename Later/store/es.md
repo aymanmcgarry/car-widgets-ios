@@ -13,13 +13,14 @@ Draft, not live. A fluent reader checks the payment lines first.
 2. Una foto. Recortada para ti.
 3. Del amanecer a la noche, sin tocar nada
 4. Sabe qué vence pronto
-5. Un reloj que va con tu coche
-6. Tu foto se queda en tu móvil
+5. Para cada viaje, de un vistazo
+6. Un reloj que va con tu coche
+7. Tu foto se queda en tu móvil
 
 ## Description
 Pon tu propio coche en la pantalla de tu coche.
 
-Elige una foto. Carglance recorta tu coche en tu iPhone y lo convierte en un widget para la pantalla del coche y la pantalla de inicio. No se sube nada.
+Elige una foto. Carglance recorta tu coche en tu iPhone y lo convierte en un widget para la pantalla del coche y la pantalla de inicio. Tu foto nunca se sube.
 
 CIELO VIVO, GRATIS
 Tu coche está bajo un cielo que sigue la hora del día: amanecer, día, atardecer, anochecer y noche. Cambia solo, también con la app cerrada.
@@ -40,7 +41,7 @@ PLUS
 • El kilometraje de tu próxima revisión, y la presión, el combustible y la altura de tu coche
 • Un color para cada widget
 • 1 escena nueva y 1 estilo de reloj nuevo cada mes
-Prueba las escenas, los relojes y el nombre en la app antes de pagar.
+Pruébalo todo en la app antes de pagar.
 
 Plus se paga por mes o por año. Se renueva hasta que canceles en los ajustes de tu cuenta de Apple. Cuando termina, tus fotos se quedan y los widgets gratis siguen funcionando.
 

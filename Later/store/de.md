@@ -13,13 +13,14 @@ Draft, not live. A fluent reader checks the payment lines first.
 2. Ein Foto. Für dich ausgeschnitten.
 3. Von früh bis spät, ganz von selbst
 4. Wissen, was als Nächstes ansteht
-5. Eine Uhr, die zu deinem Auto passt
-6. Dein Foto bleibt auf dem iPhone
+5. Für jede Fahrt, auf einen Blick
+6. Eine Uhr, die zu deinem Auto passt
+7. Dein Foto bleibt auf dem iPhone
 
 ## Description
 Bring dein eigenes Auto auf dein Autodisplay.
 
-Wähle ein Foto. Carglance schneidet dein Auto auf dem iPhone aus und macht daraus ein Widget für das Autodisplay und den Home-Bildschirm. Nichts wird hochgeladen.
+Wähle ein Foto. Carglance schneidet dein Auto auf dem iPhone aus und macht daraus ein Widget für das Autodisplay und den Home-Bildschirm. Dein Foto wird nie hochgeladen.
 
 LIVE-HIMMEL, KOSTENLOS
 Dein Auto steht unter einem Himmel, der der Tageszeit folgt: Morgen, Tag, Abendrot, Dämmerung und Nacht. Er wechselt von selbst, auch wenn die App geschlossen ist.
@@ -40,7 +41,7 @@ PLUS
 • Der Kilometerstand für die nächste Inspektion, dazu Reifendruck, Kraftstoff und Höhe deines Autos
 • Eine Farbe für jedes Widget
 • Jeden Monat 1 neue Szene und 1 neuer Uhrenstil
-Probier Szenen, Uhren und Namen in der App aus, bevor du zahlst.
+Probier alles in der App aus, bevor du zahlst.
 
 Plus wird monatlich oder jährlich bezahlt. Es verlängert sich, bis du in den Einstellungen deines Apple Accounts kündigst. Wenn es endet, bleiben deine Fotos, und die kostenlosen Widgets funktionieren weiter.
 
