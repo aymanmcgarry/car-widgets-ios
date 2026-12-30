@@ -11,11 +11,12 @@ Draft, not live. A fluent reader checks the payment lines first.
 ## Picture captions
 1. La tua auto sullo schermo dell’auto
 2. Una foto. Ritagliata per te.
-3. Dall’alba alla notte, da solo
-4. La prossima scadenza, subito
-5. Per ogni viaggio, a colpo d’occhio
-6. Un orologio adatto alla tua auto
-7. La tua foto resta sul telefono
+3. 20 scene per la tua auto
+4. Dall’alba alla notte, da solo
+5. La prossima scadenza, subito
+6. Per ogni viaggio, a colpo d’occhio
+7. Un orologio adatto alla tua auto
+8. La tua foto resta sul telefono
 
 ## Description
 Metti la tua auto sullo schermo della tua auto.

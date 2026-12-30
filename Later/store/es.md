@@ -11,11 +11,12 @@ Draft, not live. A fluent reader checks the payment lines first.
 ## Picture captions
 1. Tu coche en la pantalla de tu coche
 2. Una foto. Recortada para ti.
-3. Del amanecer a la noche, sin tocar nada
-4. Sabe qué vence pronto
-5. Para cada viaje, de un vistazo
-6. Un reloj que va con tu coche
-7. Tu foto se queda en tu móvil
+3. 20 escenas para tu coche
+4. Del amanecer a la noche, sin tocar nada
+5. Sabe qué vence pronto
+6. Para cada viaje, de un vistazo
+7. Un reloj que va con tu coche
+8. Tu foto se queda en tu móvil
 
 ## Description
 Pon tu propio coche en la pantalla de tu coche.

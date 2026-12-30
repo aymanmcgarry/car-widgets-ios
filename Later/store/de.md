@@ -11,11 +11,12 @@ Draft, not live. A fluent reader checks the payment lines first.
 ## Picture captions
 1. Dein Auto auf deinem Autodisplay
 2. Ein Foto. Für dich ausgeschnitten.
-3. Von früh bis spät, ganz von selbst
-4. Wissen, was als Nächstes ansteht
-5. Für jede Fahrt, auf einen Blick
-6. Eine Uhr, die zu deinem Auto passt
-7. Dein Foto bleibt auf dem iPhone
+3. 20 Szenen für dein Auto
+4. Von früh bis spät, ganz von selbst
+5. Wissen, was als Nächstes ansteht
+6. Für jede Fahrt, auf einen Blick
+7. Eine Uhr, die zu deinem Auto passt
+8. Dein Foto bleibt auf dem iPhone
 
 ## Description
 Bring dein eigenes Auto auf dein Autodisplay.

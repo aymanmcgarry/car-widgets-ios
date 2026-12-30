@@ -386,16 +386,21 @@ struct Forecast: Codable, Equatable {
 
     /// What it is now and when that changes: “Snow until 11 AM”, “Rain at 3 PM”, “Clear”.
     func words(at now: Date, locale: Locale = .current, zone: TimeZone = .current) -> String? {
-        guard let current = hour(at: now) else { return nil }
-        var style = Date.FormatStyle.dateTime.hour().locale(locale)
-        style.timeZone = zone
+        guard let current = self.hour(at: now) else { return nil }
+        func hour(_ date: Date) -> String {
+            var style = Date.FormatStyle.dateTime.hour().locale(locale)
+            style.timeZone = zone
+            let short = date.formatted(style)
+            // “Rain until 20” says too little, so a bare number gets its minutes: 20:00.
+            return short.allSatisfy(\.isNumber) ? date.formatted(style.minute()) : short
+        }
         let coming = hours.filter { $0.start > now && $0.start.timeIntervalSince(now) <= 12 * 3600 }
         if current.sky.isWet {
             guard let dry = coming.first(where: { $0.sky != current.sky }) else { return current.sky.title }
-            return String(format: localized("%@ until %@"), current.sky.title, dry.start.formatted(style))
+            return String(format: localized("%@ until %@"), current.sky.title, hour(dry.start))
         }
         guard let wet = coming.first(where: \.sky.isWet) else { return current.sky.title }
-        return String(format: localized("%@ at %@"), wet.sky.title, wet.start.formatted(style))
+        return String(format: localized("%@ at %@"), wet.sky.title, hour(wet.start))
     }
 
     func isOld(at now: Date, metersAway: Double) -> Bool {

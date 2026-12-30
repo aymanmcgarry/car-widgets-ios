@@ -11,11 +11,12 @@ Draft, not live. A fluent reader checks the payment lines first.
 ## Picture captions
 1. Votre voiture sur son écran
 2. Une photo. Détourée pour vous.
-3. De l’aube à la nuit, tout seul
-4. La prochaine échéance, d’un coup d’œil
-5. Utile à chaque trajet
-6. Une horloge qui va à votre voiture
-7. Votre photo reste sur votre téléphone
+3. 20 décors pour votre voiture
+4. De l’aube à la nuit, tout seul
+5. La prochaine échéance, d’un coup d’œil
+6. Utile à chaque trajet
+7. Une horloge qui va à votre voiture
+8. Votre photo reste sur votre téléphone
 
 ## Description
 Mettez votre propre voiture sur l’écran de votre voiture.

@@ -11,11 +11,12 @@ Draft, not live. A fluent reader checks the payment lines first.
 ## Picture captions
 1. Seu carro na tela do seu carro
 2. Uma foto. Recortada para você.
-3. Do amanhecer à noite, sem tocar em nada
-4. Saiba o que vence a seguir
-5. Para cada viagem, num olhar
-6. Um relógio que combina com o carro
-7. Sua foto fica no seu celular
+3. 20 cenários para o seu carro
+4. Do amanhecer à noite, sem tocar em nada
+5. Saiba o que vence a seguir
+6. Para cada viagem, num olhar
+7. Um relógio que combina com o carro
+8. Sua foto fica no seu celular
 
 ## Description
 Coloque o seu próprio carro na tela do seu carro.

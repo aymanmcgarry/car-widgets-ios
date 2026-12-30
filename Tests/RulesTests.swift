@@ -333,10 +333,11 @@ final class RulesTests: XCTestCase {
 
     func testTheWeatherSaysWhatChangesNext() {
         let nine = date(2026, 12, 30, 9), now = nine.addingTimeInterval(600)
-        func words(_ skies: [Forecast.Sky]) -> String? {
-            weather(skies, from: nine).words(at: now, locale: Locale(identifier: "en_US"), zone: calendar.timeZone)?.replacingOccurrences(of: "\u{202F}", with: " ")
+        func words(_ skies: [Forecast.Sky], in place: String = "en_US") -> String? {
+            weather(skies, from: nine).words(at: now, locale: Locale(identifier: place), zone: calendar.timeZone)?.replacingOccurrences(of: "\u{202F}", with: " ")
         }
         XCTAssertEqual(words([.snow, .snow, .clouds]), "Snow until 11 AM")
+        XCTAssertEqual(words([.snow, .snow, .clouds], in: "en_GB"), "Snow until 11:00", "A bare 11 could be anything")
         XCTAssertEqual(words([.clear, .clouds, .clear, .clear, .clear, .clear, .rain]), "Rain at 3 PM")
         XCTAssertEqual(words([.rain, .rain]), "Rain")
         XCTAssertEqual(words([.rain, .snow]), "Rain until 10 AM")
