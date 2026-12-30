@@ -67,7 +67,7 @@ extension XCTestCase {
     /// Scrolls a row of buttons sideways until this one is on the screen. On an iPad the app is a window in the middle of the screen.
     func bringIn(_ element: XCUIElement, _ app: XCUIApplication) {
         let window = app.windows.firstMatch
-        for _ in 0..<6 where element.exists && (element.frame.maxX > window.frame.maxX || element.frame.minX < window.frame.minX) {
+        for _ in 0..<14 where element.exists && (element.frame.maxX > window.frame.maxX || element.frame.minX < window.frame.minX) {
             let height = element.frame.midY - window.frame.minY, isRight = element.frame.maxX > window.frame.maxX
             let finger = window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: window.frame.width / 2, dy: height))
             finger.press(forDuration: 0.05, thenDragTo: finger.withOffset(CGVector(dx: isRight ? -130 : 130, dy: 0)))
@@ -124,12 +124,14 @@ extension XCTestCase {
         case "12-date": checkEnd(of: screen, app, last: app.buttons[t("Delete this date")], above: app.buttons[t("Mark as done")])
         case "20-drive": checkEnd(of: screen, app, last: color, above: app.buttons[t("Start drive")])
         case "21-parking": checkEnd(of: screen, app, last: color, above: app.buttons[t("Save")])
-        case "12-name", "22-service", "23-facts": checkEnd(of: screen, app, last: app.buttons[t("White")], above: text("Try it as long as you like. Plus lets you add it to your car or phone."))
+        case "22-service": checkEnd(of: screen, app, last: app.buttons[t("White")], above: text("Try it as long as you like. Plus lets you add it to your car or phone."))
+        case "12-photo-words": checkEnd(of: screen, app, last: text("Show the date"), above: app.buttons[t("Save")])
+        case "24-weather": checkEnd(of: screen, app, last: text("Where this weather comes from"), above: text("Try it as long as you like. Plus lets you add it to your car or phone."))
         case "13-plus-more": checkEnd(of: screen, app, last: app.descendants(matching: .any)["newest"].firstMatch, above: text("The App Store could not be reached."))
         case "03-photo":
             let more = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", t("Add up to 20 photos"))).firstMatch
             checkEnd(of: screen, app, last: more, above: app.buttons[t("Change photo")])
-        case "18-news-scene": checkEnd(of: screen, app, last: app.buttons[t("White")], above: text("This scene is part of Plus. Night glow and Live sky are free."))
+        case "18-news-scene": checkEnd(of: screen, app, last: app.buttons[t("White")], above: text("This scene is part of Plus. The ones without a lock are free."))
         case "08-car-guide": checkEnd(of: screen, app, last: text("Find this app and pick your widget."), above: app.buttons[t("It worked")])
         case "16-not-showing": checkEnd(of: screen, app, last: text("Unplug the phone, wait ten seconds and connect again."), above: app.buttons[t("Done")])
         case "10-phone-guide": checkEnd(of: screen, app, last: text("Drag it where you like."), above: app.buttons[t("Done")])
@@ -150,7 +152,7 @@ extension XCTestCase {
     /// and Apple's test store sometimes needs a second try.
     func openPrices(_ app: XCUIApplication) -> XCUIElement {
         let buy = app.buttons["buy"]
-        XCTAssertTrue(openRow("name", app, timeout: 30))
+        XCTAssertTrue(openRow("service", app, timeout: 30))
         XCTAssertTrue(tap(app.buttons[t("Add it with Plus")], timeout: 10), "No way to the price page")
         for _ in 0..<4 where !buy.waitForExistence(timeout: 10) { tap(app.buttons[t("Try again")], timeout: 1) }
         return buy
@@ -179,11 +181,9 @@ extension XCTestCase {
         goBack(app)
         try open(app.buttons["row-parking"], "21-parking", shows: app.buttons[t("Save")])
         goBack(app)
+        try open(app.buttons["row-weather"], "24-weather", shows: app.buttons[t("Show my weather")])
+        goBack(app)
         try open(app.buttons["row-service"], "22-service", shows: app.textFields[t("At what mileage?")])
-        goBack(app)
-        try open(app.buttons["row-facts"], "23-facts", shows: app.textFields[t("Front tires")])
-        goBack(app)
-        try open(app.buttons["row-name"], "12-name", shows: app.buttons[t("Add it with Plus")])
         try open(app.buttons[t("Add it with Plus")], "13-plus", shows: app.buttons[t("Restore")])
         app.swipeUp()
         sleep(1)
@@ -191,10 +191,12 @@ extension XCTestCase {
         try open(app.buttons[t("Privacy")], "13-plus-privacy", shows: app.staticTexts[t("We collect nothing")])
         goBack(app)
         tap(app.buttons[t("Close")])
-        XCTAssertTrue(app.buttons[t("Add it with Plus")].waitForExistence(timeout: 5), "Closing Plus returns to the name")
+        XCTAssertTrue(app.buttons[t("Add it with Plus")].waitForExistence(timeout: 5), "Closing Plus returns to the car card")
         goBack(app)
         snap("04-home-lower")
         try open(app.buttons["row-photo"], "03-photo", shows: app.buttons[t("Change photo")])
+        try open(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", t("Time, date and name"))).firstMatch, "12-photo-words", shows: app.textFields[t("Your car’s name")])
+        goBack(app)
         goBack(app)
         try open(app.buttons["row-news"], "18-news", shows: app.staticTexts[t("New every month")])
         try open(app.buttons[t("Try Flip clock")], "18-news-clock", shows: app.buttons[t("Use it with Plus")])

@@ -112,10 +112,27 @@ final class TourTests: XCTestCase {
         app.activate()
         XCTAssertTrue(app.buttons[t("Violet")].waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons[t("Violet")].isSelected)
+        // A place with a road looks different for a car that is seen from the front.
+        bringIn(app.buttons[t("Track day")], app)
+        app.buttons[t("Track day")].tap()
+        XCTAssertTrue(app.buttons[t("From the side")].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons[t("From the side")].isSelected, "The sample car is seen from the side")
+        snap("03-fit-track")
+        app.buttons[t("From the front")].tap()
+        XCTAssertTrue(app.buttons[t("From the front")].isSelected)
+        snap("03-fit-track-front")
+        for place in ["Ocean drive", "Showroom"] {
+            let button = app.buttons[t("\(place), part of Plus")]
+            bringIn(button, app)
+            button.tap()
+            snap("03-fit-\(place)")
+        }
+        bringIn(app.buttons[t("Northern lights, part of Plus")], app)
         app.buttons[t("Northern lights, part of Plus")].tap()
         XCTAssertTrue(app.buttons[t("Use it with Plus")].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons[t("Looks good")].exists)
         snap("03-fit-locked")
+        bringIn(app.buttons[t("My own")], app)
         app.buttons[t("My own")].tap()
         snap("03-fit-own")
         checkEnd(of: "03-fit", app, last: app.buttons[t("White")], above: app.buttons[t("Looks good")])
@@ -147,7 +164,8 @@ final class TourTests: XCTestCase {
 
     func testWordsSurviveClosingTheApp() {
         let app = start("-demo", "-plus")
-        openRow("name", app)
+        openRow("photo", app)
+        tap(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", t("Time, date and name"))).firstMatch)
         let field = app.textFields[t("Your car’s name")]
         XCTAssertTrue(tap(field))
         field.typeText(" Two")
@@ -274,14 +292,14 @@ final class TourTests: XCTestCase {
         let mileage = app.textFields[t("At what mileage?")]
         XCTAssertTrue(tap(mileage))
         mileage.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 8) + "71250")
-        XCTAssertTrue(app.descendants(matching: .any)["Oil change, 71,250 mi"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Oil change, 71,250 mi, Front 35 psi'")).firstMatch.waitForExistence(timeout: 5))
         snap("22-service-typed")
-        tap(app.buttons[t("Save")])
-        XCTAssertTrue(openRow("facts", app))
         let front = app.textFields[t("Front tires")]
+        mileage.typeText("\n")
+        reveal(front, above: app.buttons[t("Save")], from: app.staticTexts[t("Next service")])
         XCTAssertTrue(tap(front))
         front.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 12) + "38 psi")
-        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Front 38 psi, Rear 33 psi'")).firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Front 38 psi, Rear 33 psi'")).firstMatch.waitForExistence(timeout: 5))
         snap("23-facts-typed")
         tap(app.buttons[t("Save")])
         XCTAssertTrue(openRow("service", app))
@@ -289,8 +307,32 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(tap(mileage))
         mileage.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 8))
         tap(app.buttons[t("Save")])
-        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier == 'row-service' AND label CONTAINS 'When your next one is due'")).firstMatch.waitForExistence(timeout: 5), "Emptied again")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier == 'row-service' AND label CONTAINS 'Next service, tires, fuel and height'")).firstMatch.waitForExistence(timeout: 5), "Emptied again")
         snap("22-service-empty")
+    }
+
+    /// Apple's question comes only after a tap. A no is answered with the way to the settings.
+    func testWeather() {
+        let app = start("-demo", "-nostore")
+        app.resetAuthorizationStatus(for: .location)
+        app.launch()
+        XCTAssertTrue(openRow("weather", app, timeout: 30))
+        let home = XCUIApplication(bundleIdentifier: "com.apple.springboard"), refuse = home.alerts.buttons.element(boundBy: 2)
+        XCTAssertTrue(app.buttons[t("Show my weather")].waitForExistence(timeout: 10))
+        XCTAssertFalse(home.alerts.firstMatch.waitForExistence(timeout: 3), "Nobody asked for it yet")
+        snap("24-weather")
+        app.buttons[t("Show my weather")].tap()
+        XCTAssertTrue(home.alerts.firstMatch.waitForExistence(timeout: 10), "Apple asks for the location")
+        snap("24-weather-question")
+        refuse.tap()
+        XCTAssertTrue(app.buttons[t("Open iPhone Settings")].waitForExistence(timeout: 10))
+        snap("24-weather-refused")
+        app.terminate()
+        let snowy = start("-demo", "-plus", "-weather", "snow")
+        XCTAssertTrue(openRow("weather", snowy, timeout: 30))
+        XCTAssertTrue(snowy.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", t("Weather") + ", ")).firstMatch.waitForExistence(timeout: 10))
+        snap("24-weather-snow")
+        checkEnd(of: "24-weather-snow", snowy, last: snowy.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", t("Where this weather comes from"))).firstMatch, above: snowy.buttons[t("Add to my car or phone")])
     }
 
     /// Without Plus every widget can be tried, and the way to Plus is open before anything is typed.
@@ -305,7 +347,7 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["Brakes, 62,500 km"].firstMatch.waitForExistence(timeout: 5))
         snap("22-service-first")
         goBack(app)
-        for kind in ["service", "facts", "name"] {
+        for kind in ["service"] {
             XCTAssertTrue(openRow(kind, app))
             snap("empty-\(kind)")
             let plus = app.buttons[t("Add it with Plus")]
@@ -332,7 +374,8 @@ final class TourTests: XCTestCase {
 
     func testNoStore() {
         let app = start("-demo", "-nostore")
-        openRow("name", app)
+        openRow("photo", app)
+        tap(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", t("Time, date and name"))).firstMatch)
         tap(app.buttons[t("Add it with Plus")])
         XCTAssertTrue(app.buttons[t("Try again")].waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["buy"].exists)
@@ -376,13 +419,13 @@ final class TourTests: XCTestCase {
 
     /// Apple's test store can hold on to a purchase for a moment. The next test starts only once the app is free again.
     private func takePlusBack(_ session: SKTestSession, _ app: XCUIApplication) {
-        let locked = app.buttons.matching(NSPredicate(format: "identifier == 'row-name' AND label ENDSWITH %@", t("Plus"))).firstMatch
+        let locked = app.buttons.matching(NSPredicate(format: "identifier == 'row-service' AND label ENDSWITH %@", t("Plus"))).firstMatch
         for _ in 0..<5 {
             app.terminate()
             session.clearTransactions()
             sleep(2)
             app.launch()
-            _ = app.buttons["row-name"].waitForExistence(timeout: 20)
+            _ = app.buttons["row-service"].waitForExistence(timeout: 20)
             sleep(3)
             if locked.exists { return app.terminate() }
         }
@@ -405,10 +448,10 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.buttons["buy"].exists, "The price page would close by itself if Plus were on")
         app.terminate()
         app.launch()
-        XCTAssertTrue(app.buttons["row-name"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["row-service"].waitForExistence(timeout: 20))
         sleep(5)
         snap("refused")
-        XCTAssertTrue(app.buttons["row-name"].label.hasSuffix(t("Plus")), "Plus is on although it was refused")
+        XCTAssertTrue(app.buttons["row-service"].label.hasSuffix(t("Plus")), "Plus is on although it was refused")
     }
 
     /// Buys the monthly plan, with whatever this test has told Apple's test store before.
@@ -416,12 +459,12 @@ final class TourTests: XCTestCase {
         let buy = openPrices(app)
         XCTAssertTrue(tap(app.buttons["monthly"], timeout: 10), "Apple's test store shows no price")
         buy.tap()
-        XCTAssertTrue(app.buttons[t("Add Name to my screen")].waitForExistence(timeout: 20), "Paying turns Plus on")
+        XCTAssertTrue(app.buttons[t("Add Car card to my screen")].waitForExistence(timeout: 20), "Paying turns Plus on")
     }
 
     /// Is Plus on, as the main screen says?
     private func hasPlus(_ app: XCUIApplication) -> Bool {
-        app.buttons["row-name"].waitForExistence(timeout: 20) && app.buttons["row-name"].label.hasSuffix(t("On"))
+        app.buttons["row-service"].waitForExistence(timeout: 20) && app.buttons["row-service"].label.hasSuffix(t("On"))
     }
 
     /// The month after a failed card. On iOS 27 it still looks paid to the app.
@@ -440,7 +483,7 @@ final class TourTests: XCTestCase {
         sleep(5)
         app.terminate()
         app.launch()
-        _ = app.buttons["row-name"].waitForExistence(timeout: 20)
+        _ = app.buttons["row-service"].waitForExistence(timeout: 20)
         sleep(5)
         return app
     }
@@ -477,7 +520,7 @@ final class TourTests: XCTestCase {
         snap("plan-paid-again")
     }
 
-    func testBuyingPlusFromTheName() throws {
+    func testBuyingPlusFromTheCarCard() throws {
         let session = try SKTestSession(configurationFileNamed: "Plus")
         session.resetToDefaultState()
         session.clearTransactions()
@@ -501,7 +544,7 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.links[t("Terms")].exists || app.buttons[t("Terms")].exists)
         XCTAssertTrue(app.buttons[t("Restore")].exists && app.buttons[t("Privacy")].exists && app.buttons[t("Close")].exists)
         buy.tap()
-        XCTAssertTrue(app.buttons[t("Add Name to my screen")].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons[t("Add Car card to my screen")].waitForExistence(timeout: 20))
         snap("15-plus-is-on")
         app.buttons[t("Settings")].tap()
         XCTAssertTrue(app.buttons[t("Restore purchase")].waitForExistence(timeout: 5))

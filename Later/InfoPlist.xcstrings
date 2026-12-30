@@ -71,6 +71,77 @@
      }
     }
    }
+  },
+  "NSLocationWhenInUseUsageDescription": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carglance shows the weather where you are on your Weather widget. It uses your rough location, only for that."
+     }
+    },
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carglance muestra el clima del lugar donde estás en tu widget Clima. Usa tu ubicación aproximada, solo para eso."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carglance muestra el tiempo del lugar donde estás en tu widget Tiempo. Usa tu ubicación aproximada, solo para eso."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O Carglance mostra o clima de onde você está no widget Clima. Usa sua localização aproximada, só para isso."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "天気ウィジェットに今いる場所の天気を表示します。おおよその位置情報を、そのためだけに使います。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carglance zeigt auf deinem Wetter-Widget das Wetter an deinem Ort. Dafür, und nur dafür, nutzt es deinen ungefähren Standort."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carglance affiche la météo de l’endroit où vous êtes sur votre widget Météo. Votre position approximative ne sert qu’à cela."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carglance mostra sul widget Meteo il tempo del luogo in cui ti trovi. Usa la tua posizione approssimativa, solo per questo."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "날씨 위젯에 현재 위치의 날씨를 보여 줍니다. 대략적인 위치를 여기에만 사용합니다."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carglance 會在天氣小工具上顯示你所在地的天氣。只為此使用你的大略位置。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يعرض ⁨Carglance⁩ طقس مكانك على أداة الطقس. يستخدم موقعك التقريبي لهذا الغرض فقط."
+     }
+    }
+   }
   }
  },
  "version": "1.0"

@@ -11,7 +11,7 @@ Searched again on December 25, 2026, after the fresh-eyes check passed: in all f
 
 **First screenshot:** the car screen with the owner's own car on it. Caption: “Your car on your car screen”, with Live sky below it. None of the 10 apps we compared on December 24, 2026 shows such a sky.
 
-**All seven:** 1 Your car on your car screen, 2 One photo. Cut out for you., 3 Dawn to night, by itself, 4 Know what is due next, 5 For every drive, at a glance (Drive, Parking, Service, Car facts), 6 Pick a clock that fits your car, 7 Your photo stays on your phone. Whatever belongs to Plus says so in the picture.
+**All seven:** 1 Your car on your car screen, 2 One photo. Cut out for you., 3 Dawn to night, by itself, 4 Know what is due next, 5 For every drive, at a glance (Weather, Drive, Parking, Car card), 6 Pick a clock that fits your car, 7 Your photo stays on your phone. Whatever belongs to Plus says so in the picture.
 
 ## United Kingdom, Australia and Canada
 Same name. Every one of these searches leads with small apps there too (December 24, 2026). “Color” becomes “colour” in all three descriptions.
@@ -31,7 +31,7 @@ LIVE SKY, FREE
 Your car stands under a sky that follows the time of day: dawn, day, sunset, dusk and night. It changes by itself, also with the app closed.
 
 FREE
-• A widget with your own car, in 2 scenes and 6 glow colors
+• A widget with your own car, the time, the date and its name, in 5 scenes and 6 glow colors
 • A clock that fills through the day
 • 1 date to remember, such as your registration. It counts the days and says when it is late
 • Drive: one tap shows how long you have been driving and when to take a break
@@ -39,12 +39,12 @@ FREE
 • No ads, no account, no time limit
 
 PLUS
-• 3 more scenes and 7 more clock styles
+• 15 more scenes, such as an ocean road, a showroom and a snow forest, and 7 more clock styles
+• Weather: your car in the weather outside, how warm it is and what changes next. When it rains or snows, it does so on the widget too
 • 20 dates: registration, insurance, oil change, inspection, trips
 • 20 photos that take turns, one an hour
-• The mileage of your next service, like the sticker on your windshield
-• Tire pressure, fuel and height of your car, at a glance
-• A widget with your car's name, and a color for each widget
+• Car card: your next service, tire pressure, fuel and height, at a glance
+• A color for each widget
 • 1 new scene and 1 new clock style every month
 Try all of it in the app before you pay.
 
@@ -63,4 +63,4 @@ One group, “Plus”, with two auto-renewable subscriptions that give the same 
 | `com.carglance.app.plus.yearly` | $19.99 a year | Plus, yearly | 1 |
 | `com.carglance.app.plus.monthly` | $4.99 a month | Plus, monthly | 2 |
 
-Both say: All 8 widgets and something new every month. Extra days for failed cards: on, 16 days.
+Both say: All 7 widgets and something new every month. Extra days for failed cards: on, 16 days.

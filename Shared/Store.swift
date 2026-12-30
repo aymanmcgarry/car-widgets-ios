@@ -25,6 +25,7 @@ enum Store {
     static func load() -> Setup {
         var setup = loadSetup()
         setup.live = loadLive()
+        setup.weather = loadWeather()
         return setup
     }
 
@@ -36,6 +37,16 @@ enum Store {
     /// A tap on a widget changes only this file, so it never gets in the way of what the app saves.
     @discardableResult
     static func save(_ live: Live) -> Bool { write(live, to: liveURL) }
+
+    private static let weatherURL = folder.appendingPathComponent("weather.json")
+
+    static func loadWeather() -> Forecast? {
+        (try? Data(contentsOf: weatherURL)).flatMap { try? JSONDecoder().decode(Forecast.self, from: $0) }
+    }
+    /// Nil forgets it, and with it the place it was for.
+    static func save(_ weather: Forecast?) {
+        if let weather { _ = write(weather, to: weatherURL) } else { try? FileManager.default.removeItem(at: weatherURL) }
+    }
 
     private static func loadSetup() -> Setup {
         guard let data = try? Data(contentsOf: setupURL) else { return Setup() }

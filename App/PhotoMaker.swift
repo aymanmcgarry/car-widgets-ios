@@ -90,17 +90,19 @@ struct PhotoLook: Codable, Equatable {
     var zoom: CGFloat = 1
     /// How far the photo is moved, as a part of the widget's width.
     var offset = CGSize.zero
+    /// How the car stands in the photo, when the person says so. Else its shape decides.
+    var view: CarView?
 
-    init(scene: Backdrop? = .night, glow: Glow = .pink, zoom: CGFloat = 1, offset: CGSize = .zero) {
-        (self.scene, self.glow, self.zoom, self.offset) = (scene, glow, zoom, offset)
+    init(scene: Backdrop? = .night, glow: Glow = .pink, zoom: CGFloat = 1, offset: CGSize = .zero, view: CarView? = nil) {
+        (self.scene, self.glow, self.zoom, self.offset, self.view) = (scene, glow, zoom, offset, view)
     }
     /// Reads each part by itself, so looks saved by an older version always open.
     init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         func read<Value: Decodable>(_ key: CodingKeys) -> Value? { try? values.decodeIfPresent(Value.self, forKey: key) }
-        self.init(scene: values.contains(.scene) ? read(.scene) ?? .night : nil, glow: read(.glow) ?? .pink, zoom: read(.zoom) ?? 1, offset: read(.offset) ?? .zero)
+        self.init(scene: values.contains(.scene) ? read(.scene) ?? .night : nil, glow: read(.glow) ?? .pink, zoom: read(.zoom) ?? 1, offset: read(.offset) ?? .zero, view: read(.view))
     }
-    private enum CodingKeys: String, CodingKey { case scene, glow, zoom, offset }
+    private enum CodingKeys: String, CodingKey { case scene, glow, zoom, offset, view }
 
     /// Keeps the car in the picture, and a plain photo without empty edges.
     func kept(inside draft: DraftPhoto) -> PhotoLook {
@@ -154,15 +156,19 @@ extension Glow {
 /// The car in front of a scene, with light along its edge.
 enum CarScene {
     static func draw(_ car: UIImage, look: PhotoLook, scene: Backdrop, part: DayPart, in context: CGContext, side: CGFloat) {
-        scene.draw(glow: look.glow, part: part, in: context, side: side)
+        scene.draw(glow: look.glow, part: part, view: look.view ?? CarView(width: car.size.width, height: car.size.height), in: context, side: side)
         let width = side * 0.9 * look.zoom
         var box = CGSize(width: width, height: width * car.size.height / car.size.width)
         let tallest = side * 0.62 * look.zoom
         if box.height > tallest { box = CGSize(width: box.width * tallest / box.height, height: tallest) }
         let place = CGRect(x: (side - box.width) / 2 + look.offset.width * side,
-                           y: side * 0.76 - box.height + look.offset.height * side, width: box.width, height: box.height)
+                           y: side * (scene.isPhoto ? 0.775 : 0.76) - box.height + look.offset.height * side, width: box.width, height: box.height)
 
-        if scene == .sky {
+        if scene.isPhoto {
+            // Real light from above: a dark line where the tires stand, softer further out.
+            scene.softShadow(on: CGRect(x: place.midX - box.width * 0.49, y: place.maxY - box.height * 0.13, width: box.width * 0.98, height: box.height * 0.2), strength: 0.7, blur: 0.02 * side, in: context)
+            scene.softShadow(on: CGRect(x: place.midX - box.width * 0.455, y: place.maxY - box.height * 0.125, width: box.width * 0.91, height: box.height * 0.15), strength: 0.95, blur: 0.006 * side, in: context)
+        } else if scene == .sky {
             // A bright road shows the shadow, so it is soft.
             scene.softShadow(under: place, in: context, side: side)
         } else {
@@ -176,7 +182,7 @@ enum CarScene {
 
         // Light on the edges, then the car itself, slightly darkened to sit in the scene.
         context.saveGState()
-        context.setShadow(offset: CGSize(width: 0, height: -side * 0.004), blur: side * 0.02, color: UIColor(Color(hex: scene.rim(look.glow, part))).cgColor)
+        if !scene.isPhoto { context.setShadow(offset: CGSize(width: 0, height: -side * 0.004), blur: side * 0.02, color: UIColor(Color(hex: scene.rim(look.glow, part))).cgColor) }
         car.draw(in: place)
         context.restoreGState()
         let shade = scene.shade(part)

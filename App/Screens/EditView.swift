@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Changes the clock, the name, the next service or the facts. The big preview is exactly what the widget will show.
+/// Changes what stands on the photo, the clock or the car card. The big preview is exactly what the widget will show.
 struct EditView: View {
     let kind: WidgetKindID
     @Environment(AppModel.self) private var model
@@ -21,12 +21,10 @@ struct EditView: View {
     private var needsPlus: Bool {
         !model.setup.hasPlus && (kind.needsPlus || (kind == .clock && draft.clockStyle.needsPlus))
     }
-    /// Something that was saved before may be emptied again, except the name.
+    /// Something that was saved before may be emptied again.
     private var isIncomplete: Bool {
         switch kind {
-        case .name: trimmed(draft.carName).isEmpty
-        case .service: service.wrappedValue.isEmpty && model.setup.service == nil
-        case .facts: facts.isEmpty && model.setup.facts.isEmpty
+        case .service: service.wrappedValue.isEmpty && facts.isEmpty && model.setup.isUnset(.service)
         default: false
         }
     }
@@ -47,12 +45,14 @@ struct EditView: View {
                 preview.frame(maxWidth: .infinity).padding(.vertical, 26)
                 switch kind {
                 case .clock: styles
-                case .name: WordField("Your car’s name", text: $draft.carName, limit: 18, prompt: "Midnight")
-                case .service: serviceFields
-                case .facts: factFields
-                case .photo, .dates, .drive, .parking: EmptyView()
+                case .photo: photoFields
+                case .service:
+                    part("Next service") { serviceFields }
+                    part("Good to know") { factFields }
+                case .dates, .weather, .drive, .parking: EmptyView()
                 }
-                ColorPart(glow: glow, isForAll: !model.setup.hasPlus && !kind.needsPlus)
+                // The photo has its own glow, from the page where it is fitted.
+                if kind != .photo { ColorPart(glow: glow, isForAll: !model.setup.hasPlus && !kind.needsPlus) }
             }
         } footer: {
             VStack(spacing: 12) {
@@ -70,6 +70,25 @@ struct EditView: View {
         // iPhone may close the app at any time after this, so nothing typed gets lost.
         .onChange(of: phase) { _, now in if now != .active, !isIncomplete { save() } }
         .scrollDismissesKeyboard(.interactively)
+    }
+
+    private func part(_ title: LocalizedStringResource, @ViewBuilder _ fields: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(title).font(.sora(20, .semibold)).accessibilityAddTraits(.isHeader)
+            fields()
+        }
+    }
+
+    private var photoFields: some View {
+        VStack(spacing: 12) {
+            WordField("Your car’s name", text: $draft.carName, limit: 18, prompt: "Midnight")
+            line("Show the name", $draft.photoWords.name)
+            line("Show the time", $draft.photoWords.time)
+            line("Show the date", $draft.photoWords.date)
+        }
+    }
+    private func line(_ title: LocalizedStringResource, _ isOn: Binding<Bool>) -> some View {
+        Toggle(isOn: isOn) { Text(title).font(.sora(17, .semibold)) }.tint(Glow.pink.color).formLine()
     }
 
     private var preview: some View {
@@ -157,18 +176,16 @@ struct EditView: View {
             case .clock:
                 setup.clockStyle = draft.clockStyle
                 if setup.hasPlus { setup.widgetGlow["clock"] = draft.glow(for: .clock) } else { setup.glow = draft.glow }
-            case .name:
-                if !isIncomplete { setup.carName = trimmed(draft.carName) }
-                setup.widgetGlow["name"] = draft.glow(for: .name)
+            case .photo:
+                setup.carName = trimmed(draft.carName)
+                setup.photoWords = draft.photoWords
             case .service:
                 var note = service.wrappedValue
                 note.title = trimmed(note.title)
                 setup.service = note.isEmpty ? nil : note
-                setup.widgetGlow["service"] = draft.glow(for: .service)
-            case .facts:
                 setup.facts = facts
-                setup.widgetGlow["facts"] = draft.glow(for: .facts)
-            case .photo, .dates, .drive, .parking: break
+                setup.widgetGlow["service"] = draft.glow(for: .service)
+            case .dates, .weather, .drive, .parking: break
             }
         }
     }

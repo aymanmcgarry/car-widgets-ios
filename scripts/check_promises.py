@@ -22,10 +22,12 @@ for number, line in enumerate(open("docs/promises.md", encoding="utf-8"), 1):
 problems += [f"{test} is named but does not exist" for test in sorted(named - tests)]
 problems += [f"{test} exists but proves no promise" for test in sorted(tests - named)]
 
+# The place is used only here, and only for the weather.
+PLACE = {"Shared/Weather.swift": {"CoreLocation", "WeatherKit"}, "App/Locator.swift": {"CoreLocation"}, "App/AppModel.swift": {"CoreLocation"}}
 for path, text in shipped.items():
     for word in re.findall(r"URLSession|NWConnection|WKWebView|CFNetwork|ATTrackingManager|ASIdentifierManager|CLLocationManager", text):
-        problems.append(f"{path}: {word} breaks the privacy promise")
-    for framework in set(re.findall(r"^import ([\w.]+)", text, re.M)) - {"Foundation", "AppIntents", "SwiftUI", "UIKit", "BackgroundTasks", "WidgetKit", "StoreKit", "PhotosUI", "Vision", "ImageIO", "Observation", "CoreImage.CIFilterBuiltins"}:
+        if not (word == "CLLocationManager" and path in PLACE): problems.append(f"{path}: {word} breaks the privacy promise")
+    for framework in set(re.findall(r"^import ([\w.]+)", text, re.M)) - {"Foundation", "AppIntents", "SwiftUI", "UIKit", "BackgroundTasks", "WidgetKit", "StoreKit", "PhotosUI", "Vision", "ImageIO", "Observation", "CoreImage.CIFilterBuiltins"} - (PLACE.get(path) or set()):
         problems.append(f"{path}: {framework} is not on the list")
 if "XCRemoteSwiftPackageReference" in open("Carglance.xcodeproj/project.pbxproj").read(): problems.append("an outside package was added")
 

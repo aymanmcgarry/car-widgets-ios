@@ -22,7 +22,7 @@
           "introductoryOffer": null,
           "localizations": [
             {
-              "description": "All 8 widgets and something new every month",
+              "description": "All 7 widgets and something new every month",
               "displayName": "Plus, monthly",
               "locale": "en_US"
             }
@@ -43,7 +43,7 @@
           "introductoryOffer": null,
           "localizations": [
             {
-              "description": "All 8 widgets and something new every month",
+              "description": "All 7 widgets and something new every month",
               "displayName": "Plus, yearly",
               "locale": "en_US"
             }

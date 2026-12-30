@@ -12,7 +12,7 @@ final class StoreTests: XCTestCase {
         for (name, locale, dates) in countries {
             let place = ["-AppleLanguages", "(\(locale.replacingOccurrences(of: "_", with: "-")))", "-AppleLocale", locale]
             let app = XCUIApplication()
-            app.launchArguments = ["-demo", "-plus", "-car", car, "-dates", dates, "-time"] + place
+            app.launchArguments = ["-demo", "-plus", "-car", car, "-dates", dates, "-time", "-weather", "rain"] + place
             app.launch()
             XCTAssertTrue(app.buttons["row-dates"].waitForExistence(timeout: 30))
             sleep(1)
@@ -25,6 +25,13 @@ final class StoreTests: XCTestCase {
             app.launchArguments = ["-demo", "-plus", "-car", car, "-fit", "-time"] + place
             app.launch()
             XCTAssertTrue(app.buttons["Looks good"].waitForExistence(timeout: 30))
+            for place in ["Ocean drive", "City lights", "Track day", "Snow forest"] {
+                bringIn(app.buttons[place], app)
+                tap(app.buttons[place])
+                sleep(1)
+                snap("store-\(name)-place-\(place.lowercased().replacingOccurrences(of: " ", with: "-"))")
+            }
+            bringIn(app.buttons["Live sky"], app)
             tap(app.buttons["Live sky"])
             for time in ["Day", "Sunset"] {
                 tap(app.buttons[time])

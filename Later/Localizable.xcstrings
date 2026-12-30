@@ -3113,71 +3113,6 @@
     }
    }
   },
-  "Car facts": {
-   "extractionState": "manual",
-   "localizations": {
-    "es-419": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Datos del auto"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Datos del coche"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Dados do carro"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "車のデータ"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Autodaten"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Infos voiture"
-     }
-    },
-    "it": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Dati auto"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "차 정보"
-     }
-    },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "車輛資料"
-     }
-    },
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "بيانات السيارة"
-     }
-    }
-   }
-  },
   "Car widgets need iOS 26 or later. Yours is iOS %@, so you’re fine.": {
    "extractionState": "manual",
    "localizations": {
@@ -9194,71 +9129,6 @@
     }
    }
   },
-  "My car, %@": {
-   "extractionState": "manual",
-   "localizations": {
-    "es-419": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Mi auto, %@"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Mi coche, %@"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Meu carro, %@"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "愛車、%@"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Mein Auto, %@"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Ma voiture, %@"
-     }
-    },
-    "it": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "La mia auto, %@"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "내 차, %@"
-     }
-    },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "我的車，%@"
-     }
-    },
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "سيارتي، %@"
-     }
-    }
-   }
-  },
   "My own": {
    "extractionState": "manual",
    "localizations": {
@@ -9320,201 +9190,6 @@
      "stringUnit": {
       "state": "translated",
       "value": "خلفيتي"
-     }
-    }
-   }
-  },
-  "My ride": {
-   "extractionState": "manual",
-   "localizations": {
-    "es-419": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Mi auto"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Mi coche"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Meu carro"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "愛車"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Mein Auto"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Ma voiture"
-     }
-    },
-    "it": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "La mia auto"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "내 차"
-     }
-    },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "我的車"
-     }
-    },
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "سيارتي"
-     }
-    }
-   }
-  },
-  "Name": {
-   "extractionState": "manual",
-   "localizations": {
-    "es-419": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Nombre"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Nombre"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Nome"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "名前"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Name"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Nom"
-     }
-    },
-    "it": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Nome"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "이름"
-     }
-    },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "名稱"
-     }
-    },
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "الاسم"
-     }
-    }
-   }
-  },
-  "Name your car": {
-   "extractionState": "manual",
-   "localizations": {
-    "es-419": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Ponle nombre a tu auto"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Ponle nombre a tu coche"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Dê um nome ao carro"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "車に名前を付ける"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Gib deinem Auto einen Namen"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Nommez votre voiture"
-     }
-    },
-    "it": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Dai un nome all’auto"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "차 이름 짓기"
-     }
-    },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "為你的車取名"
-     }
-    },
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "سمِّ سيارتك"
      }
     }
    }
@@ -10890,43 +10565,43 @@
     "es-419": {
      "stringUnit": {
       "state": "translated",
-      "value": "Abre Configuración en el iPhone"
+      "value": "Abrir Configuración del iPhone"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Abre Ajustes en el iPhone"
+      "value": "Abrir Ajustes del iPhone"
      }
     },
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Abra os Ajustes do iPhone"
+      "value": "Abrir Ajustes do iPhone"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "iPhoneの「設定」を開く"
+      "value": "iPhoneの設定を開く"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Einstellungen auf dem iPhone öffnen"
+      "value": "iPhone-Einstellungen öffnen"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ouvrez Réglages sur l’iPhone"
+      "value": "Ouvrir les réglages de l’iPhone"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Apri Impostazioni sull’iPhone"
+      "value": "Apri Impostazioni iPhone"
      }
     },
     "ko": {
@@ -10944,7 +10619,7 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "افتح إعدادات ⁨iPhone⁩"
+      "value": "فتح إعدادات ⁨iPhone⁩"
      }
     }
    }
@@ -15795,71 +15470,6 @@
     }
    }
   },
-  "The mileage of your next service.": {
-   "extractionState": "manual",
-   "localizations": {
-    "es-419": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "El kilometraje de tu próximo servicio."
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "El kilometraje de tu próxima revisión."
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "A quilometragem da próxima revisão."
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "次の点検の走行距離。"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Der Kilometerstand für die nächste Inspektion."
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Le kilométrage du prochain entretien."
-     }
-    },
-    "it": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Il chilometraggio del prossimo tagliando."
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "다음 정비 때의 주행거리."
-     }
-    },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "下次保養的里程數。"
-     }
-    },
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "قراءة العداد عند الصيانة القادمة."
-     }
-    }
-   }
-  },
   "The one in your photo library stays.": {
    "extractionState": "manual",
    "localizations": {
@@ -16575,71 +16185,6 @@
     }
    }
   },
-  "This scene is part of Plus. Night glow and Live sky are free.": {
-   "extractionState": "manual",
-   "localizations": {
-    "es-419": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Esta escena es parte de Plus. Brillo nocturno y Cielo vivo son gratis."
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Esta escena es parte de Plus. Brillo nocturno y Cielo vivo son gratis."
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Esta cena faz parte do Plus. Brilho noturno e Céu vivo são grátis."
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "このシーンはPlusに含まれます。ナイトグローとライブスカイは無料です。"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Diese Szene gehört zu Plus. Nachtglühen und Live-Himmel sind kostenlos."
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Ce décor fait partie de Plus. Lueur de nuit et Ciel vivant sont gratuits."
-     }
-    },
-    "it": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Questa scena fa parte di Plus. Bagliore notturno e Cielo vivo sono gratis."
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "이 장면은 Plus에 포함됩니다. 밤의 빛과 라이브 스카이는 무료입니다."
-     }
-    },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "這個場景屬於 Plus。「夜光」和「即時天空」免費。"
-     }
-    },
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "هذا المشهد ضمن ⁨Plus⁩. «توهج الليل» و«السماء الحية» مجانيان."
-     }
-    }
-   }
-  },
   "This style is part of Plus. Ring is free.": {
    "extractionState": "manual",
    "localizations": {
@@ -17026,136 +16571,6 @@
      "stringUnit": {
       "state": "translated",
       "value": "وقت الموقف المدفوع"
-     }
-    }
-   }
-  },
-  "Tire pressure, fuel and height": {
-   "extractionState": "manual",
-   "localizations": {
-    "es-419": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Presión de llantas, gasolina y altura"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Presión, combustible y altura"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Pressão dos pneus, combustível e altura"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "空気圧、燃料、高さ"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Reifendruck, Kraftstoff und Höhe"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Pression, carburant et hauteur"
-     }
-    },
-    "it": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Pressione gomme, carburante e altezza"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "타이어 공기압, 연료, 높이"
-     }
-    },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "胎壓、燃料與高度"
-     }
-    },
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ضغط الإطارات والوقود والارتفاع"
-     }
-    }
-   }
-  },
-  "Tire pressure, fuel and height of your car.": {
-   "extractionState": "manual",
-   "localizations": {
-    "es-419": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Presión de llantas, gasolina y altura de tu auto."
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Presión, combustible y altura de tu coche."
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Pressão dos pneus, combustível e altura do carro."
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "車の空気圧、燃料、高さ。"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Reifendruck, Kraftstoff und Höhe deines Autos."
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Pression, carburant et hauteur de votre voiture."
-     }
-    },
-    "it": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Pressione gomme, carburante e altezza della tua auto."
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "차의 타이어 공기압, 연료, 높이."
-     }
-    },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "你的車的胎壓、燃料與高度。"
-     }
-    },
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ضغط إطارات سيارتك ووقودها وارتفاعها."
      }
     }
    }
@@ -18525,71 +17940,6 @@
     }
    }
   },
-  "When your next one is due": {
-   "extractionState": "manual",
-   "localizations": {
-    "es-419": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Cuándo toca el próximo"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Cuándo toca la próxima"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Quando será a próxima"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "次の時期がわかります"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Wann die nächste fällig ist"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Quand faire le prochain"
-     }
-    },
-    "it": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Quando fare il prossimo"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "다음 정비 시기"
-     }
-    },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "下次保養的時間"
-     }
-    },
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "موعد الصيانة القادمة"
-     }
-    }
-   }
-  },
   "Where do you want it?": {
    "extractionState": "manual",
    "localizations": {
@@ -19240,136 +18590,6 @@
     }
    }
   },
-  "Your car, full widget": {
-   "extractionState": "manual",
-   "localizations": {
-    "es-419": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tu auto en todo el widget"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tu coche en todo el widget"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Seu carro no widget inteiro"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "愛車をウィジェットいっぱいに"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Dein Auto im ganzen Widget"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Votre voiture sur tout le widget"
-     }
-    },
-    "it": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "La tua auto in tutto il widget"
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "위젯 가득 내 차"
-     }
-    },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "你的車，填滿小工具"
-     }
-    },
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "سيارتك تملأ الأداة"
-     }
-    }
-   }
-  },
-  "Your car, full widget.": {
-   "extractionState": "manual",
-   "localizations": {
-    "es-419": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tu auto en todo el widget."
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tu coche en todo el widget."
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Seu carro no widget inteiro."
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "愛車をウィジェットいっぱいに。"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Dein Auto im ganzen Widget."
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Votre voiture sur tout le widget."
-     }
-    },
-    "it": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "La tua auto in tutto il widget."
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "위젯 가득 내 차를 담습니다."
-     }
-    },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "你的車，填滿小工具。"
-     }
-    },
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "سيارتك تملأ الأداة."
-     }
-    }
-   }
-  },
   "Your car, glowing on the screen": {
    "extractionState": "manual",
    "localizations": {
@@ -19496,136 +18716,6 @@
      "stringUnit": {
       "state": "translated",
       "value": "اسم سيارتك"
-     }
-    }
-   }
-  },
-  "Your car’s name.": {
-   "extractionState": "manual",
-   "localizations": {
-    "es-419": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "El nombre de tu auto."
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "El nombre de tu coche."
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "O nome do seu carro."
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "愛車の名前。"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Der Name deines Autos."
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Le nom de votre voiture."
-     }
-    },
-    "it": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Il nome della tua auto."
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "내 차의 이름."
-     }
-    },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "你的車名。"
-     }
-    },
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "اسم سيارتك."
-     }
-    }
-   }
-  },
-  "Your dates, drives, parking spot, service and car facts are saved only on your iPhone. The app never asks for your location.": {
-   "extractionState": "manual",
-   "localizations": {
-    "es-419": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tus fechas, viajes, lugar de estacionamiento, servicio y datos del auto se guardan solo en tu iPhone. La app nunca pide tu ubicación."
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tus fechas, viajes, plaza de aparcamiento, revisión y datos del coche se guardan solo en tu iPhone. La app nunca pide tu ubicación."
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Suas datas, viagens, vaga, revisão e dados do carro ficam salvos só no seu iPhone. O app nunca pede sua localização."
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "日付、運転、駐車場所、点検、車のデータは、お使いのiPhoneだけに保存されます。アプリが位置情報を求めることはありません。"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Deine Termine, Fahrten, der Parkplatz, die Inspektion und die Autodaten werden nur auf deinem iPhone gespeichert. Die App fragt nie nach deinem Standort."
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Vos dates, vos trajets, votre place de stationnement, l’entretien et les infos de votre voiture sont enregistrés uniquement sur votre iPhone. L’app ne demande jamais votre position."
-     }
-    },
-    "it": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Le tue date, i viaggi, il posto auto, il tagliando e i dati dell’auto sono salvati solo sul tuo iPhone. L’app non chiede mai la tua posizione."
-     }
-    },
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "날짜, 운전, 주차 위치, 정비, 차 정보는 내 iPhone에만 저장됩니다. 앱은 위치를 절대 요청하지 않습니다."
-     }
-    },
-    "zh-Hant": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "你的日期、行程、停車位置、保養和車輛資料只儲存在你的 iPhone 上。App 絕不會要求取得你的位置。"
-     }
-    },
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "تُحفظ تواريخك ورحلاتك ومكان وقوفك وموعد الصيانة وبيانات سيارتك على ⁨iPhone⁩ فقط. لا يطلب التطبيق موقعك أبدًا."
      }
     }
    }
@@ -21155,6 +20245,3516 @@
      "stringUnit": {
       "state": "translated",
       "value": "أدواتي"
+     }
+    }
+   }
+  },
+  "Next service": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Próximo servicio"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Próxima revisión"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Próxima revisão"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "次の点検"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nächste Inspektion"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prochain entretien"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prossimo tagliando"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "다음 정비"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "下次保養"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الصيانة القادمة"
+     }
+    }
+   }
+  },
+  "Good to know": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bueno saberlo"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bueno saberlo"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bom saber"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "知っておくと便利"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gut zu wissen"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bon à savoir"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Utile da sapere"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "알아두면 좋은 정보"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "實用資料"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "معلومات مفيدة"
+     }
+    }
+   }
+  },
+  "Show the name": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostrar el nombre"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostrar el nombre"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostrar o nome"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "名前を表示"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Namen zeigen"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Afficher le nom"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostra il nome"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이름 표시"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "顯示名稱"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إظهار الاسم"
+     }
+    }
+   }
+  },
+  "Show the time": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostrar la hora"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostrar la hora"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostrar a hora"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "時刻を表示"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Uhrzeit zeigen"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Afficher l’heure"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostra l’ora"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "시간 표시"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "顯示時間"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إظهار الوقت"
+     }
+    }
+   }
+  },
+  "Show the date": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostrar la fecha"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostrar la fecha"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostrar a data"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "日付を表示"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Datum zeigen"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Afficher la date"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostra la data"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "날짜 표시"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "顯示日期"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إظهار التاريخ"
+     }
+    }
+   }
+  },
+  "This scene is part of Plus. The ones without a lock are free.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta escena es parte de Plus. Las que no tienen candado son gratis."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta escena es parte de Plus. Las que no tienen candado son gratis."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta cena faz parte do Plus. As que não têm cadeado são grátis."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このシーンはPlusに含まれます。鍵のないシーンは無料です。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diese Szene gehört zu Plus. Die ohne Schloss sind kostenlos."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce décor fait partie de Plus. Ceux sans cadenas sont gratuits."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Questa scena fa parte di Plus. Quelle senza lucchetto sono gratis."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이 장면은 Plus에 포함됩니다. 자물쇠가 없는 장면은 무료입니다."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "這個場景屬於 Plus。沒有鎖頭的場景免費。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هذا المشهد ضمن ⁨Plus⁩. المشاهد التي بلا قفل مجانية."
+     }
+    }
+   }
+  },
+  "How does your car stand in the photo?": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Cómo se ve tu auto en la foto?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Cómo se ve tu coche en la foto?"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Como seu carro aparece na foto?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "写真の車はどちら向きですか？"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wie steht dein Auto auf dem Foto?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comment voit-on votre voiture sur la photo ?"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Come si vede la tua auto nella foto?"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "사진 속 차는 어떻게 보이나요?"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "照片中的車是什麼角度？"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كيف تظهر سيارتك في الصورة؟"
+     }
+    }
+   }
+  },
+  "From the side": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De lado"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De lado"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De lado"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "横から"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Von der Seite"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De côté"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Di lato"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "옆에서"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "側面"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "من الجانب"
+     }
+    }
+   }
+  },
+  "From the front": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De frente"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De frente"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De frente"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "前から"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Von vorn"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De face"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Di fronte"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "앞에서"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "正面"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "من الأمام"
+     }
+    }
+   }
+  },
+  "With the time, date and name": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Con la hora, la fecha y el nombre"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Con la hora, la fecha y el nombre"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Com hora, data e nome"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "時刻、日付、名前つき"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mit Uhrzeit, Datum und Namen"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Avec l’heure, la date et le nom"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Con ora, data e nome"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "시간, 날짜, 이름과 함께"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "附時間、日期和名稱"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مع الوقت والتاريخ والاسم"
+     }
+    }
+   }
+  },
+  "Next service, tires, fuel and height": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Próximo servicio, llantas, gasolina y altura"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Próxima revisión, neumáticos, combustible y altura"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Próxima revisão, pneus, combustível e altura"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "次の点検、空気圧、燃料、高さ"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nächste Inspektion, Reifen, Kraftstoff und Höhe"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prochain entretien, pneus, carburant et hauteur"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prossimo tagliando, gomme, carburante e altezza"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "다음 정비, 타이어, 연료, 높이"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "下次保養、輪胎、燃料與高度"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الصيانة القادمة والإطارات والوقود والارتفاع"
+     }
+    }
+   }
+  },
+  "Your car in the rain or the sun": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu auto bajo la lluvia o el sol"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu coche bajo la lluvia o el sol"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seu carro na chuva ou no sol"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "雨の日も晴れの日も愛車と"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Auto bei Regen oder Sonne"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Votre voiture sous la pluie ou le soleil"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La tua auto sotto la pioggia o il sole"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "비 속이나 햇살 아래의 내 차"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的車，或晴或雨"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سيارتك تحت المطر أو الشمس"
+     }
+    }
+   }
+  },
+  "Time, date and name": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hora, fecha y nombre"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hora, fecha y nombre"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hora, data e nome"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "時刻、日付、名前"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Uhrzeit, Datum und Name"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Heure, date et nom"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ora, data e nome"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "시간, 날짜, 이름"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "時間、日期和名稱"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الوقت والتاريخ والاسم"
+     }
+    }
+   }
+  },
+  "Choose what stands on your photo": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elige qué aparece en tu foto"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elige qué aparece en tu foto"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escolha o que aparece na sua foto"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "写真に表示する項目を選ぶ"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wähle, was auf deinem Foto steht"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choisissez ce qui s’affiche sur votre photo"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Scegli cosa appare sulla tua foto"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "사진에 표시할 내용을 고르세요"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "選擇照片上顯示的內容"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اختر ما يظهر على صورتك"
+     }
+    }
+   }
+  },
+  "Your dates, drives, parking spot and car card are saved only on your iPhone.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tus fechas, viajes, lugar de estacionamiento y ficha del auto se guardan solo en tu iPhone."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tus fechas, viajes, plaza de aparcamiento y ficha del coche se guardan solo en tu iPhone."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Suas datas, viagens, vaga e ficha do carro ficam salvas só no seu iPhone."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "日付、運転、駐車場所、車のカードは、お使いのiPhoneだけに保存されます。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Deine Termine, Fahrten, der Parkplatz und die Autokarte werden nur auf deinem iPhone gespeichert."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vos dates, vos trajets, votre place de stationnement et votre fiche voiture sont enregistrés uniquement sur votre iPhone."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le tue date, i viaggi, il posto auto e la scheda dell’auto sono salvati solo sul tuo iPhone."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "날짜, 운전, 주차 위치, 차 카드는 내 iPhone에만 저장됩니다."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的日期、行程、停車位置和車輛卡片只儲存在你的 iPhone 上。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تُحفظ تواريخك ورحلاتك ومكان وقوفك وبطاقة سيارتك على ⁨iPhone⁩ فقط."
+     }
+    }
+   }
+  },
+  "Your location is only for the weather": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu ubicación es solo para el clima"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu ubicación es solo para el tiempo"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sua localização é só para o clima"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "位置情報は天気だけに使います"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Standort dient nur dem Wetter"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Votre position sert uniquement à la météo"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La tua posizione serve solo per il meteo"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "위치는 날씨에만 사용합니다"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的位置只用於天氣"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "موقعك للطقس فقط"
+     }
+    }
+   }
+  },
+  "The app asks for it only when you tap Show my weather. Your rough location goes to Apple Weather, which does not know who you are. We never see it.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La app la pide solo cuando tocas Mostrar mi clima. Tu ubicación aproximada va a Apple Weather, que no sabe quién eres. Nosotros nunca la vemos."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La app la pide solo cuando tocas Mostrar mi tiempo. Tu ubicación aproximada va a Apple Weather, que no sabe quién eres. Nosotros nunca la vemos."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O app só pede quando você toca em Mostrar meu clima. Sua localização aproximada vai para o Apple Weather, que não sabe quem você é. Nós nunca a vemos."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "「天気を表示」をタップしたときだけ、位置情報の許可を求めます。おおよその位置がApple Weatherに送られますが、あなたが誰かは伝わりません。私たちが見ることもありません。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Die App fragt nur danach, wenn du auf Mein Wetter zeigen tippst. Dein ungefährer Standort geht an Apple Weather, das nicht weiß, wer du bist. Wir sehen ihn nie."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "L’app ne la demande que si vous touchez Afficher ma météo. Votre position approximative est envoyée à Apple Weather, qui ne sait pas qui vous êtes. Nous ne la voyons jamais."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "L’app la chiede solo quando tocchi Mostra il mio meteo. La tua posizione approssimativa va ad Apple Weather, che non sa chi sei. Noi non la vediamo mai."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "내 날씨 보기를 탭할 때만 위치를 요청합니다. 대략적인 위치가 Apple Weather로 전달되지만 누구인지는 알 수 없습니다. 저희는 위치를 보지 않습니다."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "只有在你點一下「顯示我的天氣」時，App 才會要求位置。你的大略位置會傳給 Apple Weather，但它不知道你是誰。我們絕不會看到。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يطلبه التطبيق إلا عندما تضغط على «إظهار طقسي». يُرسل موقعك التقريبي إلى ⁨Apple Weather⁩ التي لا تعرف من أنت. ونحن لا نراه أبدًا."
+     }
+    }
+   }
+  },
+  "Your car in the weather outside: how warm it is and what changes next. When it rains or snows, it does so on your widget too.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu auto con el clima de afuera: la temperatura y qué cambia después. Cuando llueve o nieva, también pasa en tu widget."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu coche con el tiempo de fuera: la temperatura y qué cambia después. Cuando llueve o nieva, también pasa en tu widget."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seu carro no clima lá de fora: a temperatura e o que muda em seguida. Quando chove ou neva, também acontece no seu widget."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "外の天気の中の愛車。気温と、次の変化がわかります。雨や雪が降ると、ウィジェットにも降ります。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Auto im Wetter draußen: wie warm es ist und was sich als Nächstes ändert. Wenn es regnet oder schneit, dann auch auf deinem Widget."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Votre voiture dans la météo du moment : la température et le prochain changement. Quand il pleut ou neige, il pleut ou neige aussi sur votre widget."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La tua auto nel meteo di fuori: la temperatura e cosa cambia dopo. Quando piove o nevica, succede anche sul widget."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "바깥 날씨 속의 내 차. 기온과 다음 변화를 알려 줍니다. 비나 눈이 오면 위젯에도 내립니다."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的車，置身於外面的天氣：現在幾度、接下來有什麼變化。下雨或下雪時，小工具上也會。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سيارتك في طقس الخارج: درجة الحرارة وما سيتغير بعدها. وعندما تمطر أو تثلج، يحدث ذلك على الأداة أيضًا."
+     }
+    }
+   }
+  },
+  "Checking the weather": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Consultando el clima"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Consultando el tiempo"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Verificando o clima"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "天気を確認中"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wetter wird geprüft"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vérification de la météo"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Controllo del meteo"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "날씨 확인 중"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "正在查看天氣"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جارٍ التحقق من الطقس"
+     }
+    }
+   }
+  },
+  "Show my weather": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostrar mi clima"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostrar mi tiempo"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostrar meu clima"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "天気を表示"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mein Wetter zeigen"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Afficher ma météo"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostra il mio meteo"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "내 날씨 보기"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "顯示我的天氣"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إظهار طقسي"
+     }
+    }
+   }
+  },
+  "Where this weather comes from": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De dónde viene este clima"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De dónde vienen estos datos del tiempo"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De onde vem este clima"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "この天気の情報源"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Woher dieses Wetter kommt"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "D’où vient cette météo"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Da dove viene questo meteo"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이 날씨의 출처"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "天氣資料來源"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مصدر بيانات الطقس"
+     }
+    }
+   }
+  },
+  "Location is off for Carglance. Turn it on in iPhone Settings to see your weather.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La ubicación está desactivada para Carglance. Actívala en Configuración del iPhone para ver tu clima."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La ubicación está desactivada para Carglance. Actívala en Ajustes del iPhone para ver tu tiempo."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A localização está desativada para o Carglance. Ative-a nos Ajustes do iPhone para ver seu clima."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carglanceの位置情報がオフです。天気を表示するには、iPhoneの設定でオンにしてください。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Der Standort ist für Carglance ausgeschaltet. Schalte ihn in den iPhone-Einstellungen ein, um dein Wetter zu sehen."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La position est désactivée pour Carglance. Activez-la dans les réglages de l’iPhone pour voir votre météo."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La posizione è disattivata per Carglance. Attivala in Impostazioni iPhone per vedere il tuo meteo."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carglance의 위치가 꺼져 있습니다. 날씨를 보려면 iPhone 설정에서 켜 주세요."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carglance 的位置取用已關閉。請在 iPhone「設定」中打開，才能查看你的天氣。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الموقع متوقف لتطبيق ⁨Carglance⁩. شغّله في إعدادات ⁨iPhone⁩ لترى طقسك."
+     }
+    }
+   }
+  },
+  "Apple Weather gave no answer. Please try again later.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple Weather no respondió. Inténtalo más tarde."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple Weather no ha respondido. Inténtalo más tarde."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O Apple Weather não respondeu. Tente de novo mais tarde."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple Weatherから応答がありません。後でもう一度お試しください。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple Weather hat nicht geantwortet. Versuch es später noch einmal."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple Weather n’a pas répondu. Réessayez plus tard."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple Weather non ha risposto. Riprova più tardi."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple Weather에서 응답이 없습니다. 나중에 다시 시도해 주세요."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple Weather 沒有回應。請稍後再試。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم ترد ⁨Apple Weather⁩. حاول مرة أخرى لاحقًا."
+     }
+    }
+   }
+  },
+  "This is an example. For your own weather, iPhone asks if Carglance may use your location.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esto es un ejemplo. Para ver tu clima, el iPhone pregunta si Carglance puede usar tu ubicación."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esto es un ejemplo. Para ver tu tiempo, el iPhone pregunta si Carglance puede usar tu ubicación."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este é um exemplo. Para ver seu clima, o iPhone pergunta se o Carglance pode usar sua localização."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "これは例です。今いる場所の天気を表示するとき、位置情報の使用についてiPhoneが確認します。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Das ist ein Beispiel. Für dein eigenes Wetter fragt das iPhone, ob Carglance deinen Standort verwenden darf."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ceci est un exemple. Pour votre propre météo, l’iPhone demande si Carglance peut utiliser votre position."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Questo è un esempio. Per il tuo meteo, iPhone chiede se Carglance può usare la tua posizione."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "예시입니다. 내 날씨를 보려면 Carglance가 위치를 사용해도 되는지 iPhone이 묻습니다."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "這是範例。要顯示你的天氣，iPhone 會詢問 Carglance 能否使用你的位置。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هذا مثال. لعرض طقسك، يسألك ⁨iPhone⁩ إن كان بإمكان ⁨Carglance⁩ استخدام موقعك."
+     }
+    }
+   }
+  },
+  "Checked at %@. It is checked again every 3 hours.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Consultado a las %@. Se vuelve a consultar cada 3 horas."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Consultado a las %@. Se vuelve a consultar cada 3 horas."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Verificado às %@. É verificado de novo a cada 3 horas."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@に確認しました。3時間ごとに更新します。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Geprüft um %@. Alle 3 Stunden wird erneut geprüft."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vérifié à %@. Nouvelle vérification toutes les 3 heures."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Controllato alle %@. Si ricontrolla ogni 3 ore."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@에 확인했습니다. 3시간마다 다시 확인합니다."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "於 %@ 查看。每 3 小時會再次查看。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "آخر تحقق %@. يُعاد التحقق كل 3 ساعات."
+     }
+    }
+   }
+  },
+  "Car card": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ficha del auto"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ficha del coche"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ficha do carro"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "車のカード"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Autokarte"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fiche voiture"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Scheda auto"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "차 카드"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "車輛卡片"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بطاقة السيارة"
+     }
+    }
+   }
+  },
+  "Weather": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Clima"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tiempo"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Clima"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "天気"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wetter"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Météo"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Meteo"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "날씨"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "天氣"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الطقس"
+     }
+    }
+   }
+  },
+  "Track day": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Día de pista"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Día de circuito"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dia de pista"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "サーキットの日"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tag auf der Strecke"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Journée circuit"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Giornata in pista"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "트랙 데이"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "賽道日"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يوم الحلبة"
+     }
+    }
+   }
+  },
+  "Dry lake": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lago seco"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lago seco"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lago seco"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "乾いた湖"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trockener See"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lac asséché"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lago asciutto"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "마른 호수"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "乾涸湖床"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بحيرة جافة"
+     }
+    }
+   }
+  },
+  "White garage": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Garaje blanco"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Garaje blanco"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Garagem branca"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "白いガレージ"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Weiße Garage"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Garage blanc"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Garage bianco"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "하얀 차고"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "白色車庫"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مرآب أبيض"
+     }
+    }
+   }
+  },
+  "Showroom": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sala de exhibición"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sala de exposición"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Showroom"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ショールーム"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Showroom"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Salle d’exposition"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Showroom"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "쇼룸"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "展示間"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "صالة العرض"
+     }
+    }
+   }
+  },
+  "Ocean drive": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ruta del océano"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ruta del océano"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Estrada do mar"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "海沿いの道"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Küstenstraße"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Route de l’océan"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Strada sull’oceano"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "바닷길"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "濱海公路"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "طريق المحيط"
+     }
+    }
+   }
+  },
+  "City lights": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Luces de la ciudad"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Luces de la ciudad"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Luzes da cidade"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "街の灯り"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lichter der Stadt"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lumières de la ville"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Luci della città"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "도시의 불빛"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "城市燈火"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أضواء المدينة"
+     }
+    }
+   }
+  },
+  "Canyon wall": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pared del cañón"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pared del cañón"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Parede do cânion"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "峡谷の壁"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Felswand"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Paroi du canyon"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Parete del canyon"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "협곡 절벽"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "峽谷岩壁"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جدار الوادي"
+     }
+    }
+   }
+  },
+  "Sunset coast": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Costa al atardecer"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Costa al atardecer"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Costa ao pôr do sol"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "夕日の海岸"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Küste im Abendlicht"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Côte au couchant"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Costa al tramonto"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "노을 진 해안"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "夕陽海岸"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ساحل الغروب"
+     }
+    }
+   }
+  },
+  "Snow forest": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bosque nevado"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bosque nevado"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Floresta com neve"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "雪の森"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Schneewald"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Forêt enneigée"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bosco innevato"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "눈 덮인 숲"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "雪地森林"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "غابة ثلجية"
+     }
+    }
+   }
+  },
+  "Rooftop at dusk": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Azotea al anochecer"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Azotea al anochecer"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Terraço ao anoitecer"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "夕暮れの屋上"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dachdeck am Abend"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Toit au crépuscule"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tetto al crepuscolo"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "해질녘 옥상"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "黃昏屋頂"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سطح عند الغسق"
+     }
+    }
+   }
+  },
+  "Last lap": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Última vuelta"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Última vuelta"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Última volta"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "最終ラップ"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Letzte Runde"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dernier tour"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ultimo giro"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "마지막 바퀴"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "最後一圈"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اللفة الأخيرة"
+     }
+    }
+   }
+  },
+  "Autumn road": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Camino de otoño"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carretera de otoño"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Estrada de outono"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "秋の道"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Herbststraße"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Route d’automne"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Strada d’autunno"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "가을 길"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "秋日公路"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "طريق الخريف"
+     }
+    }
+   }
+  },
+  "Golden hour": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hora dorada"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hora dorada"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hora dourada"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ゴールデンアワー"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Goldene Stunde"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Heure dorée"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ora d’oro"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "골든 아워"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "黃金時刻"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الساعة الذهبية"
+     }
+    }
+   }
+  },
+  "Hangar": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hangar"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hangar"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hangar"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "格納庫"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hangar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hangar"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hangar"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "격납고"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "機庫"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حظيرة الطائرات"
+     }
+    }
+   }
+  },
+  "Workshop": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Taller"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Taller"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Oficina"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "整備工場"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Werkstatt"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Atelier"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Officina"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "정비소"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "維修廠"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ورشة"
+     }
+    }
+   }
+  },
+  "Clear": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Despejado"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Despejado"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Céu limpo"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "晴れ"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Klar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dégagé"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sereno"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "맑음"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "晴朗"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "صافٍ"
+     }
+    }
+   }
+  },
+  "Cloudy": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nublado"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nublado"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nublado"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "くもり"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bewölkt"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nuageux"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nuvoloso"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "흐림"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "多雲"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "غائم"
+     }
+    }
+   }
+  },
+  "Fog": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Niebla"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Niebla"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neblina"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "霧"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nebel"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Brouillard"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nebbia"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "안개"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "霧"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ضباب"
+     }
+    }
+   }
+  },
+  "Rain": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lluvia"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lluvia"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chuva"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "雨"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Regen"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pluie"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pioggia"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "비"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "雨"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مطر"
+     }
+    }
+   }
+  },
+  "Snow": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nieve"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nieve"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neve"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "雪"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Schnee"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neige"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neve"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "눈"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "雪"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ثلج"
+     }
+    }
+   }
+  },
+  "Storm": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tormenta"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tormenta"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tempestade"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "嵐"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gewitter"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Orage"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Temporale"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "폭풍우"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "雷雨"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عاصفة"
+     }
+    }
+   }
+  },
+  "%@ until %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ hasta las %2$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ hasta las %2$@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ até %2$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%2$@まで%1$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ bis %2$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ jusqu’à %2$@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ fino alle %2$@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%2$@까지 %1$@"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@，到 %2$@"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ حتى %2$@"
+     }
+    }
+   }
+  },
+  "%@ at %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ a las %2$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ a las %2$@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ às %2$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%2$@から%1$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ ab %2$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ à %2$@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ alle %2$@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%2$@부터 %1$@"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%2$@ 有%1$@"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ عند %2$@"
+     }
+    }
+   }
+  },
+  "No weather right now": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sin clima por ahora"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sin datos del tiempo ahora"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sem clima no momento"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "天気を取得できません"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gerade kein Wetter"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pas de météo pour l’instant"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Meteo non disponibile ora"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "지금은 날씨 없음"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "目前沒有天氣資料"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يتوفر الطقس الآن"
+     }
+    }
+   }
+  },
+  "Your car, with the time, the date and its name.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu auto, con la hora, la fecha y su nombre."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu coche, con la hora, la fecha y su nombre."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seu carro, com a hora, a data e o nome dele."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "愛車に時刻、日付、名前を添えて。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Auto mit Uhrzeit, Datum und Namen."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Votre voiture, avec l’heure, la date et son nom."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La tua auto, con l’ora, la data e il suo nome."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "시간, 날짜, 이름이 함께하는 내 차."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的車，加上時間、日期和名稱。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سيارتك مع الوقت والتاريخ واسمها."
+     }
+    }
+   }
+  },
+  "Your next service, tire pressure, fuel and height.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu próximo servicio, presión de llantas, gasolina y altura."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu próxima revisión, presión, combustible y altura."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Próxima revisão, pressão dos pneus, combustível e altura."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "次の点検、空気圧、燃料、高さ。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nächste Inspektion, Reifendruck, Kraftstoff und Höhe."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prochain entretien, pression, carburant et hauteur."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prossimo tagliando, pressione gomme, carburante e altezza."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "다음 정비, 타이어 공기압, 연료, 높이."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "下次保養、胎壓、燃料與高度。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الصيانة القادمة وضغط الإطارات والوقود والارتفاع."
+     }
+    }
+   }
+  },
+  "Your car in the weather outside.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu auto con el clima de afuera."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu coche con el tiempo de fuera."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seu carro no clima lá de fora."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "外の天気の中の愛車。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Auto im Wetter draußen."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Votre voiture dans la météo du moment."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La tua auto nel meteo di fuori."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "바깥 날씨 속의 내 차."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的車，置身於外面的天氣。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سيارتك في طقس الخارج."
      }
     }
    }

@@ -14,6 +14,7 @@ enum Demo {
             UserDefaults.standard.removeObject(forKey: "sawPlus")
             Store.save(Setup())
             Store.save(Live())
+            Store.save(nil as Forecast?)
         }
         if arguments.contains("-demo") {
             UserDefaults.standard.set(true, forKey: "started")
@@ -33,6 +34,7 @@ enum Demo {
             }
             (setup.service, setup.facts) = (.example, .example)
             if arguments.contains("-empty") { (setup.carName, setup.service, setup.facts) = ("", nil, CarFacts()) }
+            Store.save(weather)
             var live = Live()
             if arguments.contains("-drive") { live.startDrive(at: .now.addingTimeInterval(-65 * 60 - 20)) }
             if arguments.contains("-break") { live.startDrive(at: .now.addingTimeInterval(-125 * 60 - 20)) }
@@ -48,6 +50,15 @@ enum Demo {
             if value(after: "-car") != nil { (setup.glow, setup.carName) = (.sky, localized("Ruby")) }
             Store.save(setup)
         }
+    }
+
+    /// `-weather snow` puts snow on the widget. Without it nobody has asked for the weather yet.
+    private static var weather: Forecast? {
+        guard let sky = value(after: "-weather").flatMap(Forecast.Sky.init) else { return nil }
+        var weather = Forecast.example(at: WidgetFace.now)
+        for hour in weather.hours.indices { weather.hours[hour].celsius = sky == .snow ? -2 : 11 }
+        for hour in 0..<2 { weather.hours[hour].sky = sky }
+        return weather
     }
 
     private static func value(after name: String) -> String? {

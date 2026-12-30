@@ -1,3 +1,4 @@
+import CoreLocation
 import SwiftUI
 import WidgetKit
 
@@ -22,6 +23,44 @@ final class AppModel {
     var couldNotSave = false
 
     private let photoMaker = PhotoMaker()
+
+    private(set) var checksWeather = false
+    private(set) var weatherFailed = false
+    /// The person said no to Apple's question about their location, or turned it off later.
+    private(set) var placeIsOff = false
+    private let locator = Locator()
+
+    /// Brings the weather up to date. Only a tap may lead to Apple's question about the location.
+    func checkWeather(asks: Bool = false) async {
+        guard !checksWeather, Self.asksForPlace else { return }
+        checksWeather = true
+        defer { checksWeather = false }
+        if asks { await locator.ask() }
+        placeIsOff = locator.isDenied
+        guard locator.isAllowed else { return }
+        await refreshWeather(at: await locator.place())
+    }
+
+    /// The simulator has no weather, so the tests bring their own.
+    private static var asksForPlace: Bool {
+        #if DEBUG
+        !ProcessInfo.processInfo.arguments.contains("-weather")
+        #else
+        true
+        #endif
+    }
+
+    func refreshWeather(at place: CLLocation?) async {
+        weatherFailed = await !WeatherCheck.refresh(at: place)
+        readWeather()
+        WidgetCenter.shared.reloadTimelines(ofKind: WidgetKindID.weather.rawValue)
+    }
+
+    /// The widget asks for it too.
+    func readWeather() {
+        let weather = Store.loadWeather()
+        if weather != setup.weather { setup.weather = weather }
+    }
 
     var started: Bool {
         get { access(keyPath: \.started); return UserDefaults.standard.bool(forKey: "started") }
@@ -131,7 +170,8 @@ final class AppModel {
         case .dates: path = setup.dates.isEmpty ? [.date(nil)] : [.dates]
         case .drive: path = [.drive]
         case .parking: path = [.parking]
-        case .clock, .service, .facts, .name: path = [.edit(kind)]
+        case .weather: path = [.weather]
+        case .clock, .service: path = [.edit(kind)]
         }
     }
 
@@ -149,7 +189,7 @@ final class AppModel {
         justGotPlus = true
         showsPlus = false
         // A widget that is still empty can be filled in right away.
-        if let wanted, wanted.needsPlus, setup.isUnset(wanted) { path = [.edit(wanted)] } else { path = [] }
+        if let wanted, wanted.needsPlus, setup.isUnset(wanted) { open(wanted) } else { path = [] }
     }
 
     /// Also when the app comes back, because the sky may have changed.
@@ -223,7 +263,7 @@ final class AppModel {
     }
 
     var hasMadeSomething: Bool {
-        !setup.photos.isEmpty || !setup.carName.isEmpty || !setup.dates.isEmpty || setup.service != nil || !setup.facts.isEmpty || setup.live != Live()
+        !setup.photos.isEmpty || !setup.carName.isEmpty || !setup.dates.isEmpty || setup.service != nil || !setup.facts.isEmpty || setup.live != Live() || setup.weather != nil
     }
 
     /// Everything the person made. Plus stays on for people who pay.
@@ -231,11 +271,13 @@ final class AppModel {
         setup.photos.forEach(Store.deletePhoto)
         update { $0 = Setup(hasPlus: $0.hasPlus, plusEnds: $0.plusEnds) }
         updateLive { $0 = Live() }
+        Store.save(nil as Forecast?)
+        readWeather()
     }
 }
 
 enum Screen: Hashable {
-    case photos, edit(WidgetKindID, ClockStyle? = nil), dates, date(UUID?), drive, parking, news, place, carGuide, phoneGuide, notShowing, settings, privacy
+    case photos, edit(WidgetKindID, ClockStyle? = nil), dates, date(UUID?), weather, drive, parking, news, place, carGuide, phoneGuide, notShowing, settings, privacy
 }
 
 extension EnvironmentValues {

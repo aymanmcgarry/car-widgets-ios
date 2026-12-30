@@ -33,12 +33,13 @@ final class RoadTests: XCTestCase {
     /// Plus can be bought before anything is typed. The next page is then the one to fill in.
     func testBuyingPlusForAnEmptyWidgetOpensIt() {
         let model = AppModel()
-        for kind in [WidgetKindID.service, .facts, .name] {
+        for (kind, page) in [(WidgetKindID.service, Screen.edit(.service)), (.weather, .weather)] {
             model.openPlus(for: kind)
             model.plusBought()
-            XCTAssertEqual(model.path, [.edit(kind)])
+            XCTAssertEqual(model.path, [page])
         }
-        model.update { $0.carName = "Midnight" }
+        model.openPlus(for: .service)
+        model.update { $0.facts.fuel = "Diesel" }
         model.plusBought()
         XCTAssertEqual(model.path, [], "Nothing left to fill in")
         model.openPlus(for: .dates)

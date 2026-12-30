@@ -7,11 +7,27 @@ import WidgetKit
 
 struct PhotoFace: View {
     let image: UIImage?
+    var words: PhotoWords?
+    var name = ""
+    var date = Date.now
+
+    private var time: String {
+        let parts = clockParts(date, uses24Hours: uses24Hours())
+        return "\(parts.hour):\(parts.minute)"
+    }
+    private var day: String { date.formatted(.dateTime.weekday(.wide).month(.wide).day()) }
+    private var shownName: String { words?.name == true ? name : "" }
+    private var spoken: String {
+        guard image != nil else { return String(localized: "Add your car") }
+        return [String(localized: "Photo of your car"), shownName, words?.time == true ? time : "", words?.date == true ? day : ""].filter { !$0.isEmpty }.joined(separator: ", ")
+    }
+
     var body: some View {
         GeometryReader { box in
+            let side = min(box.size.width, box.size.height)
             if let image {
-                Image(uiImage: image).resizable().widgetAccentedRenderingMode(.fullColor).scaledToFill()
-                    .frame(width: box.size.width, height: box.size.height).clipped()
+                CarPicture(image: image, box: box.size)
+                    .overlay { if let words, words.time || words.date || !shownName.isEmpty { overlay(words, side) } }
             } else {
                 Face { side in
                     VStack(spacing: side * 0.06) {
@@ -21,7 +37,125 @@ struct PhotoFace: View {
                 }
             }
         }
-        .accessibilityElement().accessibilityLabel(image == nil ? "Add your car" : "Photo of your car")
+        .accessibilityElement().accessibilityLabel(spoken)
+    }
+
+    private func overlay(_ words: PhotoWords, _ side: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if words.time { Text(time).font(.soraFixed(side * 0.19)).tight(-side * 0.006) }
+            if words.date { Text(day).font(.soraFixed(side * (words.time ? 0.068 : 0.085))).padding(.top, words.time ? 0 : side * 0.015) }
+            Spacer(minLength: 0)
+            if !shownName.isEmpty { Text(shownName).font(.soraFixed(side * 0.09)) }
+        }
+        .lineLimit(1).minimumScaleFactor(0.5)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .padding(.horizontal, side * 0.09).padding(.vertical, side * 0.07)
+        .foregroundStyle(.white)
+        .background { Shade(top: words.time || words.date, bottom: !shownName.isEmpty) }
+    }
+}
+
+private struct CarPicture: View {
+    let image: UIImage
+    let box: CGSize
+    var body: some View {
+        Image(uiImage: image).resizable().widgetAccentedRenderingMode(.fullColor).scaledToFill()
+            .frame(width: box.width, height: box.height).clipped()
+    }
+}
+
+/// Darkens the photo behind the words, so they can be read on a bright sky too.
+private struct Shade: View {
+    var top = true
+    var bottom = false
+    @Environment(\.widgetRenderingMode) private var mode
+    var body: some View {
+        if mode != .accented {
+            LinearGradient(stops: [.init(color: .black.opacity(top ? 0.62 : 0), location: 0), .init(color: .black.opacity(top ? 0.4 : 0), location: 0.26), .init(color: .clear, location: 0.5),
+                                   .init(color: .clear, location: 0.72), .init(color: .black.opacity(bottom ? 0.6 : 0), location: 1)], startPoint: .top, endPoint: .bottom)
+        }
+    }
+}
+
+/// The car in the weather outside: how warm it is, what changes next, and rain or snow that falls when it really does.
+struct WeatherFace: View {
+    let image: UIImage?
+    let forecast: Forecast
+    let date: Date
+    @Environment(\.widgetRenderingMode) private var mode
+
+    private var now: Forecast.Hour? { forecast.hour(at: date) }
+    private var degrees: String? {
+        now.map { Measurement(value: $0.celsius, unit: UnitTemperature.celsius)
+            .formatted(.measurement(width: .narrow, usage: .weather, hidesScaleName: true, numberFormatStyle: .number.precision(.fractionLength(0)))) }
+    }
+    private var words: String { forecast.words(at: date) ?? String(localized: "No weather right now") }
+
+    var body: some View {
+        GeometryReader { box in
+            let side = min(box.size.width, box.size.height)
+            ZStack {
+                if let image {
+                    CarPicture(image: image, box: box.size)
+                } else if mode != .accented {
+                    LinearGradient(colors: [Color(hex: 0x1D3A6E), Color(hex: 0x0F1B38)], startPoint: .top, endPoint: .bottom)
+                }
+                if let sky = now?.sky, mode != .accented { Falling(sky: sky) }
+                VStack(alignment: .leading, spacing: 0) {
+                    if let degrees { Text(degrees).font(.soraFixed(side * 0.21)).tight(-side * 0.006) }
+                    Text(words).font(.soraFixed(side * 0.085))
+                    Spacer(minLength: 0)
+                    // Apple asks for its name next to its weather.
+                    Text(verbatim: "\u{F8FF} Weather").font(.system(size: side * 0.062, weight: .semibold)).environment(\.layoutDirection, .leftToRight)
+                }
+                .lineLimit(1).minimumScaleFactor(0.5)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .padding(.horizontal, side * 0.09).padding(.vertical, side * 0.07)
+                .foregroundStyle(.white)
+                .background { Shade(bottom: true) }
+            }
+            .frame(width: box.size.width, height: box.size.height)
+        }
+        .accessibilityElement().accessibilityLabel([String(localized: "Weather"), degrees, words].compactMap(\.self).joined(separator: ", "))
+    }
+}
+
+/// Rain, snow or fog in front of the car.
+private struct Falling: View {
+    let sky: Forecast.Sky
+    var body: some View {
+        Canvas { context, size in
+            var seed: UInt64 = 21
+            // The same drops every time, so the picture stands still between two updates.
+            func random() -> CGFloat {
+                seed = (seed * 1_103_515_245 + 12345) & 0x7FFF_FFFF
+                return CGFloat(seed >> 8) / 8_388_608
+            }
+            let side = min(size.width, size.height)
+            switch sky {
+            case .rain, .storm:
+                context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Color(hex: 0x0E1A30).opacity(sky == .storm ? 0.4 : 0.26)))
+                for _ in 0..<(sky == .storm ? 120 : 85) {
+                    let x = random() * 1.15 * size.width, y = (random() * 1.1 - 0.1) * size.height, near = random()
+                    let length = side * (0.04 + near * 0.07)
+                    var drop = Path()
+                    drop.move(to: CGPoint(x: x, y: y))
+                    drop.addLine(to: CGPoint(x: x - length * 0.22, y: y + length))
+                    context.stroke(drop, with: .color(.white.opacity(0.2 + near * 0.35)), style: StrokeStyle(lineWidth: side * (0.003 + near * 0.004), lineCap: .round))
+                }
+            case .snow:
+                context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Color(hex: 0x8FA6C8).opacity(0.16)))
+                for _ in 0..<95 {
+                    let near = random(), radius = side * (0.004 + near * near * 0.014)
+                    let place = CGRect(x: random() * size.width - radius, y: random() * size.height - radius, width: radius * 2, height: radius * 2)
+                    context.fill(Path(ellipseIn: place), with: .color(.white.opacity(0.45 + near * 0.45)))
+                }
+            case .fog:
+                context.fill(Path(CGRect(origin: .zero, size: size)), with: .linearGradient(Gradient(colors: [Color(hex: 0x8E9BAE).opacity(0.35), Color(hex: 0xC9D2DE).opacity(0.55), Color(hex: 0x8E9BAE).opacity(0.2)]),
+                                                                                         startPoint: .zero, endPoint: CGPoint(x: 0, y: size.height)))
+            case .clear, .clouds: break
+            }
+        }
     }
 }
 
@@ -236,22 +370,6 @@ struct CountdownFace: View {
             }
         }
         .accessibilityElement().accessibilityLabel([text.big, text.small, title].joined(separator: " "))
-    }
-}
-
-struct NameFace: View {
-    let name: String
-    let glow: Glow
-    var body: some View {
-        Face(background: AnyShapeStyle(LinearGradient(colors: [Color(hex: glow.nameColors.0), Color(hex: glow.nameColors.1)],
-                                                     startPoint: .topLeading, endPoint: .bottomTrailing))) { side in
-            Text(name).font(.soraFixed(side * 0.3, .bold)).lineSpacing(-side * 0.04)
-                .lineLimit(2).minimumScaleFactor(0.35)
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(side * 0.1)
-        }
-        .accessibilityElement().accessibilityLabel("My car, \(name)")
     }
 }
 

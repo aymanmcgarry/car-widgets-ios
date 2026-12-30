@@ -20,7 +20,7 @@ func digits(_ number: Int, atLeast length: Int = 1, locale: Locale = .current) -
 }
 
 enum WidgetKindID: String, Codable, CaseIterable, Identifiable {
-    case photo, clock, dates, drive, parking, service, facts, name
+    case photo, clock, dates, weather, drive, parking, service
 
     var id: String { rawValue }
     var title: String {
@@ -30,12 +30,11 @@ enum WidgetKindID: String, Codable, CaseIterable, Identifiable {
         case .dates: localized("Dates")
         case .drive: localized("Drive")
         case .parking: localized("Parking")
-        case .service: localized("Service")
-        case .facts: localized("Car facts")
-        case .name: localized("Name")
+        case .service: localized("Car card")
+        case .weather: localized("Weather")
         }
     }
-    var needsPlus: Bool { self == .service || self == .facts || self == .name }
+    var needsPlus: Bool { self == .weather || self == .service }
 }
 
 enum ClockStyle: String, Codable, CaseIterable, Identifiable {
@@ -61,20 +60,58 @@ enum ClockStyle: String, Codable, CaseIterable, Identifiable {
 
 /// What is behind the car in a photo widget.
 enum Backdrop: String, Codable, CaseIterable, Identifiable {
-    case night, sky, aurora, rain, grid
+    case night, sky
+    // Photos of real places, and one showroom made in 3D (owner, December 29, 2026).
+    case track, desert, garage, showroom, coast, skyline, canyon, sunset, snow, rooftop, lastlap, autumn, golden, hangar, workshop
+    // One more in every monthly update, see Drop.
+    case aurora, rain, grid
 
     var id: String { rawValue }
-    /// Free scenes: the first one, and the sky that follows the clock (owner, December 24, 2026).
-    var needsPlus: Bool { self != .night && self != .sky }
+    /// Free scenes: the first one, the sky that follows the clock (owner, December 24, 2026) and three photos.
+    static let free: [Backdrop] = [.night, .sky, .track, .desert, .garage]
+    static let photos: [Backdrop] = [.track, .desert, .garage, .showroom, .coast, .skyline, .canyon, .sunset, .snow, .rooftop, .lastlap, .autumn, .golden, .hangar, .workshop]
+    var needsPlus: Bool { !Self.free.contains(self) }
+    var isPhoto: Bool { Self.photos.contains(self) }
+    /// Places with a road. A car seen from the side stands along it, a car seen from the front drives out of it, so there are two pictures.
+    var hasTwoViews: Bool { [.track, .desert, .garage, .coast, .canyon, .sunset, .snow, .lastlap, .autumn, .golden].contains(self) }
     var title: String {
         switch self {
         case .night: localized("Night glow")
         case .sky: localized("Live sky")
+        case .track: localized("Track day")
+        case .desert: localized("Dry lake")
+        case .garage: localized("White garage")
+        case .showroom: localized("Showroom")
+        case .coast: localized("Ocean drive")
+        case .skyline: localized("City lights")
+        case .canyon: localized("Canyon wall")
+        case .sunset: localized("Sunset coast")
+        case .snow: localized("Snow forest")
+        case .rooftop: localized("Rooftop at dusk")
+        case .lastlap: localized("Last lap")
+        case .autumn: localized("Autumn road")
+        case .golden: localized("Golden hour")
+        case .hangar: localized("Hangar")
+        case .workshop: localized("Workshop")
         case .aurora: localized("Northern lights")
         case .rain: localized("City rain")
         case .grid: localized("Neon grid")
         }
     }
+}
+
+/// How the car stands in someone's photo.
+enum CarView: String, Codable, CaseIterable, Identifiable {
+    case side, front
+
+    var id: String { rawValue }
+    /// Seen from the side a car is long and low. From the front, or at an angle, it is shorter and taller.
+    init(width: Double, height: Double) { self = width > height * 2.6 ? .side : .front }
+}
+
+/// What stands on the photo widget, next to the car.
+struct PhotoWords: Codable, Equatable {
+    var time = true, date = true, name = true
 }
 
 /// The time of day, for the scene whose sky follows the clock.
@@ -159,8 +196,8 @@ struct Setup: Codable, Equatable {
     static let maxPhotos = 20
     static let maxDates = 20
     /// Goes up when the saved file changes shape. Then `init(from:)` brings older files up to date.
-    /// 2: the next service and the facts about the car.
-    static let currentVersion = 2
+    /// 2: the next service and the facts about the car. 3: what stands on the photo.
+    static let currentVersion = 3
 
     var version = currentVersion
 
@@ -169,6 +206,7 @@ struct Setup: Codable, Equatable {
     var plusEnds: Date?
     var carName = ""
     var photos: [String] = []
+    var photoWords = PhotoWords()
     var glow = Glow.pink
     var widgetGlow: [String: Glow] = [:]
     var clockStyle = ClockStyle.ring
@@ -177,6 +215,8 @@ struct Setup: Codable, Equatable {
     var facts = CarFacts()
     /// The drive or the parking spot of this moment. Kept in a file of its own, because widgets change it too.
     var live = Live()
+    /// The last weather. Also in a file of its own, because the widget asks for it too.
+    var weather: Forecast?
 
     /// The setup as it counts at a moment. Plus with an end date stops by itself, also in a widget while the app is closed.
     func counted(at date: Date) -> Setup {
@@ -196,10 +236,9 @@ struct Setup: Codable, Equatable {
         guard hasPlus else { return glow }
         if let own = widgetGlow[kind.rawValue] { return own }
         switch kind {
-        case .dates, .facts: return .sky
+        case .dates, .weather: return .sky
         case .drive: return .mint
         case .parking, .service: return .orange
-        case .name: return .violet
         case .photo, .clock: return glow
         }
     }
@@ -213,9 +252,8 @@ struct Setup: Codable, Equatable {
     func isUnset(_ kind: WidgetKindID) -> Bool {
         switch kind {
         case .dates: shownDates.isEmpty
-        case .service: service == nil
-        case .facts: facts.isEmpty
-        case .name: carName.isEmpty
+        case .weather: weather == nil
+        case .service: service == nil && facts.isEmpty
         case .photo, .clock, .drive, .parking: false
         }
     }
@@ -249,7 +287,7 @@ struct Setup: Codable, Equatable {
 
 extension Setup {
     private enum CodingKeys: String, CodingKey {
-        case version, hasPlus, plusEnds, carName, photos, glow, widgetGlow, clockStyle, dates, service, facts
+        case version, hasPlus, plusEnds, carName, photos, photoWords, glow, widgetGlow, clockStyle, dates, service, facts
     }
 
     /// Reads each part by itself, so one damaged or missing part never costs the person the rest.
@@ -257,11 +295,12 @@ extension Setup {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         func read<Value: Decodable>(_ key: CodingKeys) -> Value? { try? values.decodeIfPresent(Value.self, forKey: key) }
         self.init()
-        // Version 1 had no service and no facts. They start empty.
+        // Version 1 had no service and no facts. They start empty. Before version 3 nothing stood on the photo, now all of it starts on.
         hasPlus = read(.hasPlus) ?? hasPlus
         plusEnds = read(.plusEnds)
         carName = read(.carName) ?? carName
         photos = read(.photos) ?? photos
+        photoWords = read(.photoWords) ?? photoWords
         glow = read(.glow) ?? glow
         widgetGlow = read(.widgetGlow) ?? widgetGlow
         clockStyle = read(.clockStyle) ?? clockStyle
@@ -305,6 +344,63 @@ struct CarFacts: Codable, Equatable {
             (localized("Front"), front), (localized("Rear"), rear), (localized("Fuel"), fuel), (localized("Height"), height),
         ]
         return all.filter { !$0.value.isEmpty }
+    }
+}
+
+/// The weather for the next hours, as Apple Weather gave it.
+struct Forecast: Codable, Equatable {
+    enum Sky: String, Codable, CaseIterable {
+        case clear, clouds, fog, rain, snow, storm
+
+        var isWet: Bool { self == .rain || self == .snow || self == .storm }
+        var title: String {
+            switch self {
+            case .clear: localized("Clear")
+            case .clouds: localized("Cloudy")
+            case .fog: localized("Fog")
+            case .rain: localized("Rain")
+            case .snow: localized("Snow")
+            case .storm: localized("Storm")
+            }
+        }
+    }
+    struct Hour: Codable, Equatable {
+        var start: Date
+        var celsius: Double
+        var sky: Sky
+    }
+
+    /// Apple is asked again after this. The free number of questions is shared by everyone who uses the app.
+    static let fresh: TimeInterval = 3 * 3600
+    /// A drive to other weather is worth asking sooner.
+    static let far = 40_000.0, soonest: TimeInterval = 3600
+
+    var checked: Date
+    var latitude = 0.0, longitude = 0.0
+    var hours: [Hour]
+
+    /// Nil once the known hours are over. Old weather is never shown as if it were new.
+    func hour(at now: Date) -> Hour? {
+        hours.last { $0.start <= now }.flatMap { now.timeIntervalSince($0.start) < 3600 ? $0 : nil }
+    }
+
+    /// What it is now and when that changes: “Snow until 11 AM”, “Rain at 3 PM”, “Clear”.
+    func words(at now: Date, locale: Locale = .current, zone: TimeZone = .current) -> String? {
+        guard let current = hour(at: now) else { return nil }
+        var style = Date.FormatStyle.dateTime.hour().locale(locale)
+        style.timeZone = zone
+        let coming = hours.filter { $0.start > now && $0.start.timeIntervalSince(now) <= 12 * 3600 }
+        if current.sky.isWet {
+            guard let dry = coming.first(where: { $0.sky != current.sky }) else { return current.sky.title }
+            return String(format: localized("%@ until %@"), current.sky.title, dry.start.formatted(style))
+        }
+        guard let wet = coming.first(where: \.sky.isWet) else { return current.sky.title }
+        return String(format: localized("%@ at %@"), wet.sky.title, wet.start.formatted(style))
+    }
+
+    func isOld(at now: Date, metersAway: Double) -> Bool {
+        let age = now.timeIntervalSince(checked)
+        return age < 0 || age >= Self.fresh || (metersAway > Self.far && age >= Self.soonest)
     }
 }
 
@@ -533,7 +629,7 @@ enum Glow: String, Codable, CaseIterable, Identifiable {
         case .white: 0xA9B2D8
         }
     }
-    /// The two colors behind the name, dark enough for white letters.
+    /// The two colors of the band on the car card, dark enough for white letters.
     var nameColors: (UInt32, UInt32) {
         switch self {
         case .pink: (0xF02C8C, 0xE0452B)
@@ -566,13 +662,20 @@ extension WidgetKindID {
             return (dates, dates.last)
         case .photo:
             guard !setup.shownPhotos.isEmpty else { return ([now], nil) }
+            if setup.photoWords.time {
+                // Photos take turns and skies change on the hour, so every minute covers those too. An hour at a time, because each step holds a picture.
+                let minute = calendar.dateInterval(of: .minute, for: now)?.start ?? now
+                let dates = [now] + (1...60).map { minute.addingTimeInterval(Double($0) * 60) }
+                return (dates, dates.last)
+            }
+            let midnight = setup.photoWords.date ? calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)) : nil
             // A sky that follows the clock changes a few times a day.
             let skies = DayPart.changes(after: now, calendar: calendar)
-            guard setup.shownPhotos.count > 1 else { return ([now] + skies, skies.last) }
+            guard setup.shownPhotos.count > 1 else { return ([now] + Set(skies + [midnight].compactMap(\.self)).sorted(), skies.last) }
             // Same hour steps as Setup.photo(at:).
             let hour = (now.timeIntervalSinceReferenceDate / 3600).rounded(.down)
             let turns = (1...6).map { Date(timeIntervalSinceReferenceDate: (hour + Double($0)) * 3600) }
-            let dates = [now] + Set(turns + skies.filter { $0 < turns[5] }).sorted()
+            let dates = [now] + Set(turns + (skies + [midnight].compactMap(\.self)).filter { $0 < turns[5] }).sorted()
             return (dates, dates.last)
         case .dates:
             guard !setup.shownDates.isEmpty else { return ([now], nil) }
@@ -588,7 +691,13 @@ extension WidgetKindID {
             guard ends > now else { return ([now, forgotten], forgotten) }
             let dates = setup.live.minutes(from: now, start: ends.addingTimeInterval(-24 * 3600 * 7), until: ends)
             return (dates, dates.last)
-        case .service, .facts, .name:
+        case .weather:
+            // The next hours are known, so the widget goes on by itself when the phone has no connection.
+            // One step more than there are hours, so old weather goes away.
+            let known = setup.weather?.hours.map(\.start) ?? []
+            let steps = (known + known.suffix(1).map { $0.addingTimeInterval(3600) }).filter { $0 > now }
+            return ([now] + steps.prefix(7), now.addingTimeInterval(3600))
+        case .service:
             return ([now], nil)
         }
     }

@@ -129,7 +129,8 @@ struct PrivacyView: View {
             VStack(alignment: .leading, spacing: 18) {
                 Heading(text: "Privacy")
                 part("Your photos stay on your phone", "The app only sees the photos you pick. Cutting out your car happens on your iPhone, and nothing is uploaded.")
-                part("What you type stays on your phone", "Your dates, drives, parking spot, service and car facts are saved only on your iPhone. The app never asks for your location.")
+                part("What you type stays on your phone", "Your dates, drives, parking spot and car card are saved only on your iPhone.")
+                part("Your location is only for the weather", "The app asks for it only when you tap Show my weather. Your rough location goes to Apple Weather, which does not know who you are. We never see it.")
                 part("We collect nothing", "There is no account, no ads and no tracking. We do not know who you are or how you use the app.")
                 part("Apple handles payments", "If you buy Plus, Apple takes the payment. We never see your card or your name.")
                 part("Deleting", "Use Delete everything I made in Settings, or delete the app, and it is all gone.")

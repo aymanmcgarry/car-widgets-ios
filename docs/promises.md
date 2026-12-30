@@ -19,6 +19,12 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | The preview is what the widget shows | Both use the same drawing code: `FaceTests.testEveryWidgetPaintsItsOwnBackground`, `WidgetTests.testHomeScreenWidgets` |
 | Widgets keep their picture in the car, where Apple removes the background | `FaceTests.testEveryWidgetPaintsItsOwnBackground`. Phone: the car |
 | Widgets stay readable in the Clear and Tinted looks | `FaceTests.testClearAndTintedLooksStayReadable`, `WidgetTests.testHomeScreenWidgets` |
+| The photo shows the time, the date and the car's name, each as the person chooses. They can be read on a bright photo too | `RulesTests.testTheTimeAndDateOnThePhotoStayRight`, `FaceTests.testWordsAndWeatherOnThePhoto`, `TourTests.testWordsSurviveClosingTheApp`. Phone: over a day |
+| 15 photos of places to put the car in. “From the side” and “From the front” choose the road that fits | `FaceTests.testEveryPlaceHasItsPictures`, `RulesTests.testTheRoadFitsTheWayTheCarStands`, `TourTests.testFittingACarThatWasCutOut` |
+| “Your car in the weather outside: how warm it is and what changes next. When it rains or snows, it does so on your widget too.” | `RulesTests.testTheWeatherSaysWhatChangesNext`, `FaceTests.testWordsAndWeatherOnThePhoto`, `TourTests.testWeather`. Phone: real weather, because Apple gives none to a simulator |
+| Old weather is never shown as new: “No weather right now” | `RulesTests.testOldWeatherIsNeverShown` |
+| “It is checked again every 3 hours.” | `RulesTests.testAppleIsAskedOnlyNowAndThen`, `SavingTests.testTheWeatherIsKeptAndDeleted` |
+| “The app asks for it only when you tap Show my weather.” Saying no leaves the rest working | `TourTests.testWeather`, `SavingTests.testTheAppAsksForTwoThingsOnly` |
 | Tapping a widget opens the app | `WidgetTests.testHomeScreenWidgets` |
 | Arabic, once the languages are switched on: every screen reads from the right and no English is left | `ArabicTests.testEveryScreenIsArabicAndMirrored`, on a Mac with `scripts/simulator.sh arabic`. Version 1 has no Arabic: `check_release.sh` |
 | Numbers are written the way the person writes them | `RulesTests.testNumbersFollowThePlace` |
@@ -32,7 +38,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | “A stop of less than 10 minutes counts as the same drive.” Parking ends it | `RulesTests.testAShortStopIsPartOfTheSameDrive`, `RoadTests.testTheButtonsOnTheWidgetsChangeWhatTheAppShows` |
 | Parking: the spot and the minutes left. “The widget counts down. There is no alarm. Starting a drive clears it.” | `RulesTests.testTheMeterCountsDown`, `RoadTests.testTheButtonsOnTheWidgetsChangeWhatTheAppShows`, `TourTests.testADriveAndAParkedCar` |
 | A tap on a widget and a change in the app never undo each other | `RoadTests.testATapOnAWidgetIsNotLostInTheApp` |
-| Service: the mileage and the day of the next one. Car facts: tire pressure, fuel and height, only what was filled in | `RulesTests.testServiceAndFactsShowWhatWasTyped`, `TourTests.testServiceAndCarFacts` |
+| Car card: the mileage and the day of the next service, tire pressure, fuel and height, only what was filled in | `RulesTests.testServiceAndFactsShowWhatWasTyped`, `TourTests.testServiceAndCarFacts` |
 | Plus widgets can be tried before anything is typed, and filled in after paying | `TourTests.testNothingHasToBeTypedBeforePlus`, `RoadTests.testBuyingPlusForAnEmptyWidgetOpensIt`, `RoadTests.testTheServicePreviewKeepsTheExample` |
 | Any name or title fits in its widget | `FaceTests.testOddWordsStayInside` |
 | The four car steps and four phone steps are right | `TourTests.testEveryScreen` shows them. Phone: follow them |
@@ -41,23 +47,23 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | Promise | Proof |
 |---|---|
 | Free: 1 photo, changed as often as they like | `SavingTests.testFreeReplacesThePhotoAndPlusKeepsTwenty` |
-| Free: Night glow and Live sky. The other scenes need Plus | `RulesTests.testTheListOfNewThingsIsWhatIsInTheApp` |
+| Free: 5 scenes, the ones without a lock: Night glow, Live sky, Track day, Dry lake and White garage. Plus: all 20 | `RulesTests.testTheListOfNewThingsIsWhatIsInTheApp` |
 | Free: the Ring clock and 6 colors, one for all widgets | `RulesTests.testFreeKeepsOnePhotoRingAndOneColor` |
 | Free: 1 date. Plus: “All 20 dates added” | `RulesTests.testOneDateIsFreeAndPlusKeepsTwenty` |
 | Plus: “Add more and they take turns, one an hour.” | `RulesTests.testPhotosTakeTurnsAndMatchTheWidgetUpdates` |
 | Plus: 20 photos, then “All 20 photos added” | `SavingTests.testFreeReplacesThePhotoAndPlusKeepsTwenty`, `TourTests.testPlusWithTwentyPhotos` |
-| Plus: 7 more clock styles, all 8 widgets, a color for each. Free has 5 widgets | `RulesTests.testFreeKeepsOnePhotoRingAndOneColor`, `TourTests.testPlusWithTwentyPhotos` |
+| Plus: 7 more clock styles, all 7 widgets, a color for each. Free has 5 widgets | `RulesTests.testFreeKeepsOnePhotoRingAndOneColor`, `TourTests.testPlusWithTwentyPhotos` |
 | “Try it as long as you like. Plus lets you add it to your car or phone.” | `TourTests.testEveryScreen` |
 | “Plus gets a new scene for your car and a new clock style every month, in an app update.” | `FaceTests.testEveryScene`. The next ones are drawn in `Later/`; `check_promises.py` warns when fewer than two are ready |
 | “New in this version” and “Already here” show exactly what is in the app. Nothing is announced or locked by date | `RulesTests.testTheListOfNewThingsIsWhatIsInTheApp`, `TourTests.testEveryScreen` |
-| The prices come from Apple: $4.99 a month or $19.99 a year, with no trial | `PurchaseTests.testPrices`, `TourTests.testBuyingPlusFromTheName` |
+| The prices come from Apple: $4.99 a month or $19.99 a year, with no trial | `PurchaseTests.testPrices`, `TourTests.testBuyingPlusFromTheCarCard` |
 | The yearly plan gives the same Plus for a year. Going from the month to the year keeps Plus on | `PurchaseTests.testTheYearlyPlanTurnsPlusOnForAYear`, `PurchaseTests.testSwitchingFromTheMonthToTheYearKeepsPlusOn` |
 | “Renews every month until you cancel.”, “Renews every year until you cancel.” | `PurchaseTests.testRenewingKeepsPlusOn`, `PurchaseTests.testCanceledPlusStaysUntilThePaidMonthEnds` |
-| “Manage plan” opens Apple's own page to cancel | `TourTests.testBuyingPlusFromTheName` shows it. Phone: cancel there |
+| “Manage plan” opens Apple's own page to cancel | `TourTests.testBuyingPlusFromTheCarCard` shows it. Phone: cancel there |
 | After canceling, Plus stays until the paid month ends | `PurchaseTests.testCanceledPlusStaysUntilThePaidMonthEnds`, `RulesTests.testPlusFollowsWhatAppleSays` |
 | “Apple could not charge your card. Update it in your Apple Account to keep Plus.” | `PurchaseTests.testAFailedCardGetsTheExtraDaysAndThenEnds`, `PurchaseTests.testAFailedCardWithoutExtraDaysEndsPlus` |
 | When Plus ends, widgets go back to the free look by themselves and nothing is deleted | `RulesTests.testWidgetsGoBackToFreeWhenPlusEnds`. Phone: with the app closed |
-| Paying unlocks at once and leads back to the widget they wanted | `TourTests.testBuyingPlusFromTheName` |
+| Paying unlocks at once and leads back to the widget they wanted | `TourTests.testBuyingPlusFromTheCarCard` |
 | Two quick taps pay once | `PurchaseTests.testTwoQuickTapsPayOnce` |
 | Canceling changes nothing and says nothing | `PurchaseTests.testCancelingChangesNothing` |
 | “The purchase did not go through. Please try again.” | `PurchaseTests.testAFailedPaymentCanBeTriedAgain` |
@@ -74,7 +80,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | Promise | Proof |
 |---|---|
 | “No account, no ads, no tracking. Everything is saved on this phone.” | `check_promises.py`: no internet code, no outside packages, privacy file matches |
-| “The app only sees the photos you pick. Cutting out your car happens on your iPhone, and nothing is uploaded.” | `SavingTests.testTheOnlyPermissionIsSavingAPicture`, `check_promises.py` |
+| “The app only sees the photos you pick. Cutting out your car happens on your iPhone, and nothing is uploaded.” | `SavingTests.testTheAppAsksForTwoThingsOnly`, `check_promises.py` |
 | “Use Delete everything I made in Settings, or delete the app, and it is all gone.” | `SavingTests.testDeletingEverythingRemovesTheFilesAndKeepsPlus`, `TourTests.testDeletingEverythingAsksFirst`. Phone: P21 |
 | “Save my pictures” is free, also after Plus ends | `SavingTests.testEveryPictureCanBeSavedWithoutPlus`, `TourTests.testEveryScreen`. Phone: save one to Photos |
 | “Save what I typed” gives everything typed as plain text, free, also after Plus ends | `SavingTests.testDatesAndNameCanBeSavedWithoutPlus`, `TourTests.testEveryScreen` |
@@ -90,7 +96,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 |---|---|
 | Everything comes back after closing the app, also words not saved yet | `SavingTests.testEverythingComesBack`, `TourTests.testWordsSurviveClosingTheApp`, `TourTests.testATypedDateSurvivesClosingTheApp` |
 | A damaged file never costs the photos or the rest | `RulesTests.testOneDamagedPartDoesNotCostTheRest`, `SavingTests.testAHalfWrittenFileKeepsThePhotos` |
-| Later versions open what version 1.0 saved. The file says which version it is | `RulesTests.testVersionOneFileOpens`, `RulesTests.testVersionTwoFileOpens`, `SavingTests.testLooksFromVersionOneOpen` |
+| Later versions open what version 1.0 saved. The file says which version it is | `RulesTests.testVersionOneFileOpens`, `RulesTests.testVersionTwoFileOpens`, `RulesTests.testVersionThreeFileOpens`, `SavingTests.testLooksFromVersionOneOpen` |
 | Every screen has a way back, and random tapping never breaks it | `TourTests.testEveryScreen`, `TourTests.testGoingBackQuickly`, `TourTests.testATapAtTheTopScrollsUp`, `RandomTapTests.testFiveMinutes` |
 | Apple's rating question comes once, after the third thing they finish. Never next to Plus or during a task | `SavingTests.testTheRatingQuestionComesOnceAfterTheThirdThingTheyFinish` |
 | Usable with the largest text and with VoiceOver | `TourTests.testEveryScreenWithTheLargestText`, `AuditTests.testEveryScreen`, `AuditTests.testFirstOpenAndNoPhoto`, `AuditTests.testFitAndPlus`. Phone: P11, P12 |
@@ -102,7 +108,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | No internet | `TourTests.testNoStore` | Everything works except buying. “The App Store could not be reached.” |
 | A phone call or another app | `TourTests.testFittingACarThatWasCutOut` | The same screen, with their changes |
 | iPhone closes the app halfway | `TourTests.testWordsSurviveClosingTheApp`, `TourTests.testATypedDateSurvivesClosingTheApp` | Typed words are kept. A photo not yet confirmed has to be picked again |
-| Photo saving is refused | `SavingTests.testTheOnlyPermissionIsSavingAPicture`. Phone: refuse it | iPhone says so. The picture stays in the app. Nothing else needs a permission |
+| Photo saving is refused | `SavingTests.testTheAppAsksForTwoThingsOnly`. Phone: refuse it | iPhone says so. The picture stays in the app. Nothing else needs a permission |
 | The phone is full | `SavingTests.testAFullPhoneSaysSoAndKeepsWhatWasThere` | “Your last change could not be saved. Free up some space and try again.” What was there stays |
 | The card fails | `RulesTests.testPlusFollowsWhatAppleSays`, `TourTests.testAFailedCardWithoutExtraDaysTurnsPlusOff`, `TourTests.testAFailedCardKeepsPlusDuringTheExtraDays` | Plus stays on during Apple's extra days, then stops |
 | Paying again after Plus ended | `TourTests.testPayingAgainAfterPlusEnded` | Plus is on again |

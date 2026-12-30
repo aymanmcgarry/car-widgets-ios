@@ -22,7 +22,7 @@ struct PlusView: View {
             VStack(alignment: .leading, spacing: 0) {
                 Color.clear.frame(height: isShort ? 150 : 216)
                     .overlay(alignment: .leading) {
-                        CarScreen(setup: preview, kinds: [.photo, .clock, .service, .name], height: isShort ? 128 : 190).padding(.leading, isShort ? 76 : 20)
+                        CarScreen(setup: preview, kinds: [.photo, .clock, .weather, .service], height: isShort ? 128 : 190).padding(.leading, isShort ? 76 : 20)
                     }
                     .clipped()
                     .background { NightGlow().padding(.top, -140).ignoresSafeArea(.container, edges: .horizontal) }

@@ -7,11 +7,10 @@ struct CarglanceWidgets: WidgetBundle {
         PhotoWidget()
         ClockWidget()
         DatesWidget()
+        WeatherWidget()
         DriveWidget()
         ParkingWidget()
         ServiceWidget()
-        FactsWidget()
-        NameWidget()
     }
 }
 
@@ -34,10 +33,16 @@ struct FaceProvider: TimelineProvider {
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<FaceEntry>) -> Void) {
-        let setup = Store.load().counted(at: .now)
-        let (dates, next) = kind.updates(from: .now, setup: setup)
-        let policy: TimelineReloadPolicy = if let next { .after(next) } else { .never }
-        completion(Timeline(entries: dates.map { FaceEntry(date: $0, setup: setup) }, policy: policy))
+        Task {
+            if kind == .weather, Store.load().counted(at: .now).hasPlus, Store.loadWeather() != nil {
+                // Without a new answer the last hours it gave still count.
+                _ = await WeatherCheck.refresh(at: WeatherCheck.placeForWidget())
+            }
+            let setup = Store.load().counted(at: .now)
+            let (dates, next) = kind.updates(from: .now, setup: setup)
+            let policy: TimelineReloadPolicy = if let next { .after(next) } else { .never }
+            completion(Timeline(entries: dates.map { FaceEntry(date: $0, setup: setup) }, policy: policy))
+        }
     }
 }
 
@@ -70,7 +75,7 @@ private func faceConfiguration(_ kind: WidgetKindID, _ about: LocalizedStringRes
 }
 
 struct PhotoWidget: Widget {
-    var body: some WidgetConfiguration { faceConfiguration(.photo, "Your car, full widget.") }
+    var body: some WidgetConfiguration { faceConfiguration(.photo, "Your car, with the time, the date and its name.") }
 }
 struct ClockWidget: Widget {
     var body: some WidgetConfiguration { faceConfiguration(.clock, "A clock in your glow color.") }
@@ -85,11 +90,8 @@ struct ParkingWidget: Widget {
     var body: some WidgetConfiguration { faceConfiguration(.parking, "Where you parked and the time left on the meter.") }
 }
 struct ServiceWidget: Widget {
-    var body: some WidgetConfiguration { faceConfiguration(.service, "The mileage of your next service.") }
+    var body: some WidgetConfiguration { faceConfiguration(.service, "Your next service, tire pressure, fuel and height.") }
 }
-struct FactsWidget: Widget {
-    var body: some WidgetConfiguration { faceConfiguration(.facts, "Tire pressure, fuel and height of your car.") }
-}
-struct NameWidget: Widget {
-    var body: some WidgetConfiguration { faceConfiguration(.name, "Your car’s name.") }
+struct WeatherWidget: Widget {
+    var body: some WidgetConfiguration { faceConfiguration(.weather, "Your car in the weather outside.") }
 }

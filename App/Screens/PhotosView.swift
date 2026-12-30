@@ -11,6 +11,8 @@ struct PhotosView: View {
         Page(title: String(localized: "Photo")) {
             if setup.hasPlus {
                 VStack(alignment: .leading, spacing: 18) {
+                    WidgetTile(kind: .photo, setup: setup, side: 200).frame(maxWidth: .infinity)
+                    words
                     Text(setup.photos.count > 1 ? "Your photos take turns, one an hour." : "Add more and they take turns, one an hour.")
                         .font(.sora(17)).foregroundStyle(Color.soft)
                     Text("Tap a photo to change its scene or fit.").font(.sora(15)).foregroundStyle(Color.soft)
@@ -26,6 +28,7 @@ struct PhotosView: View {
                     if let photo = setup.shownPhotos.first {
                         Button("Change the scene or fit") { Task { await model.change(photo) } }.buttonStyle(QuietButton())
                     }
+                    words
                     Button { model.openPlus(for: .photo) } label: {
                         HStack(spacing: 12) {
                             VStack(alignment: .leading, spacing: 3) {
@@ -56,6 +59,23 @@ struct PhotosView: View {
         } message: {
             Text("The one in your photo library stays.")
         }
+    }
+
+    /// The way to the page with the time, the date and the name.
+    private var words: some View {
+        Button { model.path.append(.edit(.photo)) } label: {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Time, date and name").font(.sora(17, .semibold))
+                    Text("Choose what stands on your photo").font(.sora(15)).foregroundStyle(Color.soft)
+                }
+                Spacer()
+                Image(systemName: "chevron.forward").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.soft)
+            }
+            .multilineTextAlignment(.leading).padding(18)
+            .background(Color.card, in: .rect(cornerRadius: 22)).contentShape(.rect)
+        }
+        .buttonStyle(.plain)
     }
 
     private func photo(_ name: String) -> some View {

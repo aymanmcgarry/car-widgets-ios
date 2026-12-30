@@ -1,1 +1,1 @@
-ios26-lowest: the lowest iOS is now 26.2, because older ones can no longer be tested
+ios26-places: photo scenes, words on the photo, weather and the car card

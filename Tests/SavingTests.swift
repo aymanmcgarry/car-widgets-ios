@@ -1,3 +1,4 @@
+import CoreLocation
 import XCTest
 @testable import Carglance
 
@@ -17,6 +18,7 @@ final class SavingTests: XCTestCase {
         where ["jpg", "png"].contains(file.pathExtension) || file.lastPathComponent.hasPrefix("look-") { try? FileManager.default.removeItem(at: file) }
         Store.save(Setup())
         Store.save(Live())
+        Store.save(nil as Forecast?)
     }
     private func add(_ model: AppModel) async {
         let saved = await model.addPhoto(draft, look: PhotoLook(scene: nil, glow: .sky))
@@ -24,7 +26,7 @@ final class SavingTests: XCTestCase {
     }
 
     func testEverythingComesBack() {
-        var setup = Setup(hasPlus: true, carName: "Midnight", photos: ["a"], glow: .mint, widgetGlow: ["name": .sky], clockStyle: .bar)
+        var setup = Setup(hasPlus: true, carName: "Midnight", photos: ["a"], photoWords: PhotoWords(time: false), glow: .mint, widgetGlow: ["clock": .sky], clockStyle: .bar)
         setup.dates = [CarDate(title: "Registration", day: Day(.now), repeats: .year)]
         setup.service = ServiceNote(title: "Tires", mileage: 62_500, day: Day(year: 2027, month: 3, day: 5))
         setup.facts = CarFacts(front: "35 psi", fuel: "Diesel")
@@ -229,10 +231,40 @@ final class SavingTests: XCTestCase {
         XCTAssertEqual(left, [])
     }
 
-    /// Only for putting a finished picture in the photo library, when the person chooses that.
-    func testTheOnlyPermissionIsSavingAPicture() throws {
+    /// Apple's answer is kept with a rough place, asked for again only when it is old, and gone when the person deletes everything.
+    func testTheWeatherIsKeptAndDeleted() async throws {
+        let ask = WeatherCheck.ask
+        defer { WeatherCheck.ask = ask }
+        let now = Date.now, home = CLLocation(latitude: 41.87654321, longitude: -87.62345678)
+        var asked = 0
+        WeatherCheck.ask = { _ in asked += 1; return [Forecast.Hour(start: now, celsius: -2, sky: .snow)] }
+        let model = AppModel()
+        XCTAssertTrue(model.setup.isUnset(.weather))
+        await model.refreshWeather(at: nil)
+        XCTAssertEqual(asked, 0, "Nobody knows where yet")
+        XCTAssertTrue(model.weatherFailed)
+        await model.refreshWeather(at: home)
+        XCTAssertFalse(model.weatherFailed)
+        XCTAssertEqual(model.setup.weather?.hours.first?.sky, .snow)
+        XCTAssertEqual(model.setup.weather?.latitude, 41.88, "About a kilometer, not the front door")
+        XCTAssertTrue(model.hasMadeSomething)
+        await model.refreshWeather(at: home)
+        XCTAssertEqual(asked, 1, "Still fresh")
+        WeatherCheck.ask = { _ in throw URLError(.notConnectedToInternet) }
+        let later = await WeatherCheck.refresh(at: nil, now: now.addingTimeInterval(4 * 3600))
+        XCTAssertFalse(later)
+        XCTAssertEqual(Store.load().weather?.hours.first?.sky, .snow, "The last answer stays")
+        model.deleteEverything()
+        XCTAssertNil(model.setup.weather)
+        XCTAssertNil(Store.loadWeather())
+        XCTAssertFalse(model.hasMadeSomething)
+    }
+
+    /// Putting a finished picture in the photo library, and a rough place for the weather. Both only after a tap.
+    func testTheAppAsksForTwoThingsOnly() throws {
         let info = try XCTUnwrap(Bundle.main.infoDictionary)
-        XCTAssertEqual(info.keys.filter { $0.hasSuffix("UsageDescription") }, ["NSPhotoLibraryAddUsageDescription"])
+        XCTAssertEqual(info.keys.filter { $0.hasSuffix("UsageDescription") }.sorted(), ["NSLocationWhenInUseUsageDescription", "NSPhotoLibraryAddUsageDescription"])
+        XCTAssertEqual(info["NSLocationDefaultAccuracyReduced"] as? Bool, true)
         XCTAssertEqual(Bundle.main.bundleIdentifier, "com.carglance.app")
     }
 }

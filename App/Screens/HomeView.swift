@@ -96,7 +96,7 @@ struct HomeView: View {
 
     /// Locked widgets still show what they would look like.
     @ViewBuilder private func tile(_ kind: WidgetKindID) -> some View {
-        if !kind.needsPlus || setup.hasPlus, kind != .name, setup.isUnset(kind) {
+        if !kind.needsPlus || setup.hasPlus, setup.isUnset(kind) {
             // An example here would look like a real deadline or a real mileage.
             Face { side in Image(systemName: "plus").font(.system(size: side * 0.2, weight: .semibold)) }
                 .frame(width: 78, height: 78).clipShape(.rect(cornerRadius: 17.5, style: .continuous)).accessibilityHidden(true)
@@ -115,7 +115,7 @@ struct HomeView: View {
         switch kind {
         case .photo:
             if !hasPhoto { return String(localized: "Add your car") }
-            return setup.shownPhotos.count > 1 ? String(localized: "\(setup.shownPhotos.count) photos taking turns") : String(localized: "Your car, full widget")
+            return setup.shownPhotos.count > 1 ? String(localized: "\(setup.shownPhotos.count) photos taking turns") : String(localized: "With the time, date and name")
         case .clock: return setup.shownClockStyle == .ring ? String(localized: "Fills through the day") : String(localized: "\(setup.shownClockStyle.title) style")
         case .dates: return setup.nextDate(at: .now)?.title ?? String(localized: "Add a date")
         case .drive:
@@ -126,10 +126,11 @@ struct HomeView: View {
             guard let ends = setup.live.meter(at: .now) else { return String(localized: "Your spot and the meter") }
             return String(localized: "Until \(ends.formatted(date: .omitted, time: .shortened))")
         case .service:
-            guard let note = setup.service, !setup.isLocked(kind) else { return String(localized: "When your next one is due") }
+            guard let note = setup.service, !setup.isLocked(kind) else { return String(localized: "Next service, tires, fuel and height") }
             return note.title.isEmpty ? String(localized: "Oil change") : note.title
-        case .facts: return String(localized: "Tire pressure, fuel and height")
-        case .name: return setup.carName.isEmpty ? String(localized: "Name your car") : setup.carName
+        case .weather:
+            guard !setup.isLocked(kind), let words = setup.weather?.words(at: .now) else { return String(localized: "Your car in the rain or the sun") }
+            return words
         }
     }
 

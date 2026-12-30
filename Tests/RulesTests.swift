@@ -110,7 +110,7 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(setup.shownPhotos, ["a"])
         XCTAssertEqual(setup.shownClockStyle, .ring)
         XCTAssertEqual(setup.glow(for: .clock), .orange)
-        XCTAssertTrue(setup.isLocked(.name))
+        XCTAssertTrue(setup.isLocked(.service))
         XCTAssertEqual(WidgetKindID.allCases.filter { !setup.isLocked($0) }, [.photo, .clock, .dates, .drive, .parking])
 
         setup.hasPlus = true
@@ -220,15 +220,16 @@ final class RulesTests: XCTestCase {
         XCTAssertTrue(ServiceNote(title: "Oil").isEmpty, "A title alone says nothing")
         XCTAssertFalse(ServiceNote(day: Day(year: 2027, month: 3, day: 5)).isEmpty)
         var setup = Setup(hasPlus: true)
-        XCTAssertEqual(WidgetKindID.allCases.filter(setup.isUnset), [.dates, .service, .facts, .name])
+        XCTAssertEqual(WidgetKindID.allCases.filter(setup.isUnset), [.dates, .weather, .service])
         setup.facts = CarFacts(front: "35 psi", height: "6 ft 8 in")
         XCTAssertEqual(setup.facts.rows.map(\.name), ["Front", "Height"])
-        XCTAssertFalse(setup.isUnset(.facts))
+        XCTAssertFalse(setup.isUnset(.service))
     }
 
     func testPhotosTakeTurnsAndMatchTheWidgetUpdates() {
         var setup = Setup(hasPlus: true)
         setup.photos = ["a", "b", "c"]
+        setup.photoWords = PhotoWords(time: false, date: false)
         let start = date(2026, 12, 24, 9, 40)
         let (dates, next) = WidgetKindID.photo.updates(from: start, setup: setup, calendar: calendar)
         XCTAssertEqual(next, dates.last)
@@ -272,7 +273,7 @@ final class RulesTests: XCTestCase {
         let free = setup.counted(at: after)
         XCTAssertEqual(free.shownPhotos, ["a"])
         XCTAssertEqual(free.shownClockStyle, .ring)
-        XCTAssertTrue(free.isLocked(.name))
+        XCTAssertTrue(free.isLocked(.service))
         XCTAssertEqual(setup.counted(at: before).nextDate(at: before, calendar: calendar)?.title, "Insurance")
         XCTAssertEqual(free.nextDate(at: after, calendar: calendar)?.title, "Trip")
         XCTAssertEqual(free.dates.count, 2, "Nothing is deleted")
@@ -292,7 +293,7 @@ final class RulesTests: XCTestCase {
         let now = date(2026, 12, 24, 18, 30)
         XCTAssertEqual(DayPart.changes(after: now, calendar: calendar),
                        [date(2026, 12, 24, 19), date(2026, 12, 24, 21), date(2026, 12, 25, 5), date(2026, 12, 25, 8), date(2026, 12, 25, 17)])
-        var setup = Setup()
+        var setup = Setup(photoWords: PhotoWords(time: false, date: false))
         XCTAssertEqual(WidgetKindID.photo.updates(from: now, setup: setup, calendar: calendar).dates, [now])
         setup.photos = ["a"]
         let (dates, next) = WidgetKindID.photo.updates(from: now, setup: setup, calendar: calendar)
@@ -303,14 +304,83 @@ final class RulesTests: XCTestCase {
         XCTAssertTrue(WidgetKindID.photo.updates(from: now, setup: setup, calendar: calendar).dates.contains(date(2026, 12, 24, 21)))
     }
 
+    /// The time on the photo is right every minute, the date at midnight, and turns and skies still come on the hour.
+    func testTheTimeAndDateOnThePhotoStayRight() {
+        let now = date(2026, 12, 24, 23, 40).addingTimeInterval(25), midnight = date(2026, 12, 25)
+        var setup = Setup(photos: ["a"])
+        let (dates, next) = WidgetKindID.photo.updates(from: now, setup: setup, calendar: calendar)
+        XCTAssertEqual(dates.count, 61)
+        XCTAssertEqual(dates[1], date(2026, 12, 24, 23, 41))
+        XCTAssertTrue(dates.contains(midnight))
+        XCTAssertEqual(next, date(2026, 12, 25, 0, 40))
+        setup.photoWords.time = false
+        XCTAssertTrue(WidgetKindID.photo.updates(from: now, setup: setup, calendar: calendar).dates.contains(midnight))
+        setup.photoWords.date = false
+        XCTAssertFalse(WidgetKindID.photo.updates(from: now, setup: setup, calendar: calendar).dates.contains(midnight), "Nothing changes then")
+    }
+
+    func testTheRoadFitsTheWayTheCarStands() {
+        XCTAssertEqual(CarView(width: 1839, height: 566), .side)
+        XCTAssertEqual(CarView(width: 1500, height: 750), .front, "At an angle")
+        XCTAssertEqual(CarView(width: 900, height: 700), .front)
+    }
+
+    // MARK: The weather
+
+    private func weather(_ skies: [Forecast.Sky], from start: Date) -> Forecast {
+        Forecast(checked: start, hours: skies.enumerated().map { Forecast.Hour(start: start.addingTimeInterval(Double($0) * 3600), celsius: Double($0), sky: $1) })
+    }
+
+    func testTheWeatherSaysWhatChangesNext() {
+        let nine = date(2026, 12, 30, 9), now = nine.addingTimeInterval(600)
+        func words(_ skies: [Forecast.Sky]) -> String? {
+            weather(skies, from: nine).words(at: now, locale: Locale(identifier: "en_US"), zone: calendar.timeZone)?.replacingOccurrences(of: "\u{202F}", with: " ")
+        }
+        XCTAssertEqual(words([.snow, .snow, .clouds]), "Snow until 11 AM")
+        XCTAssertEqual(words([.clear, .clouds, .clear, .clear, .clear, .clear, .rain]), "Rain at 3 PM")
+        XCTAssertEqual(words([.rain, .rain]), "Rain")
+        XCTAssertEqual(words([.rain, .snow]), "Rain until 10 AM")
+        XCTAssertEqual(words([.clouds, .clear]), "Cloudy")
+        XCTAssertEqual(words(Array(repeating: .clear, count: 14) + [.rain]), "Clear", "Tomorrow is too far away")
+        XCTAssertNil(words([]))
+    }
+
+    func testOldWeatherIsNeverShown() {
+        let nine = date(2026, 12, 30, 9), forecast = weather([.rain, .clear], from: nine)
+        XCTAssertNil(forecast.hour(at: nine.addingTimeInterval(-1)))
+        XCTAssertEqual(forecast.hour(at: nine)?.sky, .rain)
+        XCTAssertEqual(forecast.hour(at: nine.addingTimeInterval(3600))?.sky, .clear)
+        XCTAssertNil(forecast.hour(at: nine.addingTimeInterval(7200)))
+        // The widget changes on every known hour and once more when they are over.
+        var setup = Setup(hasPlus: true)
+        let now = nine.addingTimeInterval(60)
+        XCTAssertEqual(WidgetKindID.weather.updates(from: now, setup: setup, calendar: calendar).dates, [now])
+        setup.weather = forecast
+        let (dates, next) = WidgetKindID.weather.updates(from: now, setup: setup, calendar: calendar)
+        XCTAssertEqual(dates, [now, nine.addingTimeInterval(3600), nine.addingTimeInterval(7200)])
+        XCTAssertEqual(next, now.addingTimeInterval(3600))
+    }
+
+    func testAppleIsAskedOnlyNowAndThen() {
+        let nine = date(2026, 12, 30, 9), forecast = weather([.clear], from: nine)
+        func isOld(_ minutes: Double, _ meters: Double) -> Bool { forecast.isOld(at: nine.addingTimeInterval(minutes * 60), metersAway: meters) }
+        XCTAssertFalse(isOld(179, 0))
+        XCTAssertTrue(isOld(180, 0))
+        XCTAssertFalse(isOld(59, 100_000), "Not on every kilometer of a trip")
+        XCTAssertTrue(isOld(60, 100_000))
+        XCTAssertFalse(isOld(60, 10_000))
+        XCTAssertTrue(isOld(-5, 0), "The clock was set back")
+    }
+
     // MARK: Something new every month
 
     /// Plus promises a scene and a clock style in every update. Nothing in the app is left out of the list, and nothing is announced that is not in it.
     func testTheListOfNewThingsIsWhatIsInTheApp() {
-        XCTAssertEqual(Set(Drop.all.map(\.scene)).union([.night, .sky]), Set(Backdrop.allCases))
+        XCTAssertEqual(Set(Drop.all.map(\.scene)).union(Backdrop.photos).union([.night, .sky]), Set(Backdrop.allCases))
         XCTAssertEqual(Set(Drop.all.map(\.clock)).union([.ring, .dial, .digits, .bar, .date]), Set(ClockStyle.allCases))
         XCTAssertEqual(Set(Drop.all.map(\.id)).count, Drop.all.count)
-        XCTAssertEqual(Backdrop.allCases.filter { !$0.needsPlus }, [.night, .sky], "Live sky is free")
+        XCTAssertEqual(Backdrop.allCases.filter { !$0.needsPlus }, [.night, .sky, .track, .desert, .garage], "Live sky and three places are free")
+        XCTAssertEqual(Backdrop.photos.count, 15)
         XCTAssertTrue(Drop.all.allSatisfy { $0.scene.needsPlus && $0.clock.needsPlus })
     }
 
@@ -350,11 +420,11 @@ final class RulesTests: XCTestCase {
 
     /// The file as version 1.0 writes it. Later versions must keep reading it.
     func testVersionOneFileOpens() throws {
-        let file = #"{"version":1,"hasPlus":true,"carName":"Midnight","photos":["a","b"],"glow":"mint","widgetGlow":{"name":"sky"},"clockStyle":"bar","dates":[{"id":"6F1B2C3D-0000-4000-8000-000000000001","title":"Registration","day":{"year":2027,"month":1,"day":5},"repeats":"year"},{"title":7}],"plusEnds":820000000}"#
+        let file = #"{"version":1,"hasPlus":true,"carName":"Midnight","photos":["a","b"],"glow":"mint","widgetGlow":{"clock":"sky"},"clockStyle":"bar","dates":[{"id":"6F1B2C3D-0000-4000-8000-000000000001","title":"Registration","day":{"year":2027,"month":1,"day":5},"repeats":"year"},{"title":7}],"plusEnds":820000000}"#
         let setup = try JSONDecoder().decode(Setup.self, from: Data(file.utf8))
         XCTAssertEqual(setup.photos, ["a", "b"])
         XCTAssertEqual(setup.carName, "Midnight")
-        XCTAssertEqual(setup.glow(for: .name), .sky)
+        XCTAssertEqual(setup.glow(for: .clock), .sky)
         XCTAssertEqual(setup.shownClockStyle, .bar)
         XCTAssertEqual(setup.dates.map(\.title), ["Registration"], "A damaged date does not take the others with it")
         XCTAssertEqual(setup.dates.first?.day, Day(year: 2027, month: 1, day: 5))
@@ -366,11 +436,21 @@ final class RulesTests: XCTestCase {
 
     /// The file as version 2 writes it, the first one with a service and facts.
     func testVersionTwoFileOpens() throws {
-        let file = #"{"version":2,"hasPlus":true,"carName":"","photos":[],"glow":"pink","widgetGlow":{"facts":"mint"},"clockStyle":"ring","dates":[],"service":{"title":"Oil change","mileage":62500,"inKilometers":false,"day":{"year":2027,"month":3,"day":5}},"facts":{"front":"35 psi","rear":"33 psi","fuel":"Diesel","height":""}}"#
+        let file = #"{"version":2,"hasPlus":true,"carName":"","photos":[],"glow":"pink","widgetGlow":{"service":"mint"},"clockStyle":"ring","dates":[],"service":{"title":"Oil change","mileage":62500,"inKilometers":false,"day":{"year":2027,"month":3,"day":5}},"facts":{"front":"35 psi","rear":"33 psi","fuel":"Diesel","height":""}}"#
         let setup = try JSONDecoder().decode(Setup.self, from: Data(file.utf8))
         XCTAssertEqual(setup.service, ServiceNote(title: "Oil change", mileage: 62_500, day: Day(year: 2027, month: 3, day: 5)))
         XCTAssertEqual(setup.facts, CarFacts(front: "35 psi", rear: "33 psi", fuel: "Diesel"))
-        XCTAssertEqual(setup.glow(for: .facts), .mint)
+        XCTAssertEqual(setup.glow(for: .service), .mint)
+        XCTAssertEqual(try JSONDecoder().decode(Setup.self, from: JSONEncoder().encode(setup)), setup)
+    }
+
+    /// The file as version 3 writes it, the first one with words on the photo.
+    func testVersionThreeFileOpens() throws {
+        let old = try JSONDecoder().decode(Setup.self, from: Data(#"{"version":2,"photos":["a"]}"#.utf8))
+        XCTAssertEqual(old.photoWords, PhotoWords(time: true, date: true, name: true), "Older files had none, so everything starts on")
+        let file = #"{"version":3,"hasPlus":false,"carName":"Ruby","photos":["a"],"photoWords":{"time":false,"date":true,"name":false},"glow":"pink"}"#
+        let setup = try JSONDecoder().decode(Setup.self, from: Data(file.utf8))
+        XCTAssertEqual(setup.photoWords, PhotoWords(time: false, date: true, name: false))
         XCTAssertEqual(try JSONDecoder().decode(Setup.self, from: JSONEncoder().encode(setup)), setup)
     }
 

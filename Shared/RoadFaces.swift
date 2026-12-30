@@ -2,7 +2,7 @@ import AppIntents
 import SwiftUI
 import WidgetKit
 
-/// The widgets for the road: Drive, Parking, Service and Car facts. They follow the same rules as those in `WidgetFaces.swift`.
+/// The widgets for the road: Drive, Parking and the Car card. They follow the same rules as those in `WidgetFaces.swift`.
 
 /// 45m, 1h 5m, in the words of the person's language.
 func spell(minutes: Int, _ width: Duration.UnitsFormatStyle.UnitWidth = .narrow) -> String {
@@ -143,39 +143,97 @@ struct ParkingFace: View {
     }
 }
 
-/// Like the sticker a garage leaves on the windshield.
+/// One card about the car: the next service, like the sticker a garage leaves on the windshield, and what people look up at a gas pump.
+struct CardFace: View {
+    let note: ServiceNote?
+    let facts: CarFacts
+    let glow: Glow
+
+    var body: some View {
+        if let note, facts.isEmpty { ServiceFace(note: note, glow: glow) } else if note == nil { FactsFace(facts: facts, glow: glow) } else if let note { both(note) }
+    }
+
+    private func both(_ note: ServiceNote) -> some View {
+        Face { side in
+            VStack(spacing: 0) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(note.shownTitle).font(.soraFixed(side * 0.085))
+                    Text(note.mileage.map { "\($0.formatted()) \(note.unit)" } ?? note.shownDay ?? "").font(.soraFixed(side * 0.145, .bold))
+                    if note.mileage != nil, let day = note.shownDay { Text("or \(day)").font(.soraFixed(side * 0.075, .regular)) }
+                }
+                .foregroundStyle(.white).padding(.horizontal, side * 0.1).padding(.vertical, side * 0.05)
+                .frame(maxWidth: .infinity, minHeight: side * 0.36, alignment: .leading)
+                .background { Band(glow: glow) }
+                FactRows(rows: facts.rows, glow: glow, name: side * 0.08, value: side * 0.095, gap: side * 0.02)
+                    .padding(.horizontal, side * 0.1).padding(.vertical, side * 0.05).frame(maxHeight: .infinity)
+            }
+            .lineLimit(1).minimumScaleFactor(0.5)
+        }
+        .accessibilityElement().accessibilityLabel([note.spoken, facts.spoken].joined(separator: ", "))
+    }
+}
+
+/// The band of color at the top of a card. It stays out of the Clear and Tinted looks, where it would hide the words.
+private struct Band: View {
+    let glow: Glow
+    @Environment(\.widgetRenderingMode) private var mode
+    var body: some View {
+        if mode != .accented {
+            LinearGradient(colors: [Color(hex: glow.nameColors.0), Color(hex: glow.nameColors.1)], startPoint: .leading, endPoint: .trailing)
+        }
+    }
+}
+
+private struct FactRows: View {
+    let rows: [(name: String, value: String)]
+    let glow: Glow
+    let name: CGFloat, value: CGFloat, gap: CGFloat
+    var body: some View {
+        VStack(spacing: gap) {
+            ForEach(rows, id: \.name) { row in
+                HStack(alignment: .firstTextBaseline, spacing: name * 0.5) {
+                    Text(row.name).font(.soraFixed(name)).foregroundStyle(glow.color).layoutPriority(1)
+                    Spacer(minLength: 0)
+                    Text(row.value).font(.soraFixed(value, .bold))
+                }
+                .lineLimit(1).minimumScaleFactor(0.5)
+            }
+        }
+    }
+}
+
+private extension ServiceNote {
+    var shownTitle: String { title.isEmpty ? String(localized: "Oil change") : title }
+    var shownDay: String? { day?.date().formatted(.dateTime.month(.abbreviated).day().year()) }
+    var spoken: String { [shownTitle, mileage.map { "\($0.formatted()) \(unit)" }, shownDay].compactMap(\.self).joined(separator: ", ") }
+}
+private extension CarFacts {
+    var spoken: String { rows.map { "\($0.name) \($0.value)" }.joined(separator: ", ") }
+}
+
 struct ServiceFace: View {
     let note: ServiceNote
     let glow: Glow
-    @Environment(\.widgetRenderingMode) private var mode
-
-    private var title: String { note.title.isEmpty ? String(localized: "Oil change") : note.title }
-    private var day: String? { note.day?.date().formatted(.dateTime.month(.abbreviated).day().year()) }
 
     var body: some View {
         Face { side in
             VStack(spacing: 0) {
-                Text(title).font(.soraFixed(side * 0.115)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.55)
+                Text(note.shownTitle).font(.soraFixed(side * 0.115)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.55)
                     .padding(.horizontal, side * 0.1).frame(maxWidth: .infinity).frame(height: side * 0.3)
-                    .background {
-                        if mode != .accented {
-                            LinearGradient(colors: [Color(hex: glow.nameColors.0), Color(hex: glow.nameColors.1)], startPoint: .leading, endPoint: .trailing)
-                        }
-                    }
+                    .background { Band(glow: glow) }
                 VStack(spacing: side * 0.01) {
                     if let mileage = note.mileage {
                         Text(mileage.formatted()).font(.soraFixed(side * 0.25, .bold))
                         Text(note.unit).font(.soraFixed(side * 0.11)).foregroundStyle(Color.soft)
-                        if let day { Text("or \(day)").font(.soraFixed(side * 0.09, .regular)).foregroundStyle(Color.soft) }
-                    } else if let day {
+                        if let day = note.shownDay { Text("or \(day)").font(.soraFixed(side * 0.09, .regular)).foregroundStyle(Color.soft) }
+                    } else if let day = note.shownDay {
                         Text(day).font(.soraFixed(side * 0.17, .bold))
                     }
                 }
                 .lineLimit(1).minimumScaleFactor(0.5).padding(.horizontal, side * 0.08).frame(maxHeight: .infinity)
             }
         }
-        .accessibilityElement()
-        .accessibilityLabel([title, note.mileage.map { "\($0.formatted()) \(note.unit)" }, day].compactMap(\.self).joined(separator: ", "))
+        .accessibilityElement().accessibilityLabel(note.spoken)
     }
 }
 
@@ -185,18 +243,8 @@ struct FactsFace: View {
     var body: some View {
         let rows = facts.rows
         Face { side in
-            VStack(spacing: side * 0.055) {
-                ForEach(rows, id: \.name) { row in
-                    HStack(alignment: .firstTextBaseline, spacing: side * 0.04) {
-                        Text(row.name).font(.soraFixed(side * 0.085)).foregroundStyle(glow.color).layoutPriority(1)
-                        Spacer(minLength: 0)
-                        Text(row.value).font(.soraFixed(side * (rows.count > 2 ? 0.115 : 0.15), .bold))
-                    }
-                    .lineLimit(1).minimumScaleFactor(0.5)
-                }
-            }
-            .padding(side * 0.1)
+            FactRows(rows: rows, glow: glow, name: side * 0.085, value: side * (rows.count > 2 ? 0.115 : 0.15), gap: side * 0.055).padding(side * 0.1)
         }
-        .accessibilityElement().accessibilityLabel(rows.map { "\($0.name) \($0.value)" }.joined(separator: ", "))
+        .accessibilityElement().accessibilityLabel(facts.spoken)
     }
 }

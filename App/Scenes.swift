@@ -76,19 +76,55 @@ extension Backdrop {
         case .aurora: 0x2BF0A0
         case .rain: 0xFF9A4A
         case .grid: 0xFF4FD0
+        default: 0xFFFFFF  // photos bring their own light
         }
     }
 
     /// How dark the car gets, so it sits in the scene.
     func shade(_ part: DayPart) -> (color: UInt32, strength: CGFloat) {
-        self == .sky ? Sky(part).shade : (0x120A3C, 0.16)
+        switch self {
+        case .sky: Sky(part).shade
+        // The light of each place, measured in its photo.
+        case .track: (0x0D1A26, 0.10)
+        case .desert: (0x231D17, 0.13)
+        case .garage: (0x0B1015, 0.11)
+        case .showroom: (0x0C0C14, 0.10)
+        case .coast: (0x1A334D, 0.03)
+        case .skyline: (0x190C2C, 0.34)
+        case .canyon: (0x181823, 0.15)
+        case .sunset: (0x27170F, 0.21)
+        case .snow: (0x193144, 0.09)
+        case .rooftop: (0x1C1133, 0.28)
+        case .lastlap: (0x251414, 0.24)
+        case .autumn: (0x201910, 0.08)
+        case .golden: (0x1F1710, 0.14)
+        case .hangar: (0x17120F, 0.24)
+        case .workshop: (0x0D1719, 0.10)
+        default: (0x120A3C, 0.16)
+        }
     }
 
     func softShadow(under car: CGRect, in context: CGContext, side: CGFloat) {
         Pen(context: context, side: side).light(0x05061A, 0.95, car.midX / side, (car.maxY - car.height * 0.03) / side, car.width * 0.56 / side, tall: 0.16)
     }
 
-    func draw(glow: Glow, part: DayPart, in context: CGContext, side: CGFloat) {
+    /// A shadow with soft edges, made of thin layers.
+    func softShadow(on box: CGRect, strength: CGFloat, blur: CGFloat, in context: CGContext) {
+        let layers = 16, alpha = 1 - pow(1 - strength, 1 / CGFloat(layers))
+        context.setFillColor(UIColor(white: 0, alpha: alpha).cgColor)
+        for layer in 0..<layers {
+            let move = blur * 2 * (1 - 2 * (CGFloat(layer) + 0.5) / CGFloat(layers))
+            context.fillEllipse(in: box.insetBy(dx: -move, dy: -max(move, -box.height * 0.45)))
+        }
+    }
+
+    /// The photo of a place. Small tiles use a small copy, so twenty of them open quickly.
+    private func drawPhoto(_ view: CarView, side: CGFloat) {
+        let name = "bg-\(rawValue)" + (hasTwoViews && view == .front ? "-front" : "") + (side <= 120 ? "-small" : "")
+        UIImage(named: name)?.draw(in: CGRect(x: 0, y: 0, width: side, height: side))
+    }
+
+    func draw(glow: Glow, part: DayPart, view: CarView = .side, in context: CGContext, side: CGFloat) {
         let pen = Pen(context: context, side: side)
         context.saveGState()
         context.clip(to: CGRect(x: 0, y: 0, width: side, height: side))
@@ -98,6 +134,7 @@ extension Backdrop {
         case .aurora: drawAurora(pen)
         case .rain: drawRain(pen)
         case .grid: drawGrid(pen)
+        default: drawPhoto(view, side: side)
         }
         context.restoreGState()
     }

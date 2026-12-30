@@ -6,10 +6,11 @@ final class AuditTests: XCTestCase {
 
     /// Pictures of widgets. Their words are drawn to the widget's size, as on the Home Screen, so they do not grow
     /// with the text size. VoiceOver reads each one as a single sentence.
-    private let pictures = ["Clock, ", "Picture of ", "Photo of your car", "Your photo in the widget", "My car, ", "Add your car", "12 days to ", "30 days to ", "Start drive", "Parking", "Oil change, ", "Front 35 psi"]
+    private let pictures = ["Clock, ", "Picture of ", "Photo of your car", "Your photo in the widget", "Weather, ", "Add your car", "12 days to ", "30 days to ", "Start drive", "Parking", "Oil change, ", "Front 35 psi"]
 
     /// Buttons that are a small picture with a name below it. The check measures the picture as if it were text.
-    private let scenes = ["My own", "Night glow", "Live sky", "Northern lights", "City rain", "Neon grid"]
+    private let scenes = ["My own", "Night glow", "Live sky", "Northern lights", "City rain", "Neon grid",
+                          "Track day", "Dry lake", "White garage", "Showroom", "Ocean drive", "City lights", "Canyon wall", "Sunset coast", "Snow forest", "Rooftop at dusk", "Last lap", "Autumn road", "Golden hour", "Hangar", "Workshop"]
 
     /// The check compares a picture with the places of the words. While a page still moves the two differ, so a page
     /// with something to report is looked at again when it stands still. Only what is wrong then counts, and it fails the test.

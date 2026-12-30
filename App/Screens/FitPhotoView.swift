@@ -32,6 +32,7 @@ struct FitPhotoView: View {
                         Text("Scene").font(.sora(17, .semibold)).accessibilityAddTraits(.isHeader)
                         scenes
                         if look.scene == .sky { times }
+                        if look.scene?.hasTwoViews == true { views }
                     }
                     Color.line.frame(height: 1)
                     Text("Glow color").font(.sora(17, .semibold))
@@ -43,7 +44,7 @@ struct FitPhotoView: View {
         } footer: {
             VStack(spacing: 12) {
                 if needsPlus {
-                    Text("This scene is part of Plus. Night glow and Live sky are free.").font(.sora(15)).foregroundStyle(Color.soft).multilineTextAlignment(.center)
+                    Text("This scene is part of Plus. The ones without a lock are free.").font(.sora(15)).foregroundStyle(Color.soft).multilineTextAlignment(.center)
                     Button("Use it with Plus") { model.wanted = .photo; showsPlus = true }.buttonStyle(MainButton(fill: Glow.pink.color))
                 } else {
                     Button(saving ? "Saving" : "Looks good") { save() }.buttonStyle(MainButton()).disabled(saving)
@@ -67,18 +68,49 @@ struct FitPhotoView: View {
     }
 
     private var scenes: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(alignment: .top, spacing: 12) {
-                scene(nil, String(localized: "My own")) {
-                    Image(uiImage: draft.photo).resizable().scaledToFill()
+        let all: [Backdrop?] = [nil] + Backdrop.allCases
+        return ScrollViewReader { page in
+            ScrollView(.horizontal, showsIndicators: false) {
+                Grid(alignment: .top, horizontalSpacing: 12, verticalSpacing: 16) {
+                    ForEach(0..<2) { row in
+                        GridRow {
+                            ForEach(Array(stride(from: row, to: all.count, by: 2)), id: \.self) { place in
+                                if let backdrop = all[place] {
+                                    scene(backdrop, backdrop.title) { SceneTile(scene: backdrop, car: draft, glow: look.glow, view: look.view) }
+                                } else {
+                                    scene(nil, String(localized: "My own")) { Image(uiImage: draft.photo).resizable().scaledToFill() }
+                                }
+                            }
+                        }
+                    }
                 }
-                ForEach(Backdrop.allCases) { backdrop in
-                    scene(backdrop, backdrop.title) { SceneTile(scene: backdrop, car: draft, glow: look.glow) }
+                .padding(.horizontal, 18).padding(.vertical, 4)
+            }
+            .padding(.horizontal, -18)
+            .onAppear { if let chosen = look.scene { page.scrollTo(chosen.id, anchor: .center) } }
+        }
+    }
+
+    /// A road has to run along a car that is seen from the side, and away behind one that is seen from the front.
+    private var views: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("How does your car stand in the photo?").font(.sora(15)).foregroundStyle(Color.soft)
+            HStack(spacing: 6) {
+                ForEach(CarView.allCases) { view in
+                    choice(view == .side ? String(localized: "From the side") : String(localized: "From the front"), isChosen: view == shownView) { look.view = view }
                 }
             }
-            .padding(.horizontal, 18).padding(.vertical, 4)
         }
-        .padding(.horizontal, -18)
+    }
+    private var shownView: CarView { look.view ?? draft.cutout.map { CarView(width: $0.size.width, height: $0.size.height) } ?? .side }
+
+    private func choice(_ title: String, isChosen: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title).font(.sora(14, .semibold)).foregroundStyle(isChosen ? Color.night : Color.ink)
+                .lineLimit(1).minimumScaleFactor(0.6).padding(.horizontal, 4)
+                .frame(maxWidth: .infinity, minHeight: 44).background(isChosen ? Color.ink : Color.chip, in: .rect(cornerRadius: 12))
+        }
+        .buttonStyle(.plain).accessibilityAddTraits(isChosen ? .isSelected : [])
     }
 
     /// Lets people see the whole day before they choose this scene.
@@ -87,12 +119,7 @@ struct FitPhotoView: View {
             Text("The sky over your car follows the time of day.").font(.sora(15)).foregroundStyle(Color.soft)
             HStack(spacing: 6) {
                 ForEach(DayPart.allCases) { time in
-                    Button { part = time } label: {
-                        Text(time.title).font(.sora(14, .semibold)).foregroundStyle(part == time ? Color.night : Color.ink)
-                            .lineLimit(1).minimumScaleFactor(0.6).padding(.horizontal, 4)
-                            .frame(maxWidth: .infinity, minHeight: 44).background(part == time ? Color.ink : Color.chip, in: .rect(cornerRadius: 12))
-                    }
-                    .buttonStyle(.plain).accessibilityAddTraits(part == time ? .isSelected : [])
+                    choice(time.title, isChosen: part == time) { part = time }
                 }
             }
         }
@@ -114,6 +141,7 @@ struct FitPhotoView: View {
             .accessibilityLabel(locked ? String(localized: "\(name), part of Plus") : name)
         }
         .buttonStyle(.plain)
+        .id(scene?.id ?? "own")
         .accessibilityAddTraits(chosen ? .isSelected : [])
     }
 

@@ -37,7 +37,7 @@ final class WidgetTests: XCTestCase {
         XCTAssertTrue(app.buttons["Add to my car or phone"].waitForExistence(timeout: 20))
         app.terminate()
         openGallery()
-        for _ in 0..<3 { home.swipeLeft(); sleep(1) }
+        for _ in 0..<4 { home.swipeLeft(); sleep(1) }
         addTheOneInFront()
         func widget(_ words: String) -> XCUIElement {
             home.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", words)).firstMatch
@@ -62,11 +62,11 @@ final class WidgetTests: XCTestCase {
 
     func testHomeScreenWidgets() {
         continueAfterFailure = true
-        let app = start("-demo", "-plus", "-frame")
+        let app = start("-demo", "-plus", "-frame", "-weather", "snow")
         XCTAssertTrue(app.buttons[t("Add to my car or phone")].waitForExistence(timeout: 20))
         openGallery()
         snap("w2-gallery-photo")
-        let others = ["clock", "dates", "drive", "parking", "service", "facts", "name"]
+        let others = ["clock", "dates", "weather", "drive", "parking", "service"]
         for name in others {
             Words.bundle == nil ? home.swipeLeft() : home.swipeRight()
             sleep(1)

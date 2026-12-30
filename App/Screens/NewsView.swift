@@ -63,9 +63,10 @@ struct SceneTile: View {
     let scene: Backdrop
     let car: DraftPhoto?
     let glow: Glow
+    var view: CarView?
     var body: some View {
         Canvas { context, size in
-            context.withCGContext { PhotoScene.draw(car ?? Hero.sample, look: PhotoLook(scene: scene, glow: glow), in: $0, side: size.width) }
+            context.withCGContext { PhotoScene.draw(car ?? Hero.sample, look: PhotoLook(scene: scene, glow: glow, view: view), in: $0, side: size.width) }
         }
         .aspectRatio(1, contentMode: .fit)
         .accessibilityHidden(true)

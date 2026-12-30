@@ -66,7 +66,7 @@ done
 MEMORY=$!
 
 TOUR=-only-testing:CarglanceUITests/TourTests
-BUY="-skip-testing:CarglanceUITests/TourTests/testBuyingPlusFromTheName -skip-testing:CarglanceUITests/TourTests/testPlusOpensByItselfOnlyOnce -skip-testing:CarglanceUITests/TourTests/testARefusedAskToBuyStaysFree -skip-testing:CarglanceUITests/TourTests/testAFailedCardWithoutExtraDaysTurnsPlusOff -skip-testing:CarglanceUITests/TourTests/testAFailedCardKeepsPlusDuringTheExtraDays -skip-testing:CarglanceUITests/TourTests/testPayingAgainAfterPlusEnded"
+BUY="-skip-testing:CarglanceUITests/TourTests/testBuyingPlusFromTheCarCard -skip-testing:CarglanceUITests/TourTests/testPlusOpensByItselfOnlyOnce -skip-testing:CarglanceUITests/TourTests/testARefusedAskToBuyStaysFree -skip-testing:CarglanceUITests/TourTests/testAFailedCardWithoutExtraDaysTurnsPlusOff -skip-testing:CarglanceUITests/TourTests/testAFailedCardKeepsPlusDuringTheExtraDays -skip-testing:CarglanceUITests/TourTests/testPayingAgainAfterPlusEnded"
 if [ "$SET" = ios26 ]; then
   run iphone17 "iPhone 17" iOS-26-2 3900 -skip-testing:CarglanceUITests/StoreTests || FAILED=1
   run iphone-se "iPhone SE (3rd generation)" iOS-26-2 1800 $TOUR || FAILED=1
@@ -84,7 +84,7 @@ elif [ "$SET" = ios26-changed ]; then
 elif [ "$SET" = ios26-ends ]; then
   # The end of every page comes clear of the buttons at the bottom, in normal and largest letters, on a tall and a small iPhone.
   ENDS="$TOUR/testEveryScreen $TOUR/testEveryScreenWithTheLargestText $TOUR/testFittingACarThatWasCutOut $TOUR/testDates"
-  run ends-iphone17 "iPhone 17" iOS-26-2 1500 $ENDS $TOUR/testGoingBackQuickly $TOUR/testARefusedAskToBuyStaysFree $TOUR/testBuyingPlusFromTheName -only-testing:CarglanceTests/PurchaseTests || FAILED=1
+  run ends-iphone17 "iPhone 17" iOS-26-2 1500 $ENDS $TOUR/testGoingBackQuickly $TOUR/testARefusedAskToBuyStaysFree $TOUR/testBuyingPlusFromTheCarCard -only-testing:CarglanceTests/PurchaseTests || FAILED=1
   run ends-iphone-se "iPhone SE (3rd generation)" iOS-26-2 1200 $ENDS || FAILED=1
   # Then the same with a mistake put in on purpose: the buttons lie over the page. The tests have to notice.
   perl -0pi -e 's/(basedOnSize\)\s+)\.safeAreaInset\(edge: \.bottom, spacing: 0\)/$1.overlay(alignment: .bottom)/' App/Pieces.swift
@@ -97,7 +97,7 @@ elif [ "$SET" = ios26-ends ]; then
   done
   git checkout App/Pieces.swift
 elif [ "$SET" = ios27-changed ]; then
-  run back "iPhone 17" iOS-27-2 900 $TOUR/testGoingBackQuickly $TOUR/testARefusedAskToBuyStaysFree $TOUR/testBuyingPlusFromTheName || FAILED=1
+  run back "iPhone 17" iOS-27-2 900 $TOUR/testGoingBackQuickly $TOUR/testARefusedAskToBuyStaysFree $TOUR/testBuyingPlusFromTheCarCard || FAILED=1
   duo $TOUR/testARefusedAskToBuyStaysFree || FAILED=1
 elif [ "$SET" = ios26-again ]; then
   # Now and then a tap on a row does nothing after Plus ended, or a purchase gets no answer. The app notes what it did.
@@ -108,13 +108,19 @@ elif [ "$SET" = ios26-road ] || [ "$SET" = ios27-road ]; then
   RULES="-only-testing:CarglanceTests/RoadTests -only-testing:CarglanceTests/FaceTests -only-testing:CarglanceTests/SavingTests"
   if [ "$SET" = ios26-road ]; then
     run road "iPhone 17" iOS-26-2 2700 $RULES -only-testing:CarglanceTests/RulesTests -only-testing:CarglanceUITests/WidgetTests -only-testing:CarglanceUITests/AuditTests \
-      $ROAD $TOUR/testDates $TOUR/testPlusWithTwentyPhotos $TOUR/testWordsSurviveClosingTheApp $TOUR/testDeletingEverythingAsksFirst $TOUR/testBuyingPlusFromTheName || FAILED=1
-    run road-se "iPhone SE (3rd generation)" iOS-26-2 1500 $ROAD $TOUR/testEveryScreenWithTheLargestText $TOUR/testBuyingPlusFromTheName || FAILED=1
+      $ROAD $TOUR/testDates $TOUR/testPlusWithTwentyPhotos $TOUR/testWordsSurviveClosingTheApp $TOUR/testDeletingEverythingAsksFirst $TOUR/testBuyingPlusFromTheCarCard || FAILED=1
+    run road-se "iPhone SE (3rd generation)" iOS-26-2 1500 $ROAD $TOUR/testEveryScreenWithTheLargestText $TOUR/testBuyingPlusFromTheCarCard || FAILED=1
     scripts/check_release.sh || FAILED=1
   else
     run road "iPhone 17" iOS-27-2 1800 $RULES -only-testing:CarglanceUITests/WidgetTests $ROAD || FAILED=1
     duo $TOUR/testADriveAndAParkedCar $TOUR/testServiceAndCarFacts || FAILED=1
   fi
+elif [ "$SET" = ios26-places ] || [ "$SET" = ios27-places ]; then
+  # Photo scenes, words on the photo, the weather and the car card, and every page and test that shows them.
+  R=iOS-26-2; [ "$SET" = ios27-places ] && R=iOS-27-2
+  run places "iPhone 17" $R 3300 -only-testing:CarglanceTests/RoadTests -only-testing:CarglanceTests/FaceTests -only-testing:CarglanceTests/SavingTests -only-testing:CarglanceTests/RulesTests -only-testing:CarglanceTests/PhotoTests \
+    $TOUR/testWeather $TOUR/testFittingACarThatWasCutOut $TOUR/testServiceAndCarFacts $TOUR/testWordsSurviveClosingTheApp $TOUR/testNothingHasToBeTypedBeforePlus $TOUR/testEveryScreen \
+    -only-testing:CarglanceUITests/WidgetTests || FAILED=1
 elif [ "$SET" = ios26-lowest ]; then
   # After the lowest iOS changed: the app still builds, opens and passes the release check.
   run lowest "iPhone 17" iOS-26-2 1200 $TOUR/testEveryScreen $TOUR/testNewPersonLooksAroundThenPicksAPhoto || FAILED=1
@@ -134,7 +140,7 @@ elif [ "$SET" = ios26-looks ] || [ "$SET" = ios27-looks ]; then
   run shortcuts "iPhone 17" $R 900 -only-testing:CarglanceUITests/ShortcutsTests || FAILED=1
   run looks "iPhone 17" $R 2700 -only-testing:CarglanceTests/RoadTests -only-testing:CarglanceTests/RulesTests -only-testing:CarglanceTests/SavingTests \
     -only-testing:CarglanceUITests/AuditTests $TOUR/testEveryScreen $TOUR/testADriveAndAParkedCar $TOUR/testServiceAndCarFacts \
-    $TOUR/testNothingHasToBeTypedBeforePlus $TOUR/testBuyingPlusFromTheName $TOUR/testDeletingEverythingAsksFirst || FAILED=1
+    $TOUR/testNothingHasToBeTypedBeforePlus $TOUR/testBuyingPlusFromTheCarCard $TOUR/testDeletingEverythingAsksFirst || FAILED=1
   if [ $R = iOS-26-2 ]; then
     run looks-se "iPhone SE (3rd generation)" $R 1500 $TOUR/testNothingHasToBeTypedBeforePlus $TOUR/testADriveAndAParkedCar $TOUR/testEveryScreenWithTheLargestText $TOUR/testATapAtTheTopScrollsUp || FAILED=1
   fi
@@ -173,7 +179,7 @@ elif [ "$SET" = ios27-again ]; then
   git checkout App/Purchases.swift
 elif [ "$SET" = ios27-money ]; then
   MONEY="$TOUR/testAFailedCardWithoutExtraDaysTurnsPlusOff $TOUR/testAFailedCardKeepsPlusDuringTheExtraDays $TOUR/testPayingAgainAfterPlusEnded"
-  run money "iPhone 17" iOS-27-2 1200 $MONEY $TOUR/testBuyingPlusFromTheName || FAILED=1
+  run money "iPhone 17" iOS-27-2 1200 $MONEY $TOUR/testBuyingPlusFromTheCarCard || FAILED=1
   # Then without the two repairs, to see that the tests notice.
   perl -0pi -e 's/isUnpaid = status\.state == \.inBillingRetryPeriod/isUnpaid = false/; s/end <= \.now \{/end <= .distantPast {/' App/Purchases.swift
   [ "$(git diff --numstat App/Purchases.swift | cut -f1)" = 2 ] || { echo "The repairs were not taken out"; FAILED=1; }
@@ -196,7 +202,7 @@ elif [ "$SET" = arabic ]; then
   MAIN="-only-testing:CarglanceUITests/ArabicTests $TOUR/testEveryScreen $TOUR/testEveryScreenWithTheLargestText $TOUR/testFittingACarThatWasCutOut $TOUR/testDates"
   export PLACE=ar_SA TEST_RUNNER_PLACE=ar_SA
   run arabic-iphone17 "iPhone 17" iOS-26-2 2400 $ENGLISH || FAILED=1
-  run arabic-iphone-se "iPhone SE (3rd generation)" iOS-26-2 900 $MAIN $TOUR/testBuyingPlusFromTheName || FAILED=1
+  run arabic-iphone-se "iPhone SE (3rd generation)" iOS-26-2 900 $MAIN $TOUR/testBuyingPlusFromTheCarCard || FAILED=1
   export PLACE=ar_AE TEST_RUNNER_PLACE=ar_AE
   run arabic-emirates "iPhone 17" iOS-26-2 900 $MAIN || FAILED=1
 else
