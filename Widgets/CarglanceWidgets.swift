@@ -59,7 +59,7 @@ struct FaceView: View {
     @ViewBuilder private var face: some View {
         let setup = entry.setup.counted(at: entry.date)
         if setup.isLocked(kind) || (!entry.isPreview && setup.isUnset(kind)) {
-            PromptFace(kind: kind)
+            PromptFace(kind: kind, isLocked: setup.isLocked(kind))
         } else {
             WidgetFace(kind: kind, setup: setup, date: entry.date, taps: !entry.isPreview)
         }

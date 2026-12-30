@@ -21,6 +21,7 @@ Everything the app, its plan and its store page may claim, with the test that pr
 | Widgets stay readable in the Clear and Tinted looks | `FaceTests.testClearAndTintedLooksStayReadable`, `WidgetTests.testHomeScreenWidgets` |
 | The photo shows the time, the date and the car's name, each as the person chooses. They can be read on a bright photo too | `RulesTests.testTheTimeAndDateOnThePhotoStayRight`, `FaceTests.testWordsAndWeatherOnThePhoto`, `TourTests.testWordsSurviveClosingTheApp`. Phone: over a day |
 | 15 photos of places to put the car in. “From the side” and “From the front” choose the road that fits | `FaceTests.testEveryPlaceHasItsPictures`, `RulesTests.testTheRoadFitsTheWayTheCarStands`, `TourTests.testFittingACarThatWasCutOut` |
+| A tall car, such as an SUV, keeps clear of the time, the date and the weather | `RulesTests.testNoCarRunsIntoTheWords`. Phone: seen on an SUV on Dec 30, 2026, before the change |
 | “Your car in the weather outside: how warm it is and what changes next. When it rains or snows, it does so on your widget too.” | `RulesTests.testTheWeatherSaysWhatChangesNext`, `FaceTests.testWordsAndWeatherOnThePhoto`, `TourTests.testWeather`. Phone: real weather, because Apple gives none to a simulator |
 | Old weather is never shown as new: “No weather right now” | `RulesTests.testOldWeatherIsNeverShown` |
 | “It is checked again every 3 hours.” | `RulesTests.testAppleIsAskedOnlyNowAndThen`, `SavingTests.testTheWeatherIsKeptAndDeleted` |

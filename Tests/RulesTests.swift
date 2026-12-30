@@ -325,6 +325,25 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(CarView(width: 900, height: 700), .front)
     }
 
+    /// Found on a real iPhone on Dec 30, 2026: the date ran into the roof of an SUV.
+    func testNoCarRunsIntoTheWords() {
+        let low = CarSpot(shape: 566 / 1839.0, ground: 0.775)
+        XCTAssertEqual(low.width, 0.9, accuracy: 0.001, "A low car keeps its full size")
+        XCTAssertEqual(low.ground, 0.775, "and its place")
+        for shape in stride(from: 0.2, through: 2, by: 0.02) {
+            for usual in [0.76, 0.775] {
+                let spot = CarSpot(shape: shape, ground: usual)
+                XCTAssertGreaterThanOrEqual(spot.ground - spot.height, CarSpot.endOfWords - 0.0001, "Height \(shape)")
+                XCTAssertLessThanOrEqual(spot.width, 0.9001)
+                XCTAssertLessThanOrEqual(spot.ground, 0.8301, "The name fits below")
+                XCTAssertEqual(spot.height / spot.width, shape, accuracy: 0.0001, "Never squeezed")
+            }
+        }
+        XCTAssertGreaterThan(CarSpot(shape: 0.55, ground: 0.775).width, 0.7, "An SUV stays large")
+        let zoomed = CarSpot(shape: 0.55, ground: 0.775, zoom: 1.5)
+        XCTAssertEqual(zoomed.width, CarSpot(shape: 0.55, ground: 0.775).width * 1.5, accuracy: 0.0001, "The person can still make it larger")
+    }
+
     // MARK: The weather
 
     private func weather(_ skies: [Forecast.Sky], from start: Date) -> Forecast {

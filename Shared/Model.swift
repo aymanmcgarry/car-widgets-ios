@@ -109,6 +109,24 @@ enum CarView: String, Codable, CaseIterable, Identifiable {
     init(width: Double, height: Double) { self = width > height * 2.6 ? .side : .front }
 }
 
+/// Where the car stands in a scene, as parts of the widget's side.
+/// The words end at 0.42. A low car stays below them by itself. A tall one, such as an SUV, moves down a little and gets smaller,
+/// so its roof does not run into the time, the date or the weather.
+struct CarSpot: Equatable {
+    static let endOfWords = 0.42
+    let width: Double, height: Double
+    /// Where the wheels stand.
+    let ground: Double
+
+    /// `shape` is the height of the car divided by its width.
+    init(shape: Double, ground usual: Double, zoom: Double = 1) {
+        let lowest = 0.83, height = min(0.9 * shape, lowest - Self.endOfWords)
+        self.height = height * zoom
+        width = height / shape * zoom
+        ground = max(usual, min(lowest, Self.endOfWords + height))
+    }
+}
+
 /// What stands on the photo widget, next to the car.
 struct PhotoWords: Codable, Equatable {
     var time = true, date = true, name = true

@@ -373,19 +373,21 @@ struct CountdownFace: View {
     }
 }
 
-/// Shown when a widget has nothing to show yet. Apple allows no upgrade messages in widgets, so it never mentions Plus.
+/// Shown when a widget has nothing to show yet, or is not turned on. Apple allows no upgrade messages in widgets, so it never mentions Plus.
+/// Somebody who has filled everything in must not read "set it up" (found on a real iPhone, Dec 30, 2026).
 struct PromptFace: View {
     let kind: WidgetKindID
+    var isLocked = false
 
     var body: some View {
         Face { side in
             VStack(spacing: side * 0.05) {
-                Image(systemName: "pencil").font(.system(size: side * 0.16, weight: .semibold)).foregroundStyle(Glow.pink.gradient)
+                Image(systemName: isLocked ? "lock" : "pencil").font(.system(size: side * 0.16, weight: .semibold)).foregroundStyle(Glow.pink.gradient)
                 Text(kind.title).font(.soraFixed(side * 0.12))
-                Text("Open the app\nto set it up").font(.soraFixed(side * 0.085, .regular)).foregroundStyle(Color.soft)
+                Text(isLocked ? "Open the app\nto turn it on" : "Open the app\nto set it up").font(.soraFixed(side * 0.085, .regular)).foregroundStyle(Color.soft)
                     .multilineTextAlignment(.center)
             }
         }
-        .accessibilityElement().accessibilityLabel("\(kind.title). Open the app to set it up.")
+        .accessibilityElement().accessibilityLabel(isLocked ? "\(kind.title). Open the app to turn it on." : "\(kind.title). Open the app to set it up.")
     }
 }

@@ -456,6 +456,71 @@
     }
    }
   },
+  "%@. Open the app to turn it on.": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@. Abre la app para activarlo."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@. Abre la app para activarlo."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@. Abra o app para ativar."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@。アプリを開いてオンにしてください。"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@. Öffne die App, um es einzuschalten."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@. Ouvrez l’app pour l’activer."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@. Apri l’app per attivarlo."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@. 앱을 열어 켜세요."
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@。打開 App 即可開啟。"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@. افتح التطبيق لتشغيلها."
+     }
+    }
+   }
+  },
   "%@: free %@, Plus %@": {
    "extractionState": "manual",
    "localizations": {
@@ -10685,6 +10750,71 @@
      "stringUnit": {
       "state": "translated",
       "value": "افتح التطبيق\nلإعدادها"
+     }
+    }
+   }
+  },
+  "Open the app\nto turn it on": {
+   "extractionState": "manual",
+   "localizations": {
+    "es-419": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abre la app\npara activarlo"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abre la app\npara activarlo"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abra o app\npara ativar"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "アプリを開いて\nオンにしてください"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "App öffnen\nund einschalten"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ouvrez l’app\npour l’activer"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apri l’app\nper attivarlo"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "앱을 열어\n켜세요"
+     }
+    },
+    "zh-Hant": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "打開 App\n即可開啟"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "افتح التطبيق\nلتشغيلها"
      }
     }
    }

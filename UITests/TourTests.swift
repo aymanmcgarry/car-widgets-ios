@@ -118,6 +118,8 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.buttons[t("From the side")].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons[t("From the side")].isSelected, "The sample car is seen from the side")
         snap("03-fit-track")
+        // On a short screen the choice starts under the button at the bottom.
+        reveal(app.buttons[t("From the front")], above: app.buttons[t("Looks good")], from: app.staticTexts[t("Scene")])
         app.buttons[t("From the front")].tap()
         XCTAssertTrue(app.buttons[t("From the front")].isSelected)
         snap("03-fit-track-front")

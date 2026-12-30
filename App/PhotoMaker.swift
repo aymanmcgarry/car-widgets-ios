@@ -157,12 +157,10 @@ extension Glow {
 enum CarScene {
     static func draw(_ car: UIImage, look: PhotoLook, scene: Backdrop, part: DayPart, in context: CGContext, side: CGFloat) {
         scene.draw(glow: look.glow, part: part, view: look.view ?? CarView(width: car.size.width, height: car.size.height), in: context, side: side)
-        let width = side * 0.9 * look.zoom
-        var box = CGSize(width: width, height: width * car.size.height / car.size.width)
-        let tallest = side * 0.62 * look.zoom
-        if box.height > tallest { box = CGSize(width: box.width * tallest / box.height, height: tallest) }
+        let spot = CarSpot(shape: car.size.height / car.size.width, ground: scene.isPhoto ? 0.775 : 0.76, zoom: look.zoom)
+        let box = CGSize(width: spot.width * side, height: spot.height * side)
         let place = CGRect(x: (side - box.width) / 2 + look.offset.width * side,
-                           y: side * (scene.isPhoto ? 0.775 : 0.76) - box.height + look.offset.height * side, width: box.width, height: box.height)
+                           y: spot.ground * side - box.height + look.offset.height * side, width: box.width, height: box.height)
 
         if scene.isPhoto {
             // Real light from above: a dark line where the tires stand, softer further out.

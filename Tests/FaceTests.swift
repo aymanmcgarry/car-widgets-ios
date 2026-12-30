@@ -33,6 +33,7 @@ final class FaceTests: XCTestCase {
             ("facts", AnyView(FactsFace(facts: .example, glow: .sky))),
             ("facts-two", AnyView(FactsFace(facts: CarFacts(front: "2.4 bar", rear: "2.6 bar"), glow: .sky))),
             ("prompt", AnyView(PromptFace(kind: .service))),
+            ("prompt-locked", AnyView(PromptFace(kind: .weather, isLocked: true))),
         ]
         return ClockStyle.allCases.map { ("clock-\($0.rawValue)", AnyView(ClockFace(date: morning, style: $0, glow: .pink))) } + others
     }
