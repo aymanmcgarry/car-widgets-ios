@@ -1,0 +1,38 @@
+name: Quick
+# The same small set on the two other kinds of free Mac, for days when the macos-26 line is long.
+# Each line of ci/quick-run.txt is one set; the reason follows the colon.
+on:
+  push:
+    paths: [ci/quick-run.txt]
+permissions:
+  contents: read
+concurrency:
+  group: quick
+  cancel-in-progress: false
+jobs:
+  sets:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.read.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: read
+        run: |
+          cut -d: -f1 ci/quick-run.txt | jq -Rnc '[inputs | select(. != "")
+            | {set: ., mac: (if startswith("ios27") then "xcode-27" else "macos-15" end),
+               xcode: (if startswith("ios27") then "Xcode_27.2" else "Xcode_26.2" end)}] | "list=" + tojson' -r >> "$GITHUB_OUTPUT"
+  test:
+    needs: sets
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.sets.outputs.list) }}
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo xcode-select -s /Applications/${{ matrix.xcode }}.app
+      - run: scripts/simulator.sh ${{ matrix.set }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "out-${{ matrix.set }}", path: out, retention-days: 7 }

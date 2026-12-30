@@ -25,7 +25,7 @@ Same name. Every one of these searches leads with small apps there too (December
 ## Description
 Put your own car on your car screen.
 
-Choose one photo. Carglance cuts out your car on your iPhone and turns it into a widget for the car screen and the Home Screen. Nothing is uploaded.
+Choose one photo. Carglance cuts out your car on your iPhone and turns it into a widget for the car screen and the Home Screen. Your photo is never uploaded.
 
 LIVE SKY, FREE
 Your car stands under a sky that follows the time of day: dawn, day, sunset, dusk and night. It changes by itself, also with the app closed.
