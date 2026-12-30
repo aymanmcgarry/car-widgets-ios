@@ -23,3 +23,4 @@
 - `App/PrivacyInfo.xcprivacy` must match what the code uses.
 - The app must stay ready for translation. Plain text in `Text`, `Button` and the page helpers translates by itself. Anything kept as a `String` goes through `String(localized:)`, or `localized()` in `Shared/Model.swift`, which also runs on Linux.
 - Ten languages, Arabic included, wait in `Later/`, switched off in version 1 (owner, Dec 24, 2026). `scripts/check_translations.py` fails when a text is new or changed: add it in all ten. Arabic needs all six number forms. How to switch them on: `Later/README.md`.
+- The owner approved on Dec 30, 2026: GitHub's free Mac builds the store version and sends it to TestFlight, for this app only (`store.yml`, `scripts/store.sh`). The access key is a GitHub secret; Apple keeps the signing key. Never print it, never use it in another workflow, never send anything to App Review from there.

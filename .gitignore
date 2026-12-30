@@ -12,3 +12,5 @@ out/
 results/
 dd-release/
 .build/
+dd-store/
+store.log
