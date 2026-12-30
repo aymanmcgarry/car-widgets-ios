@@ -1,0 +1,193 @@
+{
+ "sourceLanguage": "en",
+ "strings": {
+  "Color": {
+   "extractionState": "manual",
+   "localizations": {
+    "en-CA": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Colour"
+     }
+    },
+    "en-GB": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Colour"
+     }
+    }
+   }
+  },
+  "One color for all your widgets. Plus gives each its own.": {
+   "extractionState": "manual",
+   "localizations": {
+    "en-CA": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "One colour for all your widgets. Plus gives each its own."
+     }
+    },
+    "en-GB": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "One colour for all your widgets. Plus gives each its own."
+     }
+    }
+   }
+  },
+  "Glow color": {
+   "extractionState": "manual",
+   "localizations": {
+    "en-CA": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Glow colour"
+     }
+    },
+    "en-GB": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Glow colour"
+     }
+    }
+   }
+  },
+  "Colors at once": {
+   "extractionState": "manual",
+   "localizations": {
+    "en-CA": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Colours at once"
+     }
+    },
+    "en-GB": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Colours at once"
+     }
+    }
+   }
+  },
+  "A clock in your glow color.": {
+   "extractionState": "manual",
+   "localizations": {
+    "en-CA": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A clock in your glow colour."
+     }
+    },
+    "en-GB": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A clock in your glow colour."
+     }
+    }
+   }
+  },
+  "Winter tires": {
+   "extractionState": "manual",
+   "localizations": {
+    "en-CA": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Winter tires"
+     }
+    },
+    "en-GB": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Winter tyres"
+     }
+    }
+   }
+  },
+  "Front tires": {
+   "extractionState": "manual",
+   "localizations": {
+    "en-CA": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Front tires"
+     }
+    },
+    "en-GB": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Front tyres"
+     }
+    }
+   }
+  },
+  "Rear tires": {
+   "extractionState": "manual",
+   "localizations": {
+    "en-CA": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rear tires"
+     }
+    },
+    "en-GB": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rear tyres"
+     }
+    }
+   }
+  },
+  "The right tire pressure is on the sticker inside the driver’s door.": {
+   "extractionState": "manual",
+   "localizations": {
+    "en-CA": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The right tire pressure is on the sticker inside the driver’s door."
+     }
+    },
+    "en-GB": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The right tyre pressure is on the sticker inside the driver’s door."
+     }
+    }
+   }
+  },
+  "Next service, tires, fuel and height": {
+   "extractionState": "manual",
+   "localizations": {
+    "en-CA": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Next service, tires, fuel and height"
+     }
+    },
+    "en-GB": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Next service, tyres, fuel and height"
+     }
+    }
+   }
+  },
+  "Your next service, tire pressure, fuel and height.": {
+   "extractionState": "manual",
+   "localizations": {
+    "en-CA": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your next service, tire pressure, fuel and height."
+     }
+    },
+    "en-GB": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your next service, tyre pressure, fuel and height."
+     }
+    }
+   }
+  }
+ },
+ "version": "1.0"
+}

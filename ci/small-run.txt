@@ -1,0 +1,1 @@
+ios26-places: photo scenes, words on the photo, weather and the car card

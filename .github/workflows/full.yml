@@ -1,0 +1,37 @@
+name: Full
+# The full test of one commit, in parts on several free Macs at the same time. Runs only when ci/full-run.txt changes.
+# Each line of that file is one part: the kind of Mac, then the set of tests.
+on:
+  push:
+    paths: [ci/full-run.txt]
+permissions:
+  contents: read
+concurrency:
+  group: full
+  cancel-in-progress: false
+jobs:
+  sets:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.read.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: read
+        run: |
+          jq -Rnc '[inputs | select(. != "") | split(" ")
+            | {mac: .[0], set: .[1], xcode: (if .[0] == "xcode-27" then "Xcode_27.2" else "Xcode_26.2" end)}] | "list=" + tojson' -r ci/full-run.txt >> "$GITHUB_OUTPUT"
+  test:
+    needs: sets
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.sets.outputs.list) }}
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo xcode-select -s /Applications/${{ matrix.xcode }}.app
+      - run: scripts/simulator.sh ${{ matrix.set }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "out-${{ matrix.set }}", path: out, retention-days: 7 }

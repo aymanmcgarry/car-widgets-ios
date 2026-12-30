@@ -1,0 +1,52 @@
+name: Store
+# Builds the customers' version and sends it to TestFlight. Runs only when ci/store-run.txt changes on claude/build.
+# The file starts with "build" (only try the build), "send" (also to TestFlight) or "pictures" (the pictures in store/ to the store page).
+# It never submits to App Review: that stays a tap by the owner.
+# The access key is a GitHub secret. Apple keeps the signing key (cloud signing). The owner approved this for Carglance on Dec 30, 2026.
+on:
+  push:
+    branches: [claude/build]
+    paths: [ci/store-run.txt]
+permissions:
+  contents: read
+concurrency:
+  group: store
+  cancel-in-progress: false
+jobs:
+  read:
+    if: github.repository == 'aymanmcgarry/car-widgets-ios'
+    runs-on: ubuntu-latest
+    outputs:
+      word: ${{ steps.how.outputs.word }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: how
+        run: echo "word=$(cut -d' ' -f1 ci/store-run.txt)" >> "$GITHUB_OUTPUT"
+  pictures:
+    needs: read
+    if: needs.read.outputs.word == 'pictures'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/store_pictures.py
+        env:
+          ASC_KEY: ${{ secrets.ASC_KEY }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+  store:
+    needs: read
+    if: needs.read.outputs.word == 'build' || needs.read.outputs.word == 'send'
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo xcode-select -s /Applications/Xcode_26.2.app
+      - run: scripts/check_release.sh
+      - run: scripts/store.sh build
+        env: { BUILD: "${{ github.run_number }}" }
+      - run: scripts/store.sh send
+        if: needs.read.outputs.word == 'send'
+        env:
+          ASC_KEY: ${{ secrets.ASC_KEY }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}

@@ -1,0 +1,6 @@
+macos-26 ios26-full-iphone17
+macos-15 ios26-full-se
+macos-15 ios26-full-store
+xcode-27 ios27-full-iphone17
+xcode-27 ios27-full-sizes
+macos-26 arabic
